@@ -1,0 +1,293 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "ExitSafe"
+property = "Submit a journalled full creator exit at most once after definitive ordinary refusal. Preserve ordinary records and hold pending funds. Offer only a unique candidate after complete verified history, obtain fresh owner approval and confirm only the matching registry result."
+assumptions = ["One exhausted creator and one protected withdrawal. One representative variation at a time, two candidate blocks and one later append. Atomic journal and checkpoint operations. Authentic registry and ledger, trusted local wallet and certificate verification abstracted as predicates. No liveness or general correspondence claim."]
+
+[[check]]
+name = "exit"
+kind = "model"
+claims = ["ExitSafe"]
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverPaid","--witness","NeverZero","--witness","NeverLegacy","--witness","NeverNoDispatch","--witness","NeverTrap","--witness","NeverCallback","--witness","NeverLate","--witness","NeverRaced","--witness","NeverPrior","--witness","NeverBlocked","--witness","NeverDiscard","--witness","NeverRejected","--witness","NeverMalformed","--witness","NeverInterrupted","--witness","NeverUnknown","--witness","NeverRefused","--witness","NeverLane","--witness","NeverGap","--witness","NeverUncertified","--witness","NeverAbsent","--witness","NeverAmbiguous","--witness","NeverRetained","--witness","NeverDecline","--witness","NeverChanged","--witness","NeverOverlap","--witness","NeverNewMatch","--witness","NeverWrongOrdinal","--witness","NeverLostBefore","--witness","NeverLostAfter","--witness","NeverWrongBlock","--witness","NeverUnreadable","--witness","NeverReplay"]
+
+[[check]]
+name = "exit-Unspent"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Unspent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-PriorPending"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-PriorPending.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Cooldown"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Cooldown.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Rights"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Rights.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Quota"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Quota.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Fee"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Fee.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Owner"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Owner.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Network"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Network.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Ledger"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Ledger.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Registry"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Registry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Lane"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Lane.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Sequence"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Sequence.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Terms"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Terms.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Gap"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Gap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Uncertified"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Uncertified.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-LateEnrollment"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-LateEnrollment.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-ConcurrentEnrollment"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-ConcurrentEnrollment.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Clobber"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Clobber.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-LateInsert"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-LateInsert.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Stale"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Discard"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Discard.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Unknown"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Unknown.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Malformed"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Malformed.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Release"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Release.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Retry"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Retry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Retained"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Retained.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Absent"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Absent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Ambiguous"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Ambiguous.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Decline"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Decline.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Signer"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Signer.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Changed"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Changed.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-NewMatch"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-NewMatch.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Hint"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Hint.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Overlap"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Overlap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Replay"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Replay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-WrongOrdinal"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-WrongOrdinal.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Resend"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Resend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-TrustReply"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-TrustReply.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-NoDispatch"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-NoDispatch.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Rewind"
+kind = "control"
+claims = ["ExitSafe"]
+violation = "ExitSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/ExitRecovery.tla","--config","proof/ExitRecovery-Rewind.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

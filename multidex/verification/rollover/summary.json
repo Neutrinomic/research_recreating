@@ -1,0 +1,177 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "RolloverSafety",
+  "runner": "ebc327c45daf9cd08605a295a28da86333e429bb41158dd1eece0b3b8bb646a9",
+  "model": {
+    "config": "4d3aed4c94aff2f72fba12109cbca63976521faa149e7146f457fedec260e9b2",
+    "distinctStates": 67,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverRoll",
+      "NeverWarm",
+      "NeverPair",
+      "NeverFull",
+      "NeverBusy",
+      "NeverTrap",
+      "NeverBudget",
+      "NeverLost",
+      "NeverFailed",
+      "NeverKeep",
+      "NeverLostRetry",
+      "NeverTrapRetry",
+      "NeverWindow",
+      "NeverReplay",
+      "NeverConflict",
+      "NeverWatermark",
+      "NeverAgain",
+      "NeverSecond",
+      "NeverArchive"
+    ],
+    "modules": {
+      "Rollover": "623d0f74b890ba9efb93eeae3a38dcb5f545b3d3eb83720e4efdb87db6594774",
+      "ICQuery": "132590cc749dec62b87a4c294f1777606440041f2f50ef34ff768ef336dae669",
+      "ICCycles": "b4dacc7574c9d7b74a6e35f6f6f1103976b1186d85ea6dedc05d68e02c65b133",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f",
+      "ICInstall": "0b98d97cc0ab2aa44eaae357b5c63f18492ee96594a03af3ee47d6d5fc5b08ed",
+      "ICManagement": "60f964993ed77f2413c5be87ae5d3e2e02f6bd94d5a6970bbc467d0d8fdd3933"
+    }
+  },
+  "controls": {
+    "resetFill": {
+      "config": "30a94827cf7cad65087bbc9e8eaba6362416cddc31fda95efe489ce8a9fe20fd",
+      "refuted": "RolloverSafety"
+    },
+    "reverse": {
+      "config": "05377da9f5cc69774d32072ec4030ddb54da1b53c7e7fb86449c7847f97c3840",
+      "refuted": "RolloverSafety"
+    },
+    "renumber": {
+      "config": "21ace5035ce67f63349d2b19a0d661353b4c38529948d94ae616daa27b297c9d",
+      "refuted": "RolloverSafety"
+    },
+    "rebind": {
+      "config": "8f9fa1bacf4621f9ddc4bf7e02a6fbe9e3cdb33a2b49183af651c01ef1794787",
+      "refuted": "RolloverSafety"
+    },
+    "drop": {
+      "config": "85e8d6b7d32491bd867177b0a8aaf37cc810476ebfd7c0eaecc0a61daaba8aa8",
+      "refuted": "RolloverSafety"
+    },
+    "erase": {
+      "config": "ad8d2a774dc4d2290194f64e5140e6813cf62c0b26244ade3f0a040d4db75ede",
+      "refuted": "RolloverSafety"
+    },
+    "globalKey": {
+      "config": "991790d48f1297752c577511bf6ad88ece732bde107afade8fc856123b19df58",
+      "refuted": "RolloverSafety"
+    },
+    "terms": {
+      "config": "ace819e7033edb7ae7ee6cee5f5f1f3f3de4fef2de7cc5615a22a5fb4da82f2c",
+      "refuted": "RolloverSafety"
+    },
+    "forget": {
+      "config": "9f4be2a39e8e0ce36ba5c8c146b6049273b7bd20b3c9b4029c59b33a00c09669",
+      "refuted": "RolloverSafety"
+    },
+    "recordRetry": {
+      "config": "24a007778cbc5030740807a4e0901b0d182f25f2fb5109aa12153d0ef21b9ed8",
+      "refuted": "RolloverSafety"
+    },
+    "oneSlot": {
+      "config": "2d5faa03d028e08aa6200e01829c72bb41e89f08b284122e0a47f1651429482e",
+      "refuted": "RolloverSafety"
+    },
+    "slotId": {
+      "config": "e5adce727e09c8ccea409765ac861365d546abf406d8a1b79f46cb81da17e552",
+      "refuted": "RolloverSafety"
+    },
+    "evict": {
+      "config": "0301a3a809041c6458f3d228d9d7cfd88f79cdc79f1aefa997a0a4d518cf3e0f",
+      "refuted": "RolloverSafety"
+    },
+    "slotCut": {
+      "config": "1a53f8c2f104d5286c6939bc21a48a8dadb5840d9a1f5c61d9adf5f35faee11c",
+      "refuted": "RolloverSafety"
+    },
+    "external": {
+      "config": "9d1102864acca67ef3fb5d43909c7397894807ea621635bbc4a4d0f440ef3477",
+      "refuted": "RolloverSafety"
+    },
+    "admit": {
+      "config": "d4d69600be2fc05f52b99a25d0c26efcf988db21689fceb032764e993e33e42b",
+      "refuted": "RolloverSafety"
+    },
+    "late": {
+      "config": "f5f330d59010164832f9805cc3f30e6c4adafa658ec9a9929d32834abf9624ad",
+      "refuted": "RolloverSafety"
+    },
+    "budget": {
+      "config": "c9f768a01ff0a4881952f73edfcfa5f20218613ffa77273d1f99bb40544f3bdb",
+      "refuted": "RolloverSafety"
+    },
+    "split": {
+      "config": "dde20b6e3ed213d15d2edc3dbadaee077d2fce4e293ec75d05c2ed82cba1f0f9",
+      "refuted": "RolloverSafety"
+    },
+    "window": {
+      "config": "55fe253faacf870f9980f78e068ab4a12febaa856aa34983a60fcf3ced2a7ca1",
+      "refuted": "RolloverSafety"
+    },
+    "include": {
+      "config": "b715a80796ac76e397debd679be3fc7b1f51820fa4eb5ab7f275fd8fffb254f7",
+      "refuted": "RolloverSafety"
+    },
+    "foreign": {
+      "config": "70914b8472e2c2c8157f554e037ef6bcca7fbfb39dd9400c1ee763353e5698e4",
+      "refuted": "RolloverSafety"
+    },
+    "timestamp": {
+      "config": "64cb4b0dae3289bca9cfdd8f84141e7d9f0e474cdfc8439eb619e837a6c87bb2",
+      "refuted": "RolloverSafety"
+    },
+    "private": {
+      "config": "86fb1e52caa8e4045a31882558ee0e6b2c966ce4444d5848bd64407f4f137641",
+      "refuted": "RolloverSafety"
+    },
+    "cursor": {
+      "config": "510a9e9b0d52da69648f8e2fd7abac21bf54b47701ffb90292d612e1ffefb5bc",
+      "refuted": "RolloverSafety"
+    },
+    "wipe": {
+      "config": "3ba2d8e7dc8efa07b7c34cf21ec77de2e3a89d7751cba6d88028db93ff76f6d1",
+      "refuted": "RolloverSafety"
+    },
+    "orderIndex": {
+      "config": "09fada4158514f961575771beb130767fb48342fe85e92632e787e574b1ff961",
+      "refuted": "RolloverSafety"
+    },
+    "ownerIndex": {
+      "config": "5a4e3260a4f90490fd979d53f9e00923fa74500d80c3da1575940e5c67186383",
+      "refuted": "RolloverSafety"
+    },
+    "limit": {
+      "config": "39bffe5f623db0bcf8344e66ad8b3a00b434e2db7b15cfd2b3e6cf54e2ce76ff",
+      "refuted": "RolloverSafety"
+    },
+    "emptyCursor": {
+      "config": "9060af8a1eeb3b24250a061b14dc8468bc8e5d19bbd46a52f5a04ae913710c91",
+      "refuted": "RolloverSafety"
+    },
+    "falseGap": {
+      "config": "1d50b368c941e213cd9f3155ef908295a0aae5177f3e92727fd34eab58a76895",
+      "refuted": "RolloverSafety"
+    },
+    "ownerCursor": {
+      "config": "b4e9aee56d12b4cd15687fc3a5d267862390e039b118f28466eeeb07494fe6e4",
+      "refuted": "RolloverSafety"
+    },
+    "revision": {
+      "config": "fb135911021bb0f901e35f425370c9f3243ea8ce80970a77582ab5af49d1d5e1",
+      "refuted": "RolloverSafety"
+    }
+  }
+}

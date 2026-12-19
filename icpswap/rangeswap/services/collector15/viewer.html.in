@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>RangeSwap · Payment history</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#152f2b;background:#f4f6ef;font:16px/1.5 system-ui,sans-serif;--muted:#52635e;--line:#d5ded2;--teal:#075849;--bright:#c1fa86}
+body{max-width:1070px;margin:auto;padding:3vh 26px 36px}
+header,.row,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line);font-size:14px}
+header strong{display:flex;align-items:center;gap:11px;font-size:19px;letter-spacing:-.7px}
+svg{display:block}
+header span,footer,small{color:var(--muted)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.16;letter-spacing:-1.6px;font-weight:630}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:620;letter-spacing:-.9px}
+.intro{margin:27px 0 23px;align-items:flex-end}
+label{display:block;font-size:13px;font-weight:600}
+select,button{font:inherit;cursor:pointer;background:white;color:inherit;border:1px solid #bccbc1;border-radius:8px;padding:9px 14px}
+select{display:block;margin-top:5px;width:272px;font-size:16px}
+button:focus-visible,select:focus-visible{outline:3px solid #1e8182;outline-offset:3px}
+button:hover:enabled{border-color:var(--teal)}
+main{display:grid;grid-template-columns:30% 1fr;border:1px solid var(--line);background:#fff;border-radius:18px;overflow:hidden}
+aside{background:#e8eee3;padding:25px 14px}
+aside p{padding:0 12px;margin-bottom:12px;color:var(--muted)}
+.caption{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:730}
+#steps{display:grid;gap:2px}
+#steps button{display:flex;align-items:center;gap:13px;text-align:left;background:none;border-color:transparent;font-size:14px;font-weight:520;padding:9px 11px}
+#steps b{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;border:1px solid #bdc9bc;font:12px ui-monospace,monospace}
+#steps button[aria-current=step]{background:var(--teal);color:white}
+#steps button[aria-current=step] b{color:#183e30;background:var(--bright);border-color:transparent}
+article{padding:26px 32px;min-width:0}
+#flag{font-size:12px;font-weight:650;padding:4px 11px;border-radius:24px;background:#d7f0ed;color:#13544c}
+#flag.hold{background:#fff0d4;color:#88450a}
+#flag.done{background:#dcf7c4;color:#25522f}
+#state{min-height:145px}
+#state p{margin:12px 0 18px;font-size:16px;color:#364f49}
+#meta{margin-bottom:14px;color:var(--teal)}
+table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px 0}
+th{text-align:left;font-size:15px;font-weight:480}
+td{font:600 19px/1.25 ui-monospace,monospace}
+thead th{font-weight:600;color:var(--muted);font-size:13px}
+thead th+th{text-align:right;width:23%}
+tbody tr:last-child>*{color:var(--teal);font-weight:675}
+td.reserved{color:#965314}
+#note{display:block;font-size:13px;margin:12px 0 21px;color:var(--muted)}
+#activity{padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:9px}
+#activity span{font-size:12px;color:var(--muted)}
+#activity strong{display:block;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+nav{margin-top:20px}
+nav button{font-size:14px;font-weight:600;min-width:106px}
+nav button:disabled{opacity:.42;cursor:default}
+#next{color:white;background:var(--teal);border-color:var(--teal)}
+#counter{font-size:13px}
+footer{font-size:13px;margin-top:18px}
+@media(max-width:760px){
+body{padding:16px}header{font-size:12px;flex-wrap:wrap}
+.intro{display:grid;gap:15px;margin:20px 0}
+select{width:100%}main{display:block}aside{padding:13px}
+aside p{padding:0 3px;margin-bottom:7px}#steps{display:flex;gap:6px;overflow-x:auto;padding:3px 3px 6px}
+#steps button{flex:1;justify-content:center;padding:3px 1px;gap:0;min-width:27px}
+#steps b{height:22px;width:22px}
+#steps span{display:none}
+#steps{gap:3px;padding:2px 0}
+#steps button:focus-visible{outline-offset:-2px}
+article{padding:19px 16px}#state{min-height:0}#state p{font-size:15px}
+th{font-size:14px}td{font-size:17px}nav button{min-width:0;padding:9px 12px}
+footer{display:block}footer span{display:block;margin:7px 0}
+}
+</style></head>
+<body>
+<header><strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#075849"/><path d="M7 10h15l-4-4M23 20H8l4 4" stroke="#c1fa86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>RangeSwap</strong><span>Local PocketIC replay · Read only</span></header>
+<div class="intro row"><h1>Fee receiver history</h1><label for="scenario">Recorded scenario<select id="scenario"></select></label></div>
+<main>
+<aside><p class="caption">Timeline</p><div id="steps"></div></aside>
+<article>
+<div class="row" id="meta"><span class="caption" id="version"></span><span id="flag"></span></div>
+<div aria-live="polite" id="state"><h2 id="title"></h2><p id="detail"></p></div>
+<table aria-label="Fee receiver balances in token atoms">
+<thead><tr><th>Balance in atoms</th><th>Token 0</th><th>Token 1</th></tr></thead>
+<tbody><tr><th>Available in pool</th><td></td><td></td></tr><tr><th>Reserved in pool</th><td></td><td></td></tr><tr><th>Receiver wallet</th><td></td><td></td></tr></tbody>
+</table>
+<small id="note">A pending reserve can cover a transfer the wallet already received. Adding the two can double count a payment.</small>
+<div id="activity"><div><span>Last pool request</span><strong id="high"></strong></div><div><span>Active command</span><strong id="active"></strong></div><div><span>Completed commands</span><strong id="completed"></strong></div></div>
+<nav aria-label="Replay steps"><button id="prev" type="button">← Previous</button><span id="counter"></span><button id="next" type="button">Next →</button></nav>
+</article></main>
+<footer><span id="summary"></span><span>V7 registry · V5 receiver · Local ledger fixtures</span></footer>
+<script type="application/json" id="data">RECEIPT_DATA</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const set=(key,value)=>{by(key).textContent=value};
+const scenes=JSON.parse(by('data').textContent);
+const select=by('scenario'), rail=by('steps');
+for(const [name,item] of Object.entries(scenes)) select.add(new Option(item.name,name));
+let frames=[],index=0;
+function show(i){
+  if(i<0||i>=frames.length)return;
+  index=i;
+  const s=frames[i];
+  for(const [j,button] of Array.from(rail.children).entries()){
+    button.setAttribute('aria-current',j===i?'step':'false');
+    if(j===i&&rail.scrollWidth>rail.clientWidth)
+      rail.scrollLeft=button.offsetLeft-rail.firstChild.offsetLeft;
+  }
+  set('version','Pool '+s.version);
+  set('title',s.title);set('detail',s.detail);
+  set('flag',{hold:'Review needed',normal:'Observation',done:'Checked'}[s.kind]);
+  by('flag').className=s.kind;
+  set('counter',(i+1)+' of '+frames.length);
+  const values=[...s.available,...s.held,...s.wallet];
+  document.querySelectorAll('td').forEach((el,k)=>{
+    el.textContent=BigInt(values[k]).toLocaleString('en-US');
+    el.classList.toggle('reserved',(k===2||k===3)&&values[k]!=='0');
+  });
+  set('high',s.high==='0'?'None':s.high);set('active',s.active==='0'?'None':s.active);
+  set('completed',s.completed);
+  by('prev').disabled=!i;by('next').disabled=i===frames.length-1;
+}
+function choose(initial=0){
+  const scene=scenes[select.value];
+  frames=scene.steps;rail.replaceChildren();
+  frames.forEach((s,i)=>{
+    const button=document.createElement('button'), badge=document.createElement('b');
+    const text=document.createElement('span');
+    button.type='button';badge.textContent=i+1;text.textContent=s.title;
+    button.setAttribute('aria-label',(i+1)+' '+s.title);button.title=s.title;
+    button.append(badge,text);
+    button.onclick=()=>show(i);rail.append(button);
+  });
+  set('summary','At review · '+scene.users+' allocated '+(scene.users===1?'account':'accounts')+' · '+scene.callers+' with request history');
+  show(initial);
+}
+select.onchange=()=>choose();
+by('next').onclick=()=>show(index+1);
+by('prev').onclick=()=>show(index-1);
+choose(1);
+</script>
+</body></html>

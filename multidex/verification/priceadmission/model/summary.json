@@ -1,0 +1,250 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "PriceAdmissionSafety",
+  "runner": "ca81375ff78d0524d8150f5e1c93ff4d5c29871e2f0196a05b76bbc8f7028980",
+  "model": {
+    "config": "25204503fe0315bf330a06fadc51c45c22673913bea1ff1f3af03cee0bc14df3",
+    "distinctStates": 90,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverWideBuy",
+      "NeverWideSell",
+      "NeverBid",
+      "NeverAsk",
+      "NeverTouchBuy",
+      "NeverTouchSell",
+      "NeverTick",
+      "NeverBest",
+      "NeverUnswept",
+      "NeverMissing",
+      "NeverZero",
+      "NeverClock",
+      "NeverAhead",
+      "NeverRotation",
+      "NeverPolicy",
+      "NeverMarket",
+      "NeverConversion",
+      "NeverRound",
+      "NeverMark",
+      "NeverTouch",
+      "NeverDeadline",
+      "NeverFunds",
+      "NeverPrint",
+      "NeverFlat",
+      "NeverPark",
+      "NeverChanged",
+      "NeverTrap"
+    ],
+    "modules": {
+      "PriceAdmission": "777f6b85f613d702a0757a8edb35428406ecbe8a1462eb2af481d52aaa6bf264",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "ageEdge": {
+      "config": "20c60c04c1c47ba8b65301712890f6dd7f98d0e0f290075feba6d96fdec88cba",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "again": {
+      "config": "a236b628a29aa8280eeec3e0667d96129f28be307c87cf02552ef1b08cb3e4ce",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Retry"
+    },
+    "amm": {
+      "config": "fd108e39eeb5a4f2044220dc4a595479ab43a2766c405c04b1296f684e1b0244",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "closed": {
+      "config": "e6729e68257309406d7e55384b490d711501fdf0c44ba72544d88d29b5b61019",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "empty": {
+      "config": "8ac80661ef07216a6f65fcbf953a279057efc9a913d32769b079f21534c1a96a",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "epoch": {
+      "config": "a44e8600c638037e13c31196ab16621f1a7e6ae1acc9aaa94efe5c4268e81589",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "equal": {
+      "config": "8b7a7eeecfecd0c3f2ca5976c01dce548629e9f21acb986c59bf2045adaf071c",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "execution": {
+      "config": "bf505d1d4b6f195438910d396a1d88d7624c3159c82f5d15e89e941745be5d99",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "expiry": {
+      "config": "17e6626c4d0801d0fa846a6192347dbbcb3ea9e4a0207ea284527c72c3457803",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "fundsFirst": {
+      "config": "5d9fab590b34352789bbfeb89cfca13e795d022766504e45913691841e58aac6",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "future": {
+      "config": "6881f2a748fb151347e8faf1d09ed864910fbc47abbeedab2ead30c04a242451",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "lowFloor": {
+      "config": "2af5ba86dff9f818821a869613fa5e00cb3381a5d8dc42cb7dcc3a2dbd523160",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "partial": {
+      "config": "99c9b7b94506ec452b202d178e29d4c34420350a9bfc1cc1b32997076a74895e",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "priority": {
+      "config": "9c453fdd289f3fc6f5092d4eaf1d83a0c6a3559326d7575563e3ff4b89e55772",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "policy": {
+      "config": "71d8f726a1a86483cba7576a76f771fab40d45ed5aca1bc0635bce22db3b3f3d",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "market": {
+      "config": "d20e44af45d7ea9ffd573ad08b4599a592a125965a98d0b1c482e9d1a63f5ac3",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "conversion": {
+      "config": "3b3a375fc2cc15b03fd848d98d3c5d4b3c32b5814a87a13ffdcf2e59ea2ced58",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "round": {
+      "config": "3eed03eade4e9989baaf5eb92fe3614801822faabc002038f8c26124732168b5",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "mark": {
+      "config": "086cb8016fa20338c25eb86d1ee4e4f8abd5471c2ef619630e65c3c3acb2d508",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "touch": {
+      "config": "0361bb096b85b353eb8d4fe6846507714fc79e3132ae1a36bb94ccda99a48b12",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "deadline": {
+      "config": "4831da59a6581f30a66a371f4335d1a663590ad664b7aacc97c5165bc1ed51c9",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "rewrite": {
+      "config": "286ac7236c1153335ebc97980efb934df67f074e4fe65aba9643aa17c0638390",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Retry"
+    },
+    "saveTime": {
+      "config": "528276166685951e3e4594faa464c3664db546ff24f661b0b3c3184eca47a21c",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "saveTouch": {
+      "config": "4268f38074a5092799a79fef330aef7b6b9e23341a0f2cac3e7c3cda39e87c88",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "pull": {
+      "config": "9730a32c026ad080a751be4dfa628037af3412a7ce1dc00895a6895a0366070e",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "recheck": {
+      "config": "49e95990a00a4b8cc8e0728f10b4a4f826b09d394e7ea6253ef0d279818139ce",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Retry"
+    },
+    "roundUp": {
+      "config": "a434b97eb28ef283c84461e6d231a07b54dc40f43bc6c68ba0b1daffc6dfa72a",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "self": {
+      "config": "c1fa47a17836c171f0dc4a10cf22808b4b1ba1386fdad6cc2174441ef7a3760d",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "side": {
+      "config": "79ad0d088b18bb87230c83b108623cec0b4b345c8f3eeb212d8d172120b14e53",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "stale": {
+      "config": "3f13a9b653713aa6f0ffd866a41780050645eed71ef4737dfbef7a51bed4d290",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "strict": {
+      "config": "e51a9eb3d6fef07e4f554da6ce63be7305280fcd27a0fe3ca45dc534976a9e43",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "terms": {
+      "config": "4db30455a67f1b51217ac6079a3352b0f8d42e0fa89f446f419ebbb0f5caf6f7",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Retry"
+    },
+    "trap": {
+      "config": "6a886482b49aa88c528e475f096f7b58d52ffc27e4c098793615edb787449d33",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "undo": {
+      "config": "418f234b3bbd1a4a17aeb6061888edaf1404b2a77172697639f8ace71f38ff9d",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "unpriced": {
+      "config": "029748edeb93228ebbcd374fe54652bf07d9279041dd143c5b1b7adb4e0302c2",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Request"
+    },
+    "upperEdge": {
+      "config": "87155c1baf6629d3fc422e73b27fbb0e7d3f1ecc61327b93d131ec060aba438e",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    },
+    "worst": {
+      "config": "8f19e973d33c15ad5bd59fbb2ae27b70cdaa0b5db61e2a72d56693dfb546fa4a",
+      "refuted": "PriceAdmissionSafety",
+      "at": "Preview"
+    }
+  },
+  "arithmetic": {
+    "marks": 216,
+    "cases": 330752,
+    "verdicts": {
+      "ok": 171538,
+      "low": 824,
+      "high": 3740,
+      "collar": 154650
+    },
+    "runner": "83fc1b9ea7314ecd32c8b18c07a60cbedd26e2ebec3052c51b9511c81b57c98b",
+    "reference": {
+      "src/backend/main.mo": "d8ecb83df526cf838c53f0fa655b35b3bb78b1be9cf4e14eb1ea5ba8e1467215",
+      "src/backend/lib/OrderBook.mo": "7086ce0c5185467361db63db2f8ca2168a6dbaa3722495eb5d38e966055e8d8b"
+    }
+  }
+}

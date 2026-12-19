@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool costs on PocketIC</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#253248);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{width:100%;margin-inline:auto;max-width:780px}
+h2{font-size:16px;margin:2px 0 0;font-weight:650;letter-spacing:-.02em}
+p{margin:4px 0 10px;font-size:12px;color:var(--muted-foreground,#788395)}
+h3{margin:13px 0 6px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+h3 span{color:var(--muted-foreground,#788395);font-size:12px;font-weight:500}
+.row{display:grid;grid-template-columns:94px minmax(0,1fr) 52px;align-items:center;gap:8px;min-height:23px;font-size:12px}
+.row strong{text-align:right;font-size:13px;font-weight:600}
+.bar{height:11px;width:var(--w);min-width:2px;background-color:var(--chart-1,#34836c);border-radius:0 3px 3px 0}
+.old .bar{background-color:var(--chart-3,#7594be)}
+.earlier .bar{background-color:var(--chart-2,#d29f52)}
+.track{background:color-mix(in srgb,var(--foreground,#253248) 6%,transparent);border-radius:0 3px 3px 0}
+section{padding:0 0 10px;border-bottom:1px solid var(--border,#98a3b651)}
+footer{color:var(--muted-foreground,#788395);font-size:12px;line-height:1.55;padding:9px 0 1px}
+label{cursor:pointer;display:flex;align-items:center;font-size:12px;gap:6px}
+input{margin:0;accent-color:var(--primary,#34836c)}
+body:has(#show:not(:checked)) .earlier{display:none}
+@media(max-width:425px){.row{grid-template-columns:85px minmax(0,1fr) 47px;gap:5px;font-size:11px}h2{font-size:15px}h3{margin-top:11px}}
+</style></head>
+<body><main>
+<h2>Pool cycles per operation</h2>
+<p>Millions of cycles on PocketIC · Median of three runs · Lower is cheaper</p>
+<label><input type="checkbox" id="show" checked> Include RangeSwap build 6</label>
+<section>
+<h3>Open a funded position <span>64.5% fewer cycles than ICPSwap</span></h3>
+<div class="row old">ICPSwap<div class="track"><div class="bar" style="--w:26.32%"></div></div><strong>90.55</strong></div>
+<div class="row earlier">Build 6<div class="track"><div class="bar" style="--w:9.35%"></div></div><strong>32.17</strong></div>
+<div class="row">RangeSwap 8<div class="track"><div class="bar" style="--w:9.35%"></div></div><strong>32.17</strong></div>
+<h3>Swap pool credit <span>88.1% fewer cycles</span></h3>
+<div class="row old">ICPSwap<div class="track"><div class="bar" style="--w:66.22%"></div></div><strong>227.78</strong></div>
+<div class="row earlier">Build 6<div class="track"><div class="bar" style="--w:7.94%"></div></div><strong>27.32</strong></div>
+<div class="row">RangeSwap 8<div class="track"><div class="bar" style="--w:7.90%"></div></div><strong>27.17</strong></div>
+<h3>Pull from wallet, swap and pay out <span>71.1% fewer cycles</span></h3>
+<div class="row old">ICPSwap<div class="track"><div class="bar" style="--w:100%"></div></div><strong>344.00</strong></div>
+<div class="row earlier">Build 6<div class="track"><div class="bar" style="--w:30.17%"></div></div><strong>103.78</strong></div>
+<div class="row">RangeSwap 8<div class="track"><div class="bar" style="--w:28.90%"></div></div><strong>99.43</strong></div>
+</section>
+<section>
+<h3>Wasm heap at the end of each run, MiB <span>RangeSwap used 3.10× as much</span></h3>
+<div class="row old">ICPSwap<div class="track"><div class="bar" style="--w:32.22%"></div></div><strong>9.69</strong></div>
+<div class="row earlier">Build 6<div class="track"><div class="bar" style="--w:100%"></div></div><strong>30.06</strong></div>
+<div class="row">RangeSwap 8<div class="track"><div class="bar" style="--w:100%"></div></div><strong>30.06</strong></div>
+</section>
+<section>
+<h3>Reported daily idle cost, billion cycles <span>RangeSwap used 49.4% more</span></h3>
+<div class="row old">ICPSwap<div class="track"><div class="bar" style="--w:66.91%"></div></div><strong>1.172</strong></div>
+<div class="row earlier">Build 6<div class="track"><div class="bar" style="--w:99.94%"></div></div><strong>1.750</strong></div>
+<div class="row">RangeSwap 8<div class="track"><div class="bar" style="--w:100%"></div></div><strong>1.751</strong></div>
+</section>
+<footer>Each run opened one position and made 32 swaps per route. Gross output and final balances matched. Idle cost is a simulator estimate for one pool. Measurements exclude separate ledger and indexing costs and deployment.</footer>
+</main></body></html>

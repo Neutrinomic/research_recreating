@@ -1,0 +1,44 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "target": "portable",
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "vault": {
+    "sourceSha256": "3f59717fee632c35b26c5e46741418d3b0169f4d49f4ef06682c0d27fe015407",
+    "status": "inductive",
+    "checks": {
+      "initial": "sat",
+      "initialStep": "sat",
+      "base": "unsat",
+      "enabled": "sat",
+      "inputCoverage": "unsat",
+      "preservation": "unsat",
+      "guarantee:Frame": "unsat",
+      "consequence": "unsat",
+      "path:OldOnly,Blocked,Partial,Other,PaidA,Blocked,PaidB,ConfirmB,ConfirmA,Replay": "sat",
+      "path:Partial,Blocked,Refuse,Blocked,Release,Replay,UseCredit": "sat",
+      "path:AtFee,UseCredit": "sat",
+      "path:FullRefund,PayAll": "sat",
+      "path:FullFill": "sat"
+    }
+  },
+  "spendReserved": {
+    "sourceSha256": "bb8054507861e8b2304c060dc7779b08f39be5c6c02c87f8b13601afe9667318",
+    "status": "refuted",
+    "checks": {
+      "initial": "sat",
+      "initialStep": "sat",
+      "base": "unsat",
+      "enabled": "sat",
+      "inputCoverage": "unsat",
+      "preservation": "sat",
+      "guarantee:Frame": "unsat",
+      "consequence": "unsat",
+      "path:Partial,Raid": "sat"
+    },
+    "adaHold": [
+      0,
+      985,
+      984
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Atomic"
+property = "Each bounded echo removes exactly the visible distinct validated rows or changes nothing. No echo changes another reservation."
+assumptions = ["Three indexed terminal records. Initial visibility two and page limit two. One corrupted field represents an otherwise identical body. Valid controller, pool, generation and dispatch state are sampled at method entry. This model checks pool atomicity, not receiver persistence, full codec correspondence or authority outside the modeled transition."]
+
+[[check]]
+name = "ok"
+kind = "model"
+claims = ["Atomic"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/ok.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverSparse", "--witness", "NeverMixed", "--witness", "NeverRepeat", "--witness", "NeverFuture", "--witness", "NeverForeign", "--witness", "NeverEmpty", "--out-dir", "{out}"]
+
+[[check]]
+name = "body"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/body.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "physical"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/physical.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "request"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/request.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "future"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/future.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "first"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/first.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "prefix"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/prefix.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "repeat"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "duplicate"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/duplicate.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "size"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/size.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pool"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/pool.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "generation"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/generation.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "revoked"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/revoked.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pause"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/pause.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "erase"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/erase.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "spend"
+kind = "control"
+claims = ["Atomic"]
+violation = "Atomic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Echo.tla", "--config", "proof/spend.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

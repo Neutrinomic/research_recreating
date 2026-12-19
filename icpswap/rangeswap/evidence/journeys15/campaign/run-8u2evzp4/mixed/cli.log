@@ -1,0 +1,4 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+OWNER_ACTIVITY_PEERS {"registry":"041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c","pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"}
+OWNER_ACTIVITY_MIXED {"transactions":47,"ownerRows":46,"records":"81","creation":"10","unknownBlock":"9","paidBlock":"5"}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-8u2evzp4/mixed/report.json

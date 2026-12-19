@@ -1,0 +1,15 @@
+# Owner income on a registered pool
+
+J10 and J12 in the [spec](../../../../SPEC.md) cover the amount earned, the liquidity that stays in a position after a claim and the effect of a transfer. Upstream [SwapPool.mo](https://github.com/ICPSwap-Labs/icpswap-v3-service/blob/5975bb2b3467c08d3e6efff057cc0582ca0342f8/src/SwapPool.mo#L2927) reads each supplied ID and offers a separate pool-wide page with amounts. The local C14 pool accepts 64 IDs per batch and counts each once. Its caller-filtered amount pages have a limit of 32.
+
+Previously a wallet could find the first position and then open individual holdings eight at a time. An LP with 33 positions needs a way to see the total and the cost of collecting it. The new view reads one chosen registry generation, including a retired one. The LP can keep using the existing detailed action flow. Reading the view does not change approvals, orders, active transfers, Takt work, Reactor events or either service's Rechain history.
+
+## Acceptance
+
+- Bind the account and positive creation ID. Require a reviewed pool module hash and a trusted registry. Use only generated queries. Ignore catalog hints in the accounting path.
+- Start from V5 `growth_capacity` and direct discovery. Check every page against the explicit owner's ordered IDs. Require the exact remaining count up to 32. Confirm the final cursor when the last page is full. Cap the scan at 10,000 live positions. Never publish partial balances. Progress contains counts only.
+- Check every row and total against `batch_income`. Verify principal from the position liquidity, range and Q96 price, using integer arithmetic. Keep each token in its own atomic unit. Do not deduct the protocol cut twice.
+- Preview a separate claim per position using its own income and the cached fee for that asset. Gross at or below fee stays as available pool credit. Larger amounts are reserved for delivery and pay one fee per leg if successful. Even when income falls to zero the owner may have a pending payment. Show available and reserved pool balances from that revision separately. Confirm settlement on the original operation.
+- Close with the caller's `owner_activity` using sealed lanes, then verify registry records. Discard changed identity, generation, membership or pool revision, lost responses and cancelled sessions. Require caller cancellation on session change. These are separate observed revisions under a trusted, current query transport.
+- Exercise a transfer between pages, the new owner's actual claims, per-leg payments, a second claim with no new income, retirement and failed reads against local installed images. Compare direct lookup request counts with the existing reader. No update, approval or signing method belongs in the overview.
+- In a second installation pass the selected row to the existing action client. Reject an old claim after a transfer in another tab. Show the recipient a held leg, a separate subaccount delivery and the effect of explicitly returning the refused leg to pool credit.

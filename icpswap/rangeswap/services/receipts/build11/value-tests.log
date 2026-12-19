@@ -1,0 +1,17 @@
+✔ ICRC-3 published Nat vector (1.544309ms)
+✔ ICRC-3 published Int vector (0.277539ms)
+✔ ICRC-3 published Text vector (0.19252ms)
+✔ ICRC-3 published Blob vector (0.15665ms)
+✔ ICRC-3 published Array vector (0.43974ms)
+✔ ICRC-3 published Map vector (0.902819ms)
+✔ map order is immaterial, duplicate or unsupported keys fail closed (1.376219ms)
+✔ reject malformed values and excessive depth (0.28551ms)
+✔ checkpoint numbers preserve the entire u64 range with canonical text (0.35596ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.348227

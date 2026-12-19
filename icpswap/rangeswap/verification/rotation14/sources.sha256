@@ -1,0 +1,5 @@
+e1dac84054a50c549a0f616323a4d3459775f16b3466c5a59305500eb8a29912  ../../services/registry/src/observation.rs
+8306a0bbe69095d18ee8fce85fbf0d05e5fa70331013db577202201ce884b821  ../../services/registry/src/rotation.rs
+f19d2c3a132930f43191d8905fa4a1b79ebf9303887aa2dcc91634a6378fa3b0  ../../services/registry/src/book/rotation.rs
+c6ed6a3f9ab2b806dd30a481b7a38b61b0a54f464e02cbeff50704c5c226ed04  ../../services/registry/src/book/mod.rs
+8935837a94700ad4ae4b6e46d592d737cdaeb84a995838839e73f04ba60c9f72  ../../services/registry/src/book/memory/v2.rs

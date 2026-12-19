@@ -1,0 +1,22 @@
+{
+  "workflows": {
+    "multidex.grant": {
+      "graphSha256": "58cb00fa65415ce833d9e06a439e59a42ca31a9522b242825efd723613381882",
+      "steps": {
+        "Post": {
+          "next": "A successful or previously completed credit advances to Posted. A refusal ends the claim without a credit.",
+          "risk": "The handle only proves admission. If a simulated deposit arrives first, finish confirming and claiming that deposit. Check the open wallet before spending.",
+          "title": "Credit the open wallet once",
+          "what": "Use the caller saved at admission. Record the grant and credit 250 simulated cash in one local action if the wallet is new. A first deposit reservation takes the place of this grant."
+        },
+        "Posted": {
+          "next": "Read the open wallet. The claim handle can expire while the entitlement remains used.",
+          "risk": "A later withdrawal or trade can change the balance. A low balance does not authorize another grant.",
+          "title": "Confirm the open wallet",
+          "what": "Mark this claim successful for its owner. No transfer or external ledger call is made."
+        }
+      },
+      "version": 1
+    }
+  }
+}

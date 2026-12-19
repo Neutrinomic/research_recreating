@@ -1,0 +1,138 @@
+version = 1
+inputs = ["proof","src","Cargo.toml","Cargo.lock","test/package.json","test/package-lock.json","test/rehearse.mjs","test/protocol.mjs","test/keep.mjs","test/registry.mjs","test/operations.mjs","test/operator.mjs","test/market.mjs","test/overflow.mjs"]
+
+[[claim]]
+id = "SafePrice"
+property = "Automatic conversion respects timing, excluded tokens, deviation checks and the post-scale minimum."
+assumptions = ["One same-time quote, one claim timestamp, spot output 100, quoted input 96, direct 3000 ppm pair and default protection. No controller override."]
+[[check]]
+name = "price"
+kind = "model"
+claims = ["SafePrice"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--tlc-jar", "{tlc}", "--witness", "NeverBoundary", "--witness", "NeverSmall", "--witness", "NeverDeviation", "--witness", "NeverExcluded", "--witness", "NeverStale", "--out-dir", "{out}"]
+[[check]]
+name = "zero"
+kind = "control"
+claims = ["SafePrice"]
+violation = "SafePrice"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/ProtectionFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeReceipt"
+property = "A lost reply cannot authorize another stage transfer. Only confirmed funds enter the pool and each fee is paid once."
+assumptions = ["One ICRC-1 token. Receiver spends 100 with fee 2. Staging starts with zero or two residual atoms. A trusted peer may refuse due to a fee change. A successful sweep credits 94. An unknown transfer need never resolve."]
+[[check]]
+name = "receipt"
+kind = "model"
+claims = ["SafeReceipt"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Receipt.tla", "--tlc-jar", "{tlc}", "--witness", "NeverRefused", "--witness", "NeverUnknown", "--witness", "NeverRecovered", "--witness", "NeverDeposit", "--out-dir", "{out}"]
+[[check]]
+name = "resend"
+kind = "control"
+claims = ["SafeReceipt"]
+violation = "SafeReceipt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Receipt.tla", "--config", "proof/ReceiptFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeRecovery"
+property = "A stale helper may be replaced without clearing pending work. A lost pool or wallet reply still requires authenticated evidence before recording the net payment."
+assumptions = ["One command and one expired lease, fixed gross 100 with fee 2 or protected credit swap paying 90 net. An invalid hint or lock cancellation while busy leaves payment unresolved. Eligibility abstracts the timing and minimum checks."]
+[[check]]
+name = "recovery"
+kind = "model"
+claims = ["SafeRecovery"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/FeeRecovery.tla", "--tlc-jar", "{tlc}", "--witness", "NeverStale", "--witness", "NeverPaid", "--witness", "NeverTransfer", "--witness", "NeverSkipped", "--witness", "NeverCancel", "--out-dir", "{out}"]
+[[check]]
+name = "release"
+kind = "control"
+claims = ["SafeRecovery"]
+violation = "SafeRecovery"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/FeeRecovery.tla", "--config", "proof/FeeRecoveryFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeOperatorRead"
+property = "Only controllers can read a bounded, redacted audit. Rebinding the live registry preserves the first factory identity."
+assumptions = ["Up to four typed events. Ring and page capacity two. The IC supplies the caller role. A receipt can contain private fields before projection."]
+[[check]]
+name = "operator"
+kind = "model"
+claims = ["SafeOperatorRead"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OperatorReads.tla", "--tlc-jar", "{tlc}", "--witness", "NeverWrap", "--witness", "NeverDenied", "--witness", "NeverRebind", "--witness", "NeverCursor", "--out-dir", "{out}"]
+[[check]]
+name = "disclosure"
+kind = "control"
+claims = ["SafeOperatorRead"]
+violation = "SafeOperatorRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OperatorReads.tla", "--config", "proof/OperatorReadsFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeRoutes"
+property = "Overflow rejects the entire discovery snapshot, preserves existing exits and blocks trading until a complete refresh."
+assumptions = ["Two receiver slots, three pool identities and a trusted registry snapshot. A previously known pool can still honor an authenticated withdrawal. A later smaller snapshot may fit."]
+[[check]]
+name = "route_budget"
+kind = "model"
+claims = ["SafeRoutes"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RouteBudget.tla", "--tlc-jar", "{tlc}", "--witness", "NeverOverflow", "--witness", "NeverFull", "--witness", "NeverRecovery", "--witness", "NeverRetired", "--out-dir", "{out}"]
+[[check]]
+name = "partial_import"
+kind = "control"
+claims = ["SafeRoutes"]
+violation = "SafeRoutes"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RouteBudget.tla", "--config", "proof/RouteBudgetFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SafePrice","SafeReceipt","SafeRecovery","SafeOperatorRead","SafeRoutes"]
+command = ["cargo","test","--locked","--offline","--lib"]
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SafePrice","SafeReceipt","SafeRecovery","SafeOperatorRead","SafeRoutes"]
+command = ["{cli}","build","--name","fees","--locked","--archive-sources","--source-file","../../src/ledger.rs","--source-file","../../test/chunked.mjs","--source-file","../../test/package.json","--source-file","../../test/package-lock.json","--source-file","../registry/test/package.json","--source-file","../registry/test/package-lock.json","--source-file","../registry/test/rehearse.mjs","--source-file","../registry/test/wallet.mjs","--source-file","../../peers/ledger/idl.mjs","--source-file","../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm","--out-dir","{out}"]
+[[check]]
+name = "installed"
+kind = "installed"
+claims = ["SafePrice","SafeReceipt","SafeRecovery"]
+command = ["{cli}","test","--artifact","{run}/build/fees.manifest.json","--scenario","test/rehearse.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+[[check]]
+name = "protocol"
+kind = "installed"
+claims = ["SafeReceipt"]
+command = ["{cli}","test","--artifact","{run}/build/fees.manifest.json","--scenario","test/protocol.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+[[check]]
+name = "retained"
+kind = "installed"
+claims = ["SafeReceipt"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/fees.manifest.json","--candidate","{run}/build/fees.manifest.json","--scenario","test/keep.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "discovery"
+kind = "installed"
+claims = ["SafePrice"]
+command = ["{cli}","test","--artifact","{run}/build/fees.manifest.json","--scenario","test/registry.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "operations"
+kind = "installed"
+claims = ["SafePrice","SafeReceipt","SafeRecovery"]
+command = ["{cli}","test","--artifact","{run}/build/fees.manifest.json","--scenario","test/operations.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "operator_reads"
+kind = "installed"
+claims = ["SafeOperatorRead"]
+command = ["{cli}","test","--artifact","{run}/build/fees.manifest.json","--scenario","test/operator.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "market"
+kind = "installed"
+claims = ["SafeOperatorRead","SafeReceipt"]
+command = ["{cli}","test","--artifact","{run}/build/fees.manifest.json","--scenario","test/market.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "overflow"
+kind = "installed"
+claims = ["SafeRoutes","SafeOperatorRead","SafeReceipt"]
+command = ["{cli}","test","--artifact","{run}/build/fees.manifest.json","--scenario","test/overflow.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]

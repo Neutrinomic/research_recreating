@@ -1,0 +1,23 @@
+{
+  "id": "DEX.credit.direct.closed",
+  "version": 3,
+  "scope": "ICPSwap original 5975bb2 vs C15, same PocketIC instance, four prefunded traders on one hot pool, one range, direct-credit trades only. Market and approver setup from pinned compare.mjs. No wallet trades or ledger calls from swaps.",
+  "schedule": "Each fresh pair has one width, staged as 1 or 4 consecutive ingress tickets submitted without advancing rounds and observed in submission order. 3 independent repetitions per width. Sweep order 1,4 / 4,1 / 1,4, market order AB then BA alternating across repetition and start horizon.",
+  "history": [
+    8,
+    104
+  ],
+  "measurementWindow": 32,
+  "warmup": [
+    8,
+    64
+  ],
+  "repeat": 3,
+  "term": "Warm with 8 trades of 100 token0, then repeat 4 trades of 100 token1 and 4 trades of 100 token0, cycling the same four owners. Per wave assert order-independent equal output for every owner. Admission replies commit credit immediately. Quotation and payload preparation outside timing. No partials allowed. Independent fixed-point formula validates each output and final price. Compare custody, final tick, credit, liquidity and allowance after each block; check individual C15 settled receipts after timed observations. No scoring if any mismatch or missing completion.",
+  "timing": "Untraced closed-loop completed outcomes per host-monotonic second from first send to last reply, p50 and p95 nearest-rank submission through observed response, includes PocketIC pumping and response decoding. Per-run medians reported across repeats. One snapshot before and after plus 5s simulated and 16 ticks of drain, outside reply timing. Check adjacent status probe calibration. Exclude probe charge from net pool cycles. No ledger charges.",
+  "ambiguity": "Only describe repeat-stable direction when all three pair differences agree and median relative change exceeds 10% for host timing, 1% for cycles. No sustainable load or long-history target. The two checkpoints differ in prior accepted trade count and the resulting tiny price and fee history. Do not equate history to live table population.",
+  "cutoff": "240s per isolated process. Protocol or transport failure aborts run with raw log retained. Smoke tests 4 warm+4 measured only and discarded.",
+  "limits": "Four principals and one market, local simulator, no client signing or network inclusion. No sustained offered-rate sweep or pressure on live liquidity, archive or owner counts. Simulator throughput cannot be converted to mainnet capacity.",
+  "smokeA": "A preliminary smoke probe issued four ordered IDs by the same caller within a round. C15 refused one with code 3 (retired request). Use independent owners in both widths and keep this result separate. See smoke-a/.",
+  "measureA": "Aborted unscored experiment v2 at width 1. Original reported 96 against 98 from a one-step formula. After the eighth trade the next leftward trade splits at the uninitialized tick-zero word boundary. Direction-preserving equal output across a four-owner wave is necessary for a staged run. Version 3 starts with two token0 waves so all subsequent trades stay strictly under Q96. No change to the original sample lengths, widths, owners, acceptance assertions or ambiguity rules. Both results and old plan retained in measure-a/."
+}

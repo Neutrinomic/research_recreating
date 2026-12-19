@@ -1,0 +1,86 @@
+version = 1
+inputs = ["proof", "inventory.mjs", "client.mjs", "client.test.mjs", "scale.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "Guarded"
+property = "Only a completed, revision-pinned retired inventory and exact owner consent can authorize one guarded refund of spendable credit. Missing evidence cannot authorize another payment."
+assumptions = ["One owner, one selected leg, two scan segments, one concurrent change and one durable attempt. A later journal recovery checks the matching original operation. Scale, retry after definitive release and ledger delivery are independent tests. No progress guarantee."]
+
+[[check]]
+name = "normal"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/Normal.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverPaid", "--witness", "NeverHeld", "--witness", "NeverPosition", "--witness", "NeverDust", "--witness", "NeverTail", "--witness", "NeverStale", "--witness", "NeverPending", "--witness", "NeverLost", "--out-dir", "{out}"]
+
+[[check]]
+name = "tailfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/TailFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "identityfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/IdentityFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dustfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/DustFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "holdfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/HoldFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "consentfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/ConsentFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stalefault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/StaleFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "retryfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IndexedRefund.tla", "--config", "proof/RetryFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["Guarded"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "--test", "client.test.mjs"]
+
+[[check]]
+name = "scale"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "--max-old-space-size=32", "--max-semi-space-size=2", "scale.mjs"]
+
+[[check]]
+name = "candidate11"
+kind = "custom"
+claims = ["Guarded"]
+command = ["{cli}", "test", "--artifact", "../../../target/candidate11/rangeswap.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

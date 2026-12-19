@@ -1,0 +1,420 @@
+{
+  "controls": 7,
+  "examples": {
+    "ICP": {
+      "cases": {
+        "bothRoles": {
+          "executions": 384,
+          "filled": 384,
+          "floor": 767,
+          "gross": 384,
+          "initialFee": 0,
+          "initialGross": 127,
+          "laterFee": 0,
+          "laterGross": 257,
+          "maxN": 384
+        },
+        "feeBoundaries": {
+          "executions": 6,
+          "filled": 6003,
+          "floor": 6003,
+          "gross": 9998,
+          "initialFee": 2,
+          "initialGross": 3998,
+          "laterFee": 2,
+          "laterGross": 6000,
+          "maxN": 2129
+        },
+        "initialCap": {
+          "executions": 127,
+          "filled": 126873,
+          "floor": 126873,
+          "gross": 126873,
+          "initialFee": 0,
+          "initialGross": 126873,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 127
+        },
+        "makerOnly": {
+          "executions": 201,
+          "filled": 201,
+          "floor": 401,
+          "gross": 201,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 0,
+          "laterGross": 201,
+          "maxN": 201
+        },
+        "priceImprovement": {
+          "executions": 2,
+          "filled": 2,
+          "floor": 2,
+          "gross": 3,
+          "initialFee": 0,
+          "initialGross": 2,
+          "laterFee": 0,
+          "laterGross": 1,
+          "maxN": 2
+        },
+        "subAtomFloor": {
+          "executions": 1,
+          "filled": 1,
+          "floor": 0,
+          "gross": 1,
+          "initialFee": 0,
+          "initialGross": 1,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 1
+        },
+        "wide": {
+          "executions": 1,
+          "filled": 1000000000000000000000000000,
+          "floor": 1000000000000000000000000000,
+          "gross": 1000000000000000000000000000,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 500000000000000000000000,
+          "laterGross": 1000000000000000000000000000,
+          "maxN": 500000000000000000000000
+        }
+      },
+      "prefixes": 722,
+      "rejected": [
+        "emptyCredit",
+        "feeRegression",
+        "grossRegression",
+        "initialCap",
+        "initialFee",
+        "laterFee",
+        "makerBudget",
+        "makerShort",
+        "mixedShort",
+        "noGross",
+        "quantityCap",
+        "takerBudget"
+      ]
+    },
+    "ckBTC": {
+      "cases": {
+        "bothRoles": {
+          "executions": 384,
+          "filled": 384,
+          "floor": 767,
+          "gross": 384,
+          "initialFee": 0,
+          "initialGross": 127,
+          "laterFee": 0,
+          "laterGross": 257,
+          "maxN": 384
+        },
+        "feeBoundaries": {
+          "executions": 6,
+          "filled": 6003,
+          "floor": 6003,
+          "gross": 9998,
+          "initialFee": 2,
+          "initialGross": 3998,
+          "laterFee": 2,
+          "laterGross": 6000,
+          "maxN": 2129
+        },
+        "initialCap": {
+          "executions": 127,
+          "filled": 126873,
+          "floor": 126873,
+          "gross": 126873,
+          "initialFee": 0,
+          "initialGross": 126873,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 127
+        },
+        "makerOnly": {
+          "executions": 201,
+          "filled": 201,
+          "floor": 401,
+          "gross": 201,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 0,
+          "laterGross": 201,
+          "maxN": 201
+        },
+        "priceImprovement": {
+          "executions": 2,
+          "filled": 2,
+          "floor": 2,
+          "gross": 3,
+          "initialFee": 0,
+          "initialGross": 2,
+          "laterFee": 0,
+          "laterGross": 1,
+          "maxN": 2
+        },
+        "subAtomFloor": {
+          "executions": 1,
+          "filled": 1,
+          "floor": 0,
+          "gross": 1,
+          "initialFee": 0,
+          "initialGross": 1,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 1
+        },
+        "wide": {
+          "executions": 1,
+          "filled": 1000000000000000000000000000,
+          "floor": 1000000000000000000000000000,
+          "gross": 1000000000000000000000000000,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 500000000000000000000000,
+          "laterGross": 1000000000000000000000000000,
+          "maxN": 500000000000000000000000
+        }
+      },
+      "prefixes": 722,
+      "rejected": [
+        "emptyCredit",
+        "feeRegression",
+        "grossRegression",
+        "initialCap",
+        "initialFee",
+        "laterFee",
+        "makerBudget",
+        "makerShort",
+        "mixedShort",
+        "noGross",
+        "quantityCap",
+        "takerBudget"
+      ]
+    },
+    "ckETH": {
+      "cases": {
+        "bothRoles": {
+          "executions": 384,
+          "filled": 384,
+          "floor": 767,
+          "gross": 384,
+          "initialFee": 0,
+          "initialGross": 127,
+          "laterFee": 0,
+          "laterGross": 257,
+          "maxN": 384
+        },
+        "feeBoundaries": {
+          "executions": 6,
+          "filled": 6003,
+          "floor": 6003,
+          "gross": 9998,
+          "initialFee": 2,
+          "initialGross": 3998,
+          "laterFee": 2,
+          "laterGross": 6000,
+          "maxN": 2129
+        },
+        "initialCap": {
+          "executions": 127,
+          "filled": 126873,
+          "floor": 126873,
+          "gross": 126873,
+          "initialFee": 0,
+          "initialGross": 126873,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 127
+        },
+        "makerOnly": {
+          "executions": 201,
+          "filled": 201,
+          "floor": 401,
+          "gross": 201,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 0,
+          "laterGross": 201,
+          "maxN": 201
+        },
+        "priceImprovement": {
+          "executions": 2,
+          "filled": 2,
+          "floor": 2,
+          "gross": 3,
+          "initialFee": 0,
+          "initialGross": 2,
+          "laterFee": 0,
+          "laterGross": 1,
+          "maxN": 2
+        },
+        "subAtomFloor": {
+          "executions": 1,
+          "filled": 1,
+          "floor": 0,
+          "gross": 1,
+          "initialFee": 0,
+          "initialGross": 1,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 1
+        },
+        "wide": {
+          "executions": 1,
+          "filled": 1000000000000000000000000000,
+          "floor": 1000000000000000000000000000,
+          "gross": 1000000000000000000000000000,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 500000000000000000000000,
+          "laterGross": 1000000000000000000000000000,
+          "maxN": 500000000000000000000000
+        }
+      },
+      "prefixes": 722,
+      "rejected": [
+        "emptyCredit",
+        "feeRegression",
+        "grossRegression",
+        "initialCap",
+        "initialFee",
+        "laterFee",
+        "makerBudget",
+        "makerShort",
+        "mixedShort",
+        "noGross",
+        "quantityCap",
+        "takerBudget"
+      ]
+    },
+    "ckSOL": {
+      "cases": {
+        "bothRoles": {
+          "executions": 384,
+          "filled": 384,
+          "floor": 767,
+          "gross": 384,
+          "initialFee": 0,
+          "initialGross": 127,
+          "laterFee": 0,
+          "laterGross": 257,
+          "maxN": 384
+        },
+        "feeBoundaries": {
+          "executions": 6,
+          "filled": 6003,
+          "floor": 6003,
+          "gross": 9998,
+          "initialFee": 2,
+          "initialGross": 3998,
+          "laterFee": 2,
+          "laterGross": 6000,
+          "maxN": 2129
+        },
+        "initialCap": {
+          "executions": 127,
+          "filled": 126873,
+          "floor": 126873,
+          "gross": 126873,
+          "initialFee": 0,
+          "initialGross": 126873,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 127
+        },
+        "makerOnly": {
+          "executions": 201,
+          "filled": 201,
+          "floor": 401,
+          "gross": 201,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 0,
+          "laterGross": 201,
+          "maxN": 201
+        },
+        "priceImprovement": {
+          "executions": 2,
+          "filled": 2,
+          "floor": 2,
+          "gross": 3,
+          "initialFee": 0,
+          "initialGross": 2,
+          "laterFee": 0,
+          "laterGross": 1,
+          "maxN": 2
+        },
+        "subAtomFloor": {
+          "executions": 1,
+          "filled": 1,
+          "floor": 0,
+          "gross": 1,
+          "initialFee": 0,
+          "initialGross": 1,
+          "laterFee": 0,
+          "laterGross": 0,
+          "maxN": 1
+        },
+        "wide": {
+          "executions": 1,
+          "filled": 1000000000000000000000000000,
+          "floor": 1000000000000000000000000000,
+          "gross": 1000000000000000000000000000,
+          "initialFee": 0,
+          "initialGross": 0,
+          "laterFee": 500000000000000000000000,
+          "laterGross": 1000000000000000000000000000,
+          "maxN": 500000000000000000000000
+        }
+      },
+      "prefixes": 722,
+      "rejected": [
+        "emptyCredit",
+        "feeRegression",
+        "grossRegression",
+        "initialCap",
+        "initialFee",
+        "laterFee",
+        "makerBudget",
+        "makerShort",
+        "mixedShort",
+        "noGross",
+        "quantityCap",
+        "takerBudget"
+      ]
+    }
+  },
+  "inputs": {
+    "exchange/client/stage-replace-form.mjs": "2ed88658a4a0b939eb1a2d3aef9403c20190c48f7d5416f5aa7e0eb138b4cb2c",
+    "exchange/client/stage-replace.mjs": "4f08f4bda026782df6e7c2f7d3eca0d8c0d9f236571636224ecd00b6df7c1efb",
+    "exchange/client/staging.mjs": "8256ac1c1e07533190311ead812aa573a0446deffe6394148781393a5ed58cf3",
+    "exchange/src/spot.rs": "f7009e02b57fe52a3d4530b44debb0cae1c4c8f545c3db3f03924b24f6353d1d",
+    "exchange/src/spot/query/rollover.rs": "49d26e557b3bb8a5cfcc22f7348e46c4bf9894597491bfbe19f83dc9fbbe10ce",
+    "exchange/src/spot/query/stage_views.rs": "2f9d7ea353a314f271d4980970e34ecdb6b93057ec61a67473dea1a4d68a7990",
+    "exchange/src/spot/units.rs": "ca4572456b8438e23fd3f048b9127b13ae9cca2824ffc8fd02fe9c464e6a5985",
+    "exchange/src/state.rs": "332acc867ec4c46736668c0540941385c6624496013859497ede2ecba08cf0e3",
+    "exchange/src/venue/staging/replace.rs": "e61c3c09dc0f1c4c64a97bb3a89506e2bcfa2cd8b14e976be20dd1d76dd6bda2",
+    "verification/sellbounds/check.py": "0ec674e33009400f3b92400d72e2a80cbae8f27081e5f30f34f152e78008e2d9"
+  },
+  "obligations": {
+    "append": "4a35a2eda10bf7c75d27e0bc646cdfdf4c9521a3eb9b1dfdd4f09d96b9909dd8",
+    "count": "d0c1c8ffefb0bb9fff762587b29401a1eadafa3e76d85be70d167203b030125c",
+    "empty": "daaa5d1bb0ba5b60f31f3bcc31b5b78352a865bf4f7f1cf3b20b4981308947dc",
+    "floor": "c9e7d2e8fbdd92a720590208d0b05b90da9d9047ecb0300cc2eab3aea6de2bac",
+    "makerFee": "adefb97f330d06321c579fdef5cfd1775ed4704c833d7f3a875867d0979e0060",
+    "slice": "995744cb39077586ded45f643a1079fcbc134e7229f7d8f96110484f84a4f404",
+    "takerFee": "aa7382222af2a5c0129d839075489c7114941e9a1d0436de7ea30759ac0740ff"
+  },
+  "prefixes": 2888,
+  "rejected": 48,
+  "scales": {
+    "ICP": 10000000000,
+    "ckBTC": 10000000000,
+    "ckETH": 100000000000000000000,
+    "ckSOL": 100000000000
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "witnesses": 7
+}

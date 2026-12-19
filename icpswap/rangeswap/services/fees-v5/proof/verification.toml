@@ -1,0 +1,552 @@
+version = 1
+inputs = ["proof", "src", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "test/capacity-keep.mjs", "test/capacity.mjs", "test/keep.mjs", "test/large.mjs", "test/market.mjs", "test/operations.mjs", "test/operator.mjs", "test/overflow.mjs", "test/package-lock.json", "test/package.json", "test/protocol.mjs", "test/race.mjs", "test/registry.mjs", "test/rehearse.mjs", "test/reject.mjs", "test/ring.mjs", "test/settlement.mjs", "test/trace.mjs", "test/wake.mjs", "test/wake-keep.mjs", "test/wake-again.mjs", "test/wake-cost.mjs", "test/wake-cancel.mjs", "test/wake-manual.mjs", "stage.py"]
+
+[[claim]]
+id = "SafePrice"
+property = "Automatic conversion respects timing, excluded tokens, deviation checks and the post-scale minimum."
+assumptions = ["One same-time quote, one claim timestamp, spot output 100, quoted input 96, direct 3000 ppm pair and default protection. No controller override."]
+[[check]]
+name = "price"
+kind = "model"
+claims = ["SafePrice"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--tlc-jar", "{tlc}", "--witness", "NeverBoundary", "--witness", "NeverSmall", "--witness", "NeverDeviation", "--witness", "NeverExcluded", "--witness", "NeverStale", "--out-dir", "{out}"]
+[[check]]
+name = "zero"
+kind = "control"
+claims = ["SafePrice"]
+violation = "SafePrice"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/ProtectionFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeReceipt"
+property = "A lost reply cannot authorize another stage transfer. Only confirmed funds enter the pool and each fee is paid once."
+assumptions = ["One ICRC-1 token. Receiver spends 100 with fee 2. Staging starts with zero or two residual atoms. A trusted peer may refuse due to a fee change. A successful sweep credits 94. An unknown transfer need never resolve."]
+[[check]]
+name = "receipt"
+kind = "model"
+claims = ["SafeReceipt"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Receipt.tla", "--tlc-jar", "{tlc}", "--witness", "NeverRefused", "--witness", "NeverUnknown", "--witness", "NeverRecovered", "--witness", "NeverDeposit", "--out-dir", "{out}"]
+[[check]]
+name = "resend"
+kind = "control"
+claims = ["SafeReceipt"]
+violation = "SafeReceipt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Receipt.tla", "--config", "proof/ReceiptFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeRecovery"
+property = "A stale helper may be replaced without clearing pending work. A lost pool or wallet reply still requires authenticated evidence before recording the net payment."
+assumptions = ["One command and one expired lease, fixed gross 100 with fee 2 or protected credit swap paying 90 net. An invalid hint or lock cancellation while busy leaves payment unresolved. Eligibility abstracts the timing and minimum checks."]
+[[check]]
+name = "recovery"
+kind = "model"
+claims = ["SafeRecovery"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/FeeRecovery.tla", "--tlc-jar", "{tlc}", "--witness", "NeverStale", "--witness", "NeverPaid", "--witness", "NeverTransfer", "--witness", "NeverSkipped", "--witness", "NeverCancel", "--out-dir", "{out}"]
+[[check]]
+name = "release"
+kind = "control"
+claims = ["SafeRecovery"]
+violation = "SafeRecovery"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/FeeRecovery.tla", "--config", "proof/FeeRecoveryFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeOperatorRead"
+property = "Only controllers can read a bounded, redacted audit. Rebinding the live registry preserves the first factory identity."
+assumptions = ["Up to four typed events. Ring and page capacity two. The IC supplies the caller role. A receipt can contain private fields before projection."]
+[[check]]
+name = "operator"
+kind = "model"
+claims = ["SafeOperatorRead"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OperatorReads.tla", "--tlc-jar", "{tlc}", "--witness", "NeverWrap", "--witness", "NeverDenied", "--witness", "NeverRebind", "--witness", "NeverCursor", "--out-dir", "{out}"]
+[[check]]
+name = "disclosure"
+kind = "control"
+claims = ["SafeOperatorRead"]
+violation = "SafeOperatorRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OperatorReads.tla", "--config", "proof/OperatorReadsFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeRoutes"
+property = "Overflow rejects the entire discovery snapshot, preserves existing exits and blocks trading until a complete refresh."
+assumptions = ["Two receiver slots, three pool identities and a trusted registry snapshot. A previously known pool can still honor an authenticated withdrawal. A later smaller snapshot may fit."]
+[[check]]
+name = "route_budget"
+kind = "model"
+claims = ["SafeRoutes"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RouteBudget.tla", "--tlc-jar", "{tlc}", "--witness", "NeverOverflow", "--witness", "NeverFull", "--witness", "NeverRecovery", "--witness", "NeverRetired", "--out-dir", "{out}"]
+[[check]]
+name = "partial_import"
+kind = "control"
+claims = ["SafeRoutes"]
+violation = "SafeRoutes"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RouteBudget.tla", "--config", "proof/RouteBudgetFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "CompletePage"
+property = "Up to 128 valid V4 entries decode in pages of 32. The next entry prevents any snapshot change until a complete refresh."
+assumptions = ["Stable ordered V4 listing during the scan. The 129th entry represents any longer tail. Existing keys form a compatible prefix. The separate SafeRoutes model covers retired and replacement identities.", "Per-entry upper envelopes are 256 Wire bytes, 128 nodes and 6,704 bytes of traversal. Checked separately on a full page of maximum-length principals. These are assumptions of the finite model."]
+
+[[check]]
+name = "pages"
+kind = "model"
+claims = ["CompletePage"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryPages.tla", "--tlc-jar", "{tlc}", "--witness", "NeverNineteen", "--witness", "NeverThirtyTwo", "--witness", "NeverHundred", "--witness", "NeverExtra", "--witness", "NeverRestored", "--witness", "NeverEmpty", "--out-dir", "{out}"]
+
+[[check]]
+name = "pagesOldBudget"
+kind = "control"
+claims = ["CompletePage"]
+violation = "CompletePage"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryPages.tla", "--tlc-jar", "{tlc}", "--config", "proof/RegistryPagesOldBudget.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "pagesIgnoreTail"
+kind = "control"
+claims = ["CompletePage"]
+violation = "CompletePage"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryPages.tla", "--tlc-jar", "{tlc}", "--config", "proof/RegistryPagesIgnoreTail.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeSnapshot"
+property = "Each discovery result contains one complete registry listing. A changed record count, aborted helper, failed read or oversized listing cannot replace previously published routes."
+assumptions = ["Two rows per page and up to five offered rows. Every successful registry update advances the trusted Rechain counter. Short first pages are atomic observations. A revision can replace the list between steps. Read errors include invalid fields or cursors. No guarantee that the registry stops changing or that a published snapshot remains current."]
+
+[[check]]
+name = "snapshot_good"
+kind = "model"
+claims = ["SafeSnapshot"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Snapshot.tla", "--config", "proof/snapshot_good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverFull", "--witness", "NeverSmall", "--witness", "NeverEmpty", "--witness", "NeverInterrupted", "--witness", "NeverOver", "--witness", "NeverLate", "--witness", "NeverReplaced", "--out-dir", "{out}"]
+
+[[check]]
+name = "snapshot_prefix"
+kind = "control"
+claims = ["SafeSnapshot"]
+violation = "SafeSnapshot"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Snapshot.tla", "--config", "proof/snapshot_prefix.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "snapshot_revision"
+kind = "control"
+claims = ["SafeSnapshot"]
+violation = "SafeSnapshot"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Snapshot.tla", "--config", "proof/snapshot_revision.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "snapshot_read"
+kind = "control"
+claims = ["SafeSnapshot"]
+violation = "SafeSnapshot"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Snapshot.tla", "--config", "proof/snapshot_read.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "snapshot_stale"
+kind = "control"
+claims = ["SafeSnapshot"]
+violation = "SafeSnapshot"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Snapshot.tla", "--config", "proof/snapshot_stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "GrowthSafe"
+property = "The desk upgrade keeps old route indices, pending transfer evidence, retained receipts, audit identity and scan offset. The expanded scan visits all 256 sides and resets the endpoint."
+assumptions = ["Valid 32-key V1 desk under the journal-bearing root. Fixed ring and audit identities represent the retained prefix at migration. Later writes and ledger settlement are abstracted after authenticated confirmation. Growth appends distinct keys. One all-listed claim scan and one reopen at its last side."]
+
+[[check]]
+name = "deskGrowth"
+kind = "model"
+claims = ["GrowthSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--witness", "NeverPending", "--witness", "NeverExpanded", "--witness", "NeverLastSide", "--witness", "NeverReopen", "--witness", "NeverReset", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthCursor"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthCursor.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthReindex"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthReindex.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthHistory"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthHistory.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthJournal"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthJournal.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthPending"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthPending.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthOverflow"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthOverflow.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthWrap"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthWrap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthReopen"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthReopen.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "deskGrowthReset"
+kind = "control"
+claims = ["GrowthSafe"]
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DeskGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/DeskGrowthReset.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ReceiptWindow"
+property = "Migration keeps the exact 128-slot retained suffix. Reads and retry eligibility never include a lost receipt. The enlarged ring holds a full 385-command cycle."
+assumptions = ["Project one receipt at a time in a valid legacy ring. Totals 0, 128, 129, 512 and 643, oldest and missing IDs, first post-upgrade and cycle-end IDs, followed by up to 513 writes. The eligibility predicate models window membership only."]
+
+[[check]]
+name = "receiptGrowth"
+kind = "model"
+claims = ["ReceiptWindow"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ReceiptGrowth.tla", "--tlc-jar", "{tlc}", "--witness", "NeverOldest", "--witness", "NeverHole", "--witness", "NeverCycle", "--witness", "NeverEviction", "--out-dir", "{out}"]
+
+[[check]]
+name = "receiptGrowthFloor"
+kind = "control"
+claims = ["ReceiptWindow"]
+violation = "ReceiptWindow"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ReceiptGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReceiptGrowthFloor.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "receiptGrowthFirst"
+kind = "control"
+claims = ["ReceiptWindow"]
+violation = "ReceiptWindow"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ReceiptGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReceiptGrowthFirst.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "receiptGrowthIndex"
+kind = "control"
+claims = ["ReceiptWindow"]
+violation = "ReceiptWindow"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ReceiptGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReceiptGrowthIndex.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "receiptGrowthEarly"
+kind = "control"
+claims = ["ReceiptWindow"]
+violation = "ReceiptWindow"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ReceiptGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReceiptGrowthEarly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "receiptGrowthRetry"
+kind = "control"
+claims = ["ReceiptWindow"]
+violation = "ReceiptWindow"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ReceiptGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReceiptGrowthRetry.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeWake"
+property = "Only automatic policies schedule fee wakes. Manual work waits without repeated polling until settlement. Late wakes skip missed periods. Cancellation restores earlier daily checks. Earlier timers survive repeated policy writes, forced starts advance idle timers, KEEP restores work and no second automatic step runs during a pending call."
+assumptions = ["Four actions from nine representative owner images. Seconds in TLC, u64 nanoseconds in Z3. Checking, starting, ending a scan and waiting for phase 2 represent the worker, with no transfer evidence inferred from timers.", "One controller role, quiescent KEEP, funded SDK with a running terminal self-call callback for drop recovery. Peer callbacks may trap or never execute. No fairness, delivery or eventual progress claim."]
+[[check]]
+name = "wake"
+kind = "model"
+claims = ["SafeWake"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--tlc-jar", "{tlc}", "--witness", "NeverLate", "--witness", "NeverWait", "--witness", "NeverPause", "--witness", "NeverKeep", "--witness", "NeverRepeat", "--witness", "NeverStart", "--witness", "NeverDisable", "--witness", "NeverDropped", "--witness", "NeverTrap", "--witness", "NeverDaily", "--witness", "NeverSwap", "--witness", "NeverDenied", "--witness", "NeverMissing", "--witness", "NeverCancel", "--witness", "NeverSilent", "--witness", "NeverDone", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeCatchUp"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeCatchUp.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeDisabled"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeDisabled.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakePostpone"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakePostpone.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeStart"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeStart.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeGuard"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeGuard.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeSwap"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeSwap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakePaused"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakePaused.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeOverlap"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeOverlap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeForget"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeForget.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeNoDrop"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeNoDrop.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeResurrect"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeResurrect.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakeTimestamps"
+kind = "custom"
+claims = ["SafeWake"]
+command = ["python3", "-I", "proof/WakeCheck.py"]
+
+[[check]]
+name = "wakeCancel"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeCancel.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+
+[[check]]
+name = "wakePoll"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakePoll.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+
+[[check]]
+name = "wakeSilent"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Wake.tla", "--config", "proof/WakeSilent.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery", "SafeOperatorRead", "SafeRoutes", "CompletePage", "SafeSnapshot", "GrowthSafe", "ReceiptWindow", "SafeWake"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "format"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery", "SafeOperatorRead", "SafeRoutes", "CompletePage", "SafeSnapshot", "GrowthSafe", "ReceiptWindow", "SafeWake"]
+command = ["cargo", "fmt", "--all", "--", "--check"]
+
+[[check]]
+name = "clippy"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery", "SafeOperatorRead", "SafeRoutes", "CompletePage", "SafeSnapshot", "GrowthSafe", "ReceiptWindow", "SafeWake"]
+command = ["cargo", "clippy", "--offline", "--locked", "--all-targets", "--", "-D", "warnings"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery", "SafeOperatorRead", "SafeRoutes", "CompletePage", "SafeSnapshot", "GrowthSafe", "ReceiptWindow", "SafeWake"]
+command = ["cargo", "test", "--offline", "--locked", "--lib"]
+
+[[check]]
+name = "preflight"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery", "SafeOperatorRead", "SafeRoutes", "CompletePage", "SafeSnapshot", "GrowthSafe", "ReceiptWindow", "SafeWake"]
+command = ["{cli}", "upgrade", "preflight", "--baseline", "../fees-v4/target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/rehearse.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "protocol"
+kind = "custom"
+claims = ["SafeReceipt"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/protocol.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "discovery"
+kind = "custom"
+claims = ["SafeRoutes", "CompletePage", "SafeSnapshot", "GrowthSafe", "ReceiptWindow"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/registry.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "market"
+kind = "custom"
+claims = ["SafeReceipt", "SafeOperatorRead"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/market.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "operations"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/operations.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "operator_reads"
+kind = "custom"
+claims = ["SafeOperatorRead"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/operator.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "overflow"
+kind = "custom"
+claims = ["SafeRoutes", "SafePrice"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/overflow.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "settlement"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/settlement.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "trace"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery", "SafeOperatorRead"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/trace.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "capacity"
+kind = "custom"
+claims = ["SafeRoutes", "CompletePage", "SafeSnapshot", "GrowthSafe", "ReceiptWindow"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/capacity.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "retained"
+kind = "custom"
+claims = ["SafeRecovery", "SafeReceipt"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json", "--scenario", "test/keep.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "upgrade_payment"
+kind = "custom"
+claims = ["SafeRecovery", "SafeReceipt"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../fees-v4/target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json", "--scenario", "test/keep.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "scan_race"
+kind = "custom"
+claims = ["SafeRoutes", "CompletePage", "SafeSnapshot", "SafeOperatorRead"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/race.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "upgrade_large"
+kind = "custom"
+claims = ["SafeRoutes", "CompletePage", "SafeSnapshot", "SafeOperatorRead", "GrowthSafe", "ReceiptWindow"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../fees-v3/target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json", "--scenario", "test/large.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "upgrade_ring"
+kind = "custom"
+claims = ["SafeReceipt", "SafeRecovery", "SafeOperatorRead", "GrowthSafe", "ReceiptWindow"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../fees-v3/target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json", "--scenario", "test/ring.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "upgrade_reject"
+kind = "custom"
+claims = ["SafeReceipt", "SafeRecovery", "SafeOperatorRead", "GrowthSafe", "ReceiptWindow"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "target/exact/build/fees.manifest.json", "--candidate", "../fees-v3/target/exact/build/fees.manifest.json", "--scenario", "test/reject.mjs", "--expect-rejection", "root catalog rejected", "--output", "{out}.json"]
+
+
+[[check]]
+name = "wakeFresh"
+kind = "custom"
+claims = ["SafeWake"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/wake.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "wakeKeep"
+kind = "custom"
+claims = ["SafeWake", "SafeRecovery", "SafeReceipt"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../fees-v4/target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json", "--scenario", "test/wake-keep.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "wakeAgain"
+kind = "custom"
+claims = ["SafeWake"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json", "--scenario", "test/wake-again.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "costBaseline"
+kind = "custom"
+claims = ["SafeWake"]
+command = ["{cli}", "test", "--artifact", "../fees-v4/target/exact/build/fees.manifest.json", "--scenario", "test/wake-cost.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "costCurrent"
+kind = "custom"
+claims = ["SafeWake"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/wake-cost.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "wakeCancelDelay"
+kind = "custom"
+claims = ["SafeWake", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "target/exact/build/fees.manifest.json", "--scenario", "test/wake-cancel.mjs", "--output", "{out}.json"]
+
+
+[[check]]
+name = "wakeManual"
+kind = "custom"
+claims = ["SafeWake", "SafeRecovery"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "target/exact/build/fees.manifest.json", "--candidate", "target/exact/build/fees.manifest.json", "--scenario", "test/wake-manual.mjs", "--output", "{out}.json"]

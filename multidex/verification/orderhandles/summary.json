@@ -1,0 +1,131 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "OrderHandlesSafety",
+  "runner": "9633af62f4907871f78d9b85f9f24e1a35dfe813e147a039f3e9511f4c81979f",
+  "model": {
+    "config": "059288c4f20752b32a2d535b121c902e0ef7ec4c0a65f381bba958cfb7808b47",
+    "distinctStates": 140,
+    "outcome": "bounded",
+    "schedules": 30,
+    "witnesses": [
+      "NeverBefore",
+      "NeverCollision",
+      "NeverForeign",
+      "NeverOrdinary",
+      "NeverFok",
+      "NeverHalf",
+      "NeverBob",
+      "NeverUnknown",
+      "NeverDue",
+      "NeverPre",
+      "NeverBusy",
+      "NeverTrap",
+      "NeverLost",
+      "NeverPack",
+      "NeverClosed",
+      "NeverFilled",
+      "NeverSeal",
+      "NeverDeadline",
+      "NeverHitFirst",
+      "NeverCancelFirst",
+      "NeverEqual"
+    ],
+    "modules": {
+      "OrderHandles": "9c7f29b4c3a2624222bdccb3a2bdfa6ad675baa188accec362641459e7c7a948",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f",
+      "ICInstall": "0b98d97cc0ab2aa44eaae357b5c63f18492ee96594a03af3ee47d6d5fc5b08ed",
+      "ICManagement": "60f964993ed77f2413c5be87ae5d3e2e02f6bd94d5a6970bbc467d0d8fdd3933"
+    }
+  },
+  "controls": {
+    "archive": {
+      "config": "fcfcdde132fc357904198d4682443f744b8506a7bc5500bcade70336ae0048a3",
+      "refuted": "OrderHandlesSafety"
+    },
+    "double": {
+      "config": "270251045eafb190743c4afec67fa3cc81df74bb5a44333b01daa467a5fe9c41",
+      "refuted": "OrderHandlesSafety"
+    },
+    "erase": {
+      "config": "6aade21122b10cbb2ce3b8830673326d249557c035be23cb4f84c6f4aa294635",
+      "refuted": "OrderHandlesSafety"
+    },
+    "fallback": {
+      "config": "09765cd111e8aa12324e8073a56d7310f32b1cb73a6fdab7758c9f91212919f4",
+      "refuted": "OrderHandlesSafety"
+    },
+    "fok": {
+      "config": "1c2bda81e4f5810f04461c6d3b25a995168ecd700275fafe06f4f5fb7cc6452e",
+      "refuted": "OrderHandlesSafety"
+    },
+    "foreign": {
+      "config": "66351f615802cff78fed1e54d12ea58b9c5d9acae2b7dfeb769e592c527afa28",
+      "refuted": "OrderHandlesSafety"
+    },
+    "guest": {
+      "config": "c65ddd2505f4968da46303eaa5ddbf3b8f743e2ef1794d6bf5c491bc036475cd",
+      "refuted": "OrderHandlesSafety"
+    },
+    "inclusive": {
+      "config": "70ff763c802317adf8d1391ca51c84373eeca7a8ff32976f26f3719bfa35529a",
+      "refuted": "OrderHandlesSafety"
+    },
+    "link": {
+      "config": "307148b15b3c250ce59488e1075d0329e7bc46ef1793975e5ae99f4ff0a624f0",
+      "refuted": "OrderHandlesSafety"
+    },
+    "namespace": {
+      "config": "14a282ab57ddee171ea969af17a1eb3aef3f83ceac7ad17b7db1dcdfbbdd0485",
+      "refuted": "OrderHandlesSafety"
+    },
+    "ordinary": {
+      "config": "f9788f2f49018c1fe6354962dc9ac1e46681c481d7832549471d2cfdc62986de",
+      "refuted": "OrderHandlesSafety"
+    },
+    "original": {
+      "config": "ca95af6d29d63827023962f6bef44646e9fe00f86702292c42ca2f81ddb2582e",
+      "refuted": "OrderHandlesSafety"
+    },
+    "reseal": {
+      "config": "4ff1a9bc55c88285ced62aa6a8ba6d9d5c47aa71b80f52158da6f04de5ba4a4d",
+      "refuted": "OrderHandlesSafety"
+    },
+    "scope": {
+      "config": "7fd60d131bf1590cae1e25c55cd4a891318a2d52a796cfe1a18a01a1a0bc4b2e",
+      "refuted": "OrderHandlesSafety"
+    },
+    "send": {
+      "config": "7da6ec56ae1b6db647c4dbe9d1b045192c88e539f3659443892e97da700b7d76",
+      "refuted": "OrderHandlesSafety"
+    },
+    "slot": {
+      "config": "8f05ff77866981c1548a1b202c0c4e9785658125fee6ba025f4ee7e083407970",
+      "refuted": "OrderHandlesSafety"
+    },
+    "stale": {
+      "config": "66b327a357eb681c8ca478f058e76956e860f6eaef66650b45fd759f6b9ec33e",
+      "refuted": "OrderHandlesSafety"
+    },
+    "sweep": {
+      "config": "c0cc57ad001ea181079ac2916e55e849b9287d63b38c24109eb7e95453590efe",
+      "refuted": "OrderHandlesSafety"
+    },
+    "trap": {
+      "config": "c7cc5fcfe900139ab955e19c81a9d6bfad1462482450c6f4f94569cec05f2d9a",
+      "refuted": "OrderHandlesSafety"
+    },
+    "watermark": {
+      "config": "772e275d56de9c9e04891e8e6333ee39f003d7140a66c52e82f515dac8c7a531",
+      "refuted": "OrderHandlesSafety"
+    },
+    "wipe": {
+      "config": "0e62364637a657c3754f7ad68a676f9ee5ebb5785ef90a8ba65917449c7b3bfa",
+      "refuted": "OrderHandlesSafety"
+    }
+  }
+}

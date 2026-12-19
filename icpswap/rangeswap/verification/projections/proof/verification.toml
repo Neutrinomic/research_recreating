@@ -1,0 +1,41 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "VisibleOrders"
+property = "Only resting orders are listed. Recency follows placement, exit history is owner-scoped and a replacement cannot inherit a prior failure."
+assumptions = ["Three positions, two owners, one replacement and a guest. Stable order IDs break timestamp ties. Selection and settlement are abstract transitions."]
+
+[[check]]
+name = "orders"
+kind = "model"
+claims = ["VisibleOrders"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Views.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverMixed", "--witness", "NeverPrivate", "--witness", "NeverReplaced", "--witness", "NeverFailed", "--out-dir", "{out}"]
+
+[[check]]
+name = "Selected"
+kind = "control"
+claims = ["VisibleOrders"]
+violation = "VisibleOrders"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Views.tla", "--config", "proof/Selected.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Foreign"
+kind = "control"
+claims = ["VisibleOrders"]
+violation = "VisibleOrders"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Views.tla", "--config", "proof/Foreign.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Reused"
+kind = "control"
+claims = ["VisibleOrders"]
+violation = "VisibleOrders"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Views.tla", "--config", "proof/Reused.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Oldest"
+kind = "control"
+claims = ["VisibleOrders"]
+violation = "VisibleOrders"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Views.tla", "--config", "proof/Oldest.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

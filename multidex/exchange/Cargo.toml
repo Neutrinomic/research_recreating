@@ -1,0 +1,29 @@
+[package]
+name = "exchange"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cdk-rsx = "=0.1.5"
+cdk-rsx-collections = "=0.1.5"
+cdk-rsx-engine-nyxus = "=0.1.5"
+cdk-rsx-memory-abi = "=0.1.5"
+cdk-rsx-store = "=0.1.5"
+cdk-rsx-reactor = "=0.1.5"
+cdk-rsx-rechain = "=0.1.5"
+cdk-rsx-takt = "=0.1.5"
+ic-wire = "=0.34.10"
+candid = { package = "cdk-rsx-candid", version = "=0.10.43" }
+serde = { version = "1", features = ["derive"] }
+
+[build-dependencies]
+cdk-rsx-takt-generator = "=0.1.5"
+
+[dev-dependencies]
+serde_json = "1"

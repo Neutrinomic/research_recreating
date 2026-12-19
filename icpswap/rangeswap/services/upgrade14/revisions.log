@@ -1,0 +1,28 @@
+all planned writes fit
+unsat
+admission cannot overflow the u16 field
+unsat
+one successful step preserves the remaining budget
+unsat
+no new dispatch over an unconfirmed commitment or external revision
+unsat
+no confirmation over an extra write
+unsat
+revision alone cannot substitute for either observation
+unsat
+a single acknowledgement cannot count the same write again
+unsat
+cannot use the base for a second success
+unsat
+full batch at final revision
+sat
+all skipped at capacity
+sat
+room for one fewer than planned
+sat
+fault accept revision only after an unrelated edit
+sat
+fault accept active hash only after two writes
+sat
+fault count skipped as approvals
+sat

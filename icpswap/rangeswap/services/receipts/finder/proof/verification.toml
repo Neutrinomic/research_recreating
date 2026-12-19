@@ -1,0 +1,237 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "LookupSafe"
+property = "Retain only complete certified scans scoped to the original owner, pool generation, ledger and request. Select exactly one public match, require fresh approval per operation, recheck full evidence in the pool and confirm delivery only from the matching paid row. Restart reads state without spending or automatic replay."
+assumptions = ["Only UNKNOWN rows are eligible. One unresolved paired return, trusted foreign return or renewed withdrawal per run. Two pages of one block each, starting at genesis or after an intact checkpoint at block zero. One possible new match during approval. Honest ledger and correctly authenticated transport, opaque certified-tip and chain results. Protected local state and accurate wallet display. One modeled variation per run and at most one restart. No competing requests, eventual settlement, cryptographic correctness, performance or implementation claim."]
+
+[[check]]
+name = "lookup"
+kind = "model"
+claims = ["LookupSafe"]
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverPairZero","--witness","NeverForeignZero","--witness","NeverRenewalZero","--witness","NeverSecond","--witness","NeverEmpty","--witness","NeverMany","--witness","NeverNear","--witness","NeverGap","--witness","NeverFork","--witness","NeverGeneration","--witness","NeverDecline","--witness","NeverSigner","--witness","NeverStale","--witness","NeverChangedAfterVerify","--witness","NeverHint","--witness","NeverNewMatch","--witness","NeverMismatch","--witness","NeverPoolRace","--witness","NeverInterrupted","--witness","NeverLost","--witness","NeverRecovered","--witness","NeverRestartMismatch","--witness","NeverPrior","--witness","NeverCombined","--witness","NeverRetained","--witness","NeverSentRenewal","--witness","NeverSentReturn","--witness","NeverVerifyDecline","--witness","NeverVerifyStale","--witness","NeverVerifyLost","--witness","NeverVerifyOnly","--witness","NeverWrongStatus","--witness","NeverUnreadable"]
+
+[[check]]
+name = "lookup-Anchor"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Anchor.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-AssumePaid"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-AssumePaid.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Consent"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Consent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Empty"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Empty.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Forget"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Forget.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-ForgetHint"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-ForgetHint.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Gap"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Gap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Generation"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Generation.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Hint"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Hint.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Lane"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Lane.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Ledger"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Ledger.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Link"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Link.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Many"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Many.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Near"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Near.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Network"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Network.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-NewMatch"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-NewMatch.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Owner"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Owner.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Pool"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Pool.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-PoolRace"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-PoolRace.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Request"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Request.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Resend"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Resend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Retry"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Retry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Sent"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Sent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Signer"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Signer.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-SkipVerify"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-SkipVerify.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Stale"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Terms"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Terms.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-TrustHint"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-TrustHint.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-TrustReply"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-TrustReply.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-Uncertified"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-Uncertified.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-VerifyConsent"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-VerifyConsent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "lookup-VerifyStale"
+kind = "control"
+claims = ["LookupSafe"]
+violation = "LookupSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Lookup.tla","--config","proof/Lookup-VerifyStale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext", "target": "ES2023", "noEmit": true,
+    "allowImportingTsExtensions": true, "allowJs": true, "checkJs": false,
+    "strict": true, "skipLibCheck": true
+  },
+  "include": ["*.mts"]
+}

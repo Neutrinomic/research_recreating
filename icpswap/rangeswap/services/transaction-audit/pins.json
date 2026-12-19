@@ -1,0 +1,31 @@
+{
+  "images": {
+    "old": {
+      "name": "candidate12",
+      "manifest": "52c1d136ba6a5a4c7e3883d69587dbc6aee8e97c4b114728d4e8dfe356b4b7f6",
+      "wasm": "14c1f58b191a7fe7281897d07012e1e844fc5cb390475037bddb1ebb1733096a"
+    },
+    "fresh": {
+      "name": "candidate13",
+      "manifest": "703069f83c1fe54da78e487a900b8d3fb3de026f1f59b18a3c9a51c4d9cb54e1",
+      "wasm": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711"
+    },
+    "keep": {
+      "name": "upgrade1213",
+      "manifest": "a8d4d1fbd8d87b6651f22ff0086de629a9120dea3251b4d6365b4a37fada3764",
+      "wasm": "f54b247e3f65cc3bc397fde618210c7deca53dd3026a3373a2fe6cdd970cfc8b"
+    }
+  },
+  "helpers": {
+    "test/transactions/matrix-flow.mjs": "0452ac3e2b6830a952aac62494858d8449595319352e8bb40e8f0941ee13b7b5",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "test/automation.mjs": "d8d9cd78bcf84aaf6353553cdd13f4d3cf17480fea2c91b9847116488401ef6b",
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "services/backup/verify.mjs": "3f843be2a79736813bc438b47d99d34219540ad6c61b08349554aa2ae819779e",
+    "services/backup/fixture.mjs": "e92b521ed2478de1409ddb31c61e3fe665d60ce3a8acf143c62b15c3d23ce1b7",
+    "services/upgrades/pocket.mjs": "1c769a979ce35e6714ba0ee52fbfbd0595cec8da1672eebc9a42f96187b8eba0",
+    "services/renewal-audit/tip.mjs": "0287bbe1dc280fbc6eb22ec3cf572427890d9516e1a52fd6f9df9798191e89db"
+  }
+}

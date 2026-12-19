@@ -1,0 +1,43 @@
+{
+  "comparison": "icpswap-c15-r1",
+  "localOnly": true,
+  "published": false,
+  "release": "blocked",
+  "open": [
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+  ],
+  "unknown": [
+    "C11"
+  ],
+  "disagreements": [
+    "C01",
+    "C03",
+    "C07",
+    "C12"
+  ],
+  "digest": "cf8baa81889e660623b1651377f444a0ec940cfc54a0eea71224fce17762c771",
+  "previous": "23c30fec614aede6991e1fb672daf9ca83d55acccf04603f3a7165fbe240dad2",
+  "controlsRejected": 20,
+  "chromeWidths": [
+    1280,
+    375,
+    720,
+    941,
+    1101,
+    320
+  ],
+  "printContent": "PASS",
+  "accounting": {
+    "directMemoryDifferenceBytes": 23443910,
+    "walletMemoryDifferenceBytes": 23443910,
+    "executions": 402,
+    "loadCompletionsAcrossBothSides": 768,
+    "activeObservationsAcrossBothSides": 384,
+    "status": "PASS"
+  },
+  "source": "ef0e39befcd191696b3af9893b14b2a8374a9c262abda1574edf383d92617cea",
+  "plan": "f4d8ba46fa365a0deacc71f856aa538a21bc7314ab55d2c3a2f94a1a3d3c029d"
+}

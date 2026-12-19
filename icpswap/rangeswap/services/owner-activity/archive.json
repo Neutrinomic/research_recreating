@@ -1,0 +1,79 @@
+{
+  "baseline": {
+    "manifest": "703069f83c1fe54da78e487a900b8d3fb3de026f1f59b18a3c9a51c4d9cb54e1",
+    "wasm": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "archive": "8cd75d068a48791be436ead74ad5f8df3b393da11eb663dd272f6b91ad00aa4f",
+    "sources": 1299,
+    "outputs": 19,
+    "wire": "7d04121b595e34ed02232b6a7bf31dfe7f5b865fb51e06f448cce5e97cb7df62"
+  },
+  "candidate": {
+    "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+    "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "archive": "0253c94e69a10aac9a28e7501986bde99b4d72ced36bbc6892fff4ddf56b495e",
+    "sources": 1300,
+    "outputs": 19,
+    "wire": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+  },
+  "keep": {
+    "manifest": "7ea49e0c2b76cfed2071af6e40f0b7a09bb8a3026b20014fb143466a7ac2d78a",
+    "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "archive": "42798f93447d60c5422061d9d43a7f46d96f2cb1a31d1d82ec90aa1f3748ea33",
+    "sources": 1321,
+    "outputs": 19,
+    "wire": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+  },
+  "changedSources": [
+    "src/book/mod.rs",
+    "src/owner_history.rs"
+  ],
+  "addedSources": [
+    "src/book/owner_activity.rs"
+  ],
+  "sourcePins": {
+    "src/book/mod.rs": "ec182e4d6531af1567c4e5f84af90132d271c2a392bd782ba4f306342d3b3946",
+    "src/book/owner_activity.rs": "225580ec8b13021d440fbda8bd17399deaf733439a40abc8129a4024af20f775",
+    "src/owner_history.rs": "fb2465f947fce0dca048aec4b4ce0661cdb8f89170d6b49b8926cb57cd23f808"
+  },
+  "applicationFiles": 79,
+  "predecessorFiles": 21,
+  "compiler": "c18e5f84695fa8b8964f0c3275bf1e9e1487f386638060795eeab97d5ba8fab0",
+  "policySha256": "0194e37454aab6a353b89a20fd9d9b3cced7578fd640c6128b1a33d82a000660",
+  "methods": 106,
+  "retainedMethods": 105,
+  "addedQuery": "owner_activity",
+  "takt": {
+    "swap": {
+      "source": "5d5f18347bc5b8b69b2e727477e0765525b8cd3562b8103591ffc28dba3bbaec",
+      "code": "296fc0c63c5e0d1e55a64240790843f41242d48884770b45f3abdb251c8f6023",
+      "mapping": "f38aaf78f6cbaf57ae02719c3261f24d8d812a2d14c3a9bcf5a52a7b74801285",
+      "bindings": {
+        "M": "crate::workflows::swap::memory::v1",
+        "O": "crate::workflows::swap::operations",
+        "R": "crate::workflows::swap::rules"
+      },
+      "document": "0055e5de3edf485d6772d29cdd62252b3548e101cf79de9b69ce54245c4b3272"
+    },
+    "payment": {
+      "source": "bcc1a0d09b75621383ec6dc30945f1deacce59609b357a3fd26199364741822c",
+      "code": "d849df8768cda1f8b1ff6f9206fa53b34d7325c6f9e734b24a35eed624157b47",
+      "mapping": "6887df884366a76fd8e7b6140445c643e6d28e726365fd47955c82a120af1c40",
+      "bindings": {
+        "M": "crate::workflows::payment::memory::v1",
+        "O": "crate::workflows::payment::operations",
+        "R": "crate::workflows::payment::rules"
+      },
+      "document": "4f5cee2fc872136dabbfb55898c134d3306e2fb56d2fdf0d67350b7a32579422"
+    }
+  },
+  "logs": {
+    "directory": "services/owner-activity/target/build-a663kpx2",
+    "sha256": {
+      "fresh.log": "fcb7a9a6f771b8775eb9c2214f48979f81eb118f850bb6ebbfe287f1cd9f17f8",
+      "keep.log": "c212699fda29c4dfcc371f9c624f369e0d8a692ca2ec11207ce1a47cda68a0b3",
+      "verified-fresh.log": "3d03d120a88866cddb3924ac0b0bb5d0f3cd9337fec858a6ac63cbb2cfbbe79d",
+      "verified-keep.log": "d5cbce68a4ad2698f5d61e740c299c12bb46196d05c29ea28214fcf4750b6695",
+      "preflight.log": "51d7c68d3c1102f99463f82dee05936951aae2ac149d02e4ff7fa8126b26ff1e"
+    }
+  }
+}

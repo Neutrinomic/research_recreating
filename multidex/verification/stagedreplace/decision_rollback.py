@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Replay six full-book limit controls with staged replacement receipts."""
+from rollback import run
+
+
+if __name__ == '__main__':
+    run(__doc__, 'decision')

@@ -1,0 +1,95 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "AtomicSafety",
+  "runner": "c563590883cb3e017d5d6478ca51a23b68568106bfd092924d04200d64e5be1c",
+  "model": {
+    "config": "9bf436db911b72974aae161f016b08e44736d762c709d01542ec102d67d17107",
+    "distinctStates": 87,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverSaleTrap",
+      "NeverLateTrap",
+      "NeverBudget",
+      "NeverBusy",
+      "NeverExact",
+      "NeverHigh",
+      "NeverThin",
+      "NeverAbsent",
+      "NeverLost",
+      "NeverSaleRetry",
+      "NeverLateRetry",
+      "NeverExpired",
+      "NeverLateReplay",
+      "NeverKilledReplay",
+      "NeverMismatch",
+      "NeverPeer",
+      "NeverProbe"
+    ],
+    "modules": {
+      "Atomic": "4afa148bce6a6a83430d41f0657d023a769eec962edf105cbbaf7ac3eec41745",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "cash": {
+      "config": "a2f79ab7063154b748305359f4b27e243da48d9ce00033925acb148bb265c887",
+      "refuted": "AtomicSafety"
+    },
+    "saleOnly": {
+      "config": "9ecad9949fdc80aa4b08757999b99f662aa07d83b7468b5c084452e204f935a0",
+      "refuted": "AtomicSafety"
+    },
+    "fee": {
+      "config": "c157a5e4b40d1444600d9cf16be692990227ec91e6d90293d47d3f98816980ce",
+      "refuted": "AtomicSafety"
+    },
+    "unhold": {
+      "config": "de25b036223eeba3aa337b40fd242de0626c25c7766c78a4e73542d4a7332650",
+      "refuted": "AtomicSafety"
+    },
+    "call": {
+      "config": "bd3cd7f181a55b414d342a869734d39edf93042e659c91ffe8667ac3e2548ce8",
+      "refuted": "AtomicSafety"
+    },
+    "repeat": {
+      "config": "2a703ab4ca368493e587ff61f836a885aa18926894b86890b0b773792129296e",
+      "refuted": "AtomicSafety"
+    },
+    "ignoreTerms": {
+      "config": "9d747589e77e4dbcee38d89b65e50576b46f97ec14f0e888c8879bd5fe57ce92",
+      "refuted": "AtomicSafety"
+    },
+    "expiryFirst": {
+      "config": "46e8bb6058e8ec85c86cc58d6bbd2a0a6ca3abce634eef575ee31cb6aa4466ff",
+      "refuted": "AtomicSafety"
+    },
+    "admit": {
+      "config": "c8ff68c74f7d416fffd5d3ebba8e739f61aa6665f22e8224fdea5ebd72f1fe47",
+      "refuted": "AtomicSafety"
+    },
+    "leakSale": {
+      "config": "096f936abecd0be4b62eb5fafdcad8a44772a6b5037e91895410989fb0c5a836",
+      "refuted": "AtomicSafety"
+    },
+    "leakLate": {
+      "config": "7fe879cda6929b77a185672ddafa10020a9f7c3474f82e9599a8ef63e923b358",
+      "refuted": "AtomicSafety"
+    },
+    "overrun": {
+      "config": "4096f267234fc1a5738fb4fc94430e40b4b87b3f4d7cf0df04ce5d9702e3c6bb",
+      "refuted": "AtomicSafety"
+    },
+    "journal": {
+      "config": "ced6de8c5073c7df852e723418044b62667e61486ab0010c74aee93b93bc1d4e",
+      "refuted": "AtomicSafety"
+    },
+    "wipe": {
+      "config": "ec6058e2eafd1f3118e83acdccbea0ac364ed94d741eb478182254c65df8844a",
+      "refuted": "AtomicSafety"
+    }
+  }
+}

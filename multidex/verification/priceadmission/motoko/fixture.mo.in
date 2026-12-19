@@ -1,0 +1,76 @@
+import Debug "mo:core/Debug";
+import Map "mo:core/Map";
+import Nat "mo:core/Nat";
+import Principal "mo:core/Principal";
+import AMM "AMM";
+import OrderBook "OrderBook";
+import Types "Types";
+import SafeMath "SafeMath";
+
+let market = "SOL/ICPUSD";
+let owner = Principal.fromText("aaaaa-aa");
+let pools : AMM.PoolMap = Map.empty();
+var orderStore = OrderBook.emptyStore();
+
+// @predicate
+
+func rest(m : Text, side : Types.Side, price : Nat) : Nat {
+  OrderBook.createOrder(orderStore, m, owner, side, #limit, price, 2, 1).id
+};
+
+func inspectPrice(side : Types.Side, price : Nat) {
+  let best = switch (OrderBook.findBestMatch(orderStore, market, side)) {
+    case null { "-" };
+    case (?o) { Nat.toText(o.price) };
+  };
+  let result = switch (priceBandCheck(market, side, price)) {
+    case null { "ok" };
+    case (?msg) { msg };
+  };
+  Debug.print(best # " " # result);
+};
+
+func sample(side : Types.Side, mark : ?Nat, limit : Nat, touch : ?Nat) {
+  orderStore := OrderBook.emptyStore();
+  Map.clear(pools);
+  switch mark {
+    case null {};
+    case (?m) {
+      // The original default pool has enabled = false.
+      AMM.putPool(pools, AMM.withRefPrice(AMM.emptyPool(market, "SOL"), m, 1))
+    };
+  };
+  switch touch {
+    case null {};
+    case (?t) {
+      let maker = switch side { case (#buy) #sell; case (#sell) #buy };
+      ignore rest(market, maker, t)
+    };
+  };
+  inspectPrice(side, limit)
+};
+
+// A worse quote remains after the best quote is filled or cancelled.
+func history(side : Types.Side, other : Types.Side, price : Nat, worse : Nat) {
+  sample(side, ?1001, price, null);
+  let live = AMM.withEnabled(AMM.emptyPool(market, "SOL"), true);
+  AMM.putPool(pools, AMM.withRefPrice(live, 1001, 1));
+  // Keep the resting book uncrossed throughout the sequence.
+  ignore rest(market, side, 1001);
+  ignore rest("BTC/ICPUSD", other, price);
+  inspectPrice(side, price);
+  ignore rest(market, other, worse);
+  inspectPrice(side, price);
+  let id = rest(market, other, price);
+  inspectPrice(side, price);
+  ignore OrderBook.fillOrder(orderStore, id, 1);
+  inspectPrice(side, price);
+  ignore OrderBook.fillOrder(orderStore, id, 1);
+  inspectPrice(side, price);
+  let second = rest(market, other, price);
+  inspectPrice(side, price);
+  ignore OrderBook.cancelOrder(orderStore, second);
+  inspectPrice(side, price)
+};
+
+// @calls

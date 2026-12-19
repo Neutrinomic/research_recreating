@@ -1,0 +1,87 @@
+version = 1
+inputs = ["proof", "Activity.smt2", "check.py", "results.txt", "walk.py"]
+
+[[claim]]
+id = "BoundedMerge"
+property = "Each page examines only its caller's rows in descending admission order. Every examined row consumes one unit, including a filtered row. A continuation excludes admissions after the first page."
+assumptions = ["Two owners and a visitor. Three ID lanes, 9 initial rows, two optional appends and immutable settlement flags. The finite limit is 1 or 2. Positive IDs increase strictly within each lane and slots are never reused. Full widths and counts are checked by a separate integer proof."]
+
+[[check]]
+name = "merge"
+kind = "model"
+claims = ["BoundedMerge"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness","NeverCollision","--witness","NeverSparse","--witness","NeverEmpty","--witness","NeverPending","--witness","NeverExhausted","--witness","NeverRefused","--witness","NeverGuest","--witness","NeverAppend"]
+
+[[check]]
+name = "bad-Leak"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/Leak.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-TopId"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/TopId.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-Reuse"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/Reuse.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-EndOnEmpty"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/EndOnEmpty.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-VisibleBudget"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/VisibleBudget.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-CarryRaw"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/CarryRaw.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-Slot"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/Slot.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-Malformed"
+kind = "control"
+claims = ["BoundedMerge"]
+violation = "BoundedMerge"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Activity.tla", "--config", "proof/Malformed.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "sources"
+kind = "custom"
+claims = ["BoundedMerge"]
+command = ["sha256sum", "--check", "proof/sources.sha256"]
+
+[[check]]
+name = "integer-bounds"
+kind = "custom"
+claims = ["BoundedMerge"]
+command = ["python3", "-I", "-B", "check.py"]
+
+[[check]]
+name = "compare-walks"
+kind = "custom"
+claims = ["BoundedMerge"]
+command = ["python3", "-I", "-B", "walk.py"]

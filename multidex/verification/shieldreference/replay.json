@@ -1,0 +1,801 @@
+{
+  "reference": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "compiler": "Motoko compiler 1.9.0 (source 35fsjpd1-0hkclmma-09fiq9hf-xb9n8n3s)",
+  "coreDigest": "f166a702f9ad2dd260494fb0fa3f9a76d5c481e33a0313d6aded39d9ca9d6c74",
+  "blobs": {
+    "lib/Accounts.mo": "12e59ffe291a1a54dfd56656b96133b0e98aab2c6953ecc1e8b6cb75f8db677b",
+    "lib/AMM.mo": "060199d21eb5b4a55b0f92b4221c6e3439ffe29b4713f1a1855954eea151c0b9",
+    "lib/Fixed.mo": "c290c51a4a17a72fc3203f9752d03e97ebf2aca5f51dd390a4620f6975e5ee21",
+    "lib/MatchingEngine.mo": "d46b7af9da3b1cca73f563443addc631200caadee38a43fcafed88db5e2e7214",
+    "lib/OrderBook.mo": "7086ce0c5185467361db63db2f8ca2168a6dbaa3722495eb5d38e966055e8d8b",
+    "lib/SafeMath.mo": "d9e910cf09b4fb314bfbde86e621d61cc33ba378bfc663f4d96aa33235c8802f",
+    "lib/Types.mo": "c0afd88cd9edabae4a1af7c0b47cdbd216dfdb26d70170ebe0593d485204a623",
+    "main.mo": "d8ecb83df526cf838c53f0fa655b35b3bb78b1be9cf4e14eb1ea5ba8e1467215"
+  },
+  "program": "751028cce459a0f38ad6eb08d9a044f2bccc10a0ce6d8571b4b2fc77a955afff",
+  "output": "b083b623aee6855b564d60531e25f524a36d9859e9cafdc0d5645add1961a4e0",
+  "inputs": {
+    "fixture.mo.in": "a0af8a79759c1e2d687daf214450be8f95d309777f2385099a9557b1bc3a1345",
+    "replay.py": "0e1fea861d00e516ed04d340fd021e2264ee257a16311931ecf78f0b3dd5eba1"
+  },
+  "markets": {
+    "ckBTC": 8,
+    "ckETH": 18,
+    "ICP": 8,
+    "ckSOL": 9
+  },
+  "arithmeticCases": 28,
+  "stampCases": 16,
+  "matchingCases": 14,
+  "guardComparisons": 112,
+  "changed": [
+    "size-equal",
+    "low-edge",
+    "high-edge",
+    "native-denies",
+    "native-admits"
+  ],
+  "arithmetic": {
+    "size-equal": {
+      "source": {
+        "bid": 0,
+        "ask": 100,
+        "new": 20,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "size-below": {
+      "source": {
+        "bid": 0,
+        "ask": 100,
+        "new": 19,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "low-edge": {
+      "source": {
+        "bid": 0,
+        "ask": 100,
+        "new": 20,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "high-edge": {
+      "source": {
+        "bid": 0,
+        "ask": 100,
+        "new": 20,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "low-outside": {
+      "source": {
+        "bid": 0,
+        "ask": 100,
+        "new": 20,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "high-outside": {
+      "source": {
+        "bid": 0,
+        "ask": 100,
+        "new": 20,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "sum-asks": {
+      "source": {
+        "bid": 0,
+        "ask": 101,
+        "new": 20,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "odd-proximity": {
+      "source": {
+        "bid": 0,
+        "ask": 101,
+        "new": 21,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 1,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "separate-bids": {
+      "source": {
+        "bid": 2,
+        "ask": 99,
+        "new": 20,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 2,
+        "ask": 0,
+        "new": 0,
+        "qualifies": false
+      }
+    },
+    "absent-pool": {
+      "source": {
+        "bid": 25000000000,
+        "ask": 0,
+        "new": 5000000000,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 250000000,
+        "ask": 0,
+        "new": 50000000,
+        "qualifies": false
+      }
+    },
+    "zero-mark": {
+      "source": {
+        "bid": 25000000000,
+        "ask": 0,
+        "new": 5000000000,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 250000000,
+        "ask": 0,
+        "new": 50000000,
+        "qualifies": false
+      }
+    },
+    "empty": {
+      "source": {
+        "bid": 0,
+        "ask": 0,
+        "new": 5000000000,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 0,
+        "new": 50000000,
+        "qualifies": false
+      }
+    },
+    "wrong-level": {
+      "source": {
+        "bid": 0,
+        "ask": 25000000000,
+        "new": 5000000000,
+        "qualifies": true,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000000,
+        "new": 50000000,
+        "qualifies": true
+      }
+    },
+    "atom-size-1": {
+      "source": {
+        "bid": 10000000000,
+        "ask": 15000000000,
+        "new": 4999999999,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 100000000,
+        "ask": 150000000,
+        "new": 49999999,
+        "qualifies": false
+      }
+    },
+    "atom-size0": {
+      "source": {
+        "bid": 10000000000,
+        "ask": 15000000000,
+        "new": 5000000000,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 100000000,
+        "ask": 150000000,
+        "new": 50000000,
+        "qualifies": true
+      }
+    },
+    "atom-size1": {
+      "source": {
+        "bid": 10000000000,
+        "ask": 15000000000,
+        "new": 5000000001,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 100000000,
+        "ask": 150000000,
+        "new": 50000000,
+        "qualifies": true
+      }
+    },
+    "tick-100000000-98000000": {
+      "source": {
+        "bid": 0,
+        "ask": 25000000000,
+        "new": 5880000000,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000000,
+        "new": 58800000,
+        "qualifies": true
+      }
+    },
+    "tick-100000000-97999999": {
+      "source": {
+        "bid": 0,
+        "ask": 25000000000,
+        "new": 5879999940,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000000,
+        "new": 58799999,
+        "qualifies": false
+      }
+    },
+    "tick-100000000-102000000": {
+      "source": {
+        "bid": 0,
+        "ask": 25000000000,
+        "new": 6120000000,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000000,
+        "new": 61200000,
+        "qualifies": true
+      }
+    },
+    "tick-100000000-102000001": {
+      "source": {
+        "bid": 0,
+        "ask": 25000000000,
+        "new": 6120000060,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000000,
+        "new": 61200000,
+        "qualifies": false
+      }
+    },
+    "tick-100000049-98000049": {
+      "source": {
+        "bid": 0,
+        "ask": 25000012250,
+        "new": 5880002940,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000122,
+        "new": 58800029,
+        "qualifies": true
+      }
+    },
+    "tick-100000049-98000048": {
+      "source": {
+        "bid": 0,
+        "ask": 25000012250,
+        "new": 5880002880,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000122,
+        "new": 58800028,
+        "qualifies": false
+      }
+    },
+    "tick-100000049-102000049": {
+      "source": {
+        "bid": 0,
+        "ask": 25000012250,
+        "new": 6120002940,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000122,
+        "new": 61200029,
+        "qualifies": true
+      }
+    },
+    "tick-100000049-102000050": {
+      "source": {
+        "bid": 0,
+        "ask": 25000012250,
+        "new": 6120003000,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000122,
+        "new": 61200030,
+        "qualifies": false
+      }
+    },
+    "bid-rounding": {
+      "source": {
+        "bid": 25000000256,
+        "ask": 0,
+        "new": 5000000051,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 250000004,
+        "ask": 0,
+        "new": 50000000,
+        "qualifies": false
+      }
+    },
+    "ask-rounding": {
+      "source": {
+        "bid": 0,
+        "ask": 25100000251,
+        "new": 5020000050,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 251000002,
+        "new": 50200000,
+        "qualifies": false
+      }
+    },
+    "native-denies": {
+      "source": {
+        "bid": 25000000004,
+        "ask": 0,
+        "new": 5000000001,
+        "qualifies": true,
+        "stamped": true
+      },
+      "quoteAtoms": {
+        "bid": 250000001,
+        "ask": 0,
+        "new": 50000000,
+        "qualifies": false
+      }
+    },
+    "native-admits": {
+      "source": {
+        "bid": 0,
+        "ask": 25000000001,
+        "new": 5000000000,
+        "qualifies": false,
+        "stamped": false
+      },
+      "quoteAtoms": {
+        "bid": 0,
+        "ask": 250000000,
+        "new": 50000000,
+        "qualifies": true
+      }
+    }
+  },
+  "states": {
+    "after-dispatch": [
+      100000000000,
+      0,
+      100000000000,
+      1,
+      0,
+      1
+    ],
+    "equal-dispatch": [
+      100000000000,
+      0,
+      100000000000,
+      0,
+      0,
+      1
+    ],
+    "before-dispatch": [
+      100000000000,
+      0,
+      100000000000,
+      0,
+      0,
+      1
+    ],
+    "loss-of-level": [
+      100000000000,
+      0,
+      100000000000,
+      0,
+      0,
+      0
+    ],
+    "dust-does-not-renew": [
+      100000000000,
+      0,
+      100000000000,
+      1,
+      0,
+      1
+    ],
+    "exact-ttl": [
+      100000000000,
+      0,
+      100000000000,
+      1,
+      0,
+      1
+    ],
+    "past-ttl": [
+      100000000000,
+      0,
+      100000000000,
+      0,
+      0,
+      0
+    ],
+    "older-landing": [
+      160000000001,
+      0,
+      160000000001,
+      1,
+      0,
+      1
+    ],
+    "equal-landing": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "two-markets": [
+      160000000002,
+      160000000003,
+      160000000003,
+      0,
+      1,
+      1
+    ],
+    "other-market-newer": [
+      0,
+      160000000003,
+      160000000003,
+      0,
+      1,
+      1
+    ],
+    "kill-older-market": [
+      160000000005,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "cancel-older-same-market": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "no-revival": [
+      160000000009,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "pool-clear": [
+      160000000009,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "same-time-landing": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "matches": {
+    "fresh-before": {
+      "offer": 2,
+      "selfCloses": 0,
+      "spent": 101101000,
+      "credit": 100949500,
+      "fees": 151500
+    },
+    "fresh-equal": {
+      "offer": 1,
+      "selfCloses": 0,
+      "spent": 100100000,
+      "credit": 100000000,
+      "fees": 100000
+    },
+    "fresh-other": {
+      "offer": 1,
+      "selfCloses": 0,
+      "spent": 100100000,
+      "credit": 100000000,
+      "fees": 100000
+    },
+    "fresh-expired": {
+      "offer": 1,
+      "selfCloses": 0,
+      "spent": 100100000,
+      "credit": 100000000,
+      "fees": 100000
+    },
+    "timeout-other": {
+      "offer": 2,
+      "selfCloses": 0,
+      "spent": 101101000,
+      "credit": 100949500,
+      "fees": 151500
+    },
+    "timeout-expired": {
+      "offer": 1,
+      "selfCloses": 0,
+      "spent": 100100000,
+      "credit": 100000000,
+      "fees": 100000
+    },
+    "timeout-amm": {
+      "offer": 2,
+      "selfCloses": 0,
+      "spent": 101101000,
+      "credit": 100949500,
+      "fees": 151500
+    },
+    "fresh-amm": {
+      "offer": 1,
+      "selfCloses": 0,
+      "spent": 100100000,
+      "credit": 100000000,
+      "fees": 100000
+    },
+    "pool-not-shielded": {
+      "offer": 1,
+      "selfCloses": 0,
+      "spent": 100100000,
+      "credit": 100000000,
+      "fees": 100000
+    },
+    "wallet-vs-pool": {
+      "offer": 2,
+      "selfCloses": 1,
+      "spent": 101060600,
+      "credit": 100949500,
+      "fees": 111100
+    },
+    "sibling-pools": {
+      "offer": 2,
+      "selfCloses": 1,
+      "spent": 101060600,
+      "credit": 100949500,
+      "fees": 111100
+    },
+    "shield-before-self": {
+      "offer": 2,
+      "selfCloses": 0,
+      "spent": 101060600,
+      "credit": 100949500,
+      "fees": 111100
+    },
+    "expiry-before-self": {
+      "offer": 2,
+      "selfCloses": 0,
+      "spent": 101060600,
+      "credit": 100949500,
+      "fees": 111100
+    },
+    "same-raw": {
+      "offer": 2,
+      "selfCloses": 1,
+      "spent": 101060600,
+      "credit": 100949500,
+      "fees": 111100
+    }
+  },
+  "controls": {
+    "bid-floor": {
+      "row": "Q separate-bids",
+      "expected": [
+        2,
+        99,
+        99,
+        20,
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        99,
+        99,
+        20,
+        1,
+        1,
+        1
+      ]
+    },
+    "strict-size": {
+      "row": "Q size-equal",
+      "expected": [
+        0,
+        100,
+        100,
+        20,
+        1,
+        1,
+        1
+      ],
+      "observed": [
+        0,
+        100,
+        100,
+        20,
+        0,
+        0,
+        0
+      ]
+    },
+    "equal-dispatch": {
+      "row": "M fresh-equal",
+      "expected": [
+        1,
+        0,
+        100100000,
+        100000000,
+        100000
+      ],
+      "observed": [
+        2,
+        0,
+        101101000,
+        100949500,
+        151500
+      ]
+    },
+    "early-expiry": {
+      "row": "S exact-ttl",
+      "expected": [
+        100000000000,
+        0,
+        100000000000,
+        1,
+        0,
+        1
+      ],
+      "observed": [
+        100000000000,
+        0,
+        100000000000,
+        0,
+        0,
+        0
+      ]
+    },
+    "late-clear": {
+      "row": "S same-time-landing",
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        160000000012,
+        160000000010,
+        160000000012,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "bounds": {
+    "solver": "Z3 version 4.15.4 - 64 bit",
+    "checks": {
+      "notional": "047da48bda97747b5bd0ab51d245e551e1e0dd132b5443ed1a01793f5ded973c",
+      "proximity": "e446c583e3a04fb306eb1a73b62b4274ee370b293f5faa4de2525c2f31ef785b",
+      "admittedE8": "abe19f910db1a885af208a0fd090acbb988f20f8d45b53b5ce9dcdfa503b3d1f",
+      "exposureOverflow": "0f67b2d021e489cb158715a172f9bb7f8a9fc9ff2ec9f6c080376989d2b9f7ae",
+      "boundedSums": "882864290c80a8a5e6e3714a412d97e0d45f969b7dfb4e2f45f1f10b32f19748"
+    },
+    "largestNewE8": 1000000000000000000000000000099,
+    "askExposureE8": 184467440737095516150000000000000000000000000000
+  }
+}

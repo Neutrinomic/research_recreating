@@ -1,0 +1,186 @@
+{
+  "handoff": {
+    "creation": "10",
+    "dust": [
+      "2",
+      "2"
+    ],
+    "moved": [
+      "46",
+      "41"
+    ],
+    "position": "1",
+    "released": [
+      "46",
+      "0"
+    ],
+    "request": "38",
+    "reserved": [
+      "0",
+      "0"
+    ],
+    "retired": "retired",
+    "stale": "stale",
+    "toSubaccount": "39",
+    "writes": [
+      "liquidity_detailed",
+      "liquidity_detailed",
+      "return_refused",
+      "liquidity_detailed"
+    ]
+  },
+  "inputs": {
+    "DESIGN.md": "abefc22f570564876a7cd531cfb6aa97c3b2ad1a3690dc5f57502dc518e7b4e2",
+    "bounds.test.mjs": "b517b0d2827df142a69ab9300f2ed41d9b6d8e3899b82c839dd9330a5147c45f",
+    "handoff.mjs": "33ab1cda32cfe31abbeb6838fffde645c24303824c4c888f3e886dec65f53d84",
+    "inputs.sha256": "f03dc77297607d109c41c51b786cc215bef3faa48b09d9627700ebd09513ea36",
+    "proof/Claims.cfg": "4aea78008e0bc2c9b2cc400bed068aa3ed9ad1d103c1efd7d7cb57fee5fb3e48",
+    "proof/Claims.tla": "b198a8c456b1570b0e38265c7b62ee76216e83a0c3dfb121f7f1aaeec1d14cbb",
+    "proof/ClaimsEqual.cfg": "d618a7230a3adf52db5cf661a20f41b8937f5ad5fa4380a9094463849fff2166",
+    "proof/ClaimsPool.cfg": "a23dd870373740bd8d91e36f3ab18024d5c5510c17d0e50377db65de088fab9e",
+    "proof/ClaimsPrincipal.cfg": "167625b99eef94b1a16cc6d79aaab667f16d9c1a035b3842a38eed2d6d394986",
+    "proof/Pages.cfg": "234b11c27d9c37c6079acf832db3641348766410460e26a10ce15e22453c7113",
+    "proof/Pages.tla": "0398f2acc72f504989ee26e03fc3c617dfc5d3c29346dc306d3572a9555f714b",
+    "proof/PagesCaller.cfg": "471521ef36fa9d96511528afb2722f7d77b168cfbea866bdfc1ca60a24577130",
+    "proof/PagesCancel.cfg": "9ea7dfb1eb0e05778ce0fa273d194284f6cc0192be48482ebfdf9f6b00ba4945",
+    "proof/PagesCode.cfg": "850b81920e2d9cfbf6d4632b35511aced45c6c57ae7f1a5b13f1639c50d08d90",
+    "proof/PagesDuplicate.cfg": "1753d750be47664ca8486fcb36bcfb4212e3eaa1d27346523dac730ca5235610",
+    "proof/PagesId.cfg": "5d429e82d48dd301403385f9f07def52de6e774a9a44c6d014afa57c92ff71cb",
+    "proof/PagesInterrupted.cfg": "8c9cc7b4f270f3c23decf394418427c496ebe611ae73001a6b92f25633f3d728",
+    "proof/PagesOmitted.cfg": "00b6c320af1a48eaa9a277b1feca24f960db1aa023bdf999d8830fccc976d2f0",
+    "proof/PagesPool.cfg": "919cfc5c5deab88eb48384093c78c44a1a9b12a7f20e5b4eceebcd71cceca993",
+    "proof/PagesRegistry.cfg": "7a2074e693be3207638dd72ed55109bf085e5daabb1435fd341303f93b385883",
+    "proof/PagesRow.cfg": "0c8da8c7167e8bab283cae30462edf588d68e39c43a5109090fc24f6387f056d",
+    "proof/PagesTotal.cfg": "1eea496b273a9235634a5f8b0c05b50e7bd34ba27ce68f692004c188298f1f91",
+    "proof/verification.toml": "746b1dbde41467fb6b22794278ecc1317574ffd4a47fd07c2a5e2049fdf04327",
+    "reader.mjs": "8676bd90f775e72c7e12d9f838be363daa123af15878f1c2881d31028b6ae504",
+    "reader.test.mjs": "ff06ab106b098e3e87b6f3d098623bfc604987e8915cb2ca8c6f33a06db104fe",
+    "scenario.mjs": "11b77b8334e7833e8a8f269245b552946ba3f0373e8473e62c017ce28b375b19"
+  },
+  "installed": {
+    "handoff.json": "d6f9668c2969dd5c32c90d56605cf270e3990cec7271e617d2b594245bd4a648",
+    "handoff.log": "68776c045f27bc0274ad89bd115351dc4cfed4746a881e8fda076ef08608868f",
+    "income.json": "6458318ddd2a6feeee7fa33844101dc7d56fb3246ada899486a269329aa06752",
+    "income.log": "df2cbe3561b1596166095b64b04cca261090bb3527c5c0588b90dbd45c68049c"
+  },
+  "observations": {
+    "afterTransfer": [
+      32,
+      1
+    ],
+    "creation": "10",
+    "dust": {
+      "available": [
+        "2",
+        "2"
+      ],
+      "blocks": [
+        null,
+        null
+      ],
+      "position": "33",
+      "reserved": "0",
+      "wallet": [
+        "0",
+        "0"
+      ]
+    },
+    "estimate": [
+      {
+        "available": "2",
+        "fee": "3",
+        "gross": "48",
+        "wallet": "43"
+      },
+      {
+        "available": "2",
+        "fee": "2",
+        "gross": "43",
+        "wallet": "39"
+      }
+    ],
+    "fees": [
+      "3",
+      "2"
+    ],
+    "income": [
+      "48",
+      "43"
+    ],
+    "ledgerHash": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "paid": {
+      "available": [
+        "0",
+        "0"
+      ],
+      "blocks": [
+        "2",
+        "9"
+      ],
+      "position": "1",
+      "reserved": "41",
+      "wallet": [
+        "43",
+        "39"
+      ]
+    },
+    "poolHash": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "positions": 33,
+    "principal": [
+      "126125",
+      "29243"
+    ],
+    "registryHash": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "rejected": [
+      "wrong-signer",
+      "cancelled",
+      "lost-page",
+      "transfer"
+    ],
+    "replay": true,
+    "requests": {
+      "byMethod": {
+        "direct": {
+          "metadata": 10,
+          "pool_by_creation": 10,
+          "pool_terms": 5,
+          "position": 33,
+          "positions": 5
+        },
+        "overview": {
+          "batch_income": 2,
+          "growth_capacity": 2,
+          "metadata": 2,
+          "owner_activity": 1,
+          "pool_by_creation": 2,
+          "pool_terms": 1,
+          "position_page": 2,
+          "positions": 2
+        }
+      },
+      "direct": 63,
+      "overview": 14,
+      "payloadBytes": {
+        "direct": {
+          "received": 4049,
+          "sent": 266
+        },
+        "overview": {
+          "received": 1533,
+          "sent": 127
+        }
+      }
+    },
+    "retired": "retired",
+    "secondClaim": true
+  },
+  "rejectedEdits": 37,
+  "reports": {
+    "checked": "b314e8fa5200990d1580621e8148fd7ab7f575a2b833268842a95dfbaf4b4a33",
+    "design": "7e8a5de3d2ca85442b637c019587e23c6c29b3c6257b5892f4a67307bc6c7a66"
+  },
+  "tests": {
+    "regression": 39,
+    "unit": 43
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "scope": "J5 and J22, local PocketIC fresh installs",
+  "status": "PASS",
+  "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+  "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "fixture": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "dfinity": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+  "inputs": "23853a61c6520a155bf0f1dc4772bc05bdf9175182fffdb172af6537737002c0",
+  "scenarioSha256": {
+    "recovery": "14b2686660efed92e84d7ddc494840c2cdb16c871d925c9c089d57ed03417d45",
+    "consent": "d98d7baaacf88594d844f3458019e94062818bb60305005fb2ebbb729a11f0f6",
+    "retirement": "cc38eac4640f3beca422ccd8274bdff301a4639245c59edcf7f09ae81a4fa632",
+    "wallet": "4de55955bf4a7c1bd8332724c5b6d4203bf96dd5c40c84197306911d46596ef8",
+    "replacement": "a8c893757cef5764477117c7afafb1a4a726a669d322ae1f0a70b60ae1953ab8"
+  },
+  "replacement": "Six lost replies reconciled. Each pool rejected the other pool’s block. Dust remained staged.",
+  "columns": "asset, local ledger, retired block, fresh block, net per 100 gross",
+  "transfers": [
+    [
+      "pair0",
+      "xbze6-vd777-77777-aaaba-cai",
+      5,
+      6,
+      97
+    ],
+    [
+      "pair1",
+      "xi2pc-dl777-77777-aaaaq-cai",
+      14,
+      15,
+      98
+    ],
+    [
+      "foreign",
+      "xt7th-zt777-77777-aaaca-cai",
+      3,
+      4,
+      96
+    ]
+  ]
+}

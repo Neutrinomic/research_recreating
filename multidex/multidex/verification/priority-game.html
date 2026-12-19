@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does qualifying pay?</title>
+<style>
+:root { color-scheme: light dark; --positive: var(--chart-2, #147d70); --negative:var(--chart-1,#ba6541); }
+* {box-sizing:border-box}
+body {font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText);margin:0}
+main {max-width:760px;margin:0 auto}
+p {margin:0 0 12px}
+h2 {margin:0 0 4px;font-size:17px;font-weight:625;letter-spacing:-.02em}
+.small {font-size:13px;color:var(--muted-foreground,color-mix(in srgb, CanvasText 72%, Canvas))}
+.top {display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:15px 0}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend {padding:0 0 4px}
+label, legend {font-size:13px;font-weight:550}
+.choice {display:inline-flex;gap:4px;padding:3px;border-radius:var(--radius,8px);background:var(--secondary,ButtonFace)}
+button {cursor:pointer;border:none;padding:6px 11px;background:transparent;font:inherit;color:inherit;border-radius:calc(var(--radius,8px)*.7);font-size:13px}
+button[aria-pressed=true] {background:var(--background,Canvas);box-shadow:0 0 0 1px var(--border,#8886);font-weight:550}
+.cost {flex:1;min-width:165px}
+.cost label{display:flex;gap:10px;justify-content:space-between}
+input {display:block;width:100%;margin:8px 0;accent-color:var(--primary,AccentColor);cursor:pointer}
+output,.amount {font-variant-numeric:tabular-nums;font-weight:600}
+.row {display:grid;grid-template-columns:154px minmax(0,1fr) 62px;gap:10px;align-items:center;min-height:37px;font-size:13px}
+.track {position:relative;height:16px;background:var(--secondary,ButtonFace);border-radius:3px}
+.track:after {content:"";position:absolute;left:50%;height:24px;top:-4px;border-left:1px solid var(--muted-foreground,#888)}
+.bar {height:16px;position:absolute;border-radius:2px}
+.amount {text-align:right}
+.axis {display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground,color-mix(in srgb, CanvasText 72%, Canvas));position:relative}
+.axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+#reading {border-top:1px solid var(--border,#8885);padding-top:10px;margin-top:8px;font-size:13px;min-height:48px}
+@media (max-width:520px){.row{grid-template-columns:108px minmax(0,1fr) 51px;gap:6px;min-height:42px;font-size:12px}.top{gap:9px 14px}.cost{min-width:140px}.axis{font-size:10px}button{padding:5px 8px}}
+</style>
+</head>
+<body>
+<main>
+<h2>Does it pay to qualify for a higher tier?</h2>
+<p class="small">Two buyers value one SOL at 101. It sells for 100. Either buyer is equally likely to arrive first. A qualifying trade cuts the fee from 0.10 to 0.09 under the first two rules.</p>
+<div class="top">
+<fieldset>
+<legend>The other buyer</legend>
+<div class="choice"><button type="button" aria-pressed="false" id="skip">Skips</button><button type="button" aria-pressed="true" id="qualify">Qualifies</button></div>
+</fieldset>
+<div class="cost">
+<label for="cost">Cost to qualify <output id="costView" for="cost">0.050</output></label>
+<input aria-label="Cost to qualify in thousandths of ICPUSD" id="cost" type="range" min="0" max="500" step="1" value="50">
+</div>
+</div>
+<div class="small">Your expected gain from qualifying, in simulated ICPUSD</div>
+<div id="plot" role="group" aria-label="Gain compared with skipping"></div>
+<div class="row" style="min-height:20px" aria-hidden="true"><div></div><div class="axis"><span>−0.5</span><span>0</span><span>+0.5</span></div></div>
+<div id="reading" aria-live="polite"></div>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const policies = ['Priority + discount','Discount only','Same fees for all'];
+const fmt = n => (n > 0 ? '+' : n < 0 ? '−' : '') + (Math.abs(n)/1000).toFixed(3);
+function gains(cost,rival) {
+  // Gross expected surplus with and without qualification in milli-ICPUSD.
+  return [(rival ? 455 : 910) - (rival ? 0 : 450) - cost,455 - 450 - cost,-cost];
+}
+let rival = true;
+function show() {
+  const cost = Number(byId('cost').value);
+  const values = gains(cost,rival);
+  byId('skip').setAttribute('aria-pressed',String(!rival));
+  byId('qualify').setAttribute('aria-pressed',String(rival));
+  byId('costView').textContent = (cost/1000).toFixed(3);
+  byId('cost').setAttribute('aria-valuetext',(cost/1000).toFixed(3)+' simulated ICPUSD');
+  byId('plot').innerHTML = values.map((v,i) =>
+    '<div class="row"><span>'+policies[i]+'</span><div class="track" aria-hidden="true"><div class="bar" style="left:'+(50+Math.min(0,v)/10)+'%;width:'+Math.abs(v)/10+'%;background:var(--'+(v>=0?'positive':'negative')+')"></div></div><span class="amount">'+fmt(v)+'</span></div>'
+  ).join('');
+  const n = values.filter(v=>v>0).length;
+  byId('reading').textContent = ['Qualifying gives no extra surplus under any of these rules.','Only tier priority makes qualifying worthwhile at this cost.','Both tier-based rules make qualifying worthwhile at this cost.'][n] +
+    ' The last two rules use arrival order even if only one buyer qualifies.';
+}
+byId('cost').oninput=show;
+byId('qualify').onclick=()=>{rival=true;show()};
+byId('skip').onclick=()=>{rival=false;show()};
+show();
+</script>
+</body>
+</html>

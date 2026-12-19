@@ -1,0 +1,114 @@
+{
+  "report": "6c2d06a54bc32dfedf0a0122c64b6453b50e650fad6e270645d1f2aeaafa54db",
+  "inputs": 57,
+  "checks": 48,
+  "design": {
+    "states": 398,
+    "witnesses": 32,
+    "controls": 40,
+    "traces": 73
+  },
+  "accounting": {
+    "proof": 17,
+    "witness": 10,
+    "control": 9
+  },
+  "native": 36,
+  "installed": {
+    "protected": {
+      "route": "protected",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "manager": 1,
+      "ordinal": "1",
+      "block": "5",
+      "wallet": "12972",
+      "vault": "0",
+      "height": "11",
+      "peer": null,
+      "sequence": 1,
+      "ordinaryRefusals": 4,
+      "protectedRefusals": 0,
+      "returned": "12",
+      "repriced": "17",
+      "gross": "12",
+      "fee": "3",
+      "net": "9",
+      "cold": {
+        "tips": 1,
+        "pages": 2,
+        "archives": 2
+      },
+      "resumedReads": {
+        "tips": 1,
+        "pages": 0,
+        "archives": 0
+      },
+      "checkpoints": [
+        4,
+        10
+      ],
+      "immediate": "pending",
+      "updates": 2,
+      "approvals": 2,
+      "reply": true
+    },
+    "shared": {
+      "route": "shared",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "manager": 1,
+      "ordinal": "18",
+      "block": "5",
+      "wallet": "12960",
+      "vault": "12",
+      "height": "11",
+      "peer": {
+        "net": "8",
+        "vault": "0",
+        "height": "12",
+        "fee": "4",
+        "sequence": 2,
+        "block": "11",
+        "ordinal": "19",
+        "dispatches": 1
+      },
+      "sequence": 17,
+      "ordinaryRefusals": 4,
+      "protectedRefusals": 16,
+      "returned": "12",
+      "repriced": "17",
+      "gross": "12",
+      "fee": "3",
+      "net": "9",
+      "cold": {
+        "tips": 1,
+        "pages": 2,
+        "archives": 2
+      },
+      "resumedReads": {
+        "tips": 1,
+        "pages": 0,
+        "archives": 0
+      },
+      "checkpoints": [
+        4,
+        10
+      ],
+      "immediate": "uncertain",
+      "updates": 2,
+      "approvals": 2,
+      "reply": null
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

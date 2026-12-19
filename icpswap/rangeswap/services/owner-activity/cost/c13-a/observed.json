@@ -1,0 +1,161 @@
+{
+  "build": 13,
+  "binaryHash": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "inputs": {
+    "target/candidate13/rangeswap.manifest.json": "703069f83c1fe54da78e487a900b8d3fb3de026f1f59b18a3c9a51c4d9cb54e1",
+    "target/reg13-strict/final/build/registry.manifest.json": "3bdeadc650cc946ce6d86cad596cff18c1eef99aedfa316deb20df5bf9ff1915",
+    "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "services/owner-activity/cost/strict-tick.mjs": "d92af4f9e599c3dcd039ea3b243755bcdab00c5e17269e7743b629c6d11f9955",
+    "services/fees-v4/test/registry.mjs": "de774401a2d60d4c41ac81fbc550f0709f046b9792ae2d51b33b27e97e815383",
+    "services/registry/test/rehearse.mjs": "a5556bdbbbb4bb44680dbe6b3af1ae076dbbfc528350a540bd66043ad3241b59",
+    "services/registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "test/package-lock.json": "1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35"
+  },
+  "node": "v24.22.3",
+  "runner": "9231361c75a676cc3f58351b0a5d71181ef423c41b7c25a1fa96fc70b08419d9",
+  "ticks": 172,
+  "summarySha256": "b777e3cfe5df24e7a79944be64d3411c367b7457f1dce319536b56f7602b0222",
+  "artifact": {
+    "inspect": {
+      "bytes": 3759600,
+      "memory64": true,
+      "operators": 1358652,
+      "pointer_width": 64,
+      "raw_methods": {
+        "<cdk-rsx internal> timer_executor": "update",
+        "icrc10_supported_standards": "query",
+        "icrc21_canister_call_consent_message": "update",
+        "reactor_receive": "update",
+        "reactor_turn": "update"
+      },
+      "simd_operators": 30536
+    },
+    "wasm": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "policies": "0194e37454aab6a353b89a20fd9d9b3cced7578fd640c6128b1a33d82a000660",
+    "static_span": 368177,
+    "startup_reset_bytes": 372273,
+    "heap_base": 1453632,
+    "initial_memory_bytes": 31522816,
+    "page_size": 65536,
+    "profile": "cdk-rsx-shared-pages-wasm64-v2",
+    "upgrade_option": "wasm_memory_persistence=keep"
+  },
+  "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+  "pool": "xgyck-y3777-77777-aaabq-cai",
+  "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "start": 1620328630000.0002,
+  "fees": [
+    "3",
+    "2"
+  ],
+  "memory": {
+    "opened": {
+      "bytes": "35424741",
+      "idle_cycles_burned_per_day": "1769032730",
+      "parts": {
+        "wasm_binary_size": "3759600",
+        "log_memory_store_size": [
+          "12288"
+        ],
+        "wasm_chunk_store_size": "0",
+        "canister_history_size": "948",
+        "stable_memory_size": "0",
+        "snapshots_size": "0",
+        "wasm_memory_size": "31522816",
+        "global_memory_size": "128",
+        "custom_sections_size": "128961"
+      }
+    },
+    "seeded": {
+      "bytes": "35424741",
+      "idle_cycles_burned_per_day": "1769032730",
+      "parts": {
+        "wasm_binary_size": "3759600",
+        "log_memory_store_size": [
+          "12288"
+        ],
+        "wasm_chunk_store_size": "0",
+        "canister_history_size": "948",
+        "stable_memory_size": "0",
+        "snapshots_size": "0",
+        "wasm_memory_size": "31522816",
+        "global_memory_size": "128",
+        "custom_sections_size": "128961"
+      }
+    },
+    "after": {
+      "bytes": "35424741",
+      "idle_cycles_burned_per_day": "1769032730",
+      "parts": {
+        "wasm_binary_size": "3759600",
+        "log_memory_store_size": [
+          "12288"
+        ],
+        "wasm_chunk_store_size": "0",
+        "canister_history_size": "948",
+        "stable_memory_size": "0",
+        "snapshots_size": "0",
+        "wasm_memory_size": "31522816",
+        "global_memory_size": "128",
+        "custom_sections_size": "128961"
+      }
+    }
+  },
+  "observations": {
+    "history": {
+      "method": "operation_page",
+      "params": [
+        "0",
+        32
+      ],
+      "request": 3,
+      "reply": 1813,
+      "requestSha256": "eaf452437654e5c2ab42a829aa2dd78e9d4fde077f0018a3e091f27e1d96cc06",
+      "replySha256": "221822e49ff66930abdf9ab70a613be9ef4ac1b6f8b9c5fb4c7c662c72dd30c8"
+    },
+    "balances": {
+      "method": "balances",
+      "params": [],
+      "request": 1,
+      "reply": 10,
+      "requestSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "replySha256": "06596ae8e76d8caa478d4dad5f4cdfadbcba8d87cb05aaed9f85737d7bd9d591"
+    },
+    "capacity": {
+      "method": "admission_capacity",
+      "params": [],
+      "request": 1,
+      "reply": 19,
+      "requestSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "replySha256": "ecfdee4a0da07ea27ab0266d67169b874b0cb05095263a52ffc729ce47a6f6ed"
+    },
+    "meta": {
+      "method": "metadata",
+      "params": [],
+      "request": 1,
+      "reply": 87,
+      "requestSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "replySha256": "3a76c134efa5663ac581d9df48791ce317d825739041eafc4683421ea6417e97"
+    },
+    "terms": {
+      "method": "pool_terms",
+      "params": [],
+      "request": 1,
+      "reply": 65,
+      "requestSha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "replySha256": "4e0e1415cb5153ec0b9096672902ce77148b9db85dcd186843945075da51837d"
+    }
+  },
+  "records": "42",
+  "balances": {
+    "available0": "16887",
+    "available1": "16046",
+    "reserved0": "0",
+    "reserved1": "1000",
+    "high": "32"
+  },
+  "settledAfterProbe": true
+}

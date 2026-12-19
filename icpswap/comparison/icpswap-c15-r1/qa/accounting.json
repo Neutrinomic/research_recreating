@@ -1,0 +1,8 @@
+{
+  "directMemoryDifferenceBytes": 23443910,
+  "walletMemoryDifferenceBytes": 23443910,
+  "executions": 402,
+  "loadCompletionsAcrossBothSides": 768,
+  "activeObservationsAcrossBothSides": 384,
+  "status": "PASS"
+}

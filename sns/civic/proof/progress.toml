@@ -1,0 +1,73 @@
+# A distinct RSX plan. Temporal progress is design-only, even when the
+# corresponding finite installations below pass. See test/check-progress.py.
+version = 1
+inputs = ["proof", "test", "evidence"]
+
+[[claim]]
+id = "Released"
+property = "All accepted proposals eventually reach a decision or cancellation and release the builder and their fee hold after up to one failed wake."
+assumptions = ["Two simultaneous slots, three eligible submissions, two pages, one optional trap followed by successful timer cleanup. Weak fairness for clock and wake, no helpers, sufficient storage, no further failures. No guarantee that the cancelled motion was published."]
+
+[[check]]
+name = "rearm"
+kind = "model"
+claims = ["Released"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/JourneyLive.tla", "--config", "proof/JourneyLiveGuarded.cfg",
+           "--witness", "NeverRecovered", "--witness", "NeverCancelled", "--out-dir", "{out}"]
+
+[[check]]
+name = "dropped"
+kind = "control"
+claims = ["Released"]
+violation = "Released"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/JourneyLive.tla", "--config", "proof/JourneyLiveDropped.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "FullRoll"
+property = "Even with fifteen earlier proposals, successful timer calls before the cutoff can complete the new 1,000 or 10,000 seat roll."
+assumptions = ["At most 15 earlier closes. Scan 128 seats per successful turn. The first and subsequent successful turns arrive at most floor(86399 / (15 + ceil(seats / 128))) seconds apart. No external time bound is guaranteed."]
+
+[[check]]
+name = "growth"
+kind = "model"
+claims = ["FullRoll"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/JourneyLiveCapacity.tla", "--witness", "NeverLaunch",
+           "--witness", "NeverGrowth", "--out-dir", "{out}"]
+
+[[check]]
+name = "slow"
+kind = "control"
+claims = ["FullRoll"]
+violation = "FullRoll"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/JourneyLiveCapacity.tla", "--config", "proof/JourneyLiveSlow.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "EventuallyRefunded"
+property = "A withdrawing member can eventually complete both the net payout and the separate surplus refund."
+assumptions = ["Single owner. Weak fairness of advancing owner, time, settlement and receipt turns. The owner continues after the fee payment and requests the refund. Assume enough queue and journal space, sufficient funds, and definitive ledger evidence."]
+
+[[check]]
+name = "withdrawal"
+kind = "model"
+claims = ["EventuallyRefunded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/JourneyExit.tla", "--witness", "NeverSmallReturn",
+           "--witness", "NeverLargeReturn", "--out-dir", "{out}"]
+
+[[check]]
+name = "missingreceipt"
+kind = "control"
+claims = ["EventuallyRefunded"]
+violation = "EventuallyRefunded"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/JourneyExit.tla", "--config", "proof/JourneyExitNoEvidence.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "installedhistories"
+kind = "custom"
+claims = ["Released", "FullRoll", "EventuallyRefunded"]
+command = ["python3", "test/check-progress.py", "--receipts"]

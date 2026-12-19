@@ -1,0 +1,66 @@
+# Rebuildable dependencies, compiler output and prepared local RSX installations
+target/
+artifacts/
+node_modules/
+**/node_modules
+__pycache__/
+*.py[cod]
+*.wasm
+*.wasm.gz
+*.wasm-tool
+*.rlib
+*.rmeta
+*.log
+
+# Local identities and developer settings
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+.ssh/
+.dfx/
+.ic/
+.envrc
+.direnv/
+.venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Repeated local runs contain installed artifacts, copied adapters and host paths.
+# The hand-written checks and summary evidence stay under version control.
+/rangeswap/services/**/run-*/
+/rangeswap/services/**/pilot-*/
+/rangeswap/services/**/pilots/
+# Private source of the review, simulator recordings and duplicate report builds
+/comparison/*/raw/
+/comparison/*/reviews/
+/comparison/*/publish/*
+!/comparison/*/publish/validation.json
+/comparison/*/qa/*.png
+/comparison/*/qa/*.pdf
+/comparison/*/qa/print.txt
+/comparison/*/profiles/pair-*/
+/comparison/*/scale/measure-*/
+/comparison/*/scale/boundary-*/
+/comparison/*/scale/smoke-*/
+/comparison/*/outcomes/local-*/
+
+# Recorded regression, cost and acceptance evidence is part of the checkout.
+!/rangeswap/evidence/journeys15/**/*.log
+!/rangeswap/services/catalog14/managed/accepted/*.log
+!/rangeswap/services/**/market/records/*.log
+!/rangeswap/services/journeys13/catalog/reports/*.log
+!/rangeswap/services/journeys14/fees/records/*.log
+!/rangeswap/services/journeys14/returns/reports/*/*.log
+!/rangeswap/services/receipts/build11/*.log
+!/rangeswap/services/upgrade14/revisions.log
+!/rangeswap/services/upgrade14/measure/trial.*/*.log
+!/rangeswap/services/upgrade14/renewed/algebra/*.log

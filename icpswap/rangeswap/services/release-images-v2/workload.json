@@ -1,0 +1,37 @@
+{
+  "scope": "Local fixtures only",
+  "freshModule": "d4c29787fb39bdc7c28ec38ac788f4a5837f66d3f64a36971bb4dd2e8cb90896",
+  "pinnedReports": {
+    "pressure": "e5fb2881a72f34ab8e674936a2cc298aa495f1a9940375d4b491c20d717ac66c",
+    "fresh-pressure": "a5d97d0545910c593e441b59ecb88a7d518ed315c0908641da5d5093691dc59d",
+    "fresh-installer": "1e77a2648bb34b93e5da5a39b62829963ffe9ca468ac3900afc12973d50a3ecc",
+    "fresh-factory": "bdee762a9af48469ea90860908c11a7ba07285b431ddc2ba098e10fca3a7a8b0",
+    "fresh-roster-factory": "3081b75245fb9fcde881f495fdf0eaaa9101502b1f120fb68f96c34900c60056"
+  },
+  "pressure": {
+    "count": 8192,
+    "module": "c0ae66293b410e7fef5e42d80973e7408d7177dc152d1c11b076e71da4d0954d",
+    "samples": [
+      {
+        "n": 1024,
+        "revision": 1024,
+        "p50": 4.088326999999481,
+        "p95": 5.802255999999943,
+        "perSecond": 223.78687683359445,
+        "heap": 31522816,
+        "cyclesPerChange": 8428406.525390625
+      },
+      {
+        "n": 7168,
+        "revision": 8192,
+        "p50": 9.56144299999869,
+        "p95": 12.565100000007078,
+        "perSecond": 103.54999449786136,
+        "heap": 31522816,
+        "cyclesPerChange": 8432273.765066965
+      }
+    ]
+  },
+  "stagedCheckCount": 42,
+  "stagedPin": "bb2e1853c59028f71c70ad8142a42361a120ebeff73723609b56119a1f762bf9"
+}

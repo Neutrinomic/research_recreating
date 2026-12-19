@@ -1,0 +1,100 @@
+version = 1
+inputs = ["proof", "receiver.mjs", "journal.mjs", "receiver.test.mjs", "scenario.mjs", "upgrade.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "StoredFirst"
+property = "The receiver only echoes fully committed exact records, advances its confirmed cursor on its own successful receipt, preserves history after interruption and rejects a changed actor."
+assumptions = ["Two immutable finalized transactions in reverse admission order. One replica-authenticated consumer journal and one independent consumer. Honest host, authenticated source, atomic database writes, no external rollback and a pool that only accepts exact acknowledgments. No fairness assumption."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["StoredFirst"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverRetried", "--witness", "NeverWhole", "--witness", "NeverPartial", "--witness", "NeverObserved", "--witness", "NeverRejected", "--witness", "NeverSwitch", "--witness", "NeverRebuilt", "--out-dir", "{out}"]
+
+[[check]]
+name = "blind"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/blind.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "partial"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/partial.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "skip"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/skip.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "conflict"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/conflict.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "repeat"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "erase"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/erase.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "confirm"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/confirm.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pending"
+kind = "control"
+claims = ["StoredFirst"]
+violation = "StoredFirst"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PrivateExport.tla", "--config", "proof/pending.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["StoredFirst"]
+command = ["sha256sum", "--check", "--strict", "proof/dependencies.sha256"]
+
+[[check]]
+name = "receiver"
+kind = "custom"
+claims = ["StoredFirst"]
+command = ["node", "--test", "receiver.test.mjs"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["StoredFirst"]
+command = ["{cli}", "test", "--artifact", "../../target/candidate13/rangeswap.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "upgraded"
+kind = "custom"
+claims = ["StoredFirst"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../../target/candidate12/rangeswap.manifest.json", "--candidate", "../../target/upgrade1213/rangeswap.manifest.json", "--scenario", "upgrade.mjs", "--output", "{out}.json"]

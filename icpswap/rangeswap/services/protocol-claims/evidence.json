@@ -1,0 +1,188 @@
+{
+  "report": "5b8593c9f00e39512c356a7a1ab9e2cbfbb817098d79fc9420a4fcbe0041dc2f",
+  "inputs": 67,
+  "checks": 25,
+  "design": {
+    "states": 176,
+    "witnesses": 11,
+    "controls": 13
+  },
+  "rotation": {
+    "states": 2308,
+    "witnesses": 14,
+    "controls": 13
+  },
+  "z3": {
+    "proof": 20,
+    "witness": 17,
+    "control": 21
+  },
+  "cursor": {
+    "proofs": 10,
+    "witnesses": 3,
+    "controls": 5
+  },
+  "pool": 120,
+  "registry": 59,
+  "restore": 3,
+  "reader": 12,
+  "certificates": 19,
+  "replayed": 3075,
+  "installed": {
+    "fresh": {
+      "records": [
+        180,
+        180,
+        194
+      ],
+      "claims": 18,
+      "visible": 18,
+      "totals": [
+        "187",
+        "170"
+      ],
+      "publicTotals": [
+        "187",
+        "170"
+      ],
+      "priorRecords": 0,
+      "heldPayment": null,
+      "checkpoints": 71,
+      "firstPageBytes": 278,
+      "sha256": "30dd7e7a39a9450d9a3b9d1ac01af8379e233926755e8065624764aac0924ae7"
+    },
+    "rollback": {
+      "records": [
+        34,
+        54
+      ],
+      "claims": 4,
+      "visible": 4,
+      "totals": [
+        "33",
+        "30"
+      ],
+      "publicTotals": [
+        "33",
+        "30"
+      ],
+      "priorRecords": 0,
+      "heldPayment": null,
+      "checkpoints": 15,
+      "firstPageBytes": 119,
+      "sha256": "5886078a7e819d0a1cd769fb71c40b2343707d2f1fffd2f2a5f8db3eb8045f5c"
+    },
+    "keep": {
+      "records": [
+        38,
+        38,
+        61
+      ],
+      "claims": 4,
+      "visible": 4,
+      "totals": [
+        "33",
+        "30"
+      ],
+      "publicTotals": [
+        "33",
+        "30"
+      ],
+      "priorRecords": 0,
+      "heldPayment": {
+        "gross": "7",
+        "fee": "3",
+        "net": "4",
+        "block": "6"
+      },
+      "checkpoints": 8,
+      "firstPageBytes": 119,
+      "sha256": "dfc970bb6882a7979b459c50060ca07d6db214f49ad3e28cbfc4cbc9cb2c5093"
+    },
+    "linked": {
+      "records": [
+        40,
+        40,
+        63
+      ],
+      "claims": 4,
+      "visible": 4,
+      "totals": [
+        "33",
+        "30"
+      ],
+      "publicTotals": [
+        "33",
+        "30"
+      ],
+      "priorRecords": 0,
+      "heldPayment": {
+        "gross": "7",
+        "fee": "3",
+        "net": "4",
+        "block": "6"
+      },
+      "checkpoints": 8,
+      "firstPageBytes": 119,
+      "sha256": "530bd6ed63eb7b64217247917b015904233d2c1342ada0fa7f290984e155b323"
+    },
+    "edge": {
+      "records": [
+        256,
+        256,
+        279
+      ],
+      "claims": 4,
+      "visible": 4,
+      "totals": [
+        "33",
+        "30"
+      ],
+      "publicTotals": [
+        "33",
+        "30"
+      ],
+      "priorRecords": 0,
+      "heldPayment": {
+        "gross": "7",
+        "fee": "3",
+        "net": "4",
+        "block": "6"
+      },
+      "checkpoints": 8,
+      "firstPageBytes": 119,
+      "sha256": "f8a31fb5ba27864cb96ce2f1b187d975d56f2ace539dcb6717409105a708f388"
+    },
+    "gap": {
+      "records": [
+        257,
+        257,
+        278,
+        278,
+        292
+      ],
+      "claims": 5,
+      "visible": 3,
+      "totals": [
+        "44",
+        "40"
+      ],
+      "publicTotals": [
+        "22",
+        "30"
+      ],
+      "priorRecords": 257,
+      "heldPayment": {
+        "gross": "7",
+        "fee": "3",
+        "net": "4",
+        "block": "6"
+      },
+      "checkpoints": 12,
+      "firstPageBytes": 116,
+      "sha256": "f9d10237308563714c21328e14053bbb0e6bd115574469bef5885bb02c86acc0"
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

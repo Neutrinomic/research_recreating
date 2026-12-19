@@ -1,0 +1,183 @@
+{
+  "summarySha256": "f3df3c516fe36cb873728ba9d13e43d9447771ef3a5383ea6f9a200cc3903aa4",
+  "method": "Median of three within-pool changes from 8 to 104 prior trades, 32 completions per window. Delta is late minus early. Pct is the median of relative changes. Consistent requires one direction and magnitude >1% for cycles or >10% for host timing. The second window also has different fee history and price. No causal inference.",
+  "negativeControls": "36 alterations rejected in memory, six per pair. Backlog, completion count, rate, p95, net cycles and final credit.",
+  "rows": [
+    {
+      "width": 1,
+      "side": "A",
+      "cyclesPer": {
+        "delta": 582275.156,
+        "pct": 0.218,
+        "consistent": false,
+        "allPct": [
+          0.218,
+          0.216,
+          0.218
+        ]
+      },
+      "rate": {
+        "delta": -0.403,
+        "pct": -1.949,
+        "consistent": false,
+        "allPct": [
+          -0.931,
+          -1.949,
+          -3.946
+        ]
+      },
+      "p50": {
+        "delta": 1.066,
+        "pct": 2.249,
+        "consistent": false,
+        "allPct": [
+          1.357,
+          2.249,
+          4.272
+        ]
+      },
+      "p95": {
+        "delta": 1.927,
+        "pct": 3.649,
+        "consistent": false,
+        "allPct": [
+          0.619,
+          3.649,
+          4.093
+        ]
+      }
+    },
+    {
+      "width": 1,
+      "side": "B",
+      "cyclesPer": {
+        "delta": 853433.125,
+        "pct": 4.392,
+        "consistent": true,
+        "allPct": [
+          4.392,
+          4.438,
+          4.392
+        ]
+      },
+      "rate": {
+        "delta": -19.374,
+        "pct": -9.074,
+        "consistent": false,
+        "allPct": [
+          0.357,
+          -9.074,
+          -13.339
+        ]
+      },
+      "p50": {
+        "delta": 0.35,
+        "pct": 7.298,
+        "consistent": false,
+        "allPct": [
+          0.044,
+          14.023,
+          7.298
+        ]
+      },
+      "p95": {
+        "delta": 0.835,
+        "pct": 13.497,
+        "consistent": false,
+        "allPct": [
+          -0.132,
+          13.497,
+          17.227
+        ]
+      }
+    },
+    {
+      "width": 4,
+      "side": "A",
+      "cyclesPer": {
+        "delta": 564775.156,
+        "pct": 0.212,
+        "consistent": false,
+        "allPct": [
+          0.212,
+          0.21,
+          0.212
+        ]
+      },
+      "rate": {
+        "delta": -0.905,
+        "pct": -4.237,
+        "consistent": false,
+        "allPct": [
+          -7.646,
+          -3.851,
+          -4.237
+        ]
+      },
+      "p50": {
+        "delta": 7.543,
+        "pct": 4.192,
+        "consistent": false,
+        "allPct": [
+          7.33,
+          3.888,
+          4.192
+        ]
+      },
+      "p95": {
+        "delta": 10.12,
+        "pct": 5.419,
+        "consistent": false,
+        "allPct": [
+          11.148,
+          5.419,
+          5.082
+        ]
+      }
+    },
+    {
+      "width": 4,
+      "side": "B",
+      "cyclesPer": {
+        "delta": 848752.312,
+        "pct": 4.766,
+        "consistent": true,
+        "allPct": [
+          4.766,
+          4.845,
+          4.766
+        ]
+      },
+      "rate": {
+        "delta": -14.558,
+        "pct": -7.598,
+        "consistent": false,
+        "allPct": [
+          2.244,
+          -25.655,
+          -7.598
+        ]
+      },
+      "p50": {
+        "delta": 1.57,
+        "pct": 10.101,
+        "consistent": false,
+        "allPct": [
+          -2.56,
+          36.913,
+          10.101
+        ]
+      },
+      "p95": {
+        "delta": 0.684,
+        "pct": 2.898,
+        "consistent": false,
+        "allPct": [
+          -3.022,
+          2.898,
+          16.481
+        ]
+      }
+    }
+  ]
+}

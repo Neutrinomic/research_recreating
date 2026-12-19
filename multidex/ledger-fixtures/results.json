@@ -1,0 +1,62 @@
+{
+  "ledgers": [
+    {
+      "ledger": "xp3jw-ot777-77777-aaaaa-cai",
+      "archive": "xbze6-vd777-77777-aaaba-cai",
+      "archived": [
+        "0",
+        "1"
+      ],
+      "local": [
+        "2",
+        "3"
+      ],
+      "symbol": "LOCAL8",
+      "decimals": 8,
+      "fee": "10000",
+      "initial": "10000000000",
+      "direct": "100000001",
+      "delegated": "200000003",
+      "remainingBeforeExpiry": "99989997",
+      "payer": "9699969996",
+      "receiver": "300000004",
+      "receiverDefault": "0",
+      "spender": "0",
+      "supply": "9999970000"
+    },
+    {
+      "ledger": "xi2pc-dl777-77777-aaaaq-cai",
+      "archive": "xgyck-y3777-77777-aaabq-cai",
+      "archived": [
+        "0",
+        "1"
+      ],
+      "local": [
+        "2",
+        "3"
+      ],
+      "symbol": "LOCAL6",
+      "decimals": 6,
+      "fee": "10",
+      "initial": "100000000",
+      "direct": "1000001",
+      "delegated": "2000003",
+      "remainingBeforeExpiry": "999987",
+      "payer": "96999966",
+      "receiver": "3000004",
+      "receiverDefault": "0",
+      "spender": "0",
+      "supply": "99999970"
+    }
+  ],
+  "checks": [
+    "ICRC-1 transfer",
+    "ICRC-2 approval and delegated transfer",
+    "bad fee, stale approval and allowance limits",
+    "expiry",
+    "subaccount isolation",
+    "ICRC-3 local and archived history",
+    "duplicate receipts before and after upgrade",
+    "cross-ledger isolation"
+  ]
+}

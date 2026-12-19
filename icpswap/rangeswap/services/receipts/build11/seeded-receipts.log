@@ -1,0 +1,9 @@
+2026-12-19 05:36:22.052000021 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] create_canister(cycles_for_canister_creation=5000000000000)
+2026-12-19 05:36:22.052000023 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] create_canister() = Ok(CanisterIdRecord { canister_id: xgyck-y3777-77777-aaabq-cai })
+2026-12-19 05:36:22.052000023 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] install_code()
+Official ICRC ledgers {"pool":"090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d","releases":[{"tag":"2026-03-09","sums":"4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104","ledger":"354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a"},{"tag":"2026-02-02","sums":"4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01","ledger":"e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"}],"ledgerBlocks":[14,3],"heldAfterForeignReceipt":198}
+2026-12-19 05:36:22.052000142 UTC: [Canister xbze6-vd777-77777-aaaba-cai] [spawn] create_canister(cycles_for_canister_creation=5000000000000)
+2026-12-19 05:37:27.052000301 UTC: [Canister xbze6-vd777-77777-aaaba-cai] [spawn] create_canister() = Ok(CanisterIdRecord { canister_id: xt7th-zt777-77777-aaaca-cai })
+2026-12-19 05:37:27.052000301 UTC: [Canister xbze6-vd777-77777-aaaba-cai] [spawn] install_code()
+Certified recovery {"pool":"090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d","index":5,"credit":100,"replay":false,"controls":22,"archivedA":10}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/receipts/build11/seeded-receipts.json

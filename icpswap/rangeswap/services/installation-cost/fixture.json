@@ -1,0 +1,24 @@
+{
+  "registryManifest": "3bdeadc650cc946ce6d86cad596cff18c1eef99aedfa316deb20df5bf9ff1915",
+  "registryWasm": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+  "poolManifest": "703069f83c1fe54da78e487a900b8d3fb3de026f1f59b18a3c9a51c4d9cb54e1",
+  "poolWasm": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+  "host": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "bytes": 3759600,
+  "approved": [
+    "297ee11f7264827b92d05baa8cba6f39caa35c1bed0369363e7e40f10f57e9aa",
+    "f4d8f6c60130bcdb7560ad00dd298ae186702c2b4771b2bbcce51b40c319165d",
+    "3589e6d05dc89573d06a8c29a9487e5c2fa623fbbd558f2c2f3620a27687e903",
+    "4d92a5b675f2994d6cc6717d84b39f602dda44c8ac49a64aa91d7e20327d3591",
+    "8f69f41faca54407a92356821b302b77a572e6f601cf7b0fe19381b23edabbd5",
+    "926baf099c4fcae4204daa1c4acc3bfd7e2606b0aa7f883581af65419e0d14cb",
+    "5c226b1b2e49fec62b7a184f8dad18b82bf930c31bc8a203662daf7cac24a193",
+    "d937e681f7763c24bf9a035b4351a926f6e6d009130689759d0af3c392dcb314"
+  ],
+  "registry": "xp3jw-ot777-77777-aaaaa-cai",
+  "target": "xgyck-y3777-77777-aaabq-cai",
+  "controller": "2syes-usqll-dfpna-aiuxj-milj3-czoql-2wr3g-oy5nk-f6fvk-wvej2-mae",
+  "governance": "cs6mk-ofhvl-gncsv-5ipzw-gxksa-k535e-xundl-livsg-cx42a-gyhxv-yqe",
+  "poolVersion": 10,
+  "registryVersion": 111
+}

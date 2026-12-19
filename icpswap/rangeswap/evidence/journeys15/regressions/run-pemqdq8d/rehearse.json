@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 9257,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/test/rehearse.mjs",
+    "sha256": "3037ad5e0ca350adbe675817ac0872b34ef7a942990168479a9698206333c44a"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "artifact": {
+    "bytes": 219510,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/target/exact/build/fees.manifest.json",
+    "sha256": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45"
+  },
+  "assertionsPassed": true,
+  "ticks": {
+    "submitted": 249,
+    "asynchronous": 0,
+    "completed": 0
+  },
+  "installedWasmSha256": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+}

@@ -1,0 +1,5 @@
+Verified 38 external inputs including the unseeded pool and registry.
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+Candidate15 and registry V7 validated all 12 approved submissions across six methods, both ICRC-21 displays and exact Wire bytes.
+Wallet handoff verified {"poolWasm":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","pool":"xgyck-y3777-77777-aaabq-cai","creator":"cjdob-vqund-2xlcs-veent-cn5cy-tlh5n-r26h6-ycjqx-dpxfn-o2mti-gae","creation":"14","mode":1,"position":"1","liquidity":"973636","debit":["2825","12000"]}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-5w_ubhss/handoff/report.json

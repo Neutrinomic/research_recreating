@@ -1,0 +1,179 @@
+{
+  "identity": {
+    "manifest": "21efff2ea49b40d30359a9546f635f32f01b2507a1cdc3f5ef15c6e3bb9dce26",
+    "wasm": "a1d8c7d45f73f12dc46a7c34bdc6d61488f8f2c14f4b62f154a01b32635d668f",
+    "wire": "6a6d729992ba12ac7b85f65c0ab96e342f366c8062384b30f422e099d317cfc7",
+    "localSources": 296,
+    "inputs": {
+      "verification/stages/decision_rollback.py": "1e86344cccee5fe0ea370d9b945c2951b90029bc0ca8a96edd6c3768b53e84c5",
+      "verification/paired/rollback.py": "8115651c824895ebeb1a943c7a7d3425abbd6ffc0cd4e50fb830e785fa3e3ee0",
+      "verification/route/probe.py": "6cd0625e71360c16720327aacab6f81f48ceb96b297c29afa56329e6e56201bc",
+      "verification/staging/API.md": "2c1b90ea13014612900b0e0098349a4623a08d4f99c896ecae2031c35df4c046",
+      "verification/staging/CONTRACT.md": "02d0f1f80c98ee1b58cdbd71806c5cd528406ca10c6018e02df9428aa4baf3a4",
+      "ledger-fixtures/release.json": "f3bc3cceb5f761cd426081f84d3b2720657d34d7157d4a7f7e3dbaee42564263",
+      "ledger-fixtures/pin.mjs": "42c1a45e30fa96745610554234cc779506c17523b46404d610054e7e8fce1512",
+      "verification/stall-trap.mjs": "2eee947e8516a27b87cb51d3efa84d9b822ab01276a51ad8dfcc84604b308df6",
+      "verification/handles/rollback.py": "347f57ccbadcae39f1f17e8078b5dd48f4529ec0c2834aec4448256219cb6ce9",
+      "verification/timeoutpolicy/TimeoutPolicy.tla": "fb053cc93af979380a379678bda6fcd41cfbe57f6dfa0c6f226c353a7aeb4d92",
+      "verification/stall/rollback.py": "48c87fb979ae4374efe36437797c941a32ed6dae6a6d63c39b4834dfcaa27c21",
+      "verification/stall/timeout_rollback.py": "14b79fa20f990dca2b43ec462e96aa7a741a8e1a406fe9e0ac4c67a4a73340b2"
+    },
+    "patches": {
+      "src/venue/reducer.rs": "c89e2ccdba36ab5084355386e9f6d79604e95383a8f202ebbdad2d829d826b4d",
+      "src/venue/mod.rs": "786a11111180e4f7d205505811fa0f49ac926dba193db2fd19e46c784f83d368",
+      "src/venue/timer.rs": "2e80a8ff02772714a79942f0692bd8a480e9faf2f19c1d4c500748728cc84a52",
+      "src/venue/stage_api.rs": "ab3041c57b8bad21c4bddf7bd02aa849e4631d5c353feceb2f4450e289a6763e"
+    },
+    "wrapper": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+  },
+  "runner": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "diagnostics": [
+    "LOCAL_STALL_FOK_DRAFT",
+    "LOCAL_STALL_FOK_BOOK",
+    "LOCAL_STALL_FOK_LISTENER",
+    "LOCAL_STALL_FOK_REPLY",
+    "LOCAL_STALL_FOK_TIMER",
+    "LOCAL_STALL_LIMIT_DRAFT",
+    "LOCAL_STALL_LIMIT_BOOK",
+    "LOCAL_STALL_LIMIT_LISTENER",
+    "LOCAL_STALL_LIMIT_REPLY",
+    "LOCAL_STALL_LIMIT_TIMER"
+  ],
+  "builds": {
+    "baseline": {
+      "manifest": "857aaaf79e8056563a77100997d826ef621843499bc051fcd30bfc332609e14b",
+      "wasm": "b2ec8e6bd57e350c13ebb14bf7f4e5343a4adcb63e47d250339d6f4d05c1512e",
+      "wire": "6a6d729992ba12ac7b85f65c0ab96e342f366c8062384b30f422e099d317cfc7"
+    },
+    "candidate": {
+      "manifest": "952a24ecfce0056832c5de69c471c297ddf1d1e8ca3aa20f16033307bcd3def6",
+      "wasm": "717b4d17061ca62d4b545a30b9ee4c7158361fefe1705b36de80b1e8f87fe2c4",
+      "wire": "6a6d729992ba12ac7b85f65c0ab96e342f366c8062384b30f422e099d317cfc7"
+    }
+  },
+  "reports": {
+    "trap": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 16159,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.jd4tw7so/staged-decision-run.5njn1_v9/verification/stage-trap.mjs",
+        "sha256": "2eee947e8516a27b87cb51d3efa84d9b822ab01276a51ad8dfcc84604b308df6"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "baseline": {
+        "bytes": 460082,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.jd4tw7so/probe/artifacts/trap/exchange.manifest.json",
+        "sha256": "857aaaf79e8056563a77100997d826ef621843499bc051fcd30bfc332609e14b"
+      },
+      "stages": [
+        {
+          "step": 1,
+          "candidate": {
+            "bytes": 465379,
+            "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.jd4tw7so/probe/artifacts/clean/exchange.manifest.json",
+            "sha256": "952a24ecfce0056832c5de69c471c297ddf1d1e8ca3aa20f16033307bcd3def6"
+          },
+          "preflight": {
+            "baseline": {
+              "compiler": {
+                "identity": "3758a8812a006214b108c446d294fc68b0e12293f11fd0c745b1e14ad9376dc9",
+                "raw": "3758a8812a006214b108c446d294fc68b0e12293f11fd0c745b1e14ad9376dc9",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.jd4tw7so/probe/artifacts/trap/exchange.manifest.json",
+              "wasm_sha256": "b2ec8e6bd57e350c13ebb14bf7f4e5343a4adcb63e47d250339d6f4d05c1512e"
+            },
+            "candidate": {
+              "compiler": {
+                "identity": "3758a8812a006214b108c446d294fc68b0e12293f11fd0c745b1e14ad9376dc9",
+                "raw": "3758a8812a006214b108c446d294fc68b0e12293f11fd0c745b1e14ad9376dc9",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.jd4tw7so/probe/artifacts/clean/exchange.manifest.json",
+              "wasm_sha256": "717b4d17061ca62d4b545a30b9ee4c7158361fefe1705b36de80b1e8f87fe2c4"
+            },
+            "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+            "status": "compiler-policy-match"
+          },
+          "check": "Traps at two timer and eight ingress sites preserved the held funds, pending queue, ask and Rechain tip. One FOK refund and one repriced limit committed. Cancellation by ID returned the remainder once. All five ledgers matched.",
+          "verified": true
+        }
+      ],
+      "ticks": {
+        "submitted": 137,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "control": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 56,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.jd4tw7so/staged-decision-run.5njn1_v9/verification/stage-control.mjs",
+        "sha256": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "artifact": {
+        "bytes": 566454,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/stall/exchange.manifest.json",
+        "sha256": "21efff2ea49b40d30359a9546f635f32f01b2507a1cdc3f5ef15c6e3bb9dce26"
+      },
+      "assertionsPassed": true,
+      "ticks": {
+        "submitted": 93,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "installedWasmSha256": "a1d8c7d45f73f12dc46a7c34bdc6d61488f8f2c14f4b62f154a01b32635d668f"
+    }
+  },
+  "observations": {
+    "trap": {
+      "fokKey": 40,
+      "key": 41,
+      "refunded": 12012000,
+      "reserved": 24024000,
+      "submitted": 1200000000,
+      "effective": 1020000000,
+      "orderId": 2,
+      "gross": 10150000,
+      "takerFee": 10150,
+      "makerFee": 5075,
+      "improvement": 3653650,
+      "held": 10210200,
+      "afterCancel": 239839850,
+      "fills": 1,
+      "decisions": 2,
+      "cancellations": 1,
+      "ledgers": 5
+    },
+    "control": {
+      "fokKey": 40,
+      "key": 41,
+      "refunded": 12012000,
+      "reserved": 24024000,
+      "submitted": 1200000000,
+      "effective": 1020000000,
+      "orderId": 2,
+      "gross": 10150000,
+      "takerFee": 10150,
+      "makerFee": 5075,
+      "improvement": 3653650,
+      "held": 10210200,
+      "afterCancel": 239839850,
+      "fills": 1,
+      "decisions": 2,
+      "cancellations": 1,
+      "ledgers": 5
+    }
+  },
+  "receiptSha256": "14f0bef9c850a4fd619550ae1be6d2f525623d7741c323090053ac53a00c6a6c"
+}

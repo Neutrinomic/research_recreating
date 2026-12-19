@@ -1,0 +1,120 @@
+{
+  "report": "15550da27b0dc89029c9788f282d96598c756e5b169fcfbfbb73bd5e769caf2e",
+  "inputs": 49,
+  "checks": 39,
+  "design": {
+    "states": 986,
+    "witnesses": 33,
+    "controls": 32,
+    "traces": 66
+  },
+  "native": 27,
+  "installed": {
+    "returns": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "creation": "9",
+      "controls": [
+        "missing archived payment",
+        "missing certified tip",
+        "scope",
+        "changed fee",
+        "late enrollment",
+        "genesis",
+        "budget",
+        "sent",
+        "revoked",
+        "approval",
+        "stale policy",
+        "lost reply",
+        "wrong paid block"
+      ],
+      "payments": [
+        {
+          "kind": "paired",
+          "before": "12992",
+          "delivered": "12986",
+          "after": "12971",
+          "vault": 1,
+          "archived": "5",
+          "checkpoints": [
+            3,
+            10
+          ],
+          "method": "reconcile_staged_return_at",
+          "approvals": 1,
+          "updates": 1,
+          "reply": true,
+          "state": "paid"
+        },
+        {
+          "kind": "foreign",
+          "before": "12993",
+          "delivered": "12987",
+          "after": "12972",
+          "vault": 0,
+          "archived": "5",
+          "checkpoints": [
+            3,
+            10
+          ],
+          "method": "reconcile_mistransfer_at",
+          "approvals": 1,
+          "updates": 1,
+          "reply": null,
+          "state": "paid"
+        }
+      ],
+      "reserved0": "198"
+    },
+    "renewal": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "creation": "9",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "protectedRefusals": 8,
+      "transaction": 32777,
+      "id": "1",
+      "gross": "4000",
+      "fee": "3",
+      "archivedBlock": "5",
+      "ledgerLength": 11,
+      "wallet": 12972,
+      "vault": 0,
+      "before": {
+        "state": "unknown",
+        "available": "0",
+        "reserved": "4000",
+        "confirmedNet": "0",
+        "block": null
+      },
+      "after": {
+        "state": "paid",
+        "available": "0",
+        "reserved": "0",
+        "confirmedNet": "3997",
+        "block": "5"
+      },
+      "checkpoints": [
+        4,
+        10
+      ],
+      "approvals": 2,
+      "updates": [
+        "verify_renewal_receipt",
+        "reconcile_renewal_at"
+      ]
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

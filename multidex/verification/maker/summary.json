@@ -1,0 +1,118 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "MakerSafety",
+  "model": {
+    "config": "8e916849cc838dfebbdfca1fc4ae02df09326ec5299f63e040533e8781bfb6ba",
+    "distinctStates": 484,
+    "witnesses": [
+      "NeverFull",
+      "NeverOversize",
+      "NeverMixed",
+      "NeverSlot",
+      "NeverFunded",
+      "NeverBulkTrap",
+      "NeverTwoOwners",
+      "NeverConflict",
+      "NeverDeadline",
+      "NeverForeign",
+      "NeverExpired",
+      "NeverBusy",
+      "NeverLost",
+      "NeverRetry",
+      "NeverFailed",
+      "NeverPaused",
+      "NeverLate",
+      "NeverLease",
+      "NeverSplit",
+      "NeverNoRenew",
+      "NeverInactive",
+      "NeverBulkRetry",
+      "NeverOriginal"
+    ],
+    "modules": {
+      "Maker": "4179f7c89bc644f762868d0762972c8a68c8813fe113eb941a5a20382822e71f",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "oversize": {
+      "config": "e3293147c9c6e0adeda9a97e91544068538a5591adc0a5d5bed2eba5985b5453",
+      "refuted": "MakerSafety"
+    },
+    "reverse": {
+      "config": "5d69839a5249734734dcf82f3240d8eb210ab9de0631d337ac919ca849f3b38b",
+      "refuted": "MakerSafety"
+    },
+    "owner": {
+      "config": "16d4a01d33f993e59298f73f0419182c8523bd8145583193deb37c46dff035e8",
+      "refuted": "MakerSafety"
+    },
+    "boundary": {
+      "config": "21da2f4364d440415c1151721ab850b5fcb713ca01af52f1b8e333ecfd356fd6",
+      "refuted": "MakerSafety"
+    },
+    "pause": {
+      "config": "04739805ea7666885aee235b2fc20df2d3b738c19fa381f7d657abb3e92c4289",
+      "refuted": "MakerSafety"
+    },
+    "take": {
+      "config": "532c22691ae924a8d534e0583bd88800d3a07bd774a6bb2aa40d8e62805a8e1c",
+      "refuted": "MakerSafety"
+    },
+    "hold": {
+      "config": "62c201eff343c39f6a90ae858f7c92c22ec2a49c9fc8df7308d9065cc8fc3eff",
+      "refuted": "MakerSafety"
+    },
+    "twice": {
+      "config": "144d4101af55905e8de6426ebee46f7d653a9e74fa445bb39f2f6e4977518c7f",
+      "refuted": "MakerSafety"
+    },
+    "side": {
+      "config": "8be7620331a29b56e6faea736b0c9aaec38deb827ca62bbd2246cc685fd7645d",
+      "refuted": "MakerSafety"
+    },
+    "old": {
+      "config": "b6f3676e7cbc1e21fafd6d4744f4bc2e2313cad26da900f6ce254a518531b69a",
+      "refuted": "MakerSafety"
+    },
+    "duplicate": {
+      "config": "9e5c41aa02c608b6d91c89fce87784dd39030b1d1c60590be368c927a24bf6b9",
+      "refuted": "MakerSafety"
+    },
+    "conflict": {
+      "config": "db8233442113612509571a444717330cdaf006832f7d14ea4a63185135683fec",
+      "refuted": "MakerSafety"
+    },
+    "rearm": {
+      "config": "9e04341345f70a194b4d3abf785aedfe91e8d553e4cbd767f41991de2f8fd437",
+      "refuted": "MakerSafety"
+    },
+    "recheck": {
+      "config": "fe9c251ef723c3c186c7321206cabb6df2a09337855c0c0a364bb179b8705fca",
+      "refuted": "MakerSafety"
+    },
+    "splitBook": {
+      "config": "cc5c1b88ae80e6984a95e28e5cb78240e5ecd1d0640f3e4bc9968df8f9ebc511",
+      "refuted": "MakerSafety"
+    },
+    "splitLease": {
+      "config": "6945dd16fa0256087c3e5241c96cc5a8b68ef5f267e9f6bdb0f22710df9b1552",
+      "refuted": "MakerSafety"
+    },
+    "restore": {
+      "config": "c135c1eb522243892a206eb07d1f399357505da3a7c7e8727a621f6dea65afc9",
+      "refuted": "MakerSafety"
+    },
+    "trap": {
+      "config": "4b9cb998d25056556d4d60d5ae5ae435481a717bd36045065ecfa29ffa67e1ff",
+      "refuted": "MakerSafety"
+    },
+    "drop": {
+      "config": "111cc7a2ce4a42e7f7cbcc6468b028b857d914da2c1f9dace744ff8576cfe055",
+      "refuted": "MakerSafety"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+version = 1
+inputs = ["proof", "capacity.mjs", "capacity.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeCapacity"
+property = "Only a fresh, stable, pinned controller observation can expose cycle balances. Refund monitoring requires retirement. Liquid cycles determine reserve coverage and current detail requires independent evidence."
+assumptions = ["Two roles, trusted controller adapters, six sample classes, three evidence classes, three liquid balances and two locked units. This bounds display states only."]
+
+[[check]]
+name = "capacity"
+kind = "model"
+claims = ["SafeCapacity"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--tlc-jar","{tlc}", "--witness","NeverDepleted", "--witness","NeverRefund", "--witness","NeverShort", "--witness","NeverExpired", "--witness","NeverActive", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipPin"
+kind = "control"
+claims = ["SafeCapacity"]
+violation = "SafeCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config","proof/SkipPin.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-UseOld"
+kind = "control"
+claims = ["SafeCapacity"]
+violation = "SafeCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config","proof/UseOld.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-UseTotal"
+kind = "control"
+claims = ["SafeCapacity"]
+violation = "SafeCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config","proof/UseTotal.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-TrustOld"
+kind = "control"
+claims = ["SafeCapacity"]
+violation = "SafeCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config","proof/TrustOld.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "readings"
+kind = "custom"
+claims = ["SafeCapacity"]
+command = ["node", "--test", "capacity.test.mjs"]

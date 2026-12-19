@@ -1,0 +1,627 @@
+{
+  "manifest": "addf458c17b19165dd8b62e2b3b44b88fa46e24619f9870855292ebbe63891cf",
+  "wasm": "99c7e34ba4502a371b78e5cc40a6b80bae8ef02ffba8c07bab512bdf52b9df93",
+  "runner": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "tools": {
+    "chromium": "142.0.7444.59",
+    "espeak": "1.52.0.1",
+    "atspi": "2.56.2",
+    "chromiumLauncher": "14ffcb8f89567d689bedf9bd69a21152b0195db5119f0c389f72b164d7df20ce",
+    "voiceEngine": "78fb4834963f95d7cd8095ed0c0dcce5ebc337445c9afcd30f3a3ddfff821e0b",
+    "atspiLibrary": "2b760e62de63b9a377e1dda3ddaae0bb1da3eb24767eb339fd8f6081bf20066b"
+  },
+  "inputs": {
+    "verification/accessibility/events.mjs": "43ef504dc6de89373a040794f02c0b0725bb4e89f3140ce52c6f8ee337bbdec0",
+    "verification/accessibility/listen.py": "d60c894dc8f7b4c36a702a3faa1d6e66d92f0adc4f863b7193ab11020e0b2eec",
+    "verification/accessibility/run.sh": "14567bf15b563a77f3116b816a13d657f60c65843f7d4d4a48fdff94be45738d",
+    "verification/accessibility/check.py": "94ed0f15ef653a3020b6a1a3658ed7b8be808f20a96e7f1bb2c8abfe393a7829",
+    "exchange/client/desk.js": "4abb6bddff1517b037843195a013ad49c0a4ab860d21052322490936d06cb02b",
+    "exchange/client/index.html": "061fa437aa2f3d0a17fe22b43101dd5e2f4282f67422861a489e750cac1679a3",
+    "exchange/client/marks.mjs": "f441da512e15b8dbe42c5fe704aec48c4e4ee2fcc4c775cc71042ac4b1e2cd64",
+    "exchange/client/desk.css": "b2826e6fc788ca55d9bd4ee9f163eee42566dd3d0a58d9e81cdb1b7738ce541f",
+    "exchange/test/desk.mjs": "9e6d9dc027d8b8327f63447e1e7ba4f5a5333ccb32c7c9554b20ff3517bab059",
+    "exchange/test/ledgers.mjs": "9d6c730580f64d3baccd042c55d57f2d04d9594c0c8424f78a0d82ced71dbfeb"
+  },
+  "runs": [
+    {
+      "receipt": {
+        "status": "PASS",
+        "scenario": {
+          "bytes": 9215,
+          "path": "/srv/shared/exptemp_multidex/exchange/target/speech.naZ3mX17/verification/events.mjs",
+          "sha256": "43ef504dc6de89373a040794f02c0b0725bb4e89f3140ce52c6f8ee337bbdec0"
+        },
+        "pocketIc": {
+          "bytes": 147501120,
+          "path": "/home/devbox/.local/bin/pocket-ic",
+          "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+        },
+        "artifact": {
+          "bytes": 599864,
+          "path": "/srv/shared/exptemp_multidex/exchange/artifacts/guard/exchange.manifest.json",
+          "sha256": "addf458c17b19165dd8b62e2b3b44b88fa46e24619f9870855292ebbe63891cf"
+        },
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 56,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "installedWasmSha256": "99c7e34ba4502a371b78e5cc40a6b80bae8ef02ffba8c07bab512bdf52b9df93"
+      },
+      "summary": {
+        "journey": "J-10",
+        "viewport": [
+          320,
+          568
+        ],
+        "warningExpired": true,
+        "silentEvents": 0,
+        "chromium": "142.0.7444.59",
+        "forcedColors": true,
+        "dismissed": 1,
+        "pairByTab": true,
+        "horizontalScroll": false,
+        "messages": [
+          {
+            "outcome": "Resting",
+            "count": 1,
+            "bytes": 200680
+          },
+          {
+            "outcome": "Cancelled",
+            "count": 1,
+            "bytes": 335040
+          }
+        ],
+        "markers": 3,
+        "ledgers": 5
+      },
+      "events": [
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Connecting to the local exchange…",
+          "audio": {
+            "bytes": 89800,
+            "sha256": "9d62abf34cd93c26d4906d900b179919f84224e9a6d07594fb2a83ca22acb01c"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Signed out · Public market data from the local exchange.",
+          "audio": {
+            "bytes": 148272,
+            "sha256": "7a4d4721669e6788eb1a5fd37c63b7d7cf95a30eb6ec1ec5c556f917d4c8bee9"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Loading Alice…",
+          "audio": {
+            "bytes": 40764,
+            "sha256": "780d3dc1ac1385c82bcd2a2a4eada4a5f86d317afbd1f7c7a63d6888ff4b0cb7"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Alice · Connected · Updated 2021-05-06 19:17:18.257 UTC",
+          "audio": {
+            "bytes": 363572,
+            "sha256": "f6ccc5b4170c1a9c87699a5776eea59a90c4d63274d7a99ea8d561bf021f4e0e"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "priceNotice",
+          "live": "polite",
+          "role": "status",
+          "text": "Checking the local USD reference…",
+          "audio": {
+            "bytes": 89480,
+            "sha256": "d5d7570ecf69dfc68cebce7224800cbbe9a03a5d12bc1e24ad5c41e5e4399fee"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "priceNotice",
+          "live": "polite",
+          "role": "status",
+          "text": "ckBTC snapshot · 2021-05-06 19:17:18.673 UTC",
+          "audio": {
+            "bytes": 370626,
+            "sha256": "9253ecf4880cc691b5809efb878ebe6a6ab35ad6c38de9ab0eeaebe96f388237"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "Begin warning check",
+          "audio": {
+            "bytes": 57692,
+            "sha256": "33fe749b313f28eaf55b7b20a9a31fff4c36e8967b04a93ce79b2e20e958659c"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "End warning check",
+          "audio": {
+            "bytes": 53376,
+            "sha256": "1382a9d5019f6c665443cc29266339ea28d09a8fd89b9b59e0fc8098102f8c11"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Submitting one reviewed instruction…",
+          "audio": {
+            "bytes": 91520,
+            "sha256": "e12748bd4d094280a2fd06fbce9ca58572efa87e1355c2943401bacc3458a4ba"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Order #1 · Resting · 0 ckBTC filled · 0 ckUSDC in fees.",
+          "audio": {
+            "bytes": 200680,
+            "sha256": "2e83f4440363a0c99f3059259f7d5b379a9c93a0aa98f88da3db3812e359f1a9"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Submitting one reviewed instruction…",
+          "audio": {
+            "bytes": 91520,
+            "sha256": "e12748bd4d094280a2fd06fbce9ca58572efa87e1355c2943401bacc3458a4ba"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Order #1 · Cancelled · 0 ckBTC filled · 0.001 ckBTC cancelled · 0 ckUSDC in fees.",
+          "audio": {
+            "bytes": 335040,
+            "sha256": "9cdde180662943b8bdc63dc14ccd6fc43f2d8d4061e4845513781cac6ac3776d"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "End order check",
+          "audio": {
+            "bytes": 47902,
+            "sha256": "c0e49d7cddfd6728636d3bdbe25ec996762e7631c61ec9defe06e5e3d4584f45"
+          }
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "status": "PASS",
+        "scenario": {
+          "bytes": 9215,
+          "path": "/srv/shared/exptemp_multidex/exchange/target/speech.Bx7T6KeP/verification/events.mjs",
+          "sha256": "43ef504dc6de89373a040794f02c0b0725bb4e89f3140ce52c6f8ee337bbdec0"
+        },
+        "pocketIc": {
+          "bytes": 147501120,
+          "path": "/home/devbox/.local/bin/pocket-ic",
+          "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+        },
+        "artifact": {
+          "bytes": 599864,
+          "path": "/srv/shared/exptemp_multidex/exchange/artifacts/guard/exchange.manifest.json",
+          "sha256": "addf458c17b19165dd8b62e2b3b44b88fa46e24619f9870855292ebbe63891cf"
+        },
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 56,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "installedWasmSha256": "99c7e34ba4502a371b78e5cc40a6b80bae8ef02ffba8c07bab512bdf52b9df93"
+      },
+      "summary": {
+        "journey": "J-10",
+        "viewport": [
+          320,
+          568
+        ],
+        "warningExpired": true,
+        "silentEvents": 0,
+        "chromium": "142.0.7444.59",
+        "forcedColors": true,
+        "dismissed": 1,
+        "pairByTab": true,
+        "horizontalScroll": false,
+        "messages": [
+          {
+            "outcome": "Resting",
+            "count": 1,
+            "bytes": 200680
+          },
+          {
+            "outcome": "Cancelled",
+            "count": 1,
+            "bytes": 335040
+          }
+        ],
+        "markers": 3,
+        "ledgers": 5
+      },
+      "events": [
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Connecting to the local exchange…",
+          "audio": {
+            "bytes": 89800,
+            "sha256": "9d62abf34cd93c26d4906d900b179919f84224e9a6d07594fb2a83ca22acb01c"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Signed out · Public market data from the local exchange.",
+          "audio": {
+            "bytes": 148272,
+            "sha256": "7a4d4721669e6788eb1a5fd37c63b7d7cf95a30eb6ec1ec5c556f917d4c8bee9"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Loading Alice…",
+          "audio": {
+            "bytes": 40764,
+            "sha256": "780d3dc1ac1385c82bcd2a2a4eada4a5f86d317afbd1f7c7a63d6888ff4b0cb7"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Alice · Connected · Updated 2021-05-06 19:17:17.464 UTC",
+          "audio": {
+            "bytes": 372488,
+            "sha256": "5db7ef599b9302e5adc5d74749fb7f7c96340aace3bdb81be620af0be12d8376"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "priceNotice",
+          "live": "polite",
+          "role": "status",
+          "text": "Checking the local USD reference…",
+          "audio": {
+            "bytes": 89480,
+            "sha256": "d5d7570ecf69dfc68cebce7224800cbbe9a03a5d12bc1e24ad5c41e5e4399fee"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "priceNotice",
+          "live": "polite",
+          "role": "status",
+          "text": "ckBTC snapshot · 2021-05-06 19:17:17.830 UTC",
+          "audio": {
+            "bytes": 377242,
+            "sha256": "db76da1626e8966a671af6a00516f82ba695ab9268666b960b9ff785a65dfd4a"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "Begin warning check",
+          "audio": {
+            "bytes": 57692,
+            "sha256": "33fe749b313f28eaf55b7b20a9a31fff4c36e8967b04a93ce79b2e20e958659c"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "End warning check",
+          "audio": {
+            "bytes": 53376,
+            "sha256": "1382a9d5019f6c665443cc29266339ea28d09a8fd89b9b59e0fc8098102f8c11"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Submitting one reviewed instruction…",
+          "audio": {
+            "bytes": 91520,
+            "sha256": "e12748bd4d094280a2fd06fbce9ca58572efa87e1355c2943401bacc3458a4ba"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Order #1 · Resting · 0 ckBTC filled · 0 ckUSDC in fees.",
+          "audio": {
+            "bytes": 200680,
+            "sha256": "2e83f4440363a0c99f3059259f7d5b379a9c93a0aa98f88da3db3812e359f1a9"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Submitting one reviewed instruction…",
+          "audio": {
+            "bytes": 91520,
+            "sha256": "e12748bd4d094280a2fd06fbce9ca58572efa87e1355c2943401bacc3458a4ba"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Order #1 · Cancelled · 0 ckBTC filled · 0.001 ckBTC cancelled · 0 ckUSDC in fees.",
+          "audio": {
+            "bytes": 335040,
+            "sha256": "9cdde180662943b8bdc63dc14ccd6fc43f2d8d4061e4845513781cac6ac3776d"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "End order check",
+          "audio": {
+            "bytes": 47902,
+            "sha256": "c0e49d7cddfd6728636d3bdbe25ec996762e7631c61ec9defe06e5e3d4584f45"
+          }
+        }
+      ]
+    },
+    {
+      "receipt": {
+        "status": "PASS",
+        "scenario": {
+          "bytes": 9215,
+          "path": "/srv/shared/exptemp_multidex/exchange/target/speech.KWSZyRX8/verification/events.mjs",
+          "sha256": "43ef504dc6de89373a040794f02c0b0725bb4e89f3140ce52c6f8ee337bbdec0"
+        },
+        "pocketIc": {
+          "bytes": 147501120,
+          "path": "/home/devbox/.local/bin/pocket-ic",
+          "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+        },
+        "artifact": {
+          "bytes": 599864,
+          "path": "/srv/shared/exptemp_multidex/exchange/artifacts/guard/exchange.manifest.json",
+          "sha256": "addf458c17b19165dd8b62e2b3b44b88fa46e24619f9870855292ebbe63891cf"
+        },
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 56,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "installedWasmSha256": "99c7e34ba4502a371b78e5cc40a6b80bae8ef02ffba8c07bab512bdf52b9df93"
+      },
+      "summary": {
+        "journey": "J-10",
+        "viewport": [
+          320,
+          568
+        ],
+        "warningExpired": true,
+        "silentEvents": 0,
+        "chromium": "142.0.7444.59",
+        "forcedColors": true,
+        "dismissed": 1,
+        "pairByTab": true,
+        "horizontalScroll": false,
+        "messages": [
+          {
+            "outcome": "Resting",
+            "count": 1,
+            "bytes": 200680
+          },
+          {
+            "outcome": "Cancelled",
+            "count": 1,
+            "bytes": 335040
+          }
+        ],
+        "markers": 3,
+        "ledgers": 5
+      },
+      "events": [
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Connecting to the local exchange…",
+          "audio": {
+            "bytes": 89800,
+            "sha256": "9d62abf34cd93c26d4906d900b179919f84224e9a6d07594fb2a83ca22acb01c"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Signed out · Public market data from the local exchange.",
+          "audio": {
+            "bytes": 148272,
+            "sha256": "7a4d4721669e6788eb1a5fd37c63b7d7cf95a30eb6ec1ec5c556f917d4c8bee9"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Loading Alice…",
+          "audio": {
+            "bytes": 40764,
+            "sha256": "780d3dc1ac1385c82bcd2a2a4eada4a5f86d317afbd1f7c7a63d6888ff4b0cb7"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Alice · Connected · Updated 2021-05-06 19:17:11.557 UTC",
+          "audio": {
+            "bytes": 368642,
+            "sha256": "ca915e481a70699115baca756da2c993168140e58bff740bea0c8ec718a2fd7f"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "priceNotice",
+          "live": "polite",
+          "role": "status",
+          "text": "Checking the local USD reference…",
+          "audio": {
+            "bytes": 89480,
+            "sha256": "d5d7570ecf69dfc68cebce7224800cbbe9a03a5d12bc1e24ad5c41e5e4399fee"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "priceNotice",
+          "live": "polite",
+          "role": "status",
+          "text": "ckBTC snapshot · 2021-05-06 19:17:11.726 UTC",
+          "audio": {
+            "bytes": 369304,
+            "sha256": "7356d1a3a76fd2b6db2632edcff3fc1062336a530d0658a28d111dcc97d410b7"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "Begin warning check",
+          "audio": {
+            "bytes": 57692,
+            "sha256": "33fe749b313f28eaf55b7b20a9a31fff4c36e8967b04a93ce79b2e20e958659c"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "End warning check",
+          "audio": {
+            "bytes": 53376,
+            "sha256": "1382a9d5019f6c665443cc29266339ea28d09a8fd89b9b59e0fc8098102f8c11"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Submitting one reviewed instruction…",
+          "audio": {
+            "bytes": 91520,
+            "sha256": "e12748bd4d094280a2fd06fbce9ca58572efa87e1355c2943401bacc3458a4ba"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Order #1 · Resting · 0 ckBTC filled · 0 ckUSDC in fees.",
+          "audio": {
+            "bytes": 200680,
+            "sha256": "2e83f4440363a0c99f3059259f7d5b379a9c93a0aa98f88da3db3812e359f1a9"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Submitting one reviewed instruction…",
+          "audio": {
+            "bytes": 91520,
+            "sha256": "e12748bd4d094280a2fd06fbce9ca58572efa87e1355c2943401bacc3458a4ba"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "status",
+          "live": "polite",
+          "role": "status",
+          "text": "Order #1 · Cancelled · 0 ckBTC filled · 0.001 ckBTC cancelled · 0 ckUSDC in fees.",
+          "audio": {
+            "bytes": 335040,
+            "sha256": "9cdde180662943b8bdc63dc14ccd6fc43f2d8d4061e4845513781cac6ac3776d"
+          }
+        },
+        {
+          "kind": "object:text-changed:insert",
+          "id": "probe",
+          "live": "polite",
+          "role": "status",
+          "text": "End order check",
+          "audio": {
+            "bytes": 47902,
+            "sha256": "c0e49d7cddfd6728636d3bdbe25ec996762e7631c61ec9defe06e5e3d4584f45"
+          }
+        }
+      ]
+    }
+  ]
+}

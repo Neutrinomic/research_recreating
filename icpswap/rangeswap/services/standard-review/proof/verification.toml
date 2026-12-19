@@ -1,0 +1,83 @@
+version = 1
+inputs = ["proof", "review.mjs", "review.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeFunding"
+property = "Only a new, authorized route may fund the pinned pool. Existing credit and an outstanding payout keep their original terms. A lost reply never authorizes another dispatch."
+assumptions = ["One owner, one new request, two funding routes, one earlier credit and payout. Staging needs a top-up. A trusted reader classifies the pool and ledger, and drift represents a change observed before a signature. A journal survives reconnects."]
+
+[[check]]
+name = "routes"
+kind = "model"
+claims = ["SafeFunding"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverFallback", "--witness", "NeverChoice", "--witness", "NeverGrant", "--witness", "NeverApproval",
+           "--witness", "NeverStale", "--witness", "NeverPending", "--witness", "NeverWalletLoss", "--witness", "NeverSubmitLoss",
+           "--witness", "NeverRefusal", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-IgnorePrior"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--config", "proof/IgnorePrior.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-AssumeSupport"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--config", "proof/AssumeSupport.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Rewrite"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--config", "proof/Rewrite.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-SkipGrant"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--config", "proof/SkipGrant.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Implicit"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--config", "proof/Implicit.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Stale"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--config", "proof/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Retry"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/StandardReview.tla", "--config", "proof/Retry.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafeFunding"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "wallet"
+kind = "custom"
+claims = ["SafeFunding"]
+command = ["node", "--test", "review.test.mjs"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafeFunding"]
+command = ["{cli}", "test", "--artifact", "../../target/reg10/qualified1/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

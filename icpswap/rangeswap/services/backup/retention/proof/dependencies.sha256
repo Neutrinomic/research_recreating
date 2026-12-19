@@ -1,0 +1,15 @@
+03922c88067404b0d4e89c300eef68add44e43d867d143f92b242128d4ec1f09  ../continuity.mjs
+3f843be2a79736813bc438b47d99d34219540ad6c61b08349554aa2ae819779e  ../verify.mjs
+e92b521ed2478de1409ddb31c61e3fe665d60ce3a8acf143c62b15c3d23ce1b7  ../fixture.mjs
+139803c07fc7625a682dd1d6d33260b7b055eb6faf5f7274e39f3d1ffd9ba9f8  ../operator/manifest.mjs
+4f32a7333959ccc582f1687f2b471951e4f0f93c9cc5db3fbac6250041f3f99f  ../package-lock.json
+a490b44fab67a7e4f5e345f5e55f725b4729fd53aa2a4f62fb127e8b5898b8b3  ../package.json
+1c769a979ce35e6714ba0ee52fbfbd0595cec8da1672eebc9a42f96187b8eba0  ../../upgrades/pocket.mjs
+03d470659b2b5b6bc9ce4defd608e94ea8df0820563a27c520b763f14bd34f66  ../../upgrades/package-lock.json
+e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f  ../../../test/rehearse.mjs
+f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22  ../../../test/chunked.mjs
+1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789  ../../../test/package-lock.json
+19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35  ../../../peers/ledger/idl.mjs
+cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b  ../../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm
+82d5a4e2a4c4c0a52671d9b275dae0f362224c60397fb95b05d7f29981e78276  ../../../target/expanded9/rangeswap.wasm
+86cf1cc33001968200fb7e175426fb24905221d78b58f35d558905373d6f49df  ../../../target/expanded9/rangeswap.manifest.json

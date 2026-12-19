@@ -1,0 +1,118 @@
+{
+  "report": "08d52a00de2c6259baad3ff01957fbe094582b62d5a97dac745d3872f3deb780",
+  "inputs": 40,
+  "checks": 24,
+  "design": {
+    "states": 171,
+    "witnesses": 9,
+    "controls": 11
+  },
+  "arithmetic": {
+    "proofs": 20,
+    "witnesses": 11,
+    "controls": 12
+  },
+  "native": 45,
+  "installed": {
+    "registered": {
+      "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+      "pool": "xgyck-y3777-77777-aaabq-cai",
+      "creation": "8",
+      "from": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+      "to": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "observed": {
+        "source": 7,
+        "destination": 7
+      },
+      "elapsedMs": [
+        19188,
+        8111,
+        10062,
+        24224,
+        25960,
+        29402,
+        31114,
+        32361,
+        14488,
+        18159,
+        35975,
+        32100,
+        10283,
+        9134
+      ],
+      "version": "34106",
+      "revision": 10,
+      "installed": 1,
+      "registered": 1,
+      "rerun": "Skipped",
+      "transactions": [
+        6,
+        32785,
+        32786
+      ],
+      "observations": 14,
+      "owners": 36,
+      "high": "18446744073709551615",
+      "protectedRefusals": 16,
+      "blocks": [
+        "6",
+        null
+      ],
+      "renewed": "13",
+      "hold": {
+        "block": "14",
+        "gross": "100",
+        "fee": "2",
+        "net": "98",
+        "pendingSync": 32787,
+        "admissions": 32787,
+        "pendingPayments": 0
+      }
+    },
+    "observe": {
+      "controls": 14
+    },
+    "direct": {
+      "start": 10,
+      "end": 12,
+      "registered": 2,
+      "skipped": 2,
+      "withdrawal": {
+        "gross": "100",
+        "fee": "2",
+        "net": "98",
+        "block": "13"
+      }
+    },
+    "single": {
+      "start": 15,
+      "end": 16,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    },
+    "linked": {
+      "start": 17,
+      "end": 18,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    },
+    "series": {
+      "start": 19,
+      "end": 20,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    },
+    "chain": {
+      "start": 21,
+      "end": 22,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

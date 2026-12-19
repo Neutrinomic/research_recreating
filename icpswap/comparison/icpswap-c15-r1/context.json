@@ -1,0 +1,32 @@
+{
+  "gates": [
+    ["C02","Traders and LPs","Matched fixture passed","Matched fixture passed","Retain observed balances and reproduce both routes at every build change.","Pinned pools and ledgers","pass"],
+    ["C03","Payout recipients","Unpaired","C15 recovery receipt only","Delay the same ledger reply on both pools. Reconcile one transfer and check the owner can still exit.","Matched ledger evidence and fault schedule","open"],
+    ["C07","Creators and treasury","Source review","Source and local receipts","Match a populated treasury across both peers. Show that only earned surplus moves and all owner liabilities remain covered.","Governance identities and accounting snapshots","open"],
+    ["C05","Existing owners","Export and hooks in source","KEEP within RSX only","Reconcile all owners, positions, queued transfers and history after a populated import or an explicit exit and restart. Rehearse restore.","Pinned old client, state inventory and recovery budget","open"],
+    ["C04","All participants","Outside this run","Outstanding","Review the exact images and accounting independently. Resolve findings and recheck the same release hashes.","Reproducible candidate, complete scope and evidence","open"]
+  ],
+  "basis": [
+    ["C01","Both explicit withdrawal paths debit before the worker pays. The original LP exit credits first. C15 reserves payable legs immediately and keeps dust available.","SwapPool.mo · withdraw, decreaseLiquidity, _withdraw","C15 · book/lp.rs, book/mod.rs"],
+    ["C02","Both installed pools ended at identical prices, liquidity, credits, wallets, vaults and allowances. The separate integer calculation matches both route totals.","bench/active.mjs · trade and inspect","collect.py · oracle and run"],
+    ["C03","An original admin can process failed transactions. C15 accepts ledger evidence for a held transfer. This pair did not inject a lost reply.","SwapPool.mo · failed transactions","C15 · ledger.rs, collector15/README.md"],
+    ["C04","Both have local receipts. RangeSwap also has model controls and integer proofs with explicit assumptions. The application still lacks a qualified model-to-Wasm link.","test/SqrtPriceMath.test.mo, raw/pair1","proof/, ARITHMETIC.md, journeys15/model.json"],
+    ["C05","The original uses Motoko upgrade hooks. A separate C14 to C15 rehearsal retained seven reserved atoms. There was no migration between products.","SwapPool.mo · preupgrade and postupgrade","protocol-claims · checks/keep/claims.json"],
+    ["C06","The five capabilities test service availability. Six journeys have paired outcome samples. Two more appear in setup. The method inventory ends at build 13.","PARITY.md · pinned public declarations","journeys15/evidence.json, inventory.jsonl"],
+    ["C07","The comparison covers privileged pool changes and management of creation revenue. Neither pool is a ballot or quorum engine.","SwapFactoryValidator.mo, PasscodeManager.mo","V7 · governance.rs, book/treasury.rs"],
+    ["C08","Wallet timing starts after approval and quote. Both expose consent and pricing. Signatures, browser layout and human completion times were outside the fixture.","SwapPool.mo · quote and icrc21","C15 · consent.rs, owner_history.rs, explain.rs"],
+    ["C09","Each wallet sample ends at the expected ledger balance. C15 also waits for its paid receipt. Lower p95 means faster completion on this host.","raw/pair1–3 · observed","bench/active.mjs · trade"],
+    ["C10","The pool balance difference includes callbacks and one status probe per batch. Fixture setup and ledger canister costs are separate.","raw/pair1–3 · beforeCycles, afterCycles","collect.py · run"],
+    ["C11","Four traders shared one pool. Only one and four staged calls were tried. Price and prior trade count changed together. Neither service reached a measured ceiling.","scale/summary.json · width and history","scale/growth.json · within-pool change"],
+    ["C12","The original has job, cycle and held withdrawal reads. C15 adds an explicit legacy gap on some upgraded histories. No common fleet restore was run.","SwapPool.mo · getJobs, getCycleInfo","C15 · book/monitor.rs, book/claims.rs"]
+  ],
+  "lanes": [
+    ["Interfaces","Candid declarations and client calls","106 existing pool methods checked, two new reads"],
+    ["Persistent memory","Stable state and upgrade hooks","EOP KEEP converted version 3 to 4 with a seven-atom hold"],
+    ["Workflows","Withdrawal queue and job restart","Takt definitions retained. Callback fencing was rehearsed earlier"],
+    ["History","Transaction records and claim log","Rechain projection rebuild through 256 records, older prefix marked at 257"],
+    ["Tables","No paired database migration","Ashroot outside this pool’s scope"],
+    ["Collections","Map entries serialized across upgrades","Position handles and ordered claim cursors"],
+    ["Toolchain","Motoko 0.14.14 relative source build","RSX 0.1.5, C14 baseline with C15 overlay"]
+  ]
+}

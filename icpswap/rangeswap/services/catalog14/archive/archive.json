@@ -1,0 +1,237 @@
+{
+  "baseline": {
+    "sha256": {
+      "manifest.json": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62",
+      "wasm": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2",
+      "source-archive.json.gz": "aac512438fb2a6582deedaf4b8d43d2c032ad417e55b87770aaff80e149acf8b",
+      "wire.json": "d613e0e02b95e31f0c40e1c6dc54700b257bf0df96ce2dbeeca6ee6446a90632",
+      "policies.json": "47f41a4f1b8e50b82f09ce111a9cec8db107bded4a4cc11655caeb2168c9c76f"
+    },
+    "outputs": 19,
+    "sources": 411,
+    "wasmBytes": 1099900,
+    "memory": {
+      "data_end": 1191185,
+      "heap_base": 1191200,
+      "startup_reset_bytes": 109841
+    }
+  },
+  "candidate": {
+    "sha256": {
+      "manifest.json": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+      "source-archive.json.gz": "da98a53f453c407574eb7334e908ef14099fe451cea42838bbd9e1af8ca31b71",
+      "wire.json": "d415a420c2856188ec223bedece98c6ca277171110a6b0be1a76618ac488be4f",
+      "policies.json": "47f41a4f1b8e50b82f09ce111a9cec8db107bded4a4cc11655caeb2168c9c76f"
+    },
+    "outputs": 19,
+    "sources": 432,
+    "wasmBytes": 1112505,
+    "memory": {
+      "data_end": 1191265,
+      "heap_base": 1191280,
+      "startup_reset_bytes": 109921
+    }
+  },
+  "compiler": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+  "wire": {
+    "constructor": {
+      "request": {
+        "extensions": [],
+        "items": [
+          {
+            "k": "unit"
+          }
+        ],
+        "k": "extension-tuple",
+        "projected": true
+      },
+      "requestAllocation": 545259520,
+      "requestBytes": 2097152,
+      "requestDepth": 64,
+      "requestNodes": 17825792
+    },
+    "previousMethods": 23,
+    "unchangedUpdates": 9,
+    "previousQueries": 14,
+    "candidateQueries": 15,
+    "newQuery": {
+      "mode": "query",
+      "name": "owner_pools_page",
+      "request": {
+        "extensions": [],
+        "items": [
+          {
+            "k": "principal"
+          },
+          {
+            "item": {
+              "k": "principal"
+            },
+            "k": "option"
+          },
+          {
+            "bits": 8,
+            "k": "u"
+          }
+        ],
+        "k": "extension-tuple",
+        "projected": true
+      },
+      "requestAllocation": 545259520,
+      "requestBytes": 2097152,
+      "requestDepth": 64,
+      "requestNodes": 17825792,
+      "response": {
+        "extensions": [],
+        "items": [
+          {
+            "k": "option",
+            "item": {
+              "k": "record",
+              "fields": [
+                {
+                  "name": "owner",
+                  "value": {
+                    "k": "principal"
+                  }
+                },
+                {
+                  "name": "pools",
+                  "value": {
+                    "item": {
+                      "k": "principal"
+                    },
+                    "k": "list"
+                  }
+                },
+                {
+                  "name": "examined",
+                  "value": {
+                    "bits": 8,
+                    "k": "u"
+                  }
+                },
+                {
+                  "name": "next",
+                  "value": {
+                    "item": {
+                      "k": "principal"
+                    },
+                    "k": "option"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "k": "extension-tuple",
+        "projected": true
+      },
+      "responseAllocation": 545259520,
+      "responseBytes": 2097152,
+      "responseDepth": 64,
+      "responseNodes": 17825792
+    },
+    "retainedContractsSha256": "7844c237d5a3dfd7fcecd96ffa53e570a45f94fb47f9ad6eab787bac810bb0af"
+  },
+  "pageLimits": {
+    "unchangedReadersSha256": "3c6d9f4fb72bf7f702e34f711a47708b1a36daf12b4a9496aedd2f4a9ae4a589",
+    "owner_pools_page": 64,
+    "pools": 64,
+    "positions": 32,
+    "activity": 100,
+    "pending": 100,
+    "refresh": 8,
+    "ingest": 8,
+    "admin_changes": 32
+  },
+  "capacity": {
+    "baseline": {
+      "poolSlots": 64,
+      "preferenceSlots": 65536,
+      "positions": 10000,
+      "perPool": 1000000,
+      "protectedPrefix": 32768,
+      "shared": 967232,
+      "aggregateFillLimit": 3064384,
+      "unpagedOwnerPoolMaximum": 64
+    },
+    "candidate": {
+      "poolSlots": 128,
+      "preferenceSlots": 65536,
+      "positions": 10000,
+      "perPool": 1000000,
+      "protectedPrefix": 32768,
+      "shared": 967232,
+      "aggregateFillLimit": 5161536,
+      "unpagedOwnerPoolMaximum": 128
+    }
+  },
+  "sourcePins": {
+    "unchangedV1Inputs": 402,
+    "unchangedCatalogFiles": 52,
+    "predecessorArtifacts": 21,
+    "changed": {
+      "services/index/GROWTH.md": "93121e1c1839359e5dc396a9a29714c44196ba884380d6fd2f6680954d70e2c1",
+      "services/index/README.md": "ccd0a201762e087d76aa8d027fbd8521f1ee8436c572368fc97e17c68a2b868e",
+      "services/index/src/directory/mod.rs": "19732a44e34eb2071629914a5d9e97facd1bdf02b16a0688ca23f8332e50142f",
+      "services/index/src/directory/tests.rs": "bb57859635c431213a4234da73420aca1ad315523f4e94946fc16d0cda5542ce",
+      "services/index/src/lib.rs": "4949b95e733d9eba5fad2c3deeacaf13f6ecd895fd4b04cc74dbf4be5ca14da8",
+      "services/index/test/growth-profile.mjs": "06c3614bed12c6ccc421bd085712ba22c2c7947df6217558506f2689ccf0e234",
+      "services/index/test/growth.mjs": "e3848c12086b1c0ee7842bd7da54495d3d797689b0e05e9b879c0e49bde3ce15",
+      "services/registry/test/rehearse.mjs": "a5556bdbbbb4bb44680dbe6b3af1ae076dbbfc528350a540bd66043ad3241b59",
+      "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f"
+    },
+    "external": {
+      "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+      "services/registry/test/rehearse.mjs": "a5556bdbbbb4bb44680dbe6b3af1ae076dbbfc528350a540bd66043ad3241b59",
+      "services/registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+      "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+      "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+      "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f"
+    },
+    "retained": {
+      "services/index/src/consent.rs": "6225f5d102ced72dc477cc4d597b420d8558d9417c8207f28afc328fc29dcdd1",
+      "services/index/src/directory/memory/mod.rs": "331708c64ac40bd95454a2ccf6328a43c5f31864be1fe1afa053caba45906be8",
+      "services/index/src/directory/memory/v1.rs": "7da2063112f53e919d37a6b8323c8b4aec92728bbff8224c96df6f5a8a9e4a96",
+      "services/index/src/operators.rs": "e5a4a270258490e5a08a7cde7773a559db461df7124ad1c0de95604e95eb406f",
+      "services/index/src/peers.rs": "dffdc25fa78f327de62908211c976b3339a09580703011e40cf720c497096fe6",
+      "services/index/src/root/memory/mod.rs": "6ca0bad6c8a89e7b198ac38341aa0fe1a67076b61954f7607ae5300523393908",
+      "services/index/src/root/memory/v1.rs": "0a4007d486ab47c7a80fad8ca047cc663d64eec81c856ee56461957d89125804",
+      "services/index/src/root/memory/v2.rs": "d81f91be7f060223c8eb8c506b99244016c79d247699fe62a0911f5f1fb19a02",
+      "services/index/src/root/mod.rs": "8a9fbc76694dc1b66dff52c067c30f6c82341be9248b0841a883352d7f596d33"
+    }
+  },
+  "historicalV1": {
+    "reportSha256": "e7776a526e2153f4aadc55041802bd25d3899d28c2e237ba6e6f55271ffc6d63",
+    "checks": 26,
+    "linkedReports": 24,
+    "installed": 8,
+    "inputs": 59,
+    "qualified": false
+  },
+  "logPins": {
+    "prior.verify": "766f49dc86f5198fbc4a6590a90039099e48b8207c0b749d29d1bbbd36e74696",
+    "candidate.verify": "34466cebcf9cad2a5792c6cf704816abbe74ea6b05a36b70135a3f5969930a6f",
+    "prior.after": "766f49dc86f5198fbc4a6590a90039099e48b8207c0b749d29d1bbbd36e74696",
+    "preflight.log": "9e26cdb3d0ee1eea6dcc394bffce03db7e0db57eedadfa765cd51b3d6f125bdf",
+    "candidate.after": "34466cebcf9cad2a5792c6cf704816abbe74ea6b05a36b70135a3f5969930a6f",
+    "build.log": "9899ae21e4d4986b3e9493fc40f67dd35535a014a8eaa0e31936f0a858e277d8"
+  },
+  "rejectedControls": [
+    "exact V2 source list",
+    "exact V2 edits",
+    "published paging implementations",
+    "V1 predecessor",
+    "V1 embedded catalog.wasm",
+    "policies.json",
+    "retained memory and runtime",
+    "KEEP memory",
+    "src/directory/memory/v1.rs",
+    "Wire constructor",
+    "previous Wire method pools",
+    "owner_pools_page mode",
+    "owner_pools_page schema or limits"
+  ]
+}

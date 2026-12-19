@@ -1,0 +1,93 @@
+{
+  "scope": "Local Node and populated PocketIC KEEP only. The bounded model does not establish universal implementation correspondence, progress or live readiness.",
+  "proof": {
+    "file": "target/checked/report.json",
+    "sha256": "9064eb6901483d796ea1383b26ca375eea1d746082eea9b8cabb0e50f4638ff0",
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "qualified": false,
+    "checks": {
+      "normal": "bounded",
+      "wrongpool": "fault-detected",
+      "skipconsent": "fault-detected",
+      "staleterms": "fault-detected",
+      "spenddust": "fault-detected",
+      "skipcooldown": "fault-detected",
+      "retrylost": "fault-detected",
+      "falsereceipt": "fault-detected",
+      "dependencies": "app-command-passed",
+      "snapshots": "app-command-passed",
+      "wallet": "app-command-passed"
+    },
+    "designStates": 28,
+    "witnesses": 8,
+    "model": {
+      "file": "target/checked/normal.log",
+      "sha256": "ccccc7e8c766dfaf0ae618f0824667c7d2c63230eab3aab9795942d2b63a2a63"
+    },
+    "unit": {
+      "file": "target/checked/wallet.log",
+      "sha256": "1b6ec593d92bab0b7a7c8e79e28c4ae5ef1a33c7cd5ae3075cc0505b83b3e1c5"
+    },
+    "nativePassed": 9,
+    "verifiedInputs": [
+      1194,
+      1245
+    ]
+  },
+  "sources": {
+    "client.mjs": "a42a1356410868f29f73bfde9bef337dd0a076ae9499af91939edcd1e970540d",
+    "client.test.mjs": "b37fa217f667aa175032cadd024aca621d65e1d7a2b29c9fcc72d32e3d8675d3",
+    "consent.mjs": "b3c40889c200b536f98286e9a23b57867f532fb9f796d0a8ab92f3d1057d0002",
+    "interop.mjs": "485ccf4dc0ba1e21d08c353139fd8e95cb509c6ec235deae4a3cb6dd297c6669",
+    "journal.mjs": "e7bcdb3117e435f2de547ad7468bec46c235afd6e8491f6c0e892ab690b90e4c",
+    "package-lock.json": "82d2f44d7271d487d32438e32ffb1ba0ec101eae71bf97899cb1c220d43c9d8a",
+    "package.json": "82a3c51a767e682727fae383eba9232a69ec5ccf74c913c21e1628d71a49b779",
+    "proof/FalseReceipt.cfg": "c8c977f671c759cbadcd83f990f0d5cf03b499eda0d48567d124b51e0caed198",
+    "proof/Normal.cfg": "25fc009742a7a96c74543553d7472484ec28abd8e874c17be67c011d726a22a5",
+    "proof/RenewalWallet.tla": "c3a588b0a2f88e8baae7b6fa900fdde34648fb5c2d5e5a87d693a307fb0b8af9",
+    "proof/RetryLost.cfg": "3c18cb8187088259926ed13e539587151d7827ca4e82b5809207c2915536e1d7",
+    "proof/SkipConsent.cfg": "4e0d3956d1152035ada1f21e19380a12a83b5478d7f73c6b6d2177bdf769b9f7",
+    "proof/SkipCooldown.cfg": "0961fec5a026d5d174496ca936b232ec3fb88f300c42cf2e37fb11bfc3b528ee",
+    "proof/SpendDust.cfg": "388e622d34e70774ef02b6571e31c39d4489207ad772e21edad36d7008d4a005",
+    "proof/StaleTerms.cfg": "9e02c877307040197cecb6a7075068887a220611257d96ff54c716f34bf60563",
+    "proof/WrongPool.cfg": "016ac1398871c8624fef9030b0dd7beecb58cd0ba3d73adce847bd487ea05688",
+    "proof/dependencies.sha256": "f115277cb98ac1fddf2635654f625af2e799817c0e29f3311fdcc87d7a6b437e",
+    "proof/verification.toml": "262968ecd994bf9795f710942dfb416950bec57ae248e2b7633a1055ae1eed0f",
+    "scenario.mjs": "eaa8406206b085496d9918d7c79367fafd94f3ccc3a776909d0f97211959f50a",
+    "snapshot.mjs": "31a30d90397757f4519413517fede3a9c835e7d6c5f8e670fc8e78ab32838f7e"
+  },
+  "wallet": {
+    "file": "target/keep-final1.json",
+    "sha256": "0d31483cf9ff7b9ae6b99667f1c8001f92c878b1b1d005ac96433dba21ec6aa6",
+    "scenario": "eaa8406206b085496d9918d7c79367fafd94f3ccc3a776909d0f97211959f50a",
+    "baseline": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "candidate": "e8152a649ca122a5501923fff552b51d773d3de4432feface2b7ac38c0775f25",
+    "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "result": "Wallet used three signed withdrawals and two ledger payments. Both renewal counters started at one. Verified ICRC-21 and exactly recovered a lost reply. Ordinary high and the last sixteen route-5 rows stayed intact."
+  },
+  "independentHistory": {
+    "file": "../../target/exit12-test/interop1.json",
+    "sha256": "0af3d9786764309d9c54bff35ba85361f4aef9a6f4c1305f81a42ef778fba06f",
+    "scenario": "3ffb084e6dce815073f38733e30b1d953174df0860aa33c94b735db01aa8e416",
+    "baseline": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "candidate": "e8152a649ca122a5501923fff552b51d773d3de4432feface2b7ac38c0775f25",
+    "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "result": "Restored 32,784 requests with u64::MAX and both original exit budgets exhausted. Nine renewed refusals, two shared slots, two payments on separate ledgers at block 2. One lost reply reconciled. Preserved original history and high. 32795 admissions and 32890 records. A fresh owner wallet identified all 11 settled renewals without signing a request."
+  },
+  "coverage": {
+    "installed": [
+      "renewal_capacity",
+      "renewal_status",
+      "renew_withdrawal",
+      "verify_renewal_receipt",
+      "reconcile_renewal_at",
+      "request_asset_fee_refresh",
+      "icrc21_canister_call_consent_message"
+    ],
+    "simulatedOnly": [
+      "resume_renewal"
+    ],
+    "recovery": "A mock malformed ledger response plus an ingress reply lost after commit. A matching block reconciled the one transfer. Missing results without evidence remain blocked."
+  }
+}

@@ -1,0 +1,608 @@
+//! Keep pre-activation decisions under their original rule. Conversion
+//! grants no trading authority to a pre-existing USD publication.
+pub(crate) use super::v11::{
+    Archive, Closed, Direct, OpenStage, Partial, Pool, PoolMove, Print, Replacement, Seal, Stage,
+    StageReplacement,
+};
+use super::{v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11};
+use cdk_rsx_collections::nyxus::Map;
+use cdk_rsx_engine_nyxus::NyxusData;
+use cdk_rsx_store::{Detached, Error, Result, Scope, Upgrade};
+
+/// The observation and live opposite price used for a rule 2 decision.
+/// The decision at the same owner and request key supplies market and side.
+#[repr(C)]
+#[derive(NyxusData, Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) struct GuardReceipt {
+    pub(in crate::venue) epoch: u64,
+    pub(in crate::venue) round: u64,
+    pub(in crate::venue) mark: u128,
+    pub(in crate::venue) touch: u128,
+    pub(in crate::venue) observed_ns: u64,
+    pub(in crate::venue) applied_ns: u64,
+    pub(in crate::venue) source: u8,
+}
+
+#[repr(C)]
+#[derive(NyxusData)]
+pub(crate) struct Data {
+    pub(in crate::venue) economy: v1::Data,
+    pub(in crate::venue) hard_deadline: u64,
+    pub(in crate::venue) replaced_key: [u64; 128],
+    pub(crate) archive: Archive,
+    pub(in crate::venue) direct: Map<(u8, u64), Direct>,
+    pub(in crate::venue) partial: Map<(u8, u64), Partial>,
+    /// (seat, request key) and (seat, private ordinal) respectively.
+    pub(in crate::venue) stages: Map<(u8, u64), Stage>,
+    pub(in crate::venue) stage_keys: Map<(u8, u64), u64>,
+    pub(in crate::venue) stage_totals: [u64; 16],
+    pub(in crate::venue) stage_head: u64,
+    pub(in crate::venue) pending: [OpenStage; 128],
+    pub(in crate::venue) stage_count: u8,
+    /// Each waiting limit may need a second decision to close the remainder.
+    /// This count is checked against the bounded active prefix at rebind.
+    pub(in crate::venue) waiting_limits: u8,
+    pub(in crate::venue) seals: Map<(u8, u64), Seal>,
+    pub(in crate::venue) seal_counts: [u16; 16],
+    pub(in crate::venue) pools: Map<u64, Pool>,
+    /// (seat, request key) and (seat, creation ordinal) respectively.
+    pub(in crate::venue) pool_keys: Map<(u8, u64), PoolMove>,
+    pub(in crate::venue) pool_ids: Map<(u8, u8), u64>,
+    pub(in crate::venue) pool_counts: [u8; 16],
+    pub(in crate::venue) pool_closures: [u16; 16],
+    pub(in crate::venue) pool_head: u64,
+    pub(in crate::venue) funded_pools: u16,
+    /// Sum of pool cash in native ckUSDC atoms, outside wallet free cash.
+    pub(in crate::venue) pool_cash: u128,
+    pub(in crate::venue) replacements: Map<(u8, u64), Replacement>,
+    /// Independent per-code totals for rebind. One decision per accepted action.
+    pub(in crate::venue) replacement_counts: [u32; 27],
+    pub(in crate::venue) stage_replacements: Map<(u8, u64), StageReplacement>,
+    pub(in crate::venue) stage_replacement_counts: [u32; 27],
+    /// The one-time activation revision in the private journal, or zero.
+    pub(in crate::venue) guard_revision: u64,
+    pub(in crate::venue) guard_receipts: Map<(u8, u64), GuardReceipt>,
+}
+
+#[cdk_rsx_store::memory(
+    owner = crate::venue,
+    sources = [include_str!("../../state.rs"), include_str!("../../spot.rs"),
+               include_str!("../../spot/query/deadlines.rs")]
+)]
+pub(crate) struct Memory;
+
+pub(crate) fn create<'s>(scope: &Scope<'s>) -> Result<Detached<'s, Memory>> {
+    scope.create(
+        &KEY,
+        convert(
+            v1::Data::default(),
+            None,
+            [0; 128],
+            None,
+            Map::new(),
+            Map::new(),
+        )?,
+    )
+}
+
+fn convert(
+    economy: v1::Data,
+    saved_deadline: Option<u64>,
+    replaced_key: [u64; 128],
+    saved_archive: Option<Archive>,
+    direct: Map<(u8, u64), Direct>,
+    partial: Map<(u8, u64), Partial>,
+) -> Result<Data> {
+    let count = checked_head(&economy, &replaced_key)?;
+    let hard_deadline = economy.books.hard_deadline();
+    if saved_deadline.is_some_and(|old| old != hard_deadline) {
+        return Err(Error::Conversion);
+    }
+    // Only v1 and v2 have contiguous slot IDs. Move v3+ indexes, v4+
+    // direct receipts and v5 paired receipts intact, without scanning them.
+    Ok(Data {
+        economy,
+        hard_deadline,
+        replaced_key,
+        archive: saved_archive.unwrap_or_else(|| Archive::empty(count)),
+        direct,
+        partial,
+        stages: Map::new(),
+        stage_keys: Map::new(),
+        stage_totals: [0; 16],
+        stage_head: 0,
+        pending: [OpenStage::default(); 128],
+        stage_count: 0,
+        waiting_limits: 0,
+        seals: Map::new(),
+        seal_counts: [0; 16],
+        pools: Map::new(),
+        pool_keys: Map::new(),
+        pool_ids: Map::new(),
+        pool_counts: [0; 16],
+        pool_closures: [0; 16],
+        pool_head: 0,
+        funded_pools: 0,
+        pool_cash: 0,
+        replacements: Map::new(),
+        replacement_counts: [0; 27],
+        stage_replacements: Map::new(),
+        stage_replacement_counts: [0; 27],
+        guard_revision: 0,
+        guard_receipts: Map::new(),
+    })
+}
+
+fn checked_head(economy: &v1::Data, parents: &[u64; 128]) -> Result<u64> {
+    let count = economy.head_order();
+    if count > 128 || parents[count as usize..].iter().any(|key| *key != 0) {
+        return Err(Error::Conversion);
+    }
+    Ok(count)
+}
+
+// Convert each retained owner directly. Never install an intermediate version.
+macro_rules! migrate {
+    ($name:ident, $source:ident, |$d:ident| $convert:expr) => {
+        pub(crate) fn $name<'s>(
+            u: &Upgrade<'s>,
+            source: Detached<'s, $source::Memory>,
+        ) -> Result<Detached<'s, Memory>> {
+            u.convert(
+                source,
+                &$source::KEY,
+                &KEY,
+                |_, $d| $convert,
+                |_, _, _| Ok(()),
+            )
+        }
+    };
+}
+
+migrate!(migrate_v1, v1, |d| convert(
+    d,
+    None,
+    [0; 128],
+    None,
+    Map::new(),
+    Map::new()
+));
+migrate!(migrate_v2, v2, |d| convert(
+    d.economy,
+    Some(d.hard_deadline),
+    d.replaced_key,
+    None,
+    Map::new(),
+    Map::new()
+));
+migrate!(migrate_v3, v3, |d| convert(
+    d.economy,
+    Some(d.hard_deadline),
+    d.replaced_key,
+    Some(d.archive),
+    Map::new(),
+    Map::new()
+));
+migrate!(migrate_v4, v4, |d| convert(
+    d.economy,
+    Some(d.hard_deadline),
+    d.replaced_key,
+    Some(d.archive),
+    d.direct,
+    Map::new()
+));
+migrate!(migrate_v5, v5, |d| convert(
+    d.economy,
+    Some(d.hard_deadline),
+    d.replaced_key,
+    Some(d.archive),
+    d.direct,
+    d.partial
+));
+
+// v6 only admitted short FOK orders. v7 permits short and extended
+// authorizations for both FOK and limit. Validate the original policy and
+// protected journal count before moving the queue. Rebind separately checks
+// the customer indexes, timing and wallet holds.
+fn checked_stages(
+    stages: &Map<(u8, u64), Stage>,
+    pending: &[OpenStage; 128],
+    count: u8,
+    expected: u8,
+    extended: bool,
+) -> Result<()> {
+    let live = pending.get(..usize::from(count)).ok_or(Error::Conversion)?;
+    let mut limits = 0;
+    for row in live {
+        let ticket = stages.get(&(row.owner, row.key)).ok_or(Error::Conversion)?;
+        match ticket.status {
+            1 => (),
+            33 if extended => (),
+            17 | 49 if extended => limits += 1,
+            _ => return Err(Error::Conversion),
+        }
+    }
+    if limits != expected {
+        return Err(Error::Conversion);
+    }
+    Ok(())
+}
+
+macro_rules! staged {
+    ($d:ident, $limits:expr, $extended:expr, $seals:expr, $counts:expr) => {{
+        checked_head(&$d.economy, &$d.replaced_key)?;
+        checked_stages(&$d.stages, &$d.pending, $d.stage_count, $limits, $extended)?;
+        Ok(Data {
+            economy: $d.economy,
+            hard_deadline: $d.hard_deadline,
+            replaced_key: $d.replaced_key,
+            archive: $d.archive,
+            direct: $d.direct,
+            partial: $d.partial,
+            stages: $d.stages,
+            stage_keys: $d.stage_keys,
+            stage_totals: $d.stage_totals,
+            stage_head: $d.stage_head,
+            pending: $d.pending,
+            stage_count: $d.stage_count,
+            waiting_limits: $limits,
+            seals: $seals,
+            seal_counts: $counts,
+            pools: Map::new(),
+            pool_keys: Map::new(),
+            pool_ids: Map::new(),
+            pool_counts: [0; 16],
+            pool_closures: [0; 16],
+            pool_head: 0,
+            funded_pools: 0,
+            pool_cash: 0,
+            replacements: Map::new(),
+            replacement_counts: [0; 27],
+            stage_replacements: Map::new(),
+            stage_replacement_counts: [0; 27],
+            guard_revision: 0,
+            guard_receipts: Map::new(),
+        })
+    }};
+}
+
+migrate!(migrate_v6, v6, |d| staged!(
+    d,
+    0,
+    false,
+    Map::new(),
+    [0; 16]
+));
+migrate!(migrate_v7, v7, |d| staged!(
+    d,
+    d.waiting_limits,
+    true,
+    Map::new(),
+    [0; 16]
+));
+
+// The v8 closure index moves intact. Check its bounded count before the
+// transfer. Rebind validates owners, exact terms and retired transfer keys.
+fn checked_seals(counts: &[u16; 16], seals: &Map<(u8, u64), Seal>) -> Result<()> {
+    if counts.iter().any(|&count| count > 128)
+        || counts.iter().map(|&n| usize::from(n)).sum::<usize>() != seals.len()
+    {
+        return Err(Error::Conversion);
+    }
+    Ok(())
+}
+
+fn from_v8(d: v8::Data) -> Result<Data> {
+    checked_seals(&d.seal_counts, &d.seals)?;
+    staged!(d, d.waiting_limits, true, d.seals, d.seal_counts)
+}
+
+migrate!(migrate_v8, v8, |d| from_v8(d));
+
+// Check the fixed counters and at most 16 × 64 pool rows. The full receipt
+// and private journal checks run once at rebind, with the retired key index.
+fn checked_pools(d: &Data) -> Option<()> {
+    let seats = usize::from(d.economy.count);
+    if seats > d.pool_counts.len()
+        || d.pool_head > 1024
+        || d.pool_head as usize != d.pools.len()
+        || d.pool_ids.len() != d.pools.len()
+        || d.pool_keys.len() as u64 > d.economy.revision
+        || d.economy.revision.checked_add(u64::from(d.funded_pools))? > crate::history::MAX_RECORDS
+        || d.pool_closures.iter().any(|&n| n > 128)
+        || d.pool_closures[seats..].iter().any(|&n| n != 0)
+    {
+        return None;
+    }
+    let mut counts = [0u8; 16];
+    let mut funded = 0u16;
+    let mut cash = 0u128;
+    for id in 1..=d.pool_head {
+        let p = d.pools.get(&id)?;
+        if p.owner == 0 || p.owner > d.economy.count || p.created_key == 0 {
+            return None;
+        }
+        let count = &mut counts[usize::from(p.owner - 1)];
+        *count = count.checked_add(1)?;
+        let creation = d.pool_keys.get(&(p.owner, p.created_key))?;
+        if *count > 64
+            || d.pool_ids.get(&(p.owner, *count)) != Some(&id)
+            || (creation.op, creation.pool_id) != (1, id)
+        {
+            return None;
+        }
+        cash = cash.checked_add(p.cash)?;
+        funded += u16::from(p.cash != 0);
+    }
+    let closed = d
+        .pool_closures
+        .iter()
+        .map(|&n| usize::from(n))
+        .sum::<usize>();
+    (counts == d.pool_counts
+        && cash == d.pool_cash
+        && funded == d.funded_pools
+        && d.pool_keys.len() >= closed + d.pools.len() + usize::from(funded))
+    .then_some(())
+}
+
+// v9 held pools, v10 added immediate decisions and v11 added staged ones.
+// Each decision consumed a distinct revision. Neither old map could hold
+// a price refusal, even if its counter would fit the larger destination.
+fn checked_funded(d: Data) -> Result<Data> {
+    checked_head(&d.economy, &d.replaced_key)?;
+    checked_stages(&d.stages, &d.pending, d.stage_count, d.waiting_limits, true)?;
+    checked_seals(&d.seal_counts, &d.seals)?;
+    checked_pools(&d).ok_or(Error::Conversion)?;
+    let remaining = checked_decisions(
+        &d.replacement_counts,
+        d.replacements.len() as u64,
+        d.economy.revision,
+    )?;
+    checked_decisions(
+        &d.stage_replacement_counts,
+        d.stage_replacements.len() as u64,
+        remaining,
+    )?;
+    Ok(d)
+}
+
+fn widen(counts: [u32; 13]) -> [u32; 27] {
+    let mut extended = [0; 27];
+    extended[..counts.len()].copy_from_slice(&counts);
+    extended
+}
+
+// Verify the bounded summary before attaching an existing receipt map.
+// Rebind checks each row's code, terms, parent and recorded action.
+fn checked_decisions(counts: &[u32; 27], decisions: u64, revision: u64) -> Result<u64> {
+    if counts.iter().map(|&n| u64::from(n)).sum::<u64>() != decisions
+        || counts
+            .iter()
+            .enumerate()
+            .any(|(code, &n)| n != 0 && !matches!(code, 0 | 3 | 5 | 6 | 7 | 12))
+    {
+        return Err(Error::Conversion);
+    }
+    revision.checked_sub(decisions).ok_or(Error::Conversion)
+}
+
+macro_rules! funded {
+    ($d:ident, $receipts:expr, $counts:expr, $staged:expr, $stage_counts:expr) => {
+        checked_funded(Data {
+            economy: $d.economy,
+            hard_deadline: $d.hard_deadline,
+            replaced_key: $d.replaced_key,
+            archive: $d.archive,
+            direct: $d.direct,
+            partial: $d.partial,
+            stages: $d.stages,
+            stage_keys: $d.stage_keys,
+            stage_totals: $d.stage_totals,
+            stage_head: $d.stage_head,
+            pending: $d.pending,
+            stage_count: $d.stage_count,
+            waiting_limits: $d.waiting_limits,
+            seals: $d.seals,
+            seal_counts: $d.seal_counts,
+            pools: $d.pools,
+            pool_keys: $d.pool_keys,
+            pool_ids: $d.pool_ids,
+            pool_counts: $d.pool_counts,
+            pool_closures: $d.pool_closures,
+            pool_head: $d.pool_head,
+            funded_pools: $d.funded_pools,
+            pool_cash: $d.pool_cash,
+            replacements: $receipts,
+            replacement_counts: $counts,
+            stage_replacements: $staged,
+            stage_replacement_counts: $stage_counts,
+            guard_revision: 0,
+            guard_receipts: Map::new(),
+        })
+    };
+}
+
+migrate!(migrate_v9, v9, |d| funded!(
+    d,
+    Map::new(),
+    [0; 27],
+    Map::new(),
+    [0; 27]
+));
+migrate!(migrate_v10, v10, |d| funded!(
+    d,
+    d.replacements,
+    widen(d.replacement_counts),
+    Map::new(),
+    [0; 27]
+));
+migrate!(migrate_v11, v11, |d| funded!(
+    d,
+    d.replacements,
+    widen(d.replacement_counts),
+    d.stage_replacements,
+    widen(d.stage_replacement_counts)
+));
+
+#[cfg(test)]
+fn assert_empty_pools(d: &Data) {
+    assert_eq!(d.guard_revision, 0);
+    assert!(d.guard_receipts.is_empty());
+    assert!(d.replacements.is_empty() && d.stage_replacements.is_empty());
+    assert_eq!(d.replacement_counts, [0; 27]);
+    assert_eq!(d.stage_replacement_counts, [0; 27]);
+    assert!(d.pools.is_empty() && d.pool_ids.is_empty() && d.pool_keys.is_empty());
+    assert_eq!(d.pool_counts, [0; 16]);
+    assert_eq!(d.pool_closures, [0; 16]);
+    assert_eq!((d.pool_head, d.funded_pools, d.pool_cash), (0, 0, 0));
+}
+
+#[cfg(test)]
+pub(crate) fn assert_no_stages(
+    scope: &impl cdk_rsx_store::Access,
+    venue: cdk_rsx_store::ModuleRef<Memory>,
+) -> Result<()> {
+    let d = venue.read(scope, &KEY)?;
+    assert_empty_pools(&d);
+    assert!(d.seals.is_empty());
+    assert_eq!(d.seal_counts, [0; 16]);
+    assert!(d.stages.is_empty() && d.stage_keys.is_empty());
+    assert_eq!((d.stage_head, d.stage_count), (0, 0));
+    assert_eq!(d.waiting_limits, 0);
+    assert_eq!(d.stage_totals, [0; 16]);
+    assert!(d.pending.iter().all(|slot| *slot == OpenStage::default()));
+    Ok(())
+}
+
+#[cfg(test)]
+pub(crate) fn assert_fok(
+    scope: &impl cdk_rsx_store::Access,
+    venue: cdk_rsx_store::ModuleRef<Memory>,
+    held: Stage,
+) -> Result<()> {
+    let d = venue.read(scope, &KEY)?;
+    assert_empty_pools(&d);
+    assert!(d.seals.is_empty());
+    assert_eq!(d.seal_counts, [0; 16]);
+    assert_eq!((d.stage_head, d.stage_count, d.waiting_limits), (1, 1, 0));
+    assert_eq!(d.stages[&(held.owner, held.key)], held);
+    assert_eq!(d.stage_keys[&(held.owner, held.ordinal)], held.key);
+    assert_eq!(d.pending[0].key, held.key);
+    Ok(())
+}
+
+#[cfg(test)]
+pub(crate) fn assert_extended(
+    scope: &impl cdk_rsx_store::Access,
+    venue: cdk_rsx_store::ModuleRef<Memory>,
+    held: [Stage; 2],
+) -> Result<()> {
+    let d = venue.read(scope, &KEY)?;
+    assert_empty_pools(&d);
+    assert!(d.seals.is_empty());
+    assert_eq!(d.seal_counts, [0; 16]);
+    assert_eq!((d.stage_head, d.stage_count, d.waiting_limits), (2, 2, 1));
+    for (i, row) in held.iter().enumerate() {
+        assert_eq!(d.stages[&(row.owner, row.key)], *row);
+        assert_eq!(d.stage_keys[&(row.owner, row.ordinal)], row.key);
+        assert_eq!(d.pending[i].key, row.key);
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+pub(crate) fn assert_closure(
+    scope: &impl cdk_rsx_store::Access,
+    venue: cdk_rsx_store::ModuleRef<Memory>,
+    key: u64,
+    seal: Seal,
+) -> Result<()> {
+    let d = venue.read(scope, &KEY)?;
+    assert_empty_pools(&d);
+    assert_eq!(d.seals.len(), 1);
+    assert_eq!(d.seal_counts[0], 1);
+    assert_eq!(d.seal_counts[1..], [0; 15]);
+    assert_eq!(d.seals[&(1, key)], seal);
+    assert_eq!(d.economy.revision, seal.revision);
+    Ok(())
+}
+
+#[cfg(test)]
+pub(crate) fn assert_pool(
+    scope: &impl cdk_rsx_store::Access,
+    venue: cdk_rsx_store::ModuleRef<Memory>,
+    before: (Pool, [PoolMove; 3]),
+) -> Result<()> {
+    let d = venue.read(scope, &KEY)?;
+    assert_eq!(d.guard_revision, 0);
+    assert!(d.guard_receipts.is_empty());
+    assert!(d.replacements.is_empty() && d.stage_replacements.is_empty());
+    assert_eq!(d.replacement_counts, [0; 27]);
+    assert_eq!(d.stage_replacement_counts, [0; 27]);
+    assert_eq!(&d.replaced_key[..3], &[0, 3, 0]);
+    assert_eq!(&d.archive.ids[..3], &[1, 2, 3]);
+    assert_eq!(
+        (d.archive.head, d.pool_head, d.funded_pools, d.pool_cash),
+        (3, 1, 1, 50_000_000)
+    );
+    assert_eq!(d.pools[&1], before.0);
+    assert_eq!([7, 8, 9].map(|key| d.pool_keys[&(1, key)]), before.1);
+    assert_eq!(
+        (d.pool_counts[0], d.pool_closures[0], d.pool_ids[&(1, 1)]),
+        (1, 1, 1)
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+pub(crate) fn assert_immediate_replacements(
+    scope: &impl cdk_rsx_store::Access,
+    venue: cdk_rsx_store::ModuleRef<Memory>,
+    before: [Replacement; 2],
+) -> Result<()> {
+    let d = venue.read(scope, &KEY)?;
+    assert_eq!(d.guard_revision, 0);
+    assert!(d.guard_receipts.is_empty());
+    assert_eq!(d.replacements.len(), 2);
+    assert_eq!([3, 4].map(|key| d.replacements[&(1, key)]), before);
+    let mut counts = [0; 27];
+    counts[0] = 1;
+    counts[6] = 1;
+    assert_eq!(d.replacement_counts, counts);
+    assert_eq!(&d.replaced_key[..2], &[0, 2]);
+    assert_eq!(&d.archive.ids[..2], &[1, 2]);
+    assert!(d.stage_replacements.is_empty());
+    assert_eq!(d.stage_replacement_counts, [0; 27]);
+    Ok(())
+}
+
+#[test]
+fn old_receipt_counts_cannot_claim_a_guarded_decision() {
+    let mut old = [0; 13];
+    for code in [0, 3, 5, 6, 7, 12] {
+        old[code] = 1;
+    }
+    let mut counts = widen(old);
+    assert_eq!(counts[..13], old);
+    assert_eq!(counts[13..], [0; 14]);
+    let remaining = checked_decisions(&counts, 6, 11).unwrap();
+    assert_eq!(remaining, 5);
+    assert_eq!(checked_decisions(&counts, 6, 6), Ok(0));
+    let rejected = |counts, rows, revision| {
+        assert!(matches!(
+            checked_decisions(&counts, rows, revision),
+            Err(Error::Conversion)
+        ));
+    };
+    rejected(counts, 6, remaining);
+    rejected(counts, 5, 6);
+    rejected(counts, 7, 7);
+    for code in [1, 2, 4, 8, 9, 10, 11].into_iter().chain(13..27) {
+        let mut bad = counts;
+        bad[code] = 1;
+        rejected(bad, 7, 7);
+    }
+    counts[0] = u32::MAX;
+    rejected(counts, 4, 6);
+}

@@ -1,0 +1,169 @@
+{
+  "scope": "Conditional arithmetic only, debt-free single-asset LP design",
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "inputs": {
+    "verification/lendingbounds/check.py": "e70bb04a6d5047d88cd33e336d83793b5b95f5fc8fadd8eb22595e6b95d5e005",
+    "exchange/src/state.rs": "332acc867ec4c46736668c0540941385c6624496013859497ede2ecba08cf0e3",
+    "exchange/src/history.rs": "ddc44c0386b658156a936b19871dba2b12ae963942a45a6bc3d250a87b30bd38",
+    "exchange/src/venue/pool.rs": "540b55fcb06e54795004366516a21dd77d3d47e45c6f5c17711c305121d0b446",
+    "exchange/src/engine.rs": "4126eb0e03f587cb5930c48c11a7ec0d35145341ef77af6c0c9e817ae5e3ee87",
+    "exchange/src/spot/units.rs": "ca4572456b8438e23fd3f048b9127b13ae9cca2824ffc8fd02fe9c464e6a5985"
+  },
+  "reference": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "blobs": {
+    "src/backend/main.mo": "d8ecb83df526cf838c53f0fa655b35b3bb78b1be9cf4e14eb1ea5ba8e1467215",
+    "src/backend/lib/VaultMath.mo": "168370a5b00bb89c0f7dc4ddf37b7b4e5a84631b1dac471859ba5b6057490604",
+    "src/backend/lib/Fixed.mo": "c290c51a4a17a72fc3203f9752d03e97ebf2aca5f51dd390a4620f6975e5ee21",
+    "src/backend/lib/Types.mo": "c0afd88cd9edabae4a1af7c0b47cdbd216dfdb26d70170ebe0593d485204a623"
+  },
+  "unit": 1000000,
+  "depositRows": 48,
+  "ceiling": "480000000000000000000000000",
+  "wallet": "10000000000000000000000000000",
+  "seats": 16,
+  "pools": 1024,
+  "journal": 65536,
+  "legacy": 1024,
+  "obligations": {
+    "first_minimum": "2cd1d36f2e062ae83a9dcb95560e66d8e593ab58cbd265e933adfd3e6e33138c",
+    "later_minimum": "ce0dda89fa7743a79f4606e5392820b46f2a1308a397abab496ddac12fcd9612",
+    "sweep_before_first_mint": "66346eaf6ed86af63258503dea0531e105446479180f373f0025a846dc1bd15b",
+    "discount_and_supply": "aaf9a30c1ab1bd8d8b59f3ad43f8ea37ebdbad5d25cd357c6777612222b21c19",
+    "constant_cash_weight": "d3e1da178aa8d5ec6a63af1cfc0ea2cade6a4f13e27f92776968f0042c17de1d",
+    "no_incumbent_dilution": "f1943d74de0c79da253309dba452d2a918ea2009a0d9b78f825326d46eb879c8",
+    "offset_safe_above_threshold": "0271fdcd41499179d7fe16f9d8ef5b3881360ed1c83df523673b16b5b71e3579",
+    "zero_or_dust_mint": "7152cbdb2e6fa87176c256e6d1b0e3e5f3c6c578ffd1a930aeac674855c2aeec",
+    "new_position_cannot_extract_cash": "59c98506b9153af2603a15ba76ca62bcfdfe6389da0d6bd0a997dfb0311e18a5",
+    "single_rounding": "e5c23b43d07df6316aa5202c0d3faa8ad8b84a02c9425c9a4500008546d93dd0",
+    "model_payout": "bce2d9f90380112c04bf3ff9d1fd815a1eaf61a9ee3c3d546daa590e5246e8d4",
+    "full_exit_nonzero": "3356ca99b860c2e05360bff785f8b78f6eebaa10d2559b1db688098fbee7268b",
+    "remaining_backing": "fae3915cc6d94f4a317718f3b0a9dd76fcfbc9837edca0cf0066a477ec5f953e",
+    "last_exit": "1d748ef549148f82a6f5248891703c8732966983bceb9c14979594b8f8550c30",
+    "basis": "77c3a9cca043b47d6f61cb3e6364b9fa3bd4e9d652865452b4651c15bada4156",
+    "basis_after_mint": "55a056db9bc484d0f72ce6cfdfbcecc8d722cd59b463f607d61872fcf1d3fc0e",
+    "reject_zero_issuance": "14c03ecfbb1185c9276285115e7dadf187ae4825391cd151fc487ebd1c12cec3",
+    "par_without_fees": "39e247a34ce3641271be90df84c286bd017bfcba6717ea56a1ff9fc44afe9b74",
+    "cash_entry": "67b9483730ee74dd2b5f3e594fff98bdc013ed9264e0791b02f75ee845f4c2c6",
+    "cash_exit": "6f77678c23c66bbcf2d99a7b68b199031608cdd19a8508970d5834368ded3aa1",
+    "intermediates": "f64969c0bd4300c3a1a6a2852382252e8b023a6b25756fae7d45ef7a21806635",
+    "stage": "a8883e2be6bd05fe5976a57973dfab21a80c4d20e9e340da33c2d64391f49168",
+    "settle_or_cancel": "828c52561ddad2ad6530f5448ee3fb665583aa7303c4b301adb28a70a1eaedd2",
+    "full_lp_exit": "dd6f91a50a683040cd4417b078e2f9031588d47647f334c0bbd4336a31e8bb87",
+    "holder_top_up": "1bcc703872fa2cb62e3f6cfcf30b56a7986581e9fe69f32af7adcb27674f1985",
+    "holder_partial_burn": "b6f56b98947357372619482eee5851c1e9e51a1bb7735db08b378522e2d932a8",
+    "entry_minimum_value": "ef1d2d0159baf1b9bcbd9e8b4fbbf7165651064cc7bfbb9ef27b569e4d39b4b0",
+    "exit_minimum_value": "c16d3e06c9f0f1aabcaf8b99b64eb76f37bc4d05ae4a848e36322b6480f83b31",
+    "independent_fee_reserve": "91c5db86c4e7a264f244ceb1cfd8c59bf21c71a747b339dcf197fc25e7e227a0",
+    "separate_rounding_delta": "98fd738e5c7aa88f1d25600daa8268dca1aabbab34b36de6be1ee80bdfde08cc",
+    "gross_split": "16c3d6c1aafc8eede847cd04811c17fbe86ac42708f7bd7609374b1be05ea5b1",
+    "net_split": "2653c9fab4d2d934e62a024e00191227cd008a3c3e038719a61f2a5cf0bf7bd6"
+  },
+  "examples": {
+    "offsetReference": {
+      "unit": 100000000,
+      "firstBurnProceeds": 99500400000,
+      "holdings": 499600000,
+      "supply": 100000000,
+      "prior": 497601600,
+      "contribution": 1000000000,
+      "original": {
+        "minted": 300200133,
+        "incumbent": 373213669,
+        "entrant": 1120387930
+      },
+      "guarded": {
+        "minted": 200160128,
+        "incumbent": 497601600,
+        "entrant": 995999999
+      }
+    },
+    "offsetNative": {
+      "unit": 1000000,
+      "firstBurnProceeds": 995004000,
+      "holdings": 4996000,
+      "supply": 1000000,
+      "prior": 4976016,
+      "contribution": 10000000,
+      "original": {
+        "minted": 3002001,
+        "incumbent": 3732136,
+        "entrant": 11203879
+      },
+      "guarded": {
+        "minted": 2001601,
+        "incumbent": 4976016,
+        "entrant": 9959999
+      }
+    },
+    "feeSplit": {
+      "holdings": 1000000000,
+      "supply": 1000000000,
+      "burn": 500000000,
+      "single": 996000000,
+      "retained": {
+        "first": 498000000,
+        "last": 499992000,
+        "paid": 997992000,
+        "residual": 2008000,
+        "advantage": 1992000
+      },
+      "immediateOneFloor": {
+        "first": 498000000,
+        "last": 498000000,
+        "paid": 996000000,
+        "residual": 4000000,
+        "advantage": 0
+      },
+      "immediateTwoFloors": {
+        "first": 498000000,
+        "last": 498000000,
+        "paid": 996000000,
+        "residual": 4000000,
+        "advantage": 0
+      }
+    },
+    "roundingSplit": {
+      "holdings": 1010000001,
+      "supply": 1009000000,
+      "burn": 251,
+      "single": 1005960000,
+      "retained": {
+        "first": 250,
+        "last": 1005959751,
+        "paid": 1005960001,
+        "residual": 4040000,
+        "advantage": 1
+      },
+      "immediateOneFloor": {
+        "first": 250,
+        "last": 1005959751,
+        "paid": 1005960001,
+        "residual": 4040000,
+        "advantage": 1
+      },
+      "immediateTwoFloors": {
+        "first": 249,
+        "last": 1005959751,
+        "paid": 1005960000,
+        "residual": 4040001,
+        "advantage": 0
+      }
+    },
+    "lowSupply": {
+      "issued": 1666666250,
+      "burned": 1666666248,
+      "holdings": 6666667,
+      "supply": 2,
+      "contribution": 10000000,
+      "raw": 1173915,
+      "minted": 2,
+      "immediate": 8300000
+    }
+  },
+  "referenceStates": [
+    "offset.first",
+    "offset.partial",
+    "offset.second",
+    "offset.secondExit"
+  ]
+}

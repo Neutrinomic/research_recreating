@@ -1,0 +1,44 @@
+{
+  "peers": {
+    "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+    "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"
+  },
+  "cases": {
+    "mixed": {
+      "scenario": "efc4608d4f827b078d3606739b9da35ff2887c299169a4fdbabb275bfeeb807a",
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "transactions": 47,
+      "ownerRows": 46,
+      "records": "81",
+      "creation": "10",
+      "unknownBlock": "9",
+      "paidBlock": "5"
+    },
+    "manager": {
+      "scenario": "2f3e3a8b38c16b9366bc67af35b33c240a287c8cbbc70da3c38898cf2a643985",
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "revision": "79",
+      "batches": 30,
+      "results": [
+        true,
+        false,
+        true
+      ]
+    },
+    "protocol": {
+      "scenario": "067c03dfbc1a0df8ef126099ec2e568c2907d271fc92cbbdda403f829a72d09f",
+      "installed": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "gross": 11,
+      "paid": 9
+    },
+    "registry": {
+      "scenario": "de774401a2d60d4c41ac81fbc550f0709f046b9792ae2d51b33b27e97e815383",
+      "installed": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+    },
+    "rehearse": {
+      "scenario": "3037ad5e0ca350adbe675817ac0872b34ef7a942990168479a9698206333c44a",
+      "installed": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+    }
+  }
+}

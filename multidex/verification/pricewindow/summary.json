@@ -1,0 +1,101 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "WindowSafety",
+  "runner": "3f633b7d1368a9c3b8df4ed5f7bdb98024c72908158ebf6d81ed6bdadcbee78b",
+  "model": {
+    "config": "dd0c04791cff332af7314432a3f50b14a4cbbaaf796e4e3c91198cbbab8ce0b2",
+    "distinctStates": 309,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverWrap",
+      "NeverStagger",
+      "NeverBoth",
+      "NeverBoundary",
+      "NeverEpoch",
+      "NeverTrap",
+      "NeverTimer",
+      "NeverLate"
+    ],
+    "modules": {
+      "Window": "9e527708433282e7ef1300353dcb275b88d944c99c23f7e0eada3915cc9e89f8",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "ICSystemTasks": "d82e9a9030e627b5ba0c360aa33a4df6c7af6eb6c9e07816741d06db4c60cd05",
+      "ICQuery": "132590cc749dec62b87a4c294f1777606440041f2f50ef34ff768ef336dae669",
+      "ICCycles": "b4dacc7574c9d7b74a6e35f6f6f1103976b1186d85ea6dedc05d68e02c65b133"
+    }
+  },
+  "controls": {
+    "short": {
+      "config": "f211d574512e0729ef3c591f2a5864b4df63b6b2a48d09f73234442efc2ba0c7",
+      "refuted": "WindowSafety"
+    },
+    "id": {
+      "config": "7975f4b53e0f68645842395c653294fca5cd944904ea5242f309076462607cc3",
+      "refuted": "WindowSafety"
+    },
+    "rowEpoch": {
+      "config": "e3a4fbeabb5f15edbf1cac906ee0aa1509f5fbfe7cbe7341790415da3f0d481a",
+      "refuted": "WindowSafety"
+    },
+    "readEquality": {
+      "config": "9c49edb15ae227c92c280098332f00f67f50119801be93f2faf794faf667528b",
+      "refuted": "WindowSafety"
+    },
+    "skip": {
+      "config": "f624e470dbbeb1b9e39e17f003581d2cb7ee3035b1689d430993a1c5163aba74",
+      "refuted": "WindowSafety"
+    },
+    "firstOnly": {
+      "config": "2ae2837455085aa8c7d3ba2f02269dc1d9f018af5ff05e58b0d35101ee522f44",
+      "refuted": "WindowSafety"
+    },
+    "strict": {
+      "config": "32380aea1d6c09b7c798313c2540e5b07f15b2e361c9d5b243e512c5a330138e",
+      "refuted": "WindowSafety"
+    },
+    "early": {
+      "config": "543d83c2e3325de0923ec8366fa3c620a74ac8a3a0174ceea554cb4397ed0422",
+      "refuted": "WindowSafety"
+    },
+    "before": {
+      "config": "fd38bd9105a030e8d75167f49e1b22999e7f5ab997efa39aee5a0ef80a801d27",
+      "refuted": "WindowSafety"
+    },
+    "sequence": {
+      "config": "a556628b22a1766ff1f5a2e006c8ffefc1123bf9c6850ee703755900a9d2d7a0",
+      "refuted": "WindowSafety"
+    },
+    "cadence": {
+      "config": "63efa136231fa6a4768bbf658a28d267bfafacb859372095362106da475f2ad2",
+      "refuted": "WindowSafety"
+    },
+    "observe": {
+      "config": "ef3f9a869093ad721403e96dc8410e8e0e42a336a00340d90e299d5f203eb16b",
+      "refuted": "WindowSafety"
+    },
+    "pay": {
+      "config": "eb7bc279a9fedbe6931fd916aa2ed034747bdfe66ca58167c24527512f6149dc",
+      "refuted": "WindowSafety"
+    },
+    "resurrect": {
+      "config": "65b3e4d07f16291f79890c8fb5efb22613815f3578567df09781ed2697520a99",
+      "refuted": "WindowSafety"
+    },
+    "epoch": {
+      "config": "9a3fbdea11f597a573fd4623443c40e075ed4b90dc00bee650a2427871cf2cc3",
+      "refuted": "WindowSafety"
+    },
+    "trap": {
+      "config": "4ce62d3518f67bdcf0242c75b638010259e92d5000c7ec5b5ad1f97ba12e59b9",
+      "refuted": "WindowSafety"
+    },
+    "alarm": {
+      "config": "917bcce7d7d0ce590319c15948da20c3457fd4d54a2599067fdce4b374531661",
+      "refuted": "WindowSafety"
+    }
+  }
+}

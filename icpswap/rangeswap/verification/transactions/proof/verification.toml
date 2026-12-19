@@ -1,0 +1,104 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Sound"
+property = "Each settled operation appears once, with its decision information. Only a current controller can acknowledge saved exact records. An ambiguous leg never becomes a completed transaction."
+assumptions = ["Two terminal legacy slots, one pending prior decision and one fresh operation. One-slot scan. Exact page validation abstracts pool, sequence and fields. Honest durable sink confirms only persisted bytes. Caller check matches the current controller set. KEEP retains committed state and a frozen cut. No disk durability, code correspondence or fairness claim."]
+
+[[check]]
+name = "ok"
+kind = "model"
+claims = ["Sound"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/ok.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverLate", "--witness", "NeverPending", "--witness", "NeverGap", "--witness", "NeverReplay", "--witness", "NeverReordered", "--witness", "NeverKept", "--witness", "NeverPrice", "--out-dir", "{out}"]
+
+[[check]]
+name = "late"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/late.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "ownerId"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/ownerId.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "price"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/price.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "invent"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/invent.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "unsaved"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/unsaved.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "revoked"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/revoked.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "paused"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/paused.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "repeated"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/repeated.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "mutated"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/mutated.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wrongPool"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/wrongPool.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "partial"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/partial.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "disclose"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/disclose.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollback"
+kind = "control"
+claims = ["Sound"]
+violation = "Sound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Transactions.tla", "--config", "proof/rollback.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

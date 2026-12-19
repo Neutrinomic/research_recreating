@@ -1,0 +1,32 @@
+# Versioned exchange and maker controls
+
+The [maker build](../exchange/artifacts/maker/exchange.manifest.json) runs on five valueless PocketIC ledgers. Its Wasm digest is `be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4`. See the [original behavior](MAKER-REFERENCE.md), [owner map](../exchange/DESIGN.md#where-memory-and-reducers-live) and [desk instructions](../exchange/client/README.md#maker-controls).
+
+## What survives an upgrade
+
+The first version had one economic reducer with orders, balances, holds, transfers and fees in a single venue image. The [root conversion](../exchange/src/root/memory/v2.rs) now moves the existing Rechain, Reactor, Takt and settlement attachments, converts the venue and creates independent reserve and maker owners. The [venue conversion](../exchange/src/venue/memory/v2.rs) preserves the old economic data and derives the earliest deadline without reading the current time. Earlier orders start without replacement links. Earlier customers start with their disconnect switches off. Existing asset freezes are restored from the private history.
+
+The [joint dispatch](../exchange/src/venue/mod.rs) records an action once. The [venue](../exchange/src/venue/reducer.rs), [reserve](../exchange/src/reserve/mod.rs) and [maker](../exchange/src/maker/mod.rs) each decide from their own memory. If any rejects a proposed action or the journal is full, the prepared changes for that action are discarded. The [replay tests](../exchange/src/venue/tests.rs) compare each prefix of a mixed journal against a fresh Store. No payment is resent during replay. Keeping both sides of a fill and the fee in one economic plan simplifies accounting. Preparing that plan still copies the economic image.
+
+| Customer action | Result on the installed build |
+|---|---|
+| Send several limits | The [API](../exchange/src/maker/api.rs) accepts up to 32 entries in order with separate results. A 33-entry batch is refused in full. Batch entry is API-only. |
+| Replace an order | Cancellation stands even if the new limit fails. A successful replacement gets a new priority and can immediately trade. The parent link identifies a successful retry. If placement failed and the reply was lost, the previous order remains closed and the original refusal reason may be unavailable. |
+| Cancel a group | The review fixes a maximum ticket number and an optional market. A retry leaves newer orders alone. |
+| Stop trading after disconnect | The owner can set 5 to 86,400 seconds or explicitly disarm. Successful trading activity renews the window. Reads, rejected requests and exact retries cannot extend it. A hard order deadline still wins. |
+| Return after a delayed timer | Expired orders leave executable depth immediately. A shared [Reactor driver](../exchange/src/venue/timer.rs) releases residual holds in a recorded sweep. A rejected journal write waits for a relevant change or a rebind. A delayed refund remains possible. |
+
+## Checks and boundaries
+
+The [verification record](maker-release.json) covers the [216 archived application inputs](maker-sources.tar.gz), 96 native tests, 12 JavaScript tests, 17 fresh installed scenarios and eight KEEP rehearsals. One rehearsal deliberately requires rejection while workflow work remains pending. All 14 recovery traces matched the sampled Rust results.
+
+The [separate local measurements](maker-workload.json) used 14 installations. The timed streams completed 1,152 orders with 576 fills and no refusals or timeouts. Neither population issued peer calls for the sampled local book, trading, cancellation and sweep operations. An ordinary payment took one ledger dispatch and one timer self-dispatch in the sampled traces. Wallet approvals and recovery reads are separate. A late crossing order at 12 customers used 2,167,758 instructions, including 1,920,000 attributed to pages. This short run gives no sustained subnet capacity estimate.
+
+* The [order model](../verification/maker/README.md) reached 484 states and 23 witnesses and detected 19 injected faults. The [disconnect model](../verification/disconnect/README.md) checked safety and conditional progress over 6,038 states each, with 18 witnesses and 15 detected faults. Cleanup assumes a weakly fair scheduler. The [journal budget](../exchange/src/history.rs) protects up to 797 obligations in the last 1,024 entries, including 16 switches. Longer payment scans need spare space.
+* The [changed-image rehearsal](../exchange/test/keep-maker.mjs) preserved a funded partial order, its hard deadline and a frozen ledger. Repair, replacement and arming succeeded. Another KEEP preserved the cutoff and a retry had no second effect. A [full-book rehearsal](../verification/keep-capacity.mjs) suspended dispatch, advanced time and confirmed that expired quotes disappeared before refunds. After KEEP one journal change released all 128 orders across 16 wallets on four paused markets. A second interval changed nothing. All five external ledger histories were unchanged.
+* The [settlement workflow](../exchange/src/workflows/settlement/SettlementSafety.tla) checks two interleaved results, with 31,552 application states and 11 assumptions. Implementation correspondence remains unresolved. The [local chunked installation helper](../exchange/test/chunked.mjs) verifies uploaded pieces and clears them after installation. The runner verifies the installed module digest.
+* The [exchange test script](../exchange/check.sh), [additional installed checks](../verification/paths.sh) and [combined verification script](../verification/check.sh) use the manifest and machine-readable receipts. The combined check reruns the independent model suites, checks the input digests and replays the ordered payment witnesses against Rust. The [strict journey check](../coverage/check.py) is separate.
+
+## Release limits
+
+Public release remains blocked. The local wallet uses test principals. The 16 seats, 48 ordinary transfer slots, 128 lifetime order slots, 128 fills and private journal are finite. A terminal protected payout slot can be reused. Unknown payments can still wait indefinitely when history is unavailable. The generic ICRC fixtures do not establish compatibility with every deployed ledger. Custody support for margin, lending, LP shares, insurance, live oracle settlement and seasons remains outside this build. The [journey register](../PARITY.md) tracks those differences.

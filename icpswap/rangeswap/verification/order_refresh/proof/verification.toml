@@ -1,0 +1,27 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeRefresh"
+property = "Revoking an order worker does not fail the order. The pool reselects an eligible conversion, checks the price at burn and accepts only the new generation."
+assumptions = ["One order at ticks 179 and 180. At most two policy changes and three ticket generations. Disabled stands for disabled or retired. Exit permits an authenticated owner cancellation. A true exhausted watchdog is one abstract step. No fairness, wallet settlement or eventual delivery claim."]
+
+[[check]]
+name = "refresh"
+kind = "model"
+claims = ["SafeRefresh"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OrderRefresh.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverRefreshedFill", "--witness", "NeverUnblockedFill", "--witness", "NeverReopenedFill", "--witness", "NeverBouncedCancel", "--witness", "NeverExit", "--witness", "NeverTimeout", "--witness", "NeverDisabled", "--out-dir", "{out}"]
+
+[[check]]
+name = "false-failure"
+kind = "control"
+claims = ["SafeRefresh"]
+violation = "SafeRefresh"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OrderRefresh.tla", "--config", "proof/Failed.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale-worker"
+kind = "control"
+claims = ["SafeRefresh"]
+violation = "SafeRefresh"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OrderRefresh.tla", "--config", "proof/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

@@ -1,0 +1,268 @@
+{
+  "scope": "Local PocketIC comparison only. The first v4 build requested a timer refresh on every draft edit. This build is superseded.",
+  "digests": {
+    "exchange/artifacts/profiles/exchange.manifest.json": "22ccd5cf0c8b347a8b715e77470e0ff8ae0fbdcade6ede1f8994b6dffc746c7e",
+    "exchange/artifacts/profiles/exchange.wasm": "0dde9cdea13485609eb5bd5c1f76fb4ef3c64539db13387eae63f8d7df469b9f"
+  },
+  "implementation": "//! Private, non-economic profile owner. Cosmetic changes use local Store\n//! reducers. A confirmed incoming credit promotes the draft inside the\n//! original Rechain dispatch, including settlements running under Takt.\npub mod memory;\nmod names;\nmod reducer;\npub(crate) mod timer;\n\nuse crate::{\n    root,\n    state::{Data, ORDINARY_MOVES, SECOND},\n};\nuse cdk_rsx::{Principal, api};\nuse cdk_rsx_reactor::{WorkPriority, scheduler::Lease};\nuse cdk_rsx_store::{\n    Access, Result, Scope,\n    reducer::{dispatch, pure},\n};\nuse memory::current as Mem;\nuse reducer::{Edit, Maintenance, Request, Settings};\nuse std::cell::OnceCell;\n\nconst GRACE: u64 = 7 * 86400 * SECOND;\nconst SWEEP_BATCH: usize = 32;\n\n#[cdk_rsx::service(memory = Mem, view = View)]\npub(crate) struct Profiles {\n    profile_wake: OnceCell<Lease<WorkPriority>>,\n}\n\n#[cdk_rsx::dto]\npub struct Profile {\n    pub code: u8,\n    pub owner: Principal,\n    pub username: String,\n    pub short_id: String,\n    pub created_ns: u64,\n    pub changes: u8,\n    pub revision: u64,\n    pub promoted: bool,\n    pub last: String,\n    pub recent: Vec<String>,\n}\n\nfn empty(owner: Principal, code: u8, promoted: bool) -> Profile {\n    Profile {\n        code,\n        owner,\n        username: String::new(),\n        short_id: String::new(),\n        created_ns: 0,\n        changes: 0,\n        revision: 0,\n        promoted,\n        last: String::new(),\n        recent: Vec::new(),\n    }\n}\n\n// Successful incoming transfers live in ordinary slots, which never rotate.\n// This predicate also works for an old account with no remaining assets.\nfn funded(d: &Data, who: Principal) -> bool {\n    d.seat(who).is_some_and(|seat| {\n        d.transfers[..ORDINARY_MOVES.min(d.moves as usize)]\n            .iter()\n            .any(|t| t.owner == seat && t.status == 4 && matches!(t.kind, 1 | 3) && t.amount > 0)\n    })\n}\n\nimpl<A: Access> View<'_, A> {\n    fn snapshot(&self, who: Principal, now: u64, promoted: bool) -> Result<Profile> {\n        let data = self.memory.read()?;\n        let Some(row) = data.cards.get(&who).filter(|c| !reducer::expired(c, now)) else {\n            return Ok(empty(who, 8, promoted));\n        };\n        let principal = who.to_text();\n        Ok(Profile {\n            owner: who,\n            code: 0,\n            promoted,\n            username: names::name(row.choices[row.changes as usize]),\n            short_id: principal\n                .split('-')\n                .next()\n                .unwrap_or_default()\n                .to_ascii_uppercase(),\n            created_ns: row.created_ns,\n            changes: row.changes,\n            revision: row.revision,\n            last: row.last.as_str().to_owned(),\n            recent: row.recent.iter().map(|s| s.as_str().to_owned()).collect(),\n        })\n    }\n\n    fn deadline(&self) -> Result<Option<u64>> {\n        let d = self.memory.read()?;\n        Ok(d.drafts\n            .first_key_value()\n            .map(|(&(seen, _), _)| seen.saturating_add(GRACE).max(d.next_sweep_ns)))\n    }\n}\n\nimpl View<'_, Scope<'_>> {\n    fn wake(&self) {\n        if let Some(lease) = self.service.profile_wake.get() {\n            lease.changed();\n        }\n    }\n\n    fn edit(&self, a: Request) -> Result<Profile> {\n        let handler = pure(self.memory, reducer::decide, reducer::apply);\n        let decision = dispatch(&a, &handler)?;\n        let mut result = self.snapshot(a.who, a.now, a.funded)?;\n        if let Err(code) = decision {\n            result.code = code;\n        } else if !a.funded {\n            self.wake();\n        }\n        Ok(result)\n    }\n\n    fn sweep(&self, now: u64) -> Result<()> {\n        dispatch(\n            &Maintenance::Expire(now),\n            &pure(self.memory, reducer::maintain, reducer::commit),\n        )?\n    }\n\n    pub(crate) fn promote(&self, who: Principal, now: u64) -> Result<()> {\n        if !self\n            .memory\n            .read()?\n            .cards\n            .get(&who)\n            .is_some_and(|row| row.touch != 0)\n        {\n            return Ok(());\n        }\n        dispatch(\n            &Maintenance::Credit(who, now),\n            &pure(self.memory, reducer::maintain, reducer::commit),\n        )??;\n        self.wake();\n        Ok(())\n    }\n}\n\npub(crate) fn read(who: Principal, now: u64) -> Profile {\n    root::read(|app| {\n        let promoted = app.venue().inspect(|d| funded(d, who))?;\n        Ok(app.profiles().snapshot(who, now, promoted)?)\n    })\n}\n\nfn edit(who: Principal, now: u64, edit: Edit) -> Profile {\n    root::with(|app| {\n        let funded = app.venue().inspect(|d| funded(d, who))?;\n        Ok(app.profiles().edit(Request {\n            who,\n            now,\n            funded,\n            edit,\n        })?)\n    })\n}\n\npub(crate) fn open(\n    who: Principal,\n    now: u64,\n    draws: Option<[u32; 6]>,\n    last: String,\n    recent: Vec<String>,\n) -> Profile {\n    edit(who, now, Edit::Open(draws, Settings { last, recent }))\n}\n\n#[cdk_rsx::query]\nfn my_profile() -> Profile {\n    let who = api::msg_caller();\n    if !crate::allowed(who) {\n        return empty(who, 1, false);\n    }\n    read(who, api::time())\n}\n\n#[cdk_rsx::update]\nasync fn open_profile(last: String, recent: Vec<String>) -> Profile {\n    let who = api::msg_caller();\n    if !crate::allowed(who) {\n        return empty(who, 1, false);\n    }\n    let start = api::time();\n    let data = Settings { last, recent };\n    let prior = read(who, start);\n    if !data.valid() {\n        return Profile { code: 5, ..prior };\n    }\n    if prior.code == 0 {\n        return open(who, start, None, data.last, data.recent);\n    }\n    // No Store view lives across the call. A credit can land in the meantime.\n    // Recheck the latest profile and eligibility before installing a name.\n    let draws = names::draw(who).await;\n    if !crate::allowed(who) {\n        return empty(who, 1, false);\n    }\n    open(who, api::time(), draws, data.last, data.recent)\n}\n\n#[cdk_rsx::update]\nfn regenerate_name(expected: u64) -> Profile {\n    let who = api::msg_caller();\n    if !crate::allowed(who) {\n        return empty(who, 1, false);\n    }\n    edit(who, api::time(), Edit::Rename(expected))\n}\n\n#[cdk_rsx::update]\nfn save_preferences(expected: u64, last: String, recent: Vec<String>) -> Profile {\n    let who = api::msg_caller();\n    if !crate::allowed(who) {\n        return empty(who, 1, false);\n    }\n    edit(\n        who,\n        api::time(),\n        Edit::Save(expected, Settings { last, recent }),\n    )\n}\n\n#[cfg(test)]\nmod tests;\n",
+  "probe": "// Measure one installed application on its own local PocketIC instance.\n// Retain execution totals only. Display names and the draws stay private.\nimport assert from 'node:assert/strict';\nimport {alice} from '../exchange/test/ledgers.mjs';\n\nexport const args = () => [null];\n\nexport async function seed(ctx) {\n  const {client} = ctx.pic;\n  const target = {canister_id: Buffer.from(ctx.canisterId.toUint8Array()).toString('base64')};\n  const traces = {};\n  async function measure(label, expected, method, ...args) {\n    await client.post('/update/start_instruction_profiling', {...target, max_executions: 8});\n    let card;\n    try {\n      card = await ctx.callAs(alice, ctx.baseline, method, ...args);\n      await ctx.pic.tick(3);\n    } finally {\n      await client.post('/update/stop_memory_access_tracing', target);\n    }\n    assert.equal(card.code, expected);\n    const trace = await client.post('/read/get_memory_access_trace', target);\n    assert.deepEqual([trace.truncated, Number(trace.dropped_executions),\n      Number(trace.dropped_instructions),trace.dropped_instructions_incomplete], [false,0,0,false]);\n    assert.ok(trace.executions.length && trace.executions.length < 8);\n    const rows = trace.executions.map(x => {\n      const p = x.instruction_profile;\n      assert.equal(x.module_hash,ctx.baseline.wasmSha256);\n      assert.equal(x.attempt.status,'completed');\n      assert.ok(p.ledger.reconciled && !x.detail_truncated && !p.page_details_truncated);\n      assert.equal(p.ledger.unexplained_instructions,'0');\n      assert.equal(p.ledger.reported_instructions,x.instructions);\n      const n = Number(x.instructions);\n      assert.ok(Number.isSafeInteger(n) && n > 0);\n      const calls = api => Number(p.api_calls.find(c => c.api === api)?.calls ?? '0');\n      const sent = calls('call_perform');\n      assert.equal(calls('call_new'),sent);\n      return {entry:x.function,instructions:n,sent,outcome:x.outcome};\n    });\n    const kind = method === 'my_profile' ? 'query' : 'update';\n    assert.ok(rows.some(x=>x.entry==='canister_'+kind+' '+method));\n    // Stopping the profiler leaves previous executions in its export buffer.\n    // Clear exactly this generation before the next request.\n    await client.post('/update/clear_memory_access_trace', {\n      ...target, expected_server_generation:trace.server_generation,\n      expected_trace_generation:trace.trace_generation,\n      expected_last_sequence_number:trace.executions.at(-1).sequence_number,\n      expected_last_runtime_cost_sequence_number:trace.last_runtime_cost_sequence_number,\n    });\n    traces[label] = rows;\n    return card;\n  }\n  const created = await measure('create',0,'open_profile','ICP',['ICP']);\n  const reopened = await measure('open',0,'open_profile','ckETH',['ckETH']);\n  assert.deepEqual(created,reopened);\n  const updated = await measure('save',0,'save_preferences',created.revision,'ckETH',['ckETH','ICP']);\n  assert.deepEqual(updated.recent,['ckETH','ICP']);\n  assert.ok(updated.revision > created.revision);\n  let current = updated;\n  for (let change = 1; change <= 5; change++) {\n    const next = await measure('change'+change,0,'regenerate_name',current.revision);\n    assert.equal(next.changes,change);\n    assert.notEqual(current.username,next.username);\n    current = next;\n  }\n  const refused = await measure('refused',13,'regenerate_name',current.revision);\n  assert.deepEqual({...refused},{...current,code:13});\n  assert.deepEqual(await measure('read',0,'my_profile'),current);\n  const wallet = await ctx.callAs(alice,ctx.baseline,'wallet');\n  assert.equal(wallet.member,false);\n  assert.ok(wallet.assets.every(r=>r.free===0n && r.locked===0n && r.held===0n));\n  console.log(JSON.stringify({profileCalls:traces}));\n}\n",
+  "logs": {
+    "profileCalls": {
+      "create": [
+        {
+          "entry": "canister_update open_profile",
+          "instructions": 832422,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "callback (table index 78)",
+          "instructions": 1288012,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576716,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 901895,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "open": [
+        {
+          "entry": "canister_update open_profile",
+          "instructions": 1036979,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576875,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 903076,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "save": [
+        {
+          "entry": "canister_update save_preferences",
+          "instructions": 1178356,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576875,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 903704,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "change1": [
+        {
+          "entry": "canister_update regenerate_name",
+          "instructions": 1006979,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576875,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 902890,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "change2": [
+        {
+          "entry": "canister_update regenerate_name",
+          "instructions": 1006979,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576875,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 902890,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "change3": [
+        {
+          "entry": "canister_update regenerate_name",
+          "instructions": 1007939,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576958,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 902920,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "change4": [
+        {
+          "entry": "canister_update regenerate_name",
+          "instructions": 1006949,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576958,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 902920,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "change5": [
+        {
+          "entry": "canister_update regenerate_name",
+          "instructions": 1006949,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576958,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 902920,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1009)",
+          "instructions": 563675,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "refused": [
+        {
+          "entry": "canister_update regenerate_name",
+          "instructions": 922083,
+          "sent": 0,
+          "outcome": "reply"
+        }
+      ],
+      "read": [
+        {
+          "entry": "canister_query my_profile",
+          "instructions": 600377,
+          "sent": 0,
+          "outcome": "reply"
+        }
+      ]
+    }
+  },
+  "receipt": {
+    "status": "PASS",
+    "scenario": {
+      "bytes": 3729,
+      "path": "/srv/shared/exptemp_multidex/exchange/target/paths.PKIdnaph/verification/profile-cost.mjs",
+      "sha256": "56f85a3e1d87f0fa9fd76cfb72df8385b97b14e8a87920b89f9c26ae4b925962"
+    },
+    "pocketIc": {
+      "bytes": 147501120,
+      "path": "/home/devbox/.local/bin/pocket-ic",
+      "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "artifact": {
+      "bytes": 516210,
+      "path": "/srv/shared/exptemp_multidex/exchange/artifacts/profiles/exchange.manifest.json",
+      "sha256": "22ccd5cf0c8b347a8b715e77470e0ff8ae0fbdcade6ede1f8994b6dffc746c7e"
+    },
+    "assertionsPassed": true,
+    "ticks": {
+      "submitted": 50,
+      "asynchronous": 0,
+      "completed": 0
+    },
+    "installedWasmSha256": "0dde9cdea13485609eb5bd5c1f76fb4ef3c64539db13387eae63f8d7df469b9f"
+  }
+}

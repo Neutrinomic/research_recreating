@@ -1,0 +1,227 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "sources": {
+    "check.py": "9dd1a23cb37adfd5949c403a2dd246508e6915c406552fe11eafcd6f70ce8899",
+    "rules.smt2": "9aa2e50ccf752a318ccf301c1030c3b54b0a714cef8a3d0c8182f01774dfb635",
+    "reference.rs": "d1b3d92b4d3a6b5534a84b59680862e6456e0aa5687633c56d805b0f12c56fb2",
+    "vectors.py": "efee46765b40bbbaf9b33aa27b624d30a6205bf2cf5cd26b535bdc415fd9fc67"
+  },
+  "counts": {
+    "proof": 17,
+    "witness": 17,
+    "control": 14
+  },
+  "differential": {
+    "rust": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+    "seed": 1409897306,
+    "scales": {
+      "ckBTC": 10000000000,
+      "ICP": 10000000000,
+      "ckSOL": 100000000000,
+      "ckETH": 100000000000000000000
+    },
+    "directed_pairs": 12,
+    "counts": {
+      "tiny": 1152,
+      "native": 1152,
+      "directed": 18,
+      "invalid": 4
+    },
+    "vectors_sha256": "9977e9f001f016253611ea330ebbc8639cb3d01114119a9b12a787fee8d8e6bd",
+    "output_sha256": "27b6d0def0c0a066bcd240a0db58b3d8439b8e4303f125a5690006023a8266a4"
+  },
+  "cases": {
+    "proof-buy_gross": {
+      "result": "unsat",
+      "query_sha256": "7c97f79f07894e0c181bb65f3b721fa4f60e58ea74a5dd19c3ae02ed83315855"
+    },
+    "witness-buy_gross": {
+      "result": "sat",
+      "query_sha256": "da97a53ce63fa8fb395ec36d28c1dc0708e17db5985ede81e57fed0ffb82918a"
+    },
+    "proof-sell_gross": {
+      "result": "unsat",
+      "query_sha256": "731c64ac79c67cf11dfde774e2ab56865275cb491bb78013081b2f48c922e7e7"
+    },
+    "witness-sell_gross": {
+      "result": "sat",
+      "query_sha256": "ec978b51b8a594ff17f3cddee3a5a181b54c4895c6b8f34753e6325a17394987"
+    },
+    "proof-monotone_slices": {
+      "result": "unsat",
+      "query_sha256": "debd6b57511f7102a239f12def9722497f638221089a5d4e80535f9763de4e8e"
+    },
+    "witness-monotone_slices": {
+      "result": "sat",
+      "query_sha256": "0a0a66ed7a8aae4e0519de48435c6d2b3df67fe404ce970161404cc5a078c22e"
+    },
+    "proof-round_up": {
+      "result": "unsat",
+      "query_sha256": "6c8a75bf267efb58326fac6ad82630286b08c15eb6bc82cc345d03495c80f713"
+    },
+    "witness-round_up": {
+      "result": "sat",
+      "query_sha256": "b28834c293d8c69e1d9d33f8f348c0f2f7b9615c0e92f6ea81520231246e5961"
+    },
+    "proof-buy_boundary": {
+      "result": "unsat",
+      "query_sha256": "adc744cb640ae9ca8f1639a1bb880333b43739bc51d91fefbddaebf54578288f"
+    },
+    "witness-buy_boundary": {
+      "result": "sat",
+      "query_sha256": "5b8a7f8e76201273767ecebaf89404c8de87dfe70eae1ca9d9be9dc6b5ff5b9a"
+    },
+    "proof-sell_boundary": {
+      "result": "unsat",
+      "query_sha256": "8e27d91b1347b16cb8cd530a462448e95b9c64b802823faf64977eeef61de117"
+    },
+    "witness-sell_boundary": {
+      "result": "sat",
+      "query_sha256": "b28b19f276d32c48f6129fdd6dc06f6fbad10075c28be779ac0f1539d06a9e0c"
+    },
+    "proof-terminal_quantity": {
+      "result": "unsat",
+      "query_sha256": "709e04ae39d65bb20851511466b614b5d54b4c570625537e702fed808239f85f"
+    },
+    "witness-terminal_quantity": {
+      "result": "sat",
+      "query_sha256": "1383149c1de2cebbc45a4d144e13df48e49620cb4f52d3e50ecb14d1e423484b"
+    },
+    "proof-gross_overshoot": {
+      "result": "unsat",
+      "query_sha256": "4fc51699b87793bc99f30f12aa7162615d631cfa23e6628340186a2067aa49b7"
+    },
+    "witness-gross_overshoot": {
+      "result": "sat",
+      "query_sha256": "a564c6be77fc8049f20579164ea7922a35a3e50ff2d1c1ed3963a244c38210cd"
+    },
+    "proof-sale_change": {
+      "result": "unsat",
+      "query_sha256": "471a6748fb62dfe6b81a44c6960425e19fc750fae9094c4339842cd6b7957f55"
+    },
+    "witness-sale_change": {
+      "result": "sat",
+      "query_sha256": "f86f5a1d41e65c17f54b4a8e6fa6d90b6fc5526f6b7c04a49561f5910d11b261"
+    },
+    "proof-net_provenance": {
+      "result": "unsat",
+      "query_sha256": "51c9acf6e06ff99984bd6636da2d5ebf20c5d5da14833c01f382c1283c7d52e2"
+    },
+    "witness-net_provenance": {
+      "result": "sat",
+      "query_sha256": "512dc469e55ef4b46fc30034db7aac1ade96404d8400a2c33677d482bef67866"
+    },
+    "proof-positive_and_no_overfill": {
+      "result": "unsat",
+      "query_sha256": "89c611ad9417fb9cebb7607d4127a9f8964b31b57391fcb2a21447cd63100af3"
+    },
+    "witness-positive_and_no_overfill": {
+      "result": "sat",
+      "query_sha256": "6a1addbf44d1a1e9301cae7f73243493ae6b8cad39c22dd4b42c9729dedd8a6b"
+    },
+    "proof-destination_cap": {
+      "result": "unsat",
+      "query_sha256": "1191bc5342fd68f54c755a4836ed302455277bb4f272c9f7945d1369f4b814aa"
+    },
+    "witness-destination_cap": {
+      "result": "sat",
+      "query_sha256": "6287641f8614d267636dccd385f06c4ced71489f61f2044d18089157b9bb0a8d"
+    },
+    "proof-maker_priority": {
+      "result": "unsat",
+      "query_sha256": "f6d6e5e076f275df2d60939615c12ed9d4bd4d2caee44cc760c0f43433b1813a"
+    },
+    "witness-maker_priority": {
+      "result": "sat",
+      "query_sha256": "d5c4eec58344312b09c6d5202edf89a155a5cc25ad4c3e16f112727da5ea7659"
+    },
+    "proof-quote_bounds": {
+      "result": "unsat",
+      "query_sha256": "2bdaeade2282666def40596cdfcea17ac260ed407a7b33272937f5ca2d6cfe93"
+    },
+    "witness-quote_bounds": {
+      "result": "sat",
+      "query_sha256": "68c4a9e035f88019f7331c15cfe225783295c037d42f5fda15707faab2c941ce"
+    },
+    "proof-safe_add": {
+      "result": "unsat",
+      "query_sha256": "b75be5b187dd0d14ec7e23777f910a764e45028752599c241d3176549a53078a"
+    },
+    "witness-safe_add": {
+      "result": "sat",
+      "query_sha256": "923ce772851066198abbb0cc5d1259c595a709d3c0321984ee3c6696e3655a87"
+    },
+    "proof-carry_twice": {
+      "result": "unsat",
+      "query_sha256": "80104dfc472d32d5a647b50b153f9e61814eefe0935704c56785da7e08338a74"
+    },
+    "witness-carry_twice": {
+      "result": "sat",
+      "query_sha256": "3d4606f4d58fb493e23cc593bb0342971abda93b2b7a6b75ab5e89837e5ba2df"
+    },
+    "proof-wide_step": {
+      "result": "unsat",
+      "query_sha256": "64cd3dde8f8f2c0afc0126347d58dabbea148c38c65acb3fc1d35ab63fc34c5a"
+    },
+    "witness-wide_step": {
+      "result": "sat",
+      "query_sha256": "56f5de8a1eb33469c35bb0c0e80a723653096ef2aa219837429049c2b7cc65bf"
+    },
+    "control-conservative_buy": {
+      "result": "sat",
+      "query_sha256": "040416e1fe18f940ab13b92c471a32230ee97feaadfa6ece73c1f9bebe439b26"
+    },
+    "control-strict_upper": {
+      "result": "sat",
+      "query_sha256": "abe114e2f8f17f4c88b6aa1aa8ad5f3ab4cd99c401c5d2dd6b43a7080cc9f6fe"
+    },
+    "control-ignore_buy_fee": {
+      "result": "sat",
+      "query_sha256": "c4dfe499239e045c95afb2964fd3f956e1780d0bfd283cf16d3291d4f5addc3d"
+    },
+    "control-sale_overround": {
+      "result": "sat",
+      "query_sha256": "04af2b35aab8dc67a1190a691f1b1112b274e067ffb27162e3495d91228dcecd"
+    },
+    "control-ignore_sale_fee": {
+      "result": "sat",
+      "query_sha256": "20c870b2ee474c7e6ac4dd5d8a95cebb77c8c718242bf764d3c24513da71469d"
+    },
+    "control-sale_floor": {
+      "result": "sat",
+      "query_sha256": "fb9b8b78b9f6b3e226b1565dfff59f5e450a99efc5a957eff6bcdfef1b9041f6"
+    },
+    "control-whole_on_equal_net": {
+      "result": "sat",
+      "query_sha256": "c75b7aea1d8af82679bed503cc06c7b9667b945fbc1676d4b3445c187d63620b"
+    },
+    "control-fee_after_sum": {
+      "result": "sat",
+      "query_sha256": "53b3ff1ca6310ad6f00c855563ad3478a2d3807e185c1e191f36a38ecb977794"
+    },
+    "control-reuse_previous": {
+      "result": "sat",
+      "query_sha256": "80c295626de88f7cf4b6bd1ea9f2bfd5e59cd4e22f0df1a98988c7e0620e6f32"
+    },
+    "control-per_maker_cap": {
+      "result": "sat",
+      "query_sha256": "1676a9ea5cef0069f2f18a158f2a54ab47a48f3057671884468d362ae0a37cde"
+    },
+    "control-free_dust": {
+      "result": "sat",
+      "query_sha256": "9760d42b2807787384930a2c10986c753c67562068bf41ec6a267b66abd7ce60"
+    },
+    "control-cash_subsidy": {
+      "result": "sat",
+      "query_sha256": "7dc18221a254a90798a2d6b465dc4a1cf077d3c3a9f4892c2a5ece2c65b91599"
+    },
+    "control-wrap_inverse": {
+      "result": "sat",
+      "query_sha256": "c0e5fa63a0d569c68ade3c6c273c62cc5c6672b77a7760b6bce9b6d8c3adc045"
+    },
+    "control-unnecessary_inverse": {
+      "result": "sat",
+      "query_sha256": "661944fb282b605d31e632f21e520e34fa4aacc7303c85064f59c955627eae6b"
+    }
+  }
+}

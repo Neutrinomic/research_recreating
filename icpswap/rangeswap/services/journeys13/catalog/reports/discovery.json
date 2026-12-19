@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 8780,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/index/test/discovery.mjs",
+    "sha256": "cf12f2da4661c3ce021f4cec568b8ed9fab848981ad4676d94beba51288edee8"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "artifact": {
+    "bytes": 212702,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v1/build/catalog.manifest.json",
+    "sha256": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62"
+  },
+  "assertionsPassed": true,
+  "ticks": {
+    "submitted": 150,
+    "asynchronous": 0,
+    "completed": 0
+  },
+  "installedWasmSha256": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+}

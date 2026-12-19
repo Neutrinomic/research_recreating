@@ -1,0 +1,277 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "results": [
+    {
+      "kind": "proof",
+      "case": "native_cost_floor",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "51c27c928c848e48b455883d1c012b1881e870288ee0597c184fa64229e0818a"
+    },
+    {
+      "kind": "proof",
+      "case": "resting_bid_price",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "6eb47f374bff0681f77e90694b6ff7272db7ff60eacbe25a08117720cdf5f9a2"
+    },
+    {
+      "kind": "proof",
+      "case": "resting_bid_fee",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "4fb003b62e5bc482723d5514b17e44975548593c848887f95594e368d73b5e5f"
+    },
+    {
+      "kind": "proof",
+      "case": "fold_start",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "519061a2d128fa8e034250c3ec78557ad73429089a5c5c0c776e4949daa34c8c"
+    },
+    {
+      "kind": "proof",
+      "case": "fold_step",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "57c3f82f6a498aee13abdb085eed7f9ffeb7e6922ce4ab853e1c3d08cb06454a"
+    },
+    {
+      "kind": "proof",
+      "case": "slice_fees",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "b10054a9faf60182e042b46af45f4740b801aab417431768dc65ce016b5c7916"
+    },
+    {
+      "kind": "proof",
+      "case": "slice_volume",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "059c6e48a7c6e77619e8991fe0cbb159441c81d1523164c404ec4d96eab4a35f"
+    },
+    {
+      "kind": "proof",
+      "case": "invalid_slice",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "8f5cd91e8ad44c92c6322230e2d7d654edd8b7e09a54ecf784d694b7a45e683a"
+    },
+    {
+      "kind": "proof",
+      "case": "per_asset_conservation",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "26c77be3ab2281d6a00e880c70cb3be19c86c6736d239d3932d7dca55a646d13"
+    },
+    {
+      "kind": "proof",
+      "case": "custody_preserved",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "8c283ca4973bc3e49c0bd26df57083b231c30e6754a3c0b3fdbd15901a18fb11"
+    },
+    {
+      "kind": "proof",
+      "case": "no_negative_balances",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "33a72de7dade436fd64beee6631b1c95024f72dce1ba3fdb3241cefdfa1e1419"
+    },
+    {
+      "kind": "proof",
+      "case": "taker_terms",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "ee75e8830be6cc6fec69a49ac929408cf95fae8f1c0469fc1731110defabe15e"
+    },
+    {
+      "kind": "proof",
+      "case": "makers_and_protocol",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "4eb887c3d6eb4333b0d854a0259a638674e8f4b6d57e05ee44c3bd60106e60f6"
+    },
+    {
+      "kind": "proof",
+      "case": "atomic_rejection",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "1816bd2bd7e86c1718476f924dd8b84a6327cf1093923481615dfde3ca2b958a"
+    },
+    {
+      "kind": "proof",
+      "case": "exact_completion",
+      "actual": "unsat",
+      "expected": "unsat",
+      "passed": true,
+      "query_sha256": "ebf943ddc6a3fa1fc9c62a31ef8cada4ebed07b697589aa74eeae8ea2e9b6102"
+    },
+    {
+      "kind": "witness",
+      "case": "exact_budget",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "bb8db9facab1d4db9a2d5dd2c9477eb1bb26a10bbb59f80473de946f44dd2bac"
+    },
+    {
+      "kind": "witness",
+      "case": "insufficient_net",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "d45c67eb15c03adb61fc6b012c364b023012c393553599609c296173f81c7f39"
+    },
+    {
+      "kind": "witness",
+      "case": "four_slices",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "25154d2f8bcbef011bab8956376ce8cae23bd0621b90e2e336714d0839de30c4"
+    },
+    {
+      "kind": "witness",
+      "case": "thin_destination",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "7a85678e164048bc3707775d213f65b6957a2735778a193858d961160298aa1d"
+    },
+    {
+      "kind": "witness",
+      "case": "late_trap",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "9086f1e3cb8d598defe5c8de548677d4786d17b674632fb641e7cc9542eaaf67"
+    },
+    {
+      "kind": "witness",
+      "case": "eighteen_decimal_dust",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "7c9170f10da87b21ac13588f3257a3931f4933b68228db6c88bedf4dec91fbb7"
+    },
+    {
+      "kind": "witness",
+      "case": "ineligible_maker",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "2264f9bd7508661e5b60e2f2c79176567ab17bdc1411f8e213c003355565f94b"
+    },
+    {
+      "kind": "witness",
+      "case": "preexisting_locks",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "73e5690625bf8763a49adbc34cba89850bdb9aa9767fc863471b95677d636aa9"
+    },
+    {
+      "kind": "witness",
+      "case": "odd_slice_split",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "004bbd941ee8339f507ab70b69e4f70cddff10eea04f4cbc1547ef7868c14afc"
+    },
+    {
+      "kind": "control",
+      "case": "spend_gross",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "5a814c463e1bd9c08753cc7e6f0c591c61ccd2337caaeaf55e1840034fdd0be1"
+    },
+    {
+      "kind": "control",
+      "case": "partial_fok",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "21ef4ffbfa3e73991dce606b325144373413a1c8f3fdfaccbc32d699c5612c21"
+    },
+    {
+      "kind": "control",
+      "case": "sell_only",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "ae37768685e0491ef3b27069e674c1d08472edc83256fd026b958328c0ca5e85"
+    },
+    {
+      "kind": "control",
+      "case": "leaked_on_trap",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "79537d3f3e1d60ed1cb65334456077e8d2ad72ee4221446abe920987f4c97f34"
+    },
+    {
+      "kind": "control",
+      "case": "pooled_assets",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "64240ca5e266c938317af4a78749236f0349fe63cd6e93a6d08b9de7dd8ee58f"
+    },
+    {
+      "kind": "control",
+      "case": "aggregate_maker_fee",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "4f35f525050867d1ce29d352bba1ebbe28c93179cb1489bee8d2f13605f9a672"
+    },
+    {
+      "kind": "control",
+      "case": "aggregate_taker_fee",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "d1eab72b8eaf11fa6e0927434527d624c0dbb264e6dcf5dc4f48730c0160f3e4"
+    },
+    {
+      "kind": "control",
+      "case": "split_after_summing",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "17a1d39da2ea7c51229b7f8f3e6bdbadfc0d57a30119e29a61cff547a1faef7d"
+    },
+    {
+      "kind": "control",
+      "case": "spend_held_quote",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "74ca031e1dbb81c892916fe812bb70018964f9ebee48362ca5b4e1e263ae39f1"
+    },
+    {
+      "kind": "control",
+      "case": "omit_maker_fee",
+      "actual": "sat",
+      "expected": "sat",
+      "passed": true,
+      "query_sha256": "fd941abb5b77ab225331d2c60d3d9b35a925667e493683484cfa493bc17cd542"
+    }
+  ]
+}

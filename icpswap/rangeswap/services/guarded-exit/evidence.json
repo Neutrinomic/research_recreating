@@ -1,0 +1,129 @@
+{
+  "scope": "Local additive withdrawal on candidate10 source, before any subsequent integration. Limited state and fault coverage. No live operations.",
+  "tools": {
+    "node": "24.22.3",
+    "cdk-rsx": "0.1.5",
+    "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "proof": {
+    "report": "target/adapter-proof/report.json",
+    "sha256": "89fe9e51bc6918e0828057fff08447a757d0f324a7bc80422fa5c480146d1e0f",
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "claim": "The guarded withdrawal commits once to the owner's default account only under the signed storage mode, attempt budget and prior terms. A conflict or stale precondition cannot consume funds or an attempt.",
+    "assumptions": [
+      "One owner, one asset with two available atoms and zero or one reserved separately, three storage modes and up to two attempts. One pre-dispatch change. Exact replay compares economic terms after admission. Ingress and recording share one actor turn. Settlement and eventual delivery excluded."
+    ],
+    "distinctStates": 254,
+    "witnesses": [
+      "NeverBoundary",
+      "NeverAttempts",
+      "NeverTerms",
+      "NeverFull",
+      "NeverPart",
+      "NeverReplay",
+      "NeverConflict"
+    ],
+    "checks": {
+      "normal": "bounded",
+      "modefault": "fault-detected",
+      "attemptsfault": "fault-detected",
+      "termsfault": "fault-detected",
+      "replayfault": "fault-detected",
+      "conflictfault": "fault-detected",
+      "receiverfault": "fault-detected",
+      "client": "app-command-passed"
+    }
+  },
+  "native": {
+    "passed": 89,
+    "ignored": "replay_verified_history requires a separate certified history rehearsal",
+    "logSha256": "6b91e3e62b7b215f3504763373f2f1f0d0b3bb7cc1950d883782a1f70a5ff605"
+  },
+  "nodeTests": 3,
+  "fixture": {
+    "base": "candidate10 with withdraw_guarded",
+    "GENERAL": 4,
+    "MAX_ORDINARY": 5,
+    "EXIT_TRIES": 8
+  },
+  "installed": {
+    "previous9": {
+      "report": "target/final-previous9.json",
+      "reportSha256": "2e3068947e2513ec28c5eb26339afca58072f5650cf41a3eb6a60b0208d81f1b",
+      "scenario": "compatibility.mjs",
+      "artifactSha256": "7ba3462efbcc6736a67d466938c75e592017e71d5a57757a5487ebe35d7255db",
+      "installedWasmSha256": "b4104e864987658adf6e81c0fc3d064ceb98a5aad47c6dfc1b52448d0241dd9b",
+      "status": "PASS",
+      "outcome": "Verified selected owner dispatch legacy submit_detailed"
+    },
+    "previous10": {
+      "report": "target/final-previous10.json",
+      "reportSha256": "9a1ef1c4df66ae544a109877efcf6609d6a10ad02cbd8e0d24e03900f65202e3",
+      "scenario": "compatibility.mjs",
+      "artifactSha256": "2657eb511364ade768bc4e0343fe721c449a17633e588a0069ef39eb58a4f9f5",
+      "installedWasmSha256": "562c6c26d8b8078307ddc8eca834abe6393da25e9e5f45edd99f402e8a924ba1",
+      "status": "PASS",
+      "outcome": "Verified selected owner dispatch capacity submit_detailed"
+    },
+    "current": {
+      "report": "target/final-current.json",
+      "reportSha256": "0c44018620eddd7fef537fdd357abb4ba117611edb37c903806c71663d180b02",
+      "scenario": "compatibility.mjs",
+      "artifactSha256": "15d33a393b992c049c2f896c9d19af03d6107224ec0855b2ab07c63bac64778a",
+      "installedWasmSha256": "3d78e6acb559125e8cbc46bae64bb248bd0e226d66b11e8bba696b745140c44e",
+      "status": "PASS",
+      "outcome": "Verified selected owner dispatch capacity withdraw_guarded"
+    },
+    "full": {
+      "report": "target/final-full.json",
+      "reportSha256": "bfaf9a868d31de3ddd00d00d665b8c4f386a9f30a9619ce941ecf80d8ec34145",
+      "scenario": "guarded.mjs",
+      "artifactSha256": "15d33a393b992c049c2f896c9d19af03d6107224ec0855b2ab07c63bac64778a",
+      "installedWasmSha256": "3d78e6acb559125e8cbc46bae64bb248bd0e226d66b11e8bba696b745140c44e",
+      "status": "PASS",
+      "outcome": "Guarded admission passed prefix stale changes, ICRC-21 and exact replay after expiry and fee change"
+    },
+    "cut": {
+      "report": "target/final-cut.json",
+      "reportSha256": "ef3fd9aea9177043c50ca8eb116eb02fddfcf62619474d1b4ddb6df8ac3192d1",
+      "scenario": "guarded.mjs",
+      "artifactSha256": "53a0d9d41e9842c498db516e928a41bf2244c83fc0af085e72fda55a77180ffe",
+      "installedWasmSha256": "269e66ae7b58c0fcfc14436750ae94a1d69c48398994540695e8c82b132b9292",
+      "status": "PASS",
+      "outcome": "Guarded admission passed prefix/continued/protected stale changes, ICRC-21 and exact replay after expiry and fee change"
+    }
+  },
+  "sha256": {
+    "client.mjs": "da9450729f45728608427346a024d78f4eccbb5de8e4b7e3748708cdba8e8fd4",
+    "client.test.mjs": "42fe7c74176e62ffa00608c1fbef0d3677b6c379bf710788f9171a21226757ef",
+    "compatibility.mjs": "89d378d9feb93992bd470de511d1b0572085fc863f1d10142eede56deb3d2486",
+    "guarded.mjs": "1902e435edd4da76caed2fd356ff66dacc6fb9dd38608bbddbf9b3dd83359dd9",
+    "package-lock.json": "31e0d7fd833281f90f3b510c438e8f93f50318977893833c353e69bc30fc8c4c",
+    "package.json": "0c0e113086ceb1ab99cc07798e6839039566fbf660c4deca7af1d9630ee59a09",
+    "proof/AttemptsFault.cfg": "c2bae7097a4063dc4df90d8306ef8fca875cf22bb5704edaaddc36d227b38101",
+    "proof/ConflictFault.cfg": "6fe503594d40dc72b15325e611cbeef4a625bfb5536dd113d7219aad5e9f777c",
+    "proof/ExitConsent.tla": "5d423c1d4e835bc12fbe80e16a3bf963b4f39ee6dbfbb03d62aa68ca4b02e97d",
+    "proof/ModeFault.cfg": "2cf175c70021f7a0de060db05038b5483e1a48d892471152ed4f3b6763608636",
+    "proof/Normal.cfg": "85ddc86fbaaf4daa59cd84990d034b733a3170174f69a72ce67ce91388cccc21",
+    "proof/ReceiverFault.cfg": "497b781aac856be0ba85138e9488ad11bd4d5bc548ecac91afe4cda2975c0225",
+    "proof/ReplayFault.cfg": "f74f7e87f15c8adde5e0267cdd36df4bfb728284daa698ee8ddfb0571ca4b99f",
+    "proof/TermsFault.cfg": "9cd85c601e4f73f76bc1a76a80a15098b85b732b369f642ed78b652fa9ea3b97",
+    "proof/verification.toml": "a45081529d634e64bfa532d99c5e3e84d457e1d6079e512671c703802b504fbc",
+    "../../test/wallet/single-exit.mjs": "b84a6f92e5ef4ae3c813ba4bb7c6ddcc2dc8e568957e8aec262ba0d550d3efc7",
+    "../../test/wallet/accounting.mjs": "68587bff8117a1fb71e36ff956e2cdb0f8852c6271a591f7737a2d045e28728f",
+    "../../test/wallet/history.mjs": "76c156257cba5028154fa6c7724ed1d6c0271918a42a3baf78e0118a5518fb3f",
+    "../../test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "../../test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "../../peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "../../services/exit-capacity/client.mjs": "dd0bbf7e6a2bed4bf8e4819b37688b330e8ff9bf321b2cbebca0234f0972a54f",
+    "../../services/exit-capacity/scenario.mjs": "4a44ce0df82f9e431daea27188066b013403598c52dfdf9ed9a2f04586a8aff0",
+    "staged-source/src/book/guard.rs": "dd6c577189b77b8fa2ee99d00e8cb1f98157b304962ec1d9221969310c0e34b7",
+    "staged-source/src/book/mod.rs": "219e799c5083fe266b3e7d34872b323f1caebe0b4c15b4e27fe76fe0ee1d091d",
+    "staged-source/src/book/tests.rs": "e96485d52f50b9a9ffe634fea07156b8cd4d7b63b05f7fd6ee558ee23285b464",
+    "staged-source/src/consent.rs": "80633a9deebf0f8e788c2a27b462dfa89346a68aedc2cc093075763ceb307884",
+    "staged-source/src/explain.rs": "ae429e7df8cf6adb064d98e4cf36ed2fb988482ed50ea8c8d612bd07819b29b0"
+  }
+}

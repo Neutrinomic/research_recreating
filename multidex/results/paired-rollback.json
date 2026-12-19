@@ -1,0 +1,187 @@
+{
+  "identity": {
+    "manifest": "412497a098bd60ec83828a817bfe679c23666c1de4ba71cfe66acf95a5ca1465",
+    "wasm": "3eecc4eed72ef4626d9218dfe55df06d3916dd14ca725176126b9c76c0cb9818",
+    "wire": "50408f305563f7ebc306fe4c128d932c12f230968ed59dcdf0f0a4859051aed4",
+    "localSources": 263,
+    "inputs": {
+      "verification/paired/rollback.py": "8115651c824895ebeb1a943c7a7d3425abbd6ffc0cd4e50fb830e785fa3e3ee0",
+      "verification/route/probe.py": "6cd0625e71360c16720327aacab6f81f48ceb96b297c29afa56329e6e56201bc",
+      "verification/paired/CONTRACT.md": "93d1b9d82eb07ac6e0929647ac887c0bb2ff46a0d2ad71872c5dc709189a255e",
+      "ledger-fixtures/release.json": "f3bc3cceb5f761cd426081f84d3b2720657d34d7157d4a7f7e3dbaee42564263",
+      "ledger-fixtures/pin.mjs": "42c1a45e30fa96745610554234cc779506c17523b46404d610054e7e8fce1512",
+      "verification/route-trap.mjs": "1aa1f4d1f1e17b033dcef3a9d4811c80395765dd0bb115179c4b8c03a38d9f07",
+      "verification/direct-trap.mjs": "827cce8795c1272f80a6350a762485456046c71902dd7eb1a9d3d020f33085cf",
+      "verification/paired-trap.mjs": "fddb4605086a73328b1db7200e69c591172f2d8b9a0e13ffc2baf11d06cee811"
+    },
+    "patched": {
+      "src/venue/reducer.rs": "bd0d7a196bcf0fe096899cca7ca5aed8420f66caf9ebeaf4d8d3ced0c6b0f1b5",
+      "src/spot/route/partial.rs": "9f5f3f8b9bb2464ffcb4d1a8f7a6cc92b39c4ba2fe07467c354b5c9309da86ef",
+      "src/lib.rs": "235c663e7e3e27b1c466a0047718c3d8a604ed642b3a1c946a20b600c7f7f92b"
+    },
+    "wrappers": {
+      "paid": "4227f390fde94340d9a1e095141f22df8500d59ae265ee38abee26dac87ec11e",
+      "killed": "59c5bec6189b7f32ec7976ba8fad4cd3f3be515bac4d4e2131fef347d511cab1"
+    }
+  },
+  "runner": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "diagnostics": [
+    "LOCAL_PAIRED_COMPACTED",
+    "LOCAL_PAIRED_SALE",
+    "LOCAL_PAIRED_PURCHASE",
+    "LOCAL_PAIRED_RECEIPT",
+    "LOCAL_PAIRED_COMMITTED",
+    "LOCAL_PAIRED_KILLED"
+  ],
+  "builds": {
+    "baseline": {
+      "manifest": "733453f1d3c306a7b13fba58b67341a8d8483201bae526b6bc71d47cf66a6df4",
+      "wasm": "4158cbcfacc96492e18435c4c91204afe5cbbfb20f19fdce0a03eb54133c27ae"
+    },
+    "candidate": {
+      "manifest": "9829500c69c03d2996dda0e70b6b00e99537691161efac9d59e05113ff09f9ea",
+      "wasm": "ffda6067b65ec541d15e6d40e9e7dac486034e2ff86d64e6b8e73049af911799"
+    }
+  },
+  "reports": {
+    "trap": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 11752,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.airsyed8/run.k4ee_mx9/verification/paired-trap.mjs",
+        "sha256": "fddb4605086a73328b1db7200e69c591172f2d8b9a0e13ffc2baf11d06cee811"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "baseline": {
+        "bytes": 452369,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.airsyed8/probe/artifacts/trap/exchange.manifest.json",
+        "sha256": "733453f1d3c306a7b13fba58b67341a8d8483201bae526b6bc71d47cf66a6df4"
+      },
+      "stages": [
+        {
+          "step": 1,
+          "candidate": {
+            "bytes": 457662,
+            "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.airsyed8/probe/artifacts/clean/exchange.manifest.json",
+            "sha256": "9829500c69c03d2996dda0e70b6b00e99537691161efac9d59e05113ff09f9ea"
+          },
+          "preflight": {
+            "baseline": {
+              "compiler": {
+                "identity": "99ca6d5dcfb263edda8d33ca214bc6dc243d503926d3e3c386a4c4967b8552cc",
+                "raw": "99ca6d5dcfb263edda8d33ca214bc6dc243d503926d3e3c386a4c4967b8552cc",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.airsyed8/probe/artifacts/trap/exchange.manifest.json",
+              "wasm_sha256": "4158cbcfacc96492e18435c4c91204afe5cbbfb20f19fdce0a03eb54133c27ae"
+            },
+            "candidate": {
+              "compiler": {
+                "identity": "99ca6d5dcfb263edda8d33ca214bc6dc243d503926d3e3c386a4c4967b8552cc",
+                "raw": "99ca6d5dcfb263edda8d33ca214bc6dc243d503926d3e3c386a4c4967b8552cc",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.airsyed8/probe/artifacts/clean/exchange.manifest.json",
+              "wasm_sha256": "ffda6067b65ec541d15e6d40e9e7dac486034e2ff86d64e6b8e73049af911799"
+            },
+            "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+            "status": "compiler-policy-match"
+          },
+          "check": "Six named traps rolled back paired swaps on a full book. After KEEP one retry archived 125 orders, retained nine SOL atoms and committed two fills with 599998 fee atoms. The 20020000 hold and all five ledger histories stayed unchanged.",
+          "verified": true
+        }
+      ],
+      "ticks": {
+        "submitted": 243,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "paid": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 61,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.airsyed8/run.k4ee_mx9/verification/paired-paid.mjs",
+        "sha256": "4227f390fde94340d9a1e095141f22df8500d59ae265ee38abee26dac87ec11e"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "artifact": {
+        "bytes": 532771,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/paired/exchange.manifest.json",
+        "sha256": "412497a098bd60ec83828a817bfe679c23666c1de4ba71cfe66acf95a5ca1465"
+      },
+      "assertionsPassed": true,
+      "ticks": {
+        "submitted": 193,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "installedWasmSha256": "3eecc4eed72ef4626d9218dfe55df06d3916dd14ca725176126b9c76c0cb9818"
+    },
+    "killed": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 63,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.airsyed8/run.k4ee_mx9/verification/paired-killed.mjs",
+        "sha256": "59c5bec6189b7f32ec7976ba8fad4cd3f3be515bac4d4e2131fef347d511cab1"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "artifact": {
+        "bytes": 532771,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/paired/exchange.manifest.json",
+        "sha256": "412497a098bd60ec83828a817bfe679c23666c1de4ba71cfe66acf95a5ca1465"
+      },
+      "assertionsPassed": true,
+      "ticks": {
+        "submitted": 193,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "installedWasmSha256": "3eecc4eed72ef4626d9218dfe55df06d3916dd14ca725176126b9c76c0cb9818"
+    }
+  },
+  "observations": {
+    "paid": {
+      "key": 49,
+      "status": 2,
+      "reason": 0,
+      "retired": 125,
+      "direct": 125,
+      "paired": 1,
+      "commits": 1,
+      "sold": 1999999991,
+      "received": 200000000,
+      "fees": 599998,
+      "fills": 2,
+      "held": 20020000,
+      "ledgers": 5
+    },
+    "killed": {
+      "key": 51,
+      "status": 5,
+      "reason": 2,
+      "retired": 125,
+      "direct": 125,
+      "paired": 1,
+      "commits": 1,
+      "sold": 0,
+      "received": 0,
+      "fees": 0,
+      "fills": 0,
+      "held": 20020000,
+      "ledgers": 5
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "StageReplaceSafety",
+  "runner": "7c3c4d90304dd11a0b238152a9e60c50c95e63d8bb4b0f0718e05041e7465ebe",
+  "model": {
+    "config": "76e9222de8853871b755ba1ca7ba62e82189e9f4e7a36b868c486a963a90fbe4",
+    "distinctStates": 84,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverDeadline",
+      "NeverParentDue",
+      "NeverQueue",
+      "NeverReleased",
+      "NeverCancel",
+      "NeverWon",
+      "NeverBarrier",
+      "NeverFlight",
+      "NeverEarly",
+      "NeverFresh",
+      "NeverExpiry",
+      "NeverFunds",
+      "NeverConflict",
+      "NeverOwner",
+      "NeverTail",
+      "NeverStore",
+      "NeverTrap",
+      "NeverBudget",
+      "NeverMaker",
+      "NeverRollback"
+    ],
+    "modules": {
+      "StageReplace": "9493d0d15fb0a2d86ac1a3b0b01be4c59579f777dc9ea6caa459a9cba5fe64c0",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICInstall": "0b98d97cc0ab2aa44eaae357b5c63f18492ee96594a03af3ee47d6d5fc5b08ed",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "again": {
+      "config": "d9f69202a25e2ef1201bc4f2d9f1ee3828d99fa11990f1f81b06c7ad20d23be5",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "age": {
+      "config": "bcdaf86be9137997119231faea5756e5e0da00c85356d12602b341364105764e",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "alias": {
+      "config": "d3a85ba8dc7f078c512cd12815fa6c1066314c4b66eeebc827ed977955527c1c",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "arrival": {
+      "config": "0a5a8457cd386d147d927c07ed6e3534c9f51da85b235636e33df30136adb301",
+      "refuted": "StageReplaceSafety",
+      "at": "ServiceStep"
+    },
+    "budget": {
+      "config": "93ad76321a61a23d9cf792b62e8f3aee3cafe4d469c134549f8d327ca7cd83b8",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "busy": {
+      "config": "d3d879502b6e635f6d1a034a9ad307482db63dee09b914422f0071ab5662bf47",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "cutoff": {
+      "config": "873498a2598af887855c89f234fbf190994aac95749db7380f6133bc6d29a37c",
+      "refuted": "StageReplaceSafety",
+      "at": "ServiceStep"
+    },
+    "drop": {
+      "config": "c13c569600b56ab96b263cdfbcba23e4b2649b932a6bb899865a533b33a80e31",
+      "refuted": "StageReplaceSafety",
+      "at": "Keep"
+    },
+    "early": {
+      "config": "ca01b52c76f29cc26d98f3e2d172906151b052e2e5c0f6e362a569db6e9c0429",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "epoch": {
+      "config": "3ddb0f4cfc841a3f2a93fcb23c9582b709355f860a0626850fdf88e87301ffe2",
+      "refuted": "StageReplaceSafety",
+      "at": "ServiceStep"
+    },
+    "equal": {
+      "config": "287b1c6c15ec8b5e5f1bd33ea4e6da9a3e5c33a33f81dc38b50fcc13ea4407de",
+      "refuted": "StageReplaceSafety",
+      "at": "ServiceStep"
+    },
+    "equalFlight": {
+      "config": "9eec04d634e2f5e9acaf697f2ad9df53446b286601e42985194fbe0ec964bbe5",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "exit": {
+      "config": "4ea23a00952136678df689cac99ed400b3ed15d2e052f0d06a877fe0e1c941f1",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "fee": {
+      "config": "fee80c3234391659f11c4b99a01d03633e820b328f23e4e26fb23ab6d7b0ea6e",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "flight": {
+      "config": "e86e23b4fe5661df298dcda49f278e47aa9163df695640e7b599dbe647ce5617",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "forget": {
+      "config": "c3cf93608ef0db3a6e0f50bab046238a202a9b659ddeb1efa6d14683afa04025",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "immediate": {
+      "config": "cc86667f3518b93809b792b415d38fa3460479ac5b5d61a505c976676dc14062",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "jump": {
+      "config": "30e4b3943c4b5c105f61f1f52801cfbc3af7efc0a64a9f72606b958178d5c095",
+      "refuted": "StageReplaceSafety",
+      "at": "ServiceStep"
+    },
+    "lock": {
+      "config": "0c019438bf25ba061d1dd97dbc239c62aad4db1b8f5794344a1a81f3e8bf4723",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "owner": {
+      "config": "95d5be697427f4174cf5afeaa5ab38e9476baefced112e0576499b1300442246",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "parentDue": {
+      "config": "dc19b847390f6700154ccc45a0f481ee4ab9679ae186e966ee5d076dc4541bc8",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "peer": {
+      "config": "fa2b9c254eaa830f70e0b5e97b1d82ff7c376cc7294737b7e37a32431cb6878c",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "post": {
+      "config": "9957817241f3bdcc706d93b753412c722015cc161f90df66d730cb9bc89210d8",
+      "refuted": "StageReplaceSafety",
+      "at": "Keep"
+    },
+    "rank": {
+      "config": "427b303d7927125ae7a6aca91fb6eda5d149615d15d9e384f3e61a9dc62f251d",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "reject": {
+      "config": "140e1f8c093635fc7b38baaf18996937f3c886e6f45fa59717b0b042d38be5ff",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "retag": {
+      "config": "a04aed9b5d4123828dcc53e610ae8916f9d21768ead3f43737b5465cc0cb4828",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "store": {
+      "config": "5bd51bc8e6fc6579983af2ec9947f00acfa29410c1af48a87a3059845bb082e0",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "tail": {
+      "config": "5d1a18545ea1b3a918bdb7052a4049702a41983e2c9b56d9b3e1d3212a4f17ba",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "terms": {
+      "config": "68e2c26b3f742f954ac9aeb032e5b26abe55ec62f87166689e319a2c70f68bc9",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    },
+    "trap": {
+      "config": "e4a12828409ed68bdae026df55ea8f39831811c9d8e7f78ac36c6bf467467d65",
+      "refuted": "StageReplaceSafety",
+      "at": "Request"
+    }
+  }
+}

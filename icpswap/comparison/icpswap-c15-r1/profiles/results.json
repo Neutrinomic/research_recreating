@@ -1,0 +1,514 @@
+{
+  "scope": "Pool executions only. Local PocketIC. Credit then wallet, one 100-atom swap per direction per pair.",
+  "unit": "IC instructions, including page charges. Counts are executions. Means weight observations equally.",
+  "breakdown": "replicated = submit + helpers + timers + callbacks. query = quote + polls. inspect is separate.",
+  "sha256": {
+    "icpswap": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+    "rangeswap": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+    "server": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "manifest": "cd2d682dc9b8b460cdf2507dfe88cee02b3bad608d4d8ea1b095ad81cb2b9864",
+    "adapter": "87f5ad17a256070c4b2047a2a54812a258e2b05d85515dd8c42c373cda67e2ca"
+  },
+  "index": "pair-nsv4847p",
+  "runs": [
+    "pair-nsv4847p",
+    "pair-9a1nv0od",
+    "pair-ee4boc9n"
+  ],
+  "windows": 24,
+  "executions": 402,
+  "completeInstructionCounters": true,
+  "droppedExecutions": 0,
+  "truncatedWindows": 0,
+  "identicalBreakdownsAndGross": true,
+  "identicalOutcomes": true,
+  "outcomesSha256": [
+    "a72326c35dce3286809ef78cec217c5d08ba2392777776a9c511d96e2fc0478a",
+    "a72326c35dce3286809ef78cec217c5d08ba2392777776a9c511d96e2fc0478a",
+    "a72326c35dce3286809ef78cec217c5d08ba2392777776a9c511d96e2fc0478a"
+  ],
+  "means": {
+    "direct": {
+      "icpswap": {
+        "replicated": {
+          "count": 8,
+          "instructions": 187990198
+        },
+        "query": {
+          "count": 1,
+          "instructions": 85562459
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 338246
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 85562459
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 183200806
+        },
+        "helpers": {
+          "count": 3,
+          "instructions": 2129636
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 491938
+        },
+        "callbacks": {
+          "count": 3,
+          "instructions": 2167818
+        }
+      },
+      "rangeswap": {
+        "replicated": {
+          "count": 4,
+          "instructions": 5165433.5
+        },
+        "query": {
+          "count": 1,
+          "instructions": 1080283.5
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 1080283.5
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 3045070.5
+        },
+        "helpers": {
+          "count": 1,
+          "instructions": 979183
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 577321
+        },
+        "callbacks": {
+          "count": 1,
+          "instructions": 563859
+        }
+      }
+    },
+    "wallet": {
+      "icpswap": {
+        "replicated": {
+          "count": 29,
+          "instructions": 208997921.5
+        },
+        "query": {
+          "count": 1,
+          "instructions": 85576357.5
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 330105
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 85576357.5
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 772480.5
+        },
+        "helpers": {
+          "count": 12,
+          "instructions": 102893186.5
+        },
+        "timers": {
+          "count": 2,
+          "instructions": 983876
+        },
+        "callbacks": {
+          "count": 14,
+          "instructions": 104348378.5
+        }
+      },
+      "rangeswap": {
+        "replicated": {
+          "count": 17,
+          "instructions": 20878978
+        },
+        "query": {
+          "count": 4,
+          "instructions": 2423035.5
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 1115797
+        },
+        "polls": {
+          "count": 3,
+          "instructions": 1307238.5
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 1087208
+        },
+        "helpers": {
+          "count": 4,
+          "instructions": 9244609
+        },
+        "timers": {
+          "count": 4,
+          "instructions": 2309202
+        },
+        "callbacks": {
+          "count": 8,
+          "instructions": 8237959
+        }
+      }
+    }
+  },
+  "casesPerRun": [
+    {
+      "route": "direct",
+      "direction": "0to1",
+      "gross": 98,
+      "icpswap": {
+        "replicated": {
+          "count": 8,
+          "instructions": 234454200
+        },
+        "query": {
+          "count": 1,
+          "instructions": 107872929
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 338246
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 107872929
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 229664808
+        },
+        "helpers": {
+          "count": 3,
+          "instructions": 2129636
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 491938
+        },
+        "callbacks": {
+          "count": 3,
+          "instructions": 2167818
+        }
+      },
+      "rangeswap": {
+        "replicated": {
+          "count": 4,
+          "instructions": 5085928
+        },
+        "query": {
+          "count": 1,
+          "instructions": 997763
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 997763
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 2965565
+        },
+        "helpers": {
+          "count": 1,
+          "instructions": 979183
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 577321
+        },
+        "callbacks": {
+          "count": 1,
+          "instructions": 563859
+        }
+      }
+    },
+    {
+      "route": "direct",
+      "direction": "1to0",
+      "gross": 99,
+      "rangeswap": {
+        "replicated": {
+          "count": 4,
+          "instructions": 5244939
+        },
+        "query": {
+          "count": 1,
+          "instructions": 1162804
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 1162804
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 3124576
+        },
+        "helpers": {
+          "count": 1,
+          "instructions": 979183
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 577321
+        },
+        "callbacks": {
+          "count": 1,
+          "instructions": 563859
+        }
+      },
+      "icpswap": {
+        "replicated": {
+          "count": 8,
+          "instructions": 141526196
+        },
+        "query": {
+          "count": 1,
+          "instructions": 63251989
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 338246
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 63251989
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 136736804
+        },
+        "helpers": {
+          "count": 3,
+          "instructions": 2129636
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 491938
+        },
+        "callbacks": {
+          "count": 3,
+          "instructions": 2167818
+        }
+      }
+    },
+    {
+      "route": "wallet",
+      "direction": "0to1",
+      "gross": 96,
+      "icpswap": {
+        "replicated": {
+          "count": 29,
+          "instructions": 255418912
+        },
+        "query": {
+          "count": 1,
+          "instructions": 107911605
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 330105
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 107911605
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 772483
+        },
+        "helpers": {
+          "count": 12,
+          "instructions": 126104027
+        },
+        "timers": {
+          "count": 2,
+          "instructions": 983876
+        },
+        "callbacks": {
+          "count": 14,
+          "instructions": 127558526
+        }
+      },
+      "rangeswap": {
+        "replicated": {
+          "count": 17,
+          "instructions": 20889821
+        },
+        "query": {
+          "count": 4,
+          "instructions": 2437293
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 1090205
+        },
+        "polls": {
+          "count": 3,
+          "instructions": 1347088
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 1086914
+        },
+        "helpers": {
+          "count": 4,
+          "instructions": 9175748
+        },
+        "timers": {
+          "count": 4,
+          "instructions": 2309290
+        },
+        "callbacks": {
+          "count": 8,
+          "instructions": 8317869
+        }
+      }
+    },
+    {
+      "route": "wallet",
+      "direction": "1to0",
+      "gross": 99,
+      "rangeswap": {
+        "replicated": {
+          "count": 17,
+          "instructions": 20868135
+        },
+        "query": {
+          "count": 4,
+          "instructions": 2408778
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 1141389
+        },
+        "polls": {
+          "count": 3,
+          "instructions": 1267389
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 1087502
+        },
+        "helpers": {
+          "count": 4,
+          "instructions": 9313470
+        },
+        "timers": {
+          "count": 4,
+          "instructions": 2309114
+        },
+        "callbacks": {
+          "count": 8,
+          "instructions": 8158049
+        }
+      },
+      "icpswap": {
+        "replicated": {
+          "count": 29,
+          "instructions": 162576931
+        },
+        "query": {
+          "count": 1,
+          "instructions": 63241110
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 330105
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 63241110
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 772478
+        },
+        "helpers": {
+          "count": 12,
+          "instructions": 79682346
+        },
+        "timers": {
+          "count": 2,
+          "instructions": 983876
+        },
+        "callbacks": {
+          "count": 14,
+          "instructions": 81138231
+        }
+      }
+    }
+  ]
+}

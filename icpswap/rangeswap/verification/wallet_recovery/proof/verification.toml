@@ -1,0 +1,48 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "OneReview"
+property = "Each reviewed recovery permits one matching call on the original pool. A block hint cannot establish delivery and evidence calls cannot send a transfer."
+assumptions = ["One authenticated owner and one review, an honest pinned pool and ledger, an optional lookup or an index of zero or one, one possible change during confirmation. Index zero is the matching transfer."]
+
+[[check]]
+name = "review"
+kind = "model"
+claims = ["OneReview"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryReview.tla",
+           "--tlc-jar", "{tlc}", "--witness", "NeverReturn", "--witness", "NeverForeign",
+           "--witness", "NeverZero", "--witness", "NeverWrong", "--witness", "NeverLookup",
+           "--witness", "NeverSwitch", "--witness", "NeverStale", "--out-dir", "{out}"]
+
+[[check]]
+name = "Switch"
+kind = "control"
+claims = ["OneReview"]
+violation = "OneReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryReview.tla",
+           "--config", "proof/Switch.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Stale"
+kind = "control"
+claims = ["OneReview"]
+violation = "OneReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryReview.tla",
+           "--config", "proof/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Replay"
+kind = "control"
+claims = ["OneReview"]
+violation = "OneReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryReview.tla",
+           "--config", "proof/Replay.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Hint"
+kind = "control"
+claims = ["OneReview"]
+violation = "OneReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryReview.tla",
+           "--config", "proof/Hint.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

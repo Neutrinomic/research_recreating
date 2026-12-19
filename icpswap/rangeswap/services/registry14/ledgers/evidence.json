@@ -1,0 +1,301 @@
+{
+  "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+  "poolBytes": 3781589,
+  "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+  "manifests": {
+    "pool": {
+      "path": "/srv/shared/exptemp_icpswap/rangeswap/target/candidate14/rangeswap.manifest.json",
+      "bytes": 508169,
+      "sha256": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a"
+    },
+    "registry": {
+      "path": "/srv/shared/exptemp_icpswap/rangeswap/target/reg14-strict/final/build/registry.manifest.json",
+      "bytes": 319472,
+      "sha256": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1"
+    }
+  },
+  "inputs": {
+    "test/official/release.mjs": "23e7e89e1b9271850551a4d59a711dbbe03fb7dd7acf82c7b706b843a50e8041",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "services/fees/test/registry.mjs": "de774401a2d60d4c41ac81fbc550f0709f046b9792ae2d51b33b27e97e815383",
+    "services/registry/test/rehearse.mjs": "a5556bdbbbb4bb44680dbe6b3af1ae076dbbfc528350a540bd66043ad3241b59",
+    "services/registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+    "services/standard-review/review.mjs": "7983a037bdac6b8c6906d7fbe1b2f721b87132c2e4172bc7be0fec0e5067814e",
+    "services/receipts/certified.mjs": "1c1a5d38c142b217a9c865152cfeaaa05845c5ead0a63793654cd50c5c08c099",
+    "services/receipts/client.mjs": "ebb8cd3905a95f6191527242b385c4ae5c6f3dc14ad7f5e1d669c1f0f132d454",
+    "services/receipts/package-lock.json": "84cf9b2f092511d4b02f8c7b9f21c32bdffcdc1ff1b8a9286cf41d4535bf9e47",
+    "services/registry/test/package-lock.json": "c6579f8510927962bc36beb9c397212ecdab52f87e9150098c002eb8bd3380f1",
+    "services/fees/test/package-lock.json": "4a386cb1400e3ca1d153627060574f5ff5d3d1fc65269dfaec397d2996437579",
+    "services/standard-review/package-lock.json": "9427367ac7638ea5cca35f1e3b790ea5999ed157b23d65890f8f847829d3d420",
+    "test/package-lock.json": "1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789",
+    "tools/registered_ledgers.py": "f5b13dd31b6f38f73d831bc69bdb67c6c9f57d92cfcdf3c009c1aa20d9f360ce",
+    "test/wallet/accounting.mjs": "68587bff8117a1fb71e36ff956e2cdb0f8852c6271a591f7737a2d045e28728f",
+    "test/wallet/funding.mjs": "2c707288f8466964d26b31cd9856e24161fd73b951cd0cbd79f220d2cadb8a45",
+    "test/wallet/funding-journal.mjs": "073cc58bc31b99eded0f3b3cff0fad643dd96982a4eed4625b24972a0bf2fdc1",
+    "test/wallet/prices.mjs": "920b7301930cbf20d4135da500cf792969af2a9997e65e7fe2345a011dc02211",
+    "test/wallet/wallet.mjs": "a62376135556742d448c9b50b8d278b77050e7597a4eaf068cb5e903f70eec74",
+    "services/receipts/registered/bindings.json": "1af7a49a85419d49e155ccd5d321c6ec28bead8faffa7e38137d11c5b8f7b89d",
+    "services/receipts/registered/official.mjs": "1b41016785119a029a497f2b79d4e89b4654ca75f103090b704a50d6b923e82f",
+    "services/receipts/registered/receipts.mjs": "356b7f1bf5de6c6df15c2e479a386285eac68eab0b0e50222078a9df9f743217",
+    "services/receipts/registered/route.mjs": "47cb81d04c1a07471730c5f46b8eeb1ca3ad26ae41cd67e4ab332dd982e8bb6e",
+    "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "target/official/2026-03-09-SHA256SUMS": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+    "target/official/2026-03-09-ledger.did": "02a42599e3d2036a19dcfa53db04ad5a5271b0bd78ac1a5986b3dd361f33a99c",
+    "target/official/2026-03-09-ic-icrc1-ledger.wasm.gz": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+    "target/official/2026-02-02-SHA256SUMS": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+    "target/official/2026-02-02-ledger.did": "02a42599e3d2036a19dcfa53db04ad5a5271b0bd78ac1a5986b3dd361f33a99c",
+    "target/official/2026-02-02-ic-icrc1-ledger.wasm.gz": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+    "tools/registered_ledgers12.py": "2fa42f8d77f1ff45468e94739d5fbb0194140f22e0d6976ee94b7c7c08d880c5",
+    "evidence/registered12.json": "2e5b03cadb607b49d389f760b03b1ae174a0b6a04191be55f4eadfa8eee87990",
+    "services/receipts/registered12/official.mjs": "8f8055fce612a001a004051023d1a22fe4891bb8e0c07b580b4b9f2aceb069b8",
+    "services/receipts/registered12/receipts.mjs": "356b7f1bf5de6c6df15c2e479a386285eac68eab0b0e50222078a9df9f743217",
+    "services/receipts/registered12/route.mjs": "649dc93c90caa1ee1e68505cd0f5ebe366787da694854233fc57e1cbcbe62922",
+    "tools/registered_ledgers12v3.py": "9c719de80b60f7d328aec29076ece6dca4e91cec6bc3fc28eef9c7e3bb5d57fe",
+    "evidence/registered12v3.json": "d2bc87127d9c3d5b126d0264f14551b714f0b4eda8e91188d1d2e25e96125092",
+    "services/receipts/registered12v3/official.mjs": "47d227b79217c06b40640f6c996b63985b5e7923305bdcaafa2fb0c54b80e140",
+    "services/receipts/registered12v3/receipts.mjs": "356b7f1bf5de6c6df15c2e479a386285eac68eab0b0e50222078a9df9f743217",
+    "services/receipts/registered12v3/route.mjs": "889bc600247eed47ef0e2b85de108d56a847ff99db9d00d2a711357ddb50b108",
+    "target/registered13/final-evidence.json": "686f494470ef35b35e98b3b4ce13b41ed6f1794fb432135072e030e4ef68a1e4",
+    "target/registered13/evidence.py": "f6ab18d81aefc53a98f496eb4cd3abf407257ca8761a8585b9260fc9417afc57",
+    "target/registered13/final/target/bindings.json": "9786f2f3defd71848bdf2659735277050cd3bfc375927c1d2c5f42e8dd1214c3",
+    "services/registry/test/provision.mjs": "aee9d49cbb4b889adf13c1c50201826d96536a5f22c3fcc0e623d06e4ca02e77",
+    "target/registered13/final/official.mjs": "ce80ac4f8a6f64f3ac06f914991a453c72ac263734faaa6ed46b2f9371eb4bcd",
+    "target/registered13/final/receipts.mjs": "836af31dc11fbd86f2cbcb5337dfabe293a973eb7cc8ef4621b8886ecc2b324e",
+    "target/registered13/final/route.mjs": "daf22fe59f429de69370a1a8966e6d7788f2b4ff0ddb6f7fecea9b71eaf7bc56",
+    "target/registered13/qualify.py": "4a0c992828130e057401550fcc92a89c16255fefbbd1d47838bed7c0810cf1b3",
+    "target/registered13/scenarios.py": "f77c94984e69e161a44865ed54972dd0f63d461188e5412d6df56edeff4236c1",
+    "target/registered13/final.json": "1ff6d500ae939ee831c921d5a194c8e0ddef4ba7068c0d73e90f394f4ad2a6d8",
+    "target/registered13/final-managed/target/bindings.json": "c27c44023c5dc3073da9054ca56c121d293b07055a020487bca57ef798d3de91",
+    "target/registered13/final-managed/official.mjs": "ba965a60ccae813a217619e146d4e43f8c748bd382f3faa7e94a6613ffe43c42",
+    "target/registered13/final-managed/receipts.mjs": "cc07610fb82e4023b77d56ff00fc81ff177eb140ccd24eab803c34aaf93051da",
+    "target/registered13/final-managed/route.mjs": "c9d06266a607950d8b872d5c099aa53e7d46ac40161e4c6b2b16566b60a40252",
+    "target/registered13/final-managed/provisioned.mjs": "2c919f9bdaa231b36e9c9574265a5d1a3c88c627dc9a646f8c9254018be4e7cd",
+    "target/registered13/final-managed/history.mjs": "facb04d4dc806ad7c99217364406b9e9af2a4b94d615dd2af80a23547c457041",
+    "tools/registered_ledgers13v3.py": "2fdfbcab06d30012925f48bc400f1d4dd6f166af3750ab1d9b78641bb8ae7c76",
+    "evidence/registered13v3.json": "432bc3d30ccdf115bcce7add3d4a0befab828499abee13589e125d2ef9dd91f1",
+    "tools/registered_ledgers13v4.py": "b24d3cd49523b5d3bc8abac9154d40a714c0fdd30b3f144cf3075d272eb97612",
+    "target/registered13v4/final/official.mjs": "a1572b445bbde39b32c57c2baba21fd5249a03bbb041a95529f9d561375989cb",
+    "target/registered13v4/final/receipts.mjs": "836af31dc11fbd86f2cbcb5337dfabe293a973eb7cc8ef4621b8886ecc2b324e",
+    "target/registered13v4/final/route.mjs": "c14d460a07e614834323aa2eb91036338f3270c4c610f129a8bdfabd86bfce86",
+    "target/registered13v4/final-managed/official.mjs": "74b549cc7ff7118e50a6827188131e0f73b798e552a067d203735dc005cbcf42",
+    "target/registered13v4/final-managed/receipts.mjs": "cc07610fb82e4023b77d56ff00fc81ff177eb140ccd24eab803c34aaf93051da",
+    "target/registered13v4/final-managed/route.mjs": "003c0741714c3316253f8fe62eefeb0cb837d62f455560f1bebf013f15df1c5d",
+    "target/registered13v4/final-managed/history.mjs": "facb04d4dc806ad7c99217364406b9e9af2a4b94d615dd2af80a23547c457041",
+    "target/registered13v4/final-managed/provisioned.mjs": "ddf775efdef61f4a91538ea299fa8e66b3be395ddb9009f71b2adae985bb12a3",
+    "target/reg14-strict/final/candidate.verify": "3669590bc1f6223c40d1be7ebb1c5b4d66e4cf457be2a104a508467fac2851a9",
+    "target/reg14-strict/final/preflight.log": "114b489bc74f3fbf3305e6601a772a2189696d16ca8e4edd3328b5a80c74dd56",
+    "evidence/registered13v4.json": "ee2b856f5ea0eb4fdb298181ad7279a4da80a97a0aec5291464c65d2b16db3a8",
+    "services/registry14/ledgers/verify.py": "854bb7afb3eb7d36d6a590e0e955edf6ff469ba30b3a8d9f58d8033dfd09ce67",
+    "target/registered14v5/final/official.mjs": "7d32bf75f335f4c8b876588667b2aacad032ffee026b5a82acc7cd16344da7e4",
+    "target/registered14v5/final/receipts.mjs": "836af31dc11fbd86f2cbcb5337dfabe293a973eb7cc8ef4621b8886ecc2b324e",
+    "target/registered14v5/final/route.mjs": "8d4261bee23a8420bd51651cdf001da3aa88602baf0e63c560a407971056a6dd",
+    "target/registered14v5/final-managed/official.mjs": "73be06090e2a22db22c5a60efd9b02ff2fd05209ef9866ee91d5dd5943136605",
+    "target/registered14v5/final-managed/receipts.mjs": "cc07610fb82e4023b77d56ff00fc81ff177eb140ccd24eab803c34aaf93051da",
+    "target/registered14v5/final-managed/route.mjs": "2a9d730d6eab1e9a1245d24f37ba7e6db61d4e56909e9979d3b55270081a3f32",
+    "target/registered14v5/final-managed/history.mjs": "facb04d4dc806ad7c99217364406b9e9af2a4b94d615dd2af80a23547c457041",
+    "target/registered14v5/final-managed/provisioned.mjs": "003bd817cdc86f7087904523a83b7b4ed13594c17ed203799b54bfbd20989e65"
+  },
+  "fixture": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "ledgerHashes": [
+    {
+      "tag": "2026-03-09",
+      "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+      "archiveHash": "f7f48f402a128cbd18dc7734c7f149f2814c8181766f39897a66d514d47ccf11"
+    },
+    {
+      "tag": "2026-02-02",
+      "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+      "archiveHash": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+    }
+  ],
+  "scope": "fresh installs on local PocketIC with a fixture creation fee",
+  "tools": {
+    "pocket-ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c",
+    "cdk-rsx": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727"
+  },
+  "paths": {
+    "queue_pool": {
+      "directory": "target/registered14v5/final",
+      "tests": {
+        "official": {
+          "report": "7b80746f2625f7915786f2cac6eabed01fe246a0f561ddf1af7eeafc67691fc0",
+          "log": "1aac5f05700dbd35bffdf2e990c7f7a62d4d6d31536cc3ea69dfeacdefb13f70",
+          "scenario": "7d32bf75f335f4c8b876588667b2aacad032ffee026b5a82acc7cd16344da7e4",
+          "submittedTicks": 225
+        },
+        "receipts": {
+          "report": "0e31945a0d714a37ec3f00958f9018f7471004f729dc7082b68966a89df4bc39",
+          "log": "263e3a85509d649ab3461069c1ef042f13a735a8d30a9bec8813fa1c7cc24083",
+          "scenario": "836af31dc11fbd86f2cbcb5337dfabe293a973eb7cc8ef4621b8886ecc2b324e",
+          "submittedTicks": 284
+        },
+        "route": {
+          "report": "a5105ccf0f16eba8b6fd8aa8b48e05ae8254fa4767d8355dbf3ae68b4ff357f9",
+          "log": "de073b576f383f3d51e68d3e388449eaf06d08f01f0b929024c986a90eaefa37",
+          "scenario": "8d4261bee23a8420bd51651cdf001da3aa88602baf0e63c560a407971056a6dd",
+          "submittedTicks": 101
+        }
+      },
+      "repeat": {
+        "official": {
+          "directory": "repeat",
+          "report": "7b80746f2625f7915786f2cac6eabed01fe246a0f561ddf1af7eeafc67691fc0",
+          "log": "2281d8c465f0c31c09b9cfb623d829ece68c8aa0d32d8580cc7092e7b4b54fd6"
+        },
+        "receipts": {
+          "directory": "repeat",
+          "report": "0e31945a0d714a37ec3f00958f9018f7471004f729dc7082b68966a89df4bc39",
+          "log": "ff45c4bb400f7fa6810985fd80a0808ea5ff76f2acaa3edc1ba0a213751f89d9"
+        },
+        "route": {
+          "directory": "repeat",
+          "report": "a5105ccf0f16eba8b6fd8aa8b48e05ae8254fa4767d8355dbf3ae68b4ff357f9",
+          "log": "be6d2e7a9b28ab0c058ce49adaff2432cb6e40a980542565d9fd64955bb616f6"
+        }
+      },
+      "rejectedControls": [
+        "scenario",
+        "artifact",
+        "installed Wasm",
+        "strict registration",
+        "certified recovery",
+        "February archive"
+      ],
+      "rejectedByScenario": {
+        "official": [
+          "prior_log",
+          "prior_registry",
+          "prior_pool",
+          "failed_assertions",
+          "changed_PocketIC"
+        ],
+        "receipts": [
+          "prior_log",
+          "prior_registry",
+          "prior_pool",
+          "failed_assertions",
+          "changed_PocketIC",
+          "wrong_block",
+          "changed_credit"
+        ],
+        "route": [
+          "prior_log",
+          "prior_registry",
+          "prior_pool",
+          "failed_assertions",
+          "changed_PocketIC"
+        ]
+      }
+    },
+    "provision": {
+      "directory": "target/registered14v5/final-managed",
+      "tests": {
+        "official": {
+          "report": "fa5c65a1b715b7444d61334bfc466b2904c7ee0f652a55447a07e8a9c1cda1cd",
+          "log": "3982db6636f65644236925a21b58129aea3d539f511d012cb33eb9e6378b3e5e",
+          "scenario": "73be06090e2a22db22c5a60efd9b02ff2fd05209ef9866ee91d5dd5943136605",
+          "submittedTicks": 291
+        },
+        "receipts": {
+          "report": "58123cf1b731107cad69a8c71b1784c77f1470973c16ee8868c9646e3cc3ae6e",
+          "log": "cb7cb8113140d90010288f9584adae2dba6255b10f551f0acdf5284b8ee34815",
+          "scenario": "cc07610fb82e4023b77d56ff00fc81ff177eb140ccd24eab803c34aaf93051da",
+          "submittedTicks": 350
+        },
+        "route": {
+          "report": "3b5fbab0fcd71a4014c5aba6fd0b7b74e571ef3b2cb906488a3ff8a713bbdc22",
+          "log": "25e017f0d32642259215948afff39175ca97acc78c9237dac7e60ce47cb4be18",
+          "scenario": "2a9d730d6eab1e9a1245d24f37ba7e6db61d4e56909e9979d3b55270081a3f32",
+          "submittedTicks": 165
+        },
+        "history": {
+          "report": "71ab2f1dd1ff4f7314de66102051a23cd549be00de7e822f8b2fa4e35bc8f7b2",
+          "log": "b3d91fb387c275aaf6710c3bf1d04f1eb38a483adb04b74bb5fab200bc1bca23",
+          "scenario": "facb04d4dc806ad7c99217364406b9e9af2a4b94d615dd2af80a23547c457041",
+          "submittedTicks": 366,
+          "result": {
+            "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+            "sequence": 8,
+            "transaction": 9,
+            "certifiedLegs": 9,
+            "acknowledged": 8,
+            "held": 198
+          }
+        }
+      },
+      "repeat": {
+        "official": {
+          "directory": "repeat",
+          "report": "fa5c65a1b715b7444d61334bfc466b2904c7ee0f652a55447a07e8a9c1cda1cd",
+          "log": "92b02a659fded905766c1309236bdd202dde7ea98c33cf165e7edcaf46a25e6c"
+        },
+        "receipts": {
+          "directory": "repeat",
+          "report": "58123cf1b731107cad69a8c71b1784c77f1470973c16ee8868c9646e3cc3ae6e",
+          "log": "cf0b424c3e404cf24b5a3bd8a876b701c47c17c3bf637510b0f8662510d0a4aa"
+        },
+        "route": {
+          "directory": "repeat",
+          "report": "3b5fbab0fcd71a4014c5aba6fd0b7b74e571ef3b2cb906488a3ff8a713bbdc22",
+          "log": "d519f203bec77dfa9942c34a4a7ac7a25b35b806b47a454114f6189ac54c05cd"
+        },
+        "history": {
+          "directory": "repeat",
+          "report": "71ab2f1dd1ff4f7314de66102051a23cd549be00de7e822f8b2fa4e35bc8f7b2",
+          "log": "58afed29fab586b2bacc38598503b721b7e982ce8e9b4ea913a7396e0c1e3357"
+        }
+      },
+      "rejectedControls": [
+        "scenario",
+        "artifact",
+        "installed Wasm",
+        "strict registration",
+        "certified recovery",
+        "February archive",
+        "registry installation",
+        "transaction",
+        "certifiedLegs",
+        "acknowledged",
+        "held"
+      ],
+      "rejectedByScenario": {
+        "official": [
+          "prior_log",
+          "prior_registry",
+          "prior_pool",
+          "failed_assertions",
+          "changed_PocketIC"
+        ],
+        "receipts": [
+          "prior_log",
+          "prior_registry",
+          "prior_pool",
+          "failed_assertions",
+          "changed_PocketIC",
+          "wrong_block",
+          "changed_credit"
+        ],
+        "route": [
+          "prior_log",
+          "prior_registry",
+          "prior_pool",
+          "failed_assertions",
+          "changed_PocketIC"
+        ],
+        "history": [
+          "prior_log",
+          "prior_registry",
+          "prior_pool",
+          "failed_assertions",
+          "changed_PocketIC",
+          "wrong_block",
+          "changed_credit"
+        ]
+      }
+    }
+  },
+  "rejectedEvidenceCases": 58
+}

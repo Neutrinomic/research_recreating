@@ -1,0 +1,153 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "ReceiverKeep"
+property = "Account coverage includes each allocated owner exactly once. KEEP preserves a bound receiver and its gross credit. A receiver reports paid only on receipt evidence, keeps at most one gross reservation and leaves dust available. Repeated triggers cannot double the credit or debit."
+assumptions = ["C14 to C15 via the reviewed V7 registry. The original owner identities, LP transfer beneficiaries and binding are known. One short replayable claim with one eligible side at most, fixed fees, no other withdrawals or swaps. The V5 receiver is enabled and scheduled after registration. One retry and one trusted ledger dispatch, with confirmed reply, later proof or no evidence. Abstract observer states. No progress or implementation guarantee."]
+
+[[check]]
+name = "collector"
+kind = "model"
+claims = ["ReceiverKeep"]
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverCorrection","--witness","NeverBound","--witness","NeverUnbound","--witness","NeverOverlap","--witness","NeverTransfer","--witness","NeverSame","--witness","NeverRecovered","--witness","NeverFresh","--witness","NeverPaid","--witness","NeverBelow","--witness","NeverDust","--witness","NeverLost","--witness","NeverMissing","--witness","NeverProved","--witness","NeverRace"]
+
+[[check]]
+name = "collector-Swap"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Swap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Rows"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Rows.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Guess"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Guess.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Bystander"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Bystander.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-NoLP"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-NoLP.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Twice"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Twice.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Drop"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Drop.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Omit"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Omit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Restore"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Restore.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Replay"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Replay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Stale"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Spend"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Spend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Timeout"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Timeout.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Resend"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Resend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-NetLog"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-NetLog.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Gross"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Gross.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Dust"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Dust.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Trust"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Trust.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Again"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Again.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "collector-Repeat"
+kind = "control"
+claims = ["ReceiverKeep"]
+violation = "ReceiverKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/Collector.tla","--config","proof/Collector-Repeat.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

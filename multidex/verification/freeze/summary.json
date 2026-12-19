@@ -1,0 +1,124 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "standard": "icrc",
+  "property": "FreezeSafety",
+  "model": {
+    "config": "27ac735ceed2711a46aa4e507309f6df93247905903ed31939de1c98de4bf02c",
+    "distinctStates": 187,
+    "witnesses": [
+      "NeverManual",
+      "NeverOther",
+      "NeverCancel",
+      "NeverPrimary",
+      "NeverUnknown",
+      "NeverRetry",
+      "NeverRecovered",
+      "NeverBoth",
+      "NeverSeparate",
+      "NeverResume",
+      "NeverPendingPush",
+      "NeverStale",
+      "NeverExactFloor",
+      "NeverPendingPaid",
+      "NeverFunded",
+      "NeverStillPrepared",
+      "NeverPendingPull",
+      "NeverSurplus",
+      "NeverRevoked",
+      "NeverMisbound",
+      "NeverSameMovement",
+      "NeverOtherMovement",
+      "NeverCross"
+    ],
+    "modules": {
+      "Freeze": "b08b6bd5b6b4e15768c5d3bc7714a1d80496db15b141953e5c073ec17de062e6",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "ICRCLedger": "d49bc9dcaf26b6b8de81e19e82ab838f450bc1fbe44d44abf9ebae5a2a0c8195",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "prepare": {
+      "config": "65316115b7274919c128d2d6e42ce7aab5bddbecd15fbdaa388640d078158d9a",
+      "refuted": "FreezeSafety"
+    },
+    "send": {
+      "config": "6e6b5c046ebffc8aa49a1383043d9fa331d4ca3b4dbb703be693a64b764c067b",
+      "refuted": "FreezeSafety"
+    },
+    "retry": {
+      "config": "f36ef669e9946a3fdf9135b2350b4f8274b7da236713a836bd63bd3c6c6be1d2",
+      "refuted": "FreezeSafety"
+    },
+    "all": {
+      "config": "cb43b616ff81820bcf57b7b449f108b7e52ad238acd0b6b2f13a1ae0f1a8626f",
+      "refuted": "FreezeSafety"
+    },
+    "global": {
+      "config": "9c95ba57df822c8bf7362cfb93bba5c571be80e2e66882bfe73ea420a5575820",
+      "refuted": "FreezeSafety"
+    },
+    "payout": {
+      "config": "27c6db1938d3c1a6c52f3160ac9da2b7d1e367ac4e1c74266252e218a780cc4c",
+      "refuted": "FreezeSafety"
+    },
+    "prepared": {
+      "config": "735da33620bd9334bf8dd112c655aafe0e4d4f84cc6176a567031b4d8188204b",
+      "refuted": "FreezeSafety"
+    },
+    "unlock": {
+      "config": "42aabe0eb67facbf69b4be277f0432f43e8e1240f0436ea3e1d9e9e5d5e53ccf",
+      "refuted": "FreezeSafety"
+    },
+    "resume": {
+      "config": "438851bd4e1ca30c12c6878d3f3221f1264de9cfda0dcfd07885cc036146673d",
+      "refuted": "FreezeSafety"
+    },
+    "automatic": {
+      "config": "823ecb2a52b6fa88900800c8b376a25da06ec19d54aa3ca67277a1834d3d3376",
+      "refuted": "FreezeSafety"
+    },
+    "both": {
+      "config": "f5929ac9f369f4d4ee9accc6ee1e5f51058298baf5b44f22c2b1129141fd4247",
+      "refuted": "FreezeSafety"
+    },
+    "authority": {
+      "config": "7d7be2af34f1ed9a88d33dba60366f964aff128bdec4b02ae9e3ced0a6133d6e",
+      "refuted": "FreezeSafety"
+    },
+    "revision": {
+      "config": "87aae53f8317708dbdbcd81cb86a0eea7ef63d12dbfb7cc07cd367b3bbcdf556",
+      "refuted": "FreezeSafety"
+    },
+    "ledger": {
+      "config": "4aff5fab26fc6b2b3eba9d3191ca07e18e504683afca2d79df2e5b312ccb2b7f",
+      "refuted": "FreezeSafety"
+    },
+    "unresolved": {
+      "config": "e2805a9aa74751749e47629ad5b0a597969a8bb7348cbd9457b7d02572c3fa9a",
+      "refuted": "FreezeSafety"
+    },
+    "push": {
+      "config": "861c6b518726fae295979382984c98f385169f9cfdb8a3673c5919487a3df74c",
+      "refuted": "FreezeSafety"
+    },
+    "fees": {
+      "config": "3cc40d47effbfa51d98eb4a03dadd6a25580ab9b65f8a3ecc4092304a3846e4c",
+      "refuted": "FreezeSafety"
+    },
+    "record": {
+      "config": "b19a8916464f4796581f31b640d91cc755ae7e29370d774b479bc0e5ed69abdd",
+      "refuted": "FreezeSafety"
+    },
+    "skipMovement": {
+      "config": "52d185276c3d460644d5f4ab4aa2b87bf37c250248e5e4efd44e6c6b89372238",
+      "refuted": "FreezeSafety"
+    },
+    "allRevisions": {
+      "config": "412e7cfce257f1db26326d464b0bca8c1546694191f386aa1a6fcbb9697c3d91",
+      "refuted": "FreezeSafety"
+    }
+  }
+}

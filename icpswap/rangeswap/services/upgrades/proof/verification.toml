@@ -1,0 +1,72 @@
+version = 1
+inputs = ["proof", "package.json", "package-lock.json", "coordinator.mjs", "custody.mjs", "coordinator.test.mjs", "pocket.mjs", "batch.mjs", "health.mjs", "limits.mjs", "audit.mjs"]
+
+[[claim]]
+id = "SafeBatch"
+property = "Only a still-authorized task may install. A changed image stays fenced until its frozen state verifies. Lost replies never permit a second installation."
+assumptions = ["One task with a source and successor and one retry. A frozen snapshot identifies its retained state. Authority, approved package and controllers can change independently. The final check and management admission form the local administrative boundary."]
+
+[[check]]
+name = "batch"
+kind = "model"
+claims = ["SafeBatch"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Batch.tla", "--tlc-jar", "{tlc}", "--witness","NeverRevoked", "--witness","NeverRetargeted","--witness","NeverUnowned","--witness","NeverLost","--witness","NeverUnsent","--witness","NeverRetry","--witness","NeverHeld","--witness","NeverDone","--out-dir","{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["SafeBatch"]
+violation = "SafeBatch"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Batch.tla", "--config","proof/SkipCheck.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "reopen"
+kind = "control"
+claims = ["SafeBatch"]
+violation = "SafeBatch"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Batch.tla", "--config","proof/IgnoreMismatch.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "journal"
+kind = "custom"
+claims = ["SafeBatch","SafeFinish"]
+command = ["node", "--test", "coordinator.test.mjs"]
+
+[[claim]]
+id = "SafeFinish"
+property = "No registry pin or exhausted mode budget crosses the fence. Resuming after lost replies does not repeat the restore write or discard a backup with changed custody."
+assumptions = ["One initially normal pool and one retry. Standalone ownership and available mode budget are accurately observed before the exclusive maintenance window. Drift includes explained inbound transfers and unexplained changes. A final custody observation and the cleanup decision are atomic in the model."]
+
+[[check]]
+name = "finish"
+kind = "model"
+claims = ["SafeFinish"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Finish.tla", "--tlc-jar", "{tlc}", "--witness","NeverDone", "--witness","NeverUnsent", "--witness","NeverDrift", "--witness","NeverLost", "--witness","NeverOpenDrift","--out-dir","{out}"]
+
+[[check]]
+name = "finish-SkipLimit"
+kind = "control"
+claims = ["SafeFinish"]
+violation = "SafeFinish"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Finish.tla", "--config","proof/SkipLimit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "finish-SkipPin"
+kind = "control"
+claims = ["SafeFinish"]
+violation = "SafeFinish"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Finish.tla", "--config","proof/SkipPin.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "finish-Resend"
+kind = "control"
+claims = ["SafeFinish"]
+violation = "SafeFinish"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Finish.tla", "--config","proof/Resend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "finish-Forgive"
+kind = "control"
+claims = ["SafeFinish"]
+violation = "SafeFinish"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Finish.tla", "--config","proof/Forgive.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

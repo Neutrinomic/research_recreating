@@ -1,0 +1,90 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Exact"
+property = "Each final slot has one stable sequence in its correct region. Only a complete valid echo can retire its selected visible IDs. Transport never adds original journal debt."
+assumptions = ["Two old slots with any terminal subset and at most one new slot. Old rows are scanned one per step, exposing all preemption boundaries. Final settlement is one irreversible turn. Authorized acknowledgements have two echoes, possibly identical or stale. No fairness, deadline, receipt authenticity or physical space claims."]
+
+[[check]]
+name = "ok"
+kind = "model"
+claims = ["Exact"]
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/ok.cfg","--out-dir","{out}","--witness","NeverHidden","--witness","NeverSkipped","--witness","NeverSparse","--witness","NeverReplay","--witness","NeverRefused","--witness","NeverDrained"]
+
+[[check]]
+name = "early"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/early.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "double"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/double.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "leak"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/leak.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "miss"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/miss.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "reserve"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/reserve.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/stale.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "prefix"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/prefix.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "partial"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/partial.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "hidden"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/hidden.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "dup"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/dup.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "debt"
+kind = "control"
+claims = ["Exact"]
+violation = "Exact"
+command = ["{cli}","model","check","--target","ic","--model","proof/Completion.tla","--tlc-jar","{tlc}","--config","proof/debt.cfg","--out-dir","{out}"]

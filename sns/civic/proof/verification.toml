@@ -1,0 +1,1455 @@
+# Run from the application root after preparing the two ledgers and KEEP fixture.
+version = 1
+inputs = [
+    "proof", "design", "build.rs", "src", "workflow-guide.json", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "test", "examples",
+    "target/journey-run/build/civic.manifest.json",
+    "target/journey-run/build/civic.wasm",
+    "target/journey-run/build/civic.wire.json",
+    "target/journey-run/build/civic.wire.ts",
+    "target/journey-run/build/civic.wire.runtime.mjs",
+    "target/journey-run/build/civic.wire.codec.mjs",
+    "target/journey-run/build/civic.memory.json",
+    "target/sns/keep2/build/civic.manifest.json",
+    "target/civic-release/build/civic.manifest.json",
+    "target/civic-custody/build/civic.manifest.json",
+    "target/civic-recovery/build/civic.manifest.json",
+    "target/civic-merge/build/civic.manifest.json",
+    "target/civic-exit/build/civic.manifest.json",
+    "target/civic-reserved/build/civic.manifest.json",
+    "target/civic-v8-checks/build/civic.manifest.json",
+    "target/civic-v9-checks/build/civic.manifest.json",
+    "target/civic-v10-checks/build/civic.manifest.json",
+    "target/civic-v11-checks/build/civic.manifest.json",
+    "target/approved-run/build/civic.manifest.json",
+    "target/sns/keep2/build/civic.wasm",
+    "target/civic-release/build/civic.wasm",
+    "target/civic-custody/build/civic.wasm",
+    "target/civic-recovery/build/civic.wasm",
+    "target/civic-merge/build/civic.wasm",
+    "target/civic-exit/build/civic.wasm",
+    "target/civic-reserved/build/civic.wasm",
+    "target/civic-v8-checks/build/civic.wasm",
+    "target/civic-v9-checks/build/civic.wasm",
+    "target/civic-v10-checks/build/civic.wasm",
+    "target/civic-v11-checks/build/civic.wasm",
+    "target/approved-run/build/civic.wasm",
+    "target/sns/keep2/build/civic.wire.json",
+    "target/civic-release/build/civic.wire.json",
+    "target/civic-custody/build/civic.wire.json",
+    "target/civic-recovery/build/civic.wire.json",
+    "target/civic-merge/build/civic.wire.json",
+    "target/civic-exit/build/civic.wire.json",
+    "target/civic-reserved/build/civic.wire.json",
+    "target/civic-v8-checks/build/civic.wire.json",
+    "target/civic-v9-checks/build/civic.wire.json",
+    "target/civic-v10-checks/build/civic.wire.json",
+    "target/civic-v11-checks/build/civic.wire.json",
+    "target/approved-run/build/civic.wire.json",
+    "target/sns/keep2/build/civic.wire.ts",
+    "target/civic-release/build/civic.wire.ts",
+    "target/civic-custody/build/civic.wire.ts",
+    "target/civic-recovery/build/civic.wire.ts",
+    "target/civic-merge/build/civic.wire.ts",
+    "target/civic-exit/build/civic.wire.ts",
+    "target/civic-reserved/build/civic.wire.ts",
+    "target/civic-v8-checks/build/civic.wire.ts",
+    "target/civic-v9-checks/build/civic.wire.ts",
+    "target/civic-v10-checks/build/civic.wire.ts",
+    "target/civic-v11-checks/build/civic.wire.ts",
+    "target/approved-run/build/civic.wire.ts",
+    "target/sns/keep2/build/civic.wire.runtime.mjs",
+    "target/civic-release/build/civic.wire.runtime.mjs",
+    "target/civic-custody/build/civic.wire.runtime.mjs",
+    "target/civic-recovery/build/civic.wire.runtime.mjs",
+    "target/civic-merge/build/civic.wire.runtime.mjs",
+    "target/civic-exit/build/civic.wire.runtime.mjs",
+    "target/civic-reserved/build/civic.wire.runtime.mjs",
+    "target/civic-v8-checks/build/civic.wire.runtime.mjs",
+    "target/civic-v9-checks/build/civic.wire.runtime.mjs",
+    "target/civic-v10-checks/build/civic.wire.runtime.mjs",
+    "target/civic-v11-checks/build/civic.wire.runtime.mjs",
+    "target/approved-run/build/civic.wire.runtime.mjs",
+    "target/sns/keep2/build/civic.wire.codec.mjs",
+    "target/civic-release/build/civic.wire.codec.mjs",
+    "target/civic-custody/build/civic.wire.codec.mjs",
+    "target/civic-recovery/build/civic.wire.codec.mjs",
+    "target/civic-merge/build/civic.wire.codec.mjs",
+    "target/civic-exit/build/civic.wire.codec.mjs",
+    "target/civic-reserved/build/civic.wire.codec.mjs",
+    "target/civic-v8-checks/build/civic.wire.codec.mjs",
+    "target/civic-v9-checks/build/civic.wire.codec.mjs",
+    "target/civic-v10-checks/build/civic.wire.codec.mjs",
+    "target/civic-v11-checks/build/civic.wire.codec.mjs",
+    "target/approved-run/build/civic.wire.codec.mjs",
+    "target/sns/keep2/build/civic.memory.json",
+    "target/civic-release/build/civic.memory.json",
+    "target/civic-custody/build/civic.memory.json",
+    "target/civic-recovery/build/civic.memory.json",
+    "target/civic-merge/build/civic.memory.json",
+    "target/civic-exit/build/civic.memory.json",
+    "target/civic-reserved/build/civic.memory.json",
+    "target/civic-v8-checks/build/civic.memory.json",
+    "target/civic-v9-checks/build/civic.memory.json",
+    "target/civic-v10-checks/build/civic.memory.json",
+    "target/civic-v11-checks/build/civic.memory.json",
+    "target/approved-run/build/civic.memory.json",
+    "target/ledgers/ic-icrc1-ledger.wasm.gz",
+    "target/ledgers/ledger-canister.wasm.gz",
+    "target/fixture/baseline/fixture.wasm",
+    "target/fixture/baseline/fixture.manifest.json",
+    "target/fixture/baseline/fixture.wire.json",
+    "target/fixture/baseline/fixture.wire.ts",
+    "target/fixture/baseline/fixture.wire.runtime.mjs",
+    "target/fixture/baseline/fixture.wire.codec.mjs",
+    "target/fixture/candidate/fixture.wasm",
+    "target/fixture/candidate/fixture.manifest.json",
+    "target/fixture/candidate/fixture.wire.json",
+    "target/fixture/candidate/fixture.wire.ts",
+    "target/fixture/candidate/fixture.wire.runtime.mjs",
+    "target/fixture/candidate/fixture.wire.codec.mjs"
+]
+
+[[claim]]
+id = "SaleSafe"
+property = "Only matching immutable roles, a pinned mint and exact initial supply permit opening. Confirmed deposits respect both caps. Only a successful sale can activate after registering proportionate stakes and sweeping accepted ICP. Refunds exclude proceeds."
+assumptions = [
+  "Seven preflight checks with at most one mismatch. Two buyers, one deposit each, six profiles. Gross cap 6, goal 5, minimum 2 participants, bid 2 to 5, token inventory 31, fee 1.",
+  "An expired Fund or Collect can renew only with a complete exclusion. The pinned ledgers commit synchronously before their first await. Their immutable history includes all transfers in order with at most sixty seconds of future timestamp drift. Call delivery from Swap to the same ledger preserves start order.",
+  "Each completion represents a unique confirmed receipt. Trusted pinned ledgers, prefunded sale, no fee changes. Completion is not guaranteed.",
+]
+
+[[check]]
+name = "swap"
+kind = "model"
+claims = ["SaleSafe"]
+invariant = "LaunchSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/LaunchGate.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverOpened", "--witness", "NeverRejected",
+           "--witness", "NeverUnregistered",
+           "--witness", "NeverLive", "--witness", "NeverCapped",
+           "--witness", "NeverRefunded", "--witness", "NeverTooFew",
+           "--witness", "NeverLate",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "swapfault"
+kind = "control"
+claims = ["SaleSafe"]
+violation = "LaunchSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/LaunchGate.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/StaleQuote.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "gatefault"
+kind = "control"
+claims = ["SaleSafe"]
+violation = "LaunchSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/LaunchGate.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/LaunchGateFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "TransferSafe"
+property = "One payout debits at most once and confirmation requires the exact receipt, even when a callback traps or a late call commits."
+assumptions = [
+  "One authorized payout, one unrelated prior memo, two attempts, time 0 to 2, one-tick deduplication window, ordered calls and no clock drift.",
+  "Trusted ICRC ledger and authenticated replies. Correct external certificate, schema and block hash verification assumed for ICRC-3. ICP history is separate.",
+]
+
+[[check]]
+name = "transfer"
+kind = "model"
+claims = ["TransferSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Transfer.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverDuplicate", "--witness", "NeverLateDebit",
+           "--witness", "NeverUncertain", "--witness", "NeverConfirmed",
+           "--witness", "NeverMismatch", "--witness", "NeverRejected",
+           "--witness", "NeverFailure",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "transferfault"
+kind = "control"
+claims = ["TransferSafe"]
+violation = "TransferSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Transfer.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TransferFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "CustodySafe"
+property = "Only verified stake can be credited. The original full exit excludes a fresh claim while pending and pays the owner at most once after unlock. Separate SNS models check partial debits per generation and the selected account."
+assumptions = [
+  "One owner, one outsider, one deterministic staking subaccount, two deposits of 3, fee 1, one lifecycle, ticks 0 to 3, at most one retry.",
+  "No unsettled proposal fees or other spenders. Ledger and account binding are trusted. History recovery is separate.",
+]
+
+[[check]]
+name = "custody"
+kind = "model"
+claims = ["CustodySafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Custody.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverStaked", "--witness", "NeverInvalid",
+           "--witness", "NeverReadTrap", "--witness", "NeverBusy",
+           "--witness", "NeverRecovered", "--witness", "NeverLost",
+           "--witness", "NeverExpired", "--witness", "NeverEarly",
+           "--witness", "NeverOutsider",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "custodyfault"
+kind = "control"
+claims = ["CustodySafe"]
+violation = "CustodySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Custody.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CustodyFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "StakeSafe"
+property = "Owner lock and unlock preserve gross entitlements. A proposal reserves the fee after snapshot and settlement refunds or accrues it exactly once."
+assumptions = [
+  "One owner, outsider, neuron and proposal. Three units, fee one, delays 2 to 3, ticks 0 to 4.",
+  "Governance supplies the decision internally. This accounting projection omits physical ledger transfers and network fees.",
+]
+
+[[check]]
+name = "stake"
+kind = "model"
+claims = ["StakeSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Stake.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverReleased", "--witness", "NeverBlocked",
+           "--witness", "NeverUnauthorized", "--witness", "NeverRefunded",
+           "--witness", "NeverRelocked", "--witness", "NeverTrapped",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stakefault"
+kind = "control"
+claims = ["StakeSafe"]
+violation = "StakeSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Stake.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/StakeFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "RollSafe"
+property = "Paged publication yields the pre-fee submission electorate even across new members, stake changes, traps and stale continuation calls."
+assumptions = [
+  "One builder, three existing IDs, one append, two rows per page, time 2 to 4. All relevant writers preserve the first preimage.",
+  "Publication requires successful continuations. The projection omits cancellation, storage exhaustion and resource costs.",
+]
+
+[[check]]
+name = "roll"
+kind = "model"
+claims = ["RollSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Roll.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverPublished", "--witness", "NeverRetried",
+           "--witness", "NeverStale", "--witness", "NeverChanged",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "rollfault"
+kind = "control"
+claims = ["RollSafe"]
+violation = "RollSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Roll.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RollFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "BallotSafe"
+property = "Each eligible slot contributes its snapshot weight once before deadline. Decisions respect turnout, strict majorities and two direct supporters for critical actions."
+assumptions = [
+  "One published proposal, eight normalized three-voter profiles. One possible motion follower, an outsider and an anonymous caller. Time in half-days.",
+  "Frozen eligible voter identities and policy, authenticated caller, bounded monotone clock. Finalization requires an update.",
+]
+
+[[check]]
+name = "ballot"
+kind = "model"
+claims = ["BallotSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Ballot.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverExtended", "--witness", "NeverCopied",
+           "--witness", "NeverFrozen", "--witness", "NeverLate",
+           "--witness", "NeverDuplicate", "--witness", "NeverOutside",
+           "--witness", "NeverQuorum", "--witness", "NeverCritical",
+           "--witness", "NeverBoundary", "--witness", "NeverBelow",
+           "--witness", "NeverSingle", "--witness", "NeverLateSupport", "--witness", "NeverMotionFloor",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "currentstake"
+kind = "control"
+claims = ["BallotSafe"]
+violation = "BallotSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Ballot.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CurrentStake.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "rounddown"
+kind = "control"
+claims = ["BallotSafe"]
+violation = "BallotSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Ballot.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RoundDown.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "ballotrush"
+kind = "control"
+claims = ["BallotSafe"]
+violation = "BallotSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Ballot.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/BallotRush.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ballotfloor"
+kind = "control"
+claims = ["BallotSafe"]
+violation = "BallotSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Ballot.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/BallotFloor.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "PolicySafe"
+property = "An adopted fee revision may execute once at its named revision from day one up to but excluding day eight. Existing proposals keep their original fee."
+assumptions = [
+  "Three revision-zero proposals decided at second zero, two adopted and one rejected, plus one independent motion. Elapsed seconds sampled at 0, 86399, 86400, 172800, 691199 and 691200.",
+  "The swap and ballot outcomes are authenticated inputs. Governance updates are atomic.",
+]
+
+[[check]]
+name = "policy"
+kind = "model"
+claims = ["PolicySafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Policy.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverChanged", "--witness", "NeverStale",
+           "--witness", "NeverInactive", "--witness", "NeverExpired",
+           "--witness", "NeverRejected",
+           "--witness", "NeverEarly", "--witness", "NeverFirst",
+           "--witness", "NeverLast", "--witness", "NeverReplay",
+           "--witness", "NeverHeld", "--witness", "NeverOriginalFee",
+           "--witness", "NeverNewFee", "--witness", "NeverReturned",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "policyfault"
+kind = "control"
+claims = ["PolicySafe"]
+violation = "PolicySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Policy.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/PolicyFault.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "policydelay"
+kind = "control"
+claims = ["PolicySafe"]
+violation = "PolicySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Policy.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/PolicyDelay.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "policyexpiry"
+kind = "control"
+claims = ["PolicySafe"]
+violation = "PolicySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Policy.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/PolicyExpiry.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "policyprice"
+kind = "control"
+claims = ["PolicySafe"]
+violation = "PolicySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Policy.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/PolicyPrice.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeGrants"
+property = "Adopted grants stay within available funds and rolling spend limits including uncertain payments. Dispatch is time bounded."
+assumptions = [
+  "One asset, two adopted and one rejected proposal, one prior payment. Gross unit equals 5% of opening allocation, rolling cap 10%, six sampled days.",
+  "One outstanding grant, immutable recipients, exact debit and verified outcomes on the pinned ledger. Uncertainty can block further grants.",
+]
+
+[[check]]
+name = "treasury"
+kind = "model"
+claims = ["SafeGrants"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Treasury.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverWindowRetry", "--witness", "NeverLostRetry",
+           "--witness", "NeverBlocked", "--witness", "NeverDefiniteRetry",
+           "--witness", "NeverRollback", "--witness", "NeverExpired",
+           "--witness", "NeverShort", "--witness", "NeverTooSoon",
+           "--witness", "NeverRejected",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "treasuryfault"
+kind = "control"
+claims = ["SafeGrants"]
+violation = "SafeGrants"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Treasury.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TreasuryFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "UpgradeSafe"
+property = "Only the approved bytes and arguments can upgrade the registered predecessor once during authorized dispatch. An ambiguous upgrade keeps its target locked."
+assumptions = [
+  "One KEEP-compatible app with root as sole controller. Two approved proposals with distinct successor hashes. Days 0 to 8, valid dispatch from day 1 until day 8 exclusive.",
+  "Authenticated governance, trusted management service, verified hash and argument binding, no independent writers, snapshots or controller changes. No liveness guarantee.",
+]
+
+[[check]]
+name = "upgrade"
+kind = "model"
+claims = ["UpgradeSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Upgrade.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverStale", "--witness", "NeverExpired",
+           "--witness", "NeverUnauthorized", "--witness", "NeverUnregistered",
+           "--witness", "NeverMismatch", "--witness", "NeverBusy",
+           "--witness", "NeverRollback", "--witness", "NeverLost",
+           "--witness", "NeverTrap", "--witness", "NeverRecovered",
+           "--witness", "NeverUncertain", "--witness", "NeverReplay",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "upgradefault"
+kind = "control"
+claims = ["UpgradeSafe"]
+violation = "UpgradeSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Upgrade.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/UpgradeFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "RecordedSafe"
+property = "A debit needs an atomic owner reservation and matching Rechain action, reserved terminal history capacity, and exact evidence to settle once even after a timeout, trap or blocked local result."
+assumptions = [
+  "One authenticated obligation with a fixed key and immutable request, two private owners, one unrelated neighbor. Three records and seven normalized byte units, no archive.",
+  "A pinned peer deduplicates identical deliveries within the modeled window. Tags stand for collision-free commitments. Reactor timing, ledger expiry and certificate validation are separate.",
+]
+
+[[check]]
+name = "recorded"
+kind = "model"
+claims = ["RecordedSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Recorded.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverRecorded", "--witness", "NeverBusy",
+           "--witness", "NeverReserved", "--witness", "NeverRollback",
+           "--witness", "NeverWrong", "--witness", "NeverBlocked",
+           "--witness", "NeverResumed", "--witness", "NeverLate",
+           "--witness", "NeverDuplicate", "--witness", "NeverRecovery",
+           "--witness", "NeverMismatch", "--witness", "NeverRepeated",
+           "--witness", "NeverPending", "--out-dir", "{out}"]
+
+[[check]]
+name = "recordedfault"
+kind = "control"
+claims = ["RecordedSafe"]
+violation = "RecordedSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Recorded.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RecordedFault.cfg", "--out-dir", "{out}"]
+
+
+[[claim]]
+id = "SweepAfterStake"
+property = "Each successful sale sweep takes the accepted bid only after the same buyer has a registered neuron backed by the proportional net CIV allocation."
+assumptions = [
+  "The design reuses the bounded two-buyer Swap projection. Each receipt denotes a unique confirmed ledger operation.",
+  "The workflow tracks one of four equal bidders through independent CIV and ICP ledger outages. Full precision amounts, account identity and receipt linkage are checked by the installed adapter.",
+  "A committed handler denotes an accepted Takt success. Internal calls, retries, identity checks and effects are opaque to the lifecycle model. The trace establishes one observed path only.",
+]
+
+[[check]]
+name = "sweeporder"
+kind = "model"
+claims = ["SweepAfterStake"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/SweepOrder.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverAuthorized", "--witness", "NeverSwept",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "sweeporderfault"
+kind = "control"
+claims = ["SweepAfterStake"]
+violation = "SweepAfterStake"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/SweepOrder.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/SweepOrderFault.cfg", "--out-dir", "{out}"]
+
+
+[[claim]]
+id = "VoteRoom"
+property = "Every admitted proposal reserves enough Council history for all remaining scans, one direct vote per other seat and finalization. A critical action retains one or two records for its first attempt on adoption. No competing record spends those slots. Cancellation and early decisions free the remainder."
+assumptions = [
+  "Two proposals, three seats, two pages per roll, 14 history slots including two priority slots. Proposer Yes shares the final scan. Copies hold their unused slots until closure.",
+  "One record per accepted turn. A separate ballot model checks who may vote and when a decision is allowed. History capacity alone cannot establish progress, memory or cycle availability.",
+]
+
+[[check]]
+name = "voteroom"
+kind = "model"
+claims = ["VoteRoom"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/VoteRoom.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverFullVote", "--witness", "NeverConcurrent",
+           "--witness", "NeverCancel", "--witness", "NeverEarly",
+           "--witness", "NeverRefused", "--witness", "NeverCopy",
+           "--witness", "NeverFullTurnout", "--witness", "NeverHeldApproval", "--out-dir", "{out}"]
+
+[[check]]
+name = "voteroomfault"
+kind = "control"
+claims = ["VoteRoom"]
+violation = "VoteRoom"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/VoteRoom.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/VoteRoomFault.cfg", "--out-dir", "{out}"]
+
+# Additional IC designs each have their own bounded assumptions and controls.
+# They are checked by a separate design-only SDK run and add no qualification.
+[[claim]]
+id = "SoleSafe"
+property = "Only verified targets, hashes, original owners and exclusive root control permit opening. A closed sale can never redirect control or return it on success. Refund authorization is independent of controller recovery."
+assumptions = ["Two immutable apps, two bids, one delayed settings request at a time. Honest management plane, no subnet admins, immutable trusted Civic roles and one pinned original fallback per app. Sweep abstracts all confirmed individual stakes and ICP ledger effects. No upgrade or application business logic modeled beyond its authorization gate.", "Owner consent and management read authentication are trusted predicates. No mutable fallback recipient. No sale actor other than the original owners and Root can change app controllers."]
+
+[[check]]
+name = "soleopening"
+kind = "model"
+invariant = "SoleSafe"
+claims = ["SoleSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "design/sole-root/proof/SoleRoot.tla", "--config", "design/sole-root/proof/SoleRoot.cfg",
+           "--witness", "NeverRejectedOwner",
+           "--witness", "NeverDenied",
+           "--witness", "NeverRefused",
+           "--witness", "NeverExtra",
+           "--witness", "NeverHash",
+           "--witness", "NeverTarget",
+           "--witness", "NeverLateHandoff",
+           "--witness", "NeverPartialRollback",
+           "--witness", "NeverBid",
+           "--witness", "NeverLive",
+           "--witness", "NeverAborted",
+           "--witness", "NeverRefundFirst",
+           "--witness", "NeverRestoreFirst",
+           "--witness", "NeverRecovery",
+           "--witness", "NeverRetried",
+           "--witness", "NeverLateDuplicate",
+           "--witness", "NeverAfterTrap",
+           "--witness", "NeverMismatch",
+           "--witness", "NeverOutcomeLock",
+           "--witness", "NeverDue",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "soleforged"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "design/sole-root/proof/SoleRoot.tla", "--config", "design/sole-root/proof/Faultforged.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "projections"
+kind = "custom"
+claims = ["SaleSafe", "TransferSafe", "CustodySafe", "RecordedSafe", "RollSafe", "UpgradeSafe", "VoteRoom", "StakeSafe", "SafeGrants"]
+command = ["python3", "test/check-projections.py", "{cli}", "{tlc}", "{out}"]
+
+# Separate bounded projections of the approved SNS actions and recovery.
+[[check]]
+name = "snsmodels"
+kind = "custom"
+claims = ["StakeSafe", "TransferSafe", "BallotSafe", "CustodySafe", "VoteRoom", "RecordedSafe"]
+command = ["python3", "design/sns/check.py", "--run", "{cli}", "{tlc}", "{out}"]
+
+[[check]]
+name = "solemodels"
+kind = "custom"
+claims = ["SaleSafe", "UpgradeSafe", "RecordedSafe", "SoleSafe"]
+command = ["python3", "design/sole-root/audit.py", "--run", "{cli}", "{tlc}", "{out}"]
+
+# Direct assertions supplement the bounded models. These scenarios do not
+# claim a simulation relation between implementation and specification.
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SaleSafe", "TransferSafe", "CustodySafe", "StakeSafe", "RollSafe", "BallotSafe", "PolicySafe", "SafeGrants", "UpgradeSafe", "RecordedSafe", "SoleSafe"]
+command = ["cargo", "test", "--offline", "--locked", "--lib"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SaleSafe", "TransferSafe", "CustodySafe", "StakeSafe", "RollSafe", "BallotSafe", "PolicySafe", "SafeGrants", "UpgradeSafe", "RecordedSafe", "SweepAfterStake", "VoteRoom", "SoleSafe"]
+command = ["{cli}", "build", "--locked", "--upgrade-from", "target/journey-run/build/civic.manifest.json", "--out-dir", "{out}",
+           "--source-file", "target/journey-run/build/civic.manifest.json",
+           "--source-file", "target/journey-run/build/civic.wasm",
+           "--source-file", "target/journey-run/build/civic.wire.json",
+           "--source-file", "target/journey-run/build/civic.wire.ts",
+           "--source-file", "target/journey-run/build/civic.wire.runtime.mjs",
+           "--source-file", "target/journey-run/build/civic.wire.codec.mjs",
+           "--source-file", "target/journey-run/build/civic.memory.json",
+           "--source-file", "target/sns/keep2/build/civic.manifest.json",
+           "--source-file", "target/civic-release/build/civic.manifest.json",
+           "--source-file", "target/civic-custody/build/civic.manifest.json",
+           "--source-file", "target/civic-recovery/build/civic.manifest.json",
+           "--source-file", "target/civic-merge/build/civic.manifest.json",
+           "--source-file", "target/civic-exit/build/civic.manifest.json",
+           "--source-file", "target/civic-reserved/build/civic.manifest.json",
+           "--source-file", "target/civic-v8-checks/build/civic.manifest.json",
+           "--source-file", "target/civic-v9-checks/build/civic.manifest.json",
+           "--source-file", "target/civic-v10-checks/build/civic.manifest.json",
+           "--source-file", "target/civic-v11-checks/build/civic.manifest.json",
+           "--source-file", "target/approved-run/build/civic.manifest.json",
+           "--source-file", "target/sns/keep2/build/civic.wasm",
+           "--source-file", "target/civic-release/build/civic.wasm",
+           "--source-file", "target/civic-custody/build/civic.wasm",
+           "--source-file", "target/civic-recovery/build/civic.wasm",
+           "--source-file", "target/civic-merge/build/civic.wasm",
+           "--source-file", "target/civic-exit/build/civic.wasm",
+           "--source-file", "target/civic-reserved/build/civic.wasm",
+           "--source-file", "target/civic-v8-checks/build/civic.wasm",
+           "--source-file", "target/civic-v9-checks/build/civic.wasm",
+           "--source-file", "target/civic-v10-checks/build/civic.wasm",
+           "--source-file", "target/civic-v11-checks/build/civic.wasm",
+           "--source-file", "target/approved-run/build/civic.wasm",
+           "--source-file", "target/sns/keep2/build/civic.wire.json",
+           "--source-file", "target/civic-release/build/civic.wire.json",
+           "--source-file", "target/civic-custody/build/civic.wire.json",
+           "--source-file", "target/civic-recovery/build/civic.wire.json",
+           "--source-file", "target/civic-merge/build/civic.wire.json",
+           "--source-file", "target/civic-exit/build/civic.wire.json",
+           "--source-file", "target/civic-reserved/build/civic.wire.json",
+           "--source-file", "target/civic-v8-checks/build/civic.wire.json",
+           "--source-file", "target/civic-v9-checks/build/civic.wire.json",
+           "--source-file", "target/civic-v10-checks/build/civic.wire.json",
+           "--source-file", "target/civic-v11-checks/build/civic.wire.json",
+           "--source-file", "target/approved-run/build/civic.wire.json",
+           "--source-file", "target/sns/keep2/build/civic.wire.ts",
+           "--source-file", "target/civic-release/build/civic.wire.ts",
+           "--source-file", "target/civic-custody/build/civic.wire.ts",
+           "--source-file", "target/civic-recovery/build/civic.wire.ts",
+           "--source-file", "target/civic-merge/build/civic.wire.ts",
+           "--source-file", "target/civic-exit/build/civic.wire.ts",
+           "--source-file", "target/civic-reserved/build/civic.wire.ts",
+           "--source-file", "target/civic-v8-checks/build/civic.wire.ts",
+           "--source-file", "target/civic-v9-checks/build/civic.wire.ts",
+           "--source-file", "target/civic-v10-checks/build/civic.wire.ts",
+           "--source-file", "target/civic-v11-checks/build/civic.wire.ts",
+           "--source-file", "target/approved-run/build/civic.wire.ts",
+           "--source-file", "target/sns/keep2/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-release/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-custody/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-recovery/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-merge/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-exit/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-reserved/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-v8-checks/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-v9-checks/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-v10-checks/build/civic.wire.runtime.mjs",
+           "--source-file", "target/civic-v11-checks/build/civic.wire.runtime.mjs",
+           "--source-file", "target/approved-run/build/civic.wire.runtime.mjs",
+           "--source-file", "target/sns/keep2/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-release/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-custody/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-recovery/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-merge/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-exit/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-reserved/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-v8-checks/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-v9-checks/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-v10-checks/build/civic.wire.codec.mjs",
+           "--source-file", "target/civic-v11-checks/build/civic.wire.codec.mjs",
+           "--source-file", "target/approved-run/build/civic.wire.codec.mjs",
+           "--source-file", "target/sns/keep2/build/civic.memory.json",
+           "--source-file", "target/civic-release/build/civic.memory.json",
+           "--source-file", "target/civic-custody/build/civic.memory.json",
+           "--source-file", "target/civic-recovery/build/civic.memory.json",
+           "--source-file", "target/civic-merge/build/civic.memory.json",
+           "--source-file", "target/civic-exit/build/civic.memory.json",
+           "--source-file", "target/civic-reserved/build/civic.memory.json",
+           "--source-file", "target/civic-v8-checks/build/civic.memory.json",
+           "--source-file", "target/civic-v9-checks/build/civic.memory.json",
+           "--source-file", "target/civic-v10-checks/build/civic.memory.json",
+           "--source-file", "target/civic-v11-checks/build/civic.memory.json",
+           "--source-file", "target/approved-run/build/civic.memory.json",
+           "--source-file", "target/ledgers/ic-icrc1-ledger.wasm.gz",
+           "--source-file", "target/ledgers/ledger-canister.wasm.gz",
+           "--source-file", "target/fixture/baseline/fixture.wasm",
+           "--source-file", "target/fixture/baseline/fixture.manifest.json",
+           "--source-file", "target/fixture/baseline/fixture.wire.json",
+           "--source-file", "target/fixture/baseline/fixture.wire.ts",
+           "--source-file", "target/fixture/baseline/fixture.wire.runtime.mjs",
+           "--source-file", "target/fixture/baseline/fixture.wire.codec.mjs",
+           "--source-file", "target/fixture/candidate/fixture.wasm",
+           "--source-file", "target/fixture/candidate/fixture.manifest.json",
+           "--source-file", "target/fixture/candidate/fixture.wire.json",
+           "--source-file", "target/fixture/candidate/fixture.wire.ts",
+           "--source-file", "target/fixture/candidate/fixture.wire.runtime.mjs",
+           "--source-file", "target/fixture/candidate/fixture.wire.codec.mjs"]
+
+[[check]]
+name = "journeys"
+kind = "installed"
+claims = ["SaleSafe", "TransferSafe", "CustodySafe", "StakeSafe", "RollSafe", "BallotSafe", "PolicySafe", "SafeGrants", "UpgradeSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/rehearse.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "archive"
+kind = "installed"
+claims = ["SaleSafe", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/archive.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "launch"
+kind = "installed"
+claims = ["SaleSafe", "StakeSafe", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/launch.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "certified"
+kind = "installed"
+claims = ["RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/certified.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "contracts"
+kind = "contracts"
+claims = ["RecordedSafe", "SweepAfterStake", "VoteRoom"]
+command = ["{cli}", "proof", "contracts", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--require", "takt", "--require", "owner-index", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlementpath"
+kind = "workflow"
+claims = ["SweepAfterStake"]
+invariant = "OrderedSettlement"
+mapping = "OrderedSettlement places Takt registration after funding and AuthorizeSweep before any collection. Matches binds the observed stake, bid, neuron, held escrow and treasury to one buyer across two blocked ledger calls and settlement. The adapter checks identities and receipts. Other buyers, commands inside handlers and hidden behavior remain outside this path."
+command = ["{cli}", "prove", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--workflow", "src/workflows/settlement/settlement.takt.json",
+           "--tlc-jar", "{tlc}", "--invariants", "proof/SettlementPath.tla",
+           "--witness", "NeverCollectHold", "--witness", "NeverComplete",
+           "--trace-scenario", "test/settlement-path.mjs",
+           "--out-dir", "{out}", "--bounded"]
+
+[[check]]
+name = "sweepmapping"
+kind = "custom"
+claims = ["SweepAfterStake"]
+command = ["python3", "test/trace-control.py", "{run}/settlementpath", "{out}", "{tlc}"]
+[[check]]
+name = "queuepressure"
+kind = "custom"
+claims = ["RecordedSafe"]
+command = ["python3", "test/queue-model.py", "{cli}", "{tlc}", "{out}"]
+
+[[check]]
+name = "refundqueue"
+kind = "installed"
+claims = ["RecordedSafe", "SaleSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/queue.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "handoff"
+kind = "installed"
+claims = ["SaleSafe", "CustodySafe", "UpgradeSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/handoff.mjs", "--output", "{out}.json"]
+[[check]]
+name = "returnpath"
+kind = "workflow"
+claims = ["SoleSafe"]
+invariant = "GuardedReturn"
+mapping = "GuardedReturn requires a committed inspection before Restore or Finish. Each remote visit uses reconciliation with at most one attempt. Matches links a single aborted return to its reserved Rechain entry, the pinned controller set visible before confirmation, and the final record. The adapter verifies the app, module hash, selected settings, retained counter, buyer refund and idempotent replay. Internal handlers and selector values are opaque. The generated bound reaches the committed Finish on entry to Done, before a further Succeed transition. Other schedules and lost replies remain outside this installed path."
+command = ["{cli}", "prove", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--workflow", "src/workflows/return_app/return_app.takt.json",
+           "--tlc-jar", "{tlc}", "--invariants", "proof/ReturnPath.tla",
+           "--witness", "NeverRestored", "--witness", "NeverReconciled",
+           "--witness", "NeverUncertain", "--trace-scenario", "test/return-path.mjs",
+           "--out-dir", "{out}", "--bounded"]
+
+[[check]]
+name = "returnmapping"
+kind = "custom"
+claims = ["SaleSafe", "UpgradeSafe", "RecordedSafe", "SoleSafe"]
+command = ["python3", "proof/ReturnControl.py", "{run}/returnpath", "{out}", "{tlc}"]
+
+[[check]]
+name = "installpath"
+kind = "workflow"
+claims = ["UpgradeSafe"]
+invariant = "GuardedInstall"
+mapping = "GuardedInstall orders preflight, pause, recheck, authorization, at most one install attempt and confirmation. A blocked uncertain install cannot release the target through a retry. Matches links one root execution's Check, Authorize and Confirm records to the paused app, the new release before confirmation and the retained counter. The adapter verifies approval, time, controller and pinned hashes, plus busy and stale competitor refusals. Handler internals, other schedules and actual lost management replies remain outside this installed path."
+command = ["{cli}", "prove", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--workflow", "src/workflows/upgrade/upgrade.takt.json",
+           "--tlc-jar", "{tlc}", "--invariants", "proof/InstallPath.tla",
+           "--witness", "NeverApplied", "--witness", "NeverRefused",
+           "--witness", "NeverUncertain", "--trace-scenario", "test/install-path.mjs",
+           "--out-dir", "{out}", "--bounded"]
+
+[[check]]
+name = "installmapping"
+kind = "custom"
+claims = ["UpgradeSafe"]
+command = ["python3", "test/install-control.py", "{run}/installpath", "{out}", "{tlc}"]
+
+[[check]]
+name = "salelive"
+kind = "workflow"
+claims = ["SaleSafe"]
+invariant = "ProtectedSale"
+mapping = "The installed sale reaches both caps. The refund owner projection checks the full frozen five-buyer book, gross allocations, sweeps, activation, treasury and surplus refunds. The trace follows the last refund across ledger transfer and accounting. Earlier actions are checked by the adapter and represented in the initial book. The small Swap design checks interleavings separately."
+command = ["{cli}", "prove", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--workflow", "src/workflows/payment/payment.takt.json",
+           "--tlc-jar", "{tlc}", "--invariants", "proof/SaleRefund.tla",
+           "--operations", "proof/SaleBook.tla", "--witness", "NeverSurplus",
+           "--witness", "NeverAborted", "--witness", "NeverRefused",
+           "--trace-scenario", "test/sale-refund.mjs", "--out-dir", "{out}", "--bounded"]
+
+[[check]]
+name = "saleabort"
+kind = "workflow"
+claims = ["SaleSafe"]
+invariant = "ProtectedSale"
+mapping = "Five buyers miss the minimum raise at expiry. The installed projection checks zero registration, sweep, proceeds and activation, and refunds of all deposited ICP less ledger fees. The observed Takt execution is the last refund. The separate installed journey covers too few buyers. These paths make no claim of progress with a failed ledger."
+command = ["{cli}", "prove", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--workflow", "src/workflows/payment/payment.takt.json",
+           "--tlc-jar", "{tlc}", "--invariants", "proof/SaleRefund.tla",
+           "--operations", "proof/SaleBook.tla", "--witness", "NeverSurplus",
+           "--witness", "NeverAborted", "--witness", "NeverRefused",
+           "--trace-scenario", "test/sale-abort.mjs", "--out-dir", "{out}", "--bounded"]
+
+[[check]]
+name = "salemapping"
+kind = "custom"
+claims = ["SaleSafe"]
+command = ["python3", "test/sale-control.py", "{run}/salelive", "{run}/saleabort", "{out}", "{tlc}"]
+[[check]]
+name = "spendpath"
+kind = "workflow"
+claims = ["SafeGrants"]
+invariant = "GrantAccounting"
+mapping = "GrantAccounting projects the second adopted 5% CIV grant after a prior payment. The installed adapter checks voting, timelock, exact fees, authorizations, refusals and competing claims. A governance-only snapshot simulates a lost receipt. Matches ties one blocked execution to the physical credit, continued reservation through expiry and one later charge after ledger verification. An unsafe retry models the public resend refusal. The model assumes admission, ledger deduplication and receipt integrity. Other histories and internal calls remain outside this path."
+command = ["{cli}", "prove", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--workflow", "src/workflows/payment/payment.takt.json",
+           "--tlc-jar", "{tlc}", "--operations", "proof/SpendBook.tla",
+           "--invariants", "proof/SpendPath.tla", "--witness", "NeverHeld",
+           "--witness", "NeverExpiredHold", "--witness", "NeverRecovered",
+           "--witness", "NeverDeclined", "--trace-scenario", "test/spend-path.mjs",
+           "--out-dir", "{out}", "--bounded"]
+
+[[check]]
+name = "spendmapping"
+kind = "custom"
+claims = ["SafeGrants"]
+command = ["python3", "test/spend-control.py", "{run}/spendpath", "{out}", "{tlc}"]
+[[check]]
+name = "exitpath"
+kind = "workflow"
+claims = ["TransferSafe", "CustodySafe", "StakeSafe", "RecordedSafe"]
+command = ["{cli}", "prove", "--build-manifest", "{run}/build/civic.manifest.json",
+           "--workflow", "src/workflows/payment/payment.takt.json",
+           "--tlc-jar", "{tlc}", "--operations", "proof/ExitLedger.tla",
+           "--invariants", "proof/ExitPath.tla", "--witness", "TransferSafe=NeverMissing",
+           "--witness", "RecordedSafe=NeverVerified",
+           "--witness", "TransferSafe,CustodySafe,StakeSafe,RecordedSafe=NeverPaid",
+           "--witness", "StakeSafe=NeverDeclined",
+           "--trace-scenario", "test/exit-path.mjs", "--out-dir", "{out}", "--bounded"]
+
+[[check]]
+name = "exitmapping"
+kind = "custom"
+claims = ["TransferSafe", "CustodySafe", "StakeSafe", "RecordedSafe"]
+command = ["python3", "test/exit-control.py", "{run}/exitpath", "{out}", "{tlc}"]
+
+[[check]]
+name = "exitqueue"
+kind = "installed"
+claims = ["RecordedSafe", "CustodySafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/queue-exits.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "councilgraph"
+kind = "installed"
+claims = ["RollSafe","BallotSafe","PolicySafe","VoteRoom"]
+command = ["{cli}", "model", "compare", "--target", "ic",
+           "--model", "proof/CouncilRules.tla", "--tlc-jar", "{tlc}",
+           "--build-manifest", "{run}/build/civic.manifest.json",
+           "--installed-scenario", "test/council-graph.mjs",
+           "--input","test/harness.mjs","--input","test/ledgers.mjs","--input","test/chunks.mjs",
+           "--input","proof/council.rs","--input","proof/council.py","--input","proof/council.smt2",
+           "--input","src/council/mod.rs","--input","src/council/ballot.rs","--input","src/council/policy.rs",
+           "--input","src/council/membership.rs","--input","src/audit/mod.rs","--input","Cargo.lock",
+           "--min-states","29","--require-outcome","commit","--require-outcome","refusal",
+           "--out-dir", "{out}", "--", "cargo", "test", "--offline", "--locked", "--lib", "civic_council_graph"]
+
+[[check]]
+name = "councilinduction"
+kind = "induction"
+claims = ["RollSafe","BallotSafe","PolicySafe","VoteRoom"]
+command = ["{cli}", "model", "induct", "--target", "ic", "--model", "proof/council.smt2",
+           "--case","Enroll","--case","Activate","--case","Propose","--case","Relock",
+           "--case","Publish","--case","Cast","--case","Decide","--case","Change","--case","Refuse",
+           "--enabled","Enabled","--guarantee","RollSafe","--guarantee","BallotSafe",
+           "--guarantee","PolicySafe","--guarantee","VoteRoom","--guarantee","RefusalFrame",
+           "--path","Enroll,Enroll,Activate,Propose,Relock,Publish,Cast,Refuse,Decide,Refuse,Change",
+           "--out-dir","{out}"]
+
+[[check]]
+name = "councilsteps"
+kind = "steps"
+claims = ["RollSafe","BallotSafe","PolicySafe","VoteRoom"]
+command = ["{cli}", "model", "steps", "--target", "ic",
+           "--comparison", "{run}/councilgraph/report.json",
+           "--induction", "{run}/councilinduction/result.json", "--adapter", "proof/council.py",
+           "--require-case","Enroll","--require-case","Activate","--require-case","Propose",
+           "--require-case","Relock","--require-case","Publish","--require-case","Cast",
+           "--require-case","Decide","--require-case","Change","--out-dir","{out}"]
+
+[[check]]
+name = "councilmapping"
+kind = "custom"
+claims = ["RollSafe","BallotSafe","PolicySafe","VoteRoom"]
+command = ["python3","test/council-control.py","{run}/councilsteps","{out}"]
+
+[[check]]
+name = "stakeread"
+kind = "installed"
+claims = ["RecordedSafe", "CustodySafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/stake-read.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "activation"
+kind = "installed"
+claims = ["SaleSafe", "SweepAfterStake"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/activation.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "recoveryorder"
+kind = "installed"
+claims = ["TransferSafe", "CustodySafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/recovery-order.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "rolldeadline"
+kind = "installed"
+claims = ["RollSafe", "VoteRoom", "StakeSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/roll-deadline.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "policywindow"
+kind = "installed"
+claims = ["PolicySafe", "StakeSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/policy-window.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "upgradegate"
+kind = "installed"
+claims = ["UpgradeSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/upgrade-gate.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journalreplay"
+kind = "installed"
+claims = ["RecordedSafe", "TransferSafe", "SweepAfterStake"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/replay-journal.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "settlementqueue"
+kind = "installed"
+claims = ["SweepAfterStake", "SaleSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/queue-settlements.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "launchvote"
+kind = "installed"
+claims = ["SaleSafe", "SweepAfterStake", "RollSafe", "BallotSafe", "SafeGrants"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/launch-vote.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "timerlaunch"
+kind = "installed"
+claims = ["SaleSafe", "SweepAfterStake", "StakeSafe", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/timer-launch.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "largeabort"
+kind = "installed"
+claims = ["SaleSafe", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/abort-at-scale.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "keeppreflight"
+kind = "custom"
+claims = ["RecordedSafe", "CustodySafe"]
+command = ["{cli}", "upgrade", "preflight", "--baseline", "{run}/build/civic.manifest.json",
+           "--candidate", "{run}/build/civic.manifest.json"]
+
+[[check]]
+name = "civickeep"
+kind = "installed"
+claims = ["RecordedSafe", "CustodySafe", "BallotSafe", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/civic-keep.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "autosale"
+kind = "installed"
+claims = ["SaleSafe", "SweepAfterStake", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/auto-sale.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "topup"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "RollSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/top-up.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "motionkey"
+kind = "installed"
+claims = ["BallotSafe", "StakeSafe", "VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/motion-key.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "stablehistory"
+kind = "installed"
+claims = ["VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/stable-history.mjs", "--output", "{out}.json"]
+
+# Member journeys. The custom temporal checks report design evidence only.
+
+# Temporal TLC evidence stays separate from the finite qualified claims.
+[[check]]
+name = "journeyliveness"
+kind = "custom"
+claims = ["RollSafe", "BallotSafe", "VoteRoom"]
+command = ["python3", "test/journey-liveness.py", "{cli}", "{tlc}", "{out}"]
+
+# The temporal projection assumes weak fairness of advancing owner, clock,
+# settlement and receipt turns. The installed history is finite evidence.
+[[check]]
+name = "journeyexitmodel"
+kind = "custom"
+claims = ["StakeSafe", "CustodySafe"]
+command = ["python3", "proof/JourneyExitCheck.py", "{cli}", "{tlc}", "{out}"]
+
+[[check]]
+name = "journeyexit"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "TransferSafe", "BallotSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/journey-exit.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journeystake"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/journey-stake.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journeypolls"
+kind = "installed"
+claims = ["RollSafe", "BallotSafe", "VoteRoom", "StakeSafe", "PolicySafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/journey-polls.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journeymany"
+kind = "installed"
+claims = ["RollSafe", "StakeSafe", "BallotSafe", "VoteRoom", "SafeGrants", "PolicySafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/journey-many.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journeyexecute"
+kind = "installed"
+claims = ["SafeGrants", "PolicySafe", "TransferSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/journey-execute.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journeyupgrade"
+kind = "installed"
+claims = ["UpgradeSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/journey-upgrade.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "ballotguide"
+kind = "custom"
+claims = ["BallotSafe", "PolicySafe"]
+command = ["node", "--test", "examples/ballot-guide.test.mjs"]
+
+[[check]]
+name = "journeydemo"
+kind = "installed"
+claims = ["SaleSafe", "StakeSafe", "CustodySafe", "SafeGrants", "UpgradeSafe", "PolicySafe", "BallotSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "examples/try-civic.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journeygrowth"
+kind = "installed"
+claims = ["SaleSafe", "StakeSafe", "CustodySafe", "SafeGrants", "PolicySafe", "BallotSafe", "RollSafe", "VoteRoom"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/growth.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "journeyprogress"
+kind = "custom"
+claims = ["BallotSafe", "StakeSafe", "CustodySafe", "VoteRoom"]
+command = ["python3", "test/check-progress.py", "{cli}", "{tlc}", "{run}", "{out}"]
+
+[[check]]
+name = "snsneurons"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe", "RollSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/sns-neurons.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "snsrewards"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe", "VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/sns-rewards.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "snsmerge"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe", "VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/merge.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "mergerecovery"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe", "VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/merge-recovery.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "exitrecovery"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe", "VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/exit-recovery.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "exitagain"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe", "VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/exit-again.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "snskeep"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "TransferSafe", "VoteRoom", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/sns-keep.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "appcustody"
+kind = "installed"
+claims = ["SaleSafe", "UpgradeSafe", "RecordedSafe", "TransferSafe", "SoleSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/app-custody.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "recipientguard"
+kind = "installed"
+claims = ["SafeGrants", "TransferSafe", "RecordedSafe", "BallotSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/recipient-guard.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "payoutguard"
+kind = "installed"
+claims = ["StakeSafe", "TransferSafe", "CustodySafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/payout-guard.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "queuelimit"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/sns-queue-cap.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "v3migration"
+kind = "custom"
+claims = ["SaleSafe", "TransferSafe", "RecordedSafe", "SweepAfterStake"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v3"]
+
+[[check]]
+name = "v4migration"
+kind = "custom"
+claims = ["StakeSafe", "CustodySafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v4"]
+
+[[check]]
+name = "v5migration"
+kind = "custom"
+claims = ["StakeSafe", "CustodySafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v5"]
+
+[[check]]
+name = "v6migration"
+kind = "custom"
+claims = ["StakeSafe", "CustodySafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v6"]
+
+[[check]]
+name = "v10migration"
+kind = "custom"
+claims = ["StakeSafe", "BallotSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v10"]
+
+[[check]]
+name = "v11migration"
+kind = "custom"
+claims = ["StakeSafe", "BallotSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v11"]
+
+[[check]]
+name = "permissionresume"
+kind = "custom"
+claims = ["StakeSafe", "BallotSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--permissions"]
+
+[[check]]
+name = "indexresume"
+kind = "custom"
+claims = ["StakeSafe", "BallotSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--index"]
+
+[[check]]
+name = "neuronrights"
+kind = "installed"
+claims = ["StakeSafe", "BallotSafe", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/permissions.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "delegatedfunds"
+kind = "installed"
+claims = ["StakeSafe", "BallotSafe", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/permission-payments.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "walletindex"
+kind = "installed"
+claims = ["StakeSafe", "BallotSafe", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/index.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "v9migration"
+kind = "custom"
+claims = ["SaleSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v9"]
+
+[[check]]
+name = "ticketresume"
+kind = "custom"
+claims = ["SaleSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--tickets"]
+
+[[check]]
+name = "saleticket"
+kind = "installed"
+claims = ["SaleSafe", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/tickets.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "v8migration"
+kind = "custom"
+claims = ["StakeSafe", "BallotSafe", "CustodySafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v8"]
+
+[[check]]
+name = "metadataresume"
+kind = "custom"
+claims = ["BallotSafe", "CustodySafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--profile"]
+
+[[check]]
+name = "v7migration"
+kind = "custom"
+claims = ["StakeSafe", "CustodySafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}", "--v7"]
+
+[[check]]
+name = "v2migration"
+kind = "custom"
+claims = ["SafeGrants", "SaleSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "test/v2-migration.py", "{run}/build/civic.manifest.json", "{out}"]
+
+[[check]]
+name = "bidrefresh"
+kind = "installed"
+claims = ["SaleSafe", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/refresh-bids.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "dissolvetarget"
+kind = "installed"
+claims = ["StakeSafe", "BallotSafe", "CustodySafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/timestamp.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "remaindervote"
+kind = "installed"
+claims = ["StakeSafe", "BallotSafe", "CustodySafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/remainder.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "profilepages"
+kind = "installed"
+claims = ["BallotSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/metadata-pages.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "profilevote"
+kind = "installed"
+claims = ["BallotSafe", "CustodySafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/metadata.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "relativedelay"
+kind = "installed"
+claims = ["StakeSafe", "BallotSafe", "CustodySafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/relative.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "relockmaturity"
+kind = "installed"
+claims = ["StakeSafe", "BallotSafe", "CustodySafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/relative-maturity.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "fairness"
+kind = "installed"
+claims = ["StakeSafe", "CustodySafe", "BallotSafe", "RollSafe", "VoteRoom", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/fairness.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "grantorder"
+kind = "installed"
+claims = ["SafeGrants", "PolicySafe", "TransferSafe", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/grant-order.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "settlementhelp"
+kind = "installed"
+claims = ["SaleSafe", "TransferSafe", "SweepAfterStake"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/settlement-help.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "expiredsettlement"
+kind = "installed"
+claims = ["SaleSafe", "TransferSafe", "SweepAfterStake", "RecordedSafe"]
+command = ["{cli}", "test", "--artifact", "{run}/build/civic.manifest.json",
+           "--scenario", "test/expired-settlement.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "snsmigration"
+kind = "custom"
+claims = ["StakeSafe", "CustodySafe", "RecordedSafe", "TransferSafe", "VoteRoom"]
+command = ["bash", "test/sns-migration.sh", "{run}/build/civic.manifest.json", "{out}"]
+
+# Local-only copy with six ordinary Funds records. Never ship this image.
+[[check]]
+name = "ticketcapacity"
+kind = "custom"
+claims = ["SaleSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "-B", "test/ticket_room.py", "{cli}", "{run}/build/civic.manifest.json", "{out}"]
+
+[[check]]
+name = "reservedreads"
+kind = "custom"
+claims = ["StakeSafe", "TransferSafe", "RecordedSafe"]
+command = ["python3", "-B", "test/reserved.py", "{cli}", "{run}/build/civic.manifest.json", "{out}"]
+
+# Link the raw installation, traces, model logs and induction inputs before
+# accepting the run. The same script can audit the completed report offline.
+[[check]]
+name = "evidenceaudit"
+kind = "custom"
+claims = ["SaleSafe", "TransferSafe", "CustodySafe", "StakeSafe", "RollSafe", "BallotSafe", "PolicySafe", "SafeGrants", "UpgradeSafe", "RecordedSafe", "SweepAfterStake", "VoteRoom", "SoleSafe"]
+command = ["python3", "test/audit-evidence.py", "{run}", "{out}"]

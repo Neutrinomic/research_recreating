@@ -1,0 +1,19 @@
+{
+  "obligations": {
+    "intermediates": "9e057ddd97966792771e1da67aa44d95ee2f4dc8966062defd3a30b94052083d",
+    "bid": "49198e3ab9c6d19ff583493344802e4f9ec63e0fd8fbda87d299cd146235046b",
+    "ask": "8e0453650ed259401a9ae53a085e36ec0db31a48f6fbd857ee8b550e409e4bbe",
+    "cap": "ef9b8b17ead2bef0df0266207d4ee4c3ab82ec4c3a758c85fde9664a02333a7d",
+    "floor": "fefa23c3dbbcd54d1eb915ed59ac8b32aae3aefc2771160f11ad5e86eac54bcd",
+    "buyReserve": "934d8cb781417bc065dfe8f113d719cf2dfd3a2206fedf46b3bf40659de76e3b"
+  },
+  "witnesses": 6,
+  "faults": 6,
+  "samples": 80,
+  "maxReference": 1844674407370955161500000000,
+  "inputs": {
+    "timeoutpolicy/bounds.py": "a02dd5133cf246b466f57b44303394ff5c4d76f8ded59768fc14230492864426",
+    "timeoutpolicy/rounding.py": "bf1385428d0f1c45c18f9ff1220b0ff376b74278d91f20d2638b5f212bbb6ed5",
+    "staging/holds.py": "861374669b77bdddf318b79b2a6405667a22dcfcaccec685260d8ecb441d06f0"
+  }
+}

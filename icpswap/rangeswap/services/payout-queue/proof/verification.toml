@@ -1,0 +1,111 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "CompleteQueue"
+property = "Only publish an owner payout summary after exhausting one consistent pending feed in physical order. Include each reserved outgoing leg under its own request lane and match gross amounts to both owner reserves. Discard interrupted, inconsistent or over-budget scans."
+assumptions = ["Four synthetic inventories of up to eight slots, two ledgers and one atom of fee per leg. Trusted owner activity reader and ordinary IC query snapshots, except one modeled discrepancy. The continuation represents the next physical slice. The observer has no payment authority. No admission, delivery or progress claim."]
+
+[[check]]
+name = "queue"
+kind = "model"
+claims = ["CompleteQueue"]
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverMixed","--witness","NeverTail","--witness","NeverPair","--witness","NeverZero","--witness","NeverStale","--witness","NeverChanged","--witness","NeverOrder","--witness","NeverLimited","--witness","NeverOffline","--witness","NeverMissing"]
+
+[[check]]
+name = "queue-Alias"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Alias.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Funding"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Funding.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Closed"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Closed.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Second"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Second.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Unknown"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Unknown.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Net"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Net.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Budget"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Budget.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Partial"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Partial.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Empty"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Empty.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Scope"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Scope.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Connection"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Connection.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Order"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Order.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Repeat"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Repeat.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "queue-Balances"
+kind = "control"
+claims = ["CompleteQueue"]
+violation = "CompleteQueue"
+command = ["{cli}","model","check","--target","ic","--model","proof/PayoutQueue.tla","--config","proof/Queue-Balances.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

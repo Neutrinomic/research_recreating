@@ -1,0 +1,197 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "counts": {
+    "proof": 11,
+    "witness": 11,
+    "control": 12
+  },
+  "cases": {
+    "proof-median_and_distance": {
+      "result": "unsat",
+      "query_sha256": "94701497b67cf4f261fa3264f5237ff0cb7c1b17eb94a976d050be6fe5c71f9f"
+    },
+    "witness-median_and_distance": {
+      "result": "sat",
+      "query_sha256": "e6fa3f4d8c3d3d78b05c71564400403e29413dd9820ff30ad54144af64454bbb"
+    },
+    "proof-inclusive_trim": {
+      "result": "unsat",
+      "query_sha256": "6ae6046cb3b6f1dd307577419646b417393f8459398cb74d1811274be60ed16b"
+    },
+    "witness-inclusive_trim": {
+      "result": "sat",
+      "query_sha256": "0573bf9904ee218d8bff86538486b905483f3595323f221888ee8707e9d4c99f"
+    },
+    "proof-pairwise_step": {
+      "result": "unsat",
+      "query_sha256": "b8fab198773c6a1a62ecddd8a72b88e6248ad5ee3787917e240f5f8623ca098d"
+    },
+    "witness-pairwise_step": {
+      "result": "sat",
+      "query_sha256": "ab2b6be3dd25c300d3a04d7c92b871927d55b2b976b943a18f25ff2e470fb2c4"
+    },
+    "proof-narrow_variance": {
+      "result": "unsat",
+      "query_sha256": "ca4c2d8ca3b4e84eaff98a3bd2ff981cc414e7ab62598085fd13ce07f5aed0c0"
+    },
+    "witness-narrow_variance": {
+      "result": "sat",
+      "query_sha256": "a33d0f00506511c4ee23944f6cd1914d8be36ee1b111665045ffdc3264c30823"
+    },
+    "proof-wide_variance": {
+      "result": "unsat",
+      "query_sha256": "72c809f90bb67f2f4f426e40261ef3544af2d3717d575ad45dcdb50d8f544185"
+    },
+    "witness-wide_variance": {
+      "result": "sat",
+      "query_sha256": "3383ffbd2b9e738e381fda15ddb9e95a3f58ebebe3df2b06a265fba48848ba2d"
+    },
+    "proof-display": {
+      "result": "unsat",
+      "query_sha256": "89e9df9436d260229640fbd5e18f5d729562e917aece909a5c1d7f2235015c95"
+    },
+    "witness-display": {
+      "result": "sat",
+      "query_sha256": "0c79df9443661adf268c5901fa3b54e2bd7f55235bb0a11582f1da93d385e5ed"
+    },
+    "proof-gap": {
+      "result": "unsat",
+      "query_sha256": "8e8ac3c71dc6c6472f0f039de8a630cda01a9e23b0e9f693a709d1eeed15eb2b"
+    },
+    "witness-gap": {
+      "result": "sat",
+      "query_sha256": "964a3fdaa08f53c7ec0ce5aba5f5e2a1c3a8a26c8744eb056417d48d125d83ac"
+    },
+    "proof-anchor_scale": {
+      "result": "unsat",
+      "query_sha256": "2dc3697a740c12dbef5a417a50a28aff45038e066f648c3c14f7126bbc0e4447"
+    },
+    "witness-anchor_scale": {
+      "result": "sat",
+      "query_sha256": "54ccc31aba66d3318c2c36476d1bb8c1092262977227632e7c6992fbee278ff0"
+    },
+    "proof-band_250": {
+      "result": "unsat",
+      "query_sha256": "edab3d4fedd1daffc12526a602591a6056125726e231b63ac85009605e2c068e"
+    },
+    "witness-band_250": {
+      "result": "sat",
+      "query_sha256": "bffb4b5199fb6cc400281197b560c6c4ff0f3d22fc871bd3d955de600e32ee35"
+    },
+    "control-floor_band_250": {
+      "result": "sat",
+      "query_sha256": "f1993aa965fca5b63cad08980c851666f6efd67e6d21df3e79596e6cea1cd6f0"
+    },
+    "proof-band_50": {
+      "result": "unsat",
+      "query_sha256": "d549d2108ec4bd4fb878160c9aaff14db03dbb3b7a00843de20a672bae900a17"
+    },
+    "witness-band_50": {
+      "result": "sat",
+      "query_sha256": "8002c62d4ad63b74e856c5c7c9677b2b8c5190dfe92d98cc03fcbdd60e103959"
+    },
+    "control-floor_band_50": {
+      "result": "sat",
+      "query_sha256": "bfa5f22496d8a2eb2e2dea6866226c5dd34bf15dffb46da38047a0032147f150"
+    },
+    "proof-band_300": {
+      "result": "unsat",
+      "query_sha256": "70d7d87c4b5c31c218013e42bc578aec444d52255ecd20681e4942d8472021ac"
+    },
+    "witness-band_300": {
+      "result": "sat",
+      "query_sha256": "d3fbfc8196d58e65921509dbc707fafb7ba6c9614e766cd69ce36fe3e4275db6"
+    },
+    "control-floor_band_300": {
+      "result": "sat",
+      "query_sha256": "1ad5fbc1479b4a27725459b3b9aba6436ea38beac3139d982bf3f0c0da29f30d"
+    },
+    "control-strict_trim": {
+      "result": "sat",
+      "query_sha256": "4a51b4c55a661051d252a0abd996c744e6bc5423c414022624c3abbc88e4482a"
+    },
+    "control-integer_center": {
+      "result": "sat",
+      "query_sha256": "dce022b9b0517237cae1e3e7e66745f6692fdcbdf81cf7578ded1053bc58789d"
+    },
+    "control-wide_required": {
+      "result": "sat",
+      "query_sha256": "64331d2297ddf7c6c4b80c7b940cd776d1a210c7d992a29defa33f096b7ffcb5"
+    },
+    "control-display_gate": {
+      "result": "sat",
+      "query_sha256": "a6fccb8e680f54b9316fb2b3210fc760653f099139a1d53a03f768abc5ec93a7"
+    },
+    "control-population_gate": {
+      "result": "sat",
+      "query_sha256": "cfb4f5fa256b51d05fce97c7a58f0f1eb0041275dc61bb3e55a30deab643ad64"
+    },
+    "control-wrong_currency": {
+      "result": "sat",
+      "query_sha256": "ca756e3c26a44c1d84e596e43c1acb2b2a99c5a887ff73651b96950b54919b24"
+    },
+    "control-gap_cap": {
+      "result": "sat",
+      "query_sha256": "921c1576cb9dd629cd2ea51b35a3350f401f9b9239980f8819d8d28b1770f051"
+    },
+    "control-anchor_primary_limit": {
+      "result": "sat",
+      "query_sha256": "1b98f1a48bd00ac439605f61b0237d78abd1e38970ace09b1703297af13a19bc"
+    },
+    "control-anchor_early_division": {
+      "result": "sat",
+      "query_sha256": "3597488d078788c144913ed7d12ab7c496915a8980289e4a3e3eafa106a31540"
+    }
+  },
+  "sources": {
+    "check.py": "cf17b39fecd3181720654bfe0d6fbcdad3029b7016f5a394cb2619319f6fefcf",
+    "corpus.py": "aac3df9b7e02a1ae7e2ee93c3a7807f197a6620382a70618cd01b84571f469cd",
+    "rules.smt2": "f41c3627b64018cb5767314ea171c57bef6943f0b589b1007164aa9d197a7747",
+    "harness.rs": "c94f4ac15bcd1739f2167cc02014b50af0b94fbd97f67f40949df246e08161cd",
+    "reference/oracle.py": "b98f76f8fd52750b8457e0e79c3a0a353ffeadbd253051c62e92b47002dceed6",
+    "exchange/src/prices/math.rs": "30b18909f68a8ef9c3087794d60f5157b6a88c7a7abeb94d4345772c19cda147",
+    "exchange/Cargo.toml": "9e08d3515b344826a44cce05486d193d8d56f95c7cc124b80947647a0d92719f",
+    "exchange/Cargo.lock": "3656f318577005ddb78ce401d357a975036fe07770bdfbea35f3e0f303c506ed"
+  },
+  "differential": {
+    "seed": 1296324688,
+    "order": [
+      "coinbase",
+      "okx",
+      "kucoin",
+      "coingecko",
+      "htx",
+      "cryptocom",
+      "binance",
+      "kraken"
+    ],
+    "permutation": [
+      0,
+      2,
+      3,
+      1,
+      4,
+      5,
+      6,
+      7
+    ],
+    "counts": {
+      "remapped": 518,
+      "edge": 17,
+      "gap": 8,
+      "quality": 6,
+      "floor": 6,
+      "mad": 36,
+      "mask": 256,
+      "wide": 1024,
+      "anchors": 221,
+      "thresholds": 72
+    },
+    "aggregates": 1871,
+    "vectors_sha256": "e699dafaaefcc1773a35e55f48bf98c52317a016ca72690b2db54cc060e66b98",
+    "output_sha256": "0561f85f9c0cd24e13895690a12546aef3a0860c7dc9d122970a3afdf1f28929",
+    "rust": "rustc 1.101.0-nightly (7df81381d 2026-10-14)",
+    "toolchain": "nightly-2026-10-15",
+    "lock_sha256": "40f3120c66e98e75b16d9db2e00bdca29ba462e22aa6463f114c877a03a4d0df"
+  }
+}

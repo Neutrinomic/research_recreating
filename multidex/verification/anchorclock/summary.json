@@ -1,0 +1,46 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "AnchorClockSafety",
+  "runner": "efe0bdf6b7ab1a772752f23a6acd7b0ea0811abc52edb60a1fed82947a11c495",
+  "model": {
+    "config": "ccd5ab5629dc4f95be43c0d17a467892eec52f1c501003df91e75259acfbd03d",
+    "distinctStates": 16,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverRepeat",
+      "NeverUnknown",
+      "NeverRollback",
+      "NeverNext"
+    ],
+    "modules": {
+      "AnchorClock": "8080b71d0b5602db91a828af45dd62853d5e3144e926b5c8fe1f3efad4185331",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5"
+    }
+  },
+  "controls": {
+    "repeat": {
+      "config": "91a02a213e5fc4a2e297cccc6fa088726b7ab546f991ca4ac1907b9d203cba77",
+      "refuted": "AnchorClockSafety"
+    },
+    "clear": {
+      "config": "71b2d6403e7a3e5df4d4b66f6a62d4795babb8bb68bcaa3e44e153f71a3bf02e",
+      "refuted": "AnchorClockSafety"
+    },
+    "failed": {
+      "config": "8ad645c0659511268969f83715cff1d579a7e6de931e56e6643286eaae5e53e3",
+      "refuted": "AnchorClockSafety"
+    },
+    "trap": {
+      "config": "ee6bee006367ebdbdfd5df8f6190a53b5d83d08e7c8effe407d0487b90feaa6d",
+      "refuted": "AnchorClockSafety"
+    },
+    "receipt": {
+      "config": "d07b9c3befe0cdf1b00190658a733f0addc87a93c54e7d3e4540f1b297504fd2",
+      "refuted": "AnchorClockSafety"
+    }
+  }
+}

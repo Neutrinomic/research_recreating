@@ -1,0 +1,504 @@
+{
+  "sdk": "0.1.5",
+  "proofsSha256": "977aa80219a8be74b7fe72b1b861a7066c462a77ef6ecde9481d56bf1ad21075",
+  "jarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "checkedModules": [
+    "AsyncDelivery",
+    "Bank",
+    "BookPages",
+    "CallTurns",
+    "DeliveryCluster",
+    "DeliveryInduction",
+    "Directory",
+    "ICCall",
+    "ICRules",
+    "NativeCallbacks",
+    "Nested",
+    "NoticeRules",
+    "Notices",
+    "Order",
+    "OwnerChecks",
+    "OwnerIndexes",
+    "OwnerLaws",
+    "OwnerOrdered",
+    "OwnerSequences",
+    "OwnerTurns",
+    "PriorityAcks",
+    "ReactorFrame",
+    "ReceiptQueue",
+    "Rechain",
+    "Recovery",
+    "ReducerGraph",
+    "SequenceGraph",
+    "Settlement",
+    "StreetRows",
+    "TaktRemote",
+    "TransactionExpiry",
+    "VaultOps"
+  ],
+  "cases": [
+    {
+      "case": "AsyncDelivery",
+      "entry": "AsyncDelivery",
+      "result": "checked",
+      "generated": 973,
+      "distinct": 262,
+      "queued": 0,
+      "loadedModules": [
+        "AsyncDelivery",
+        "ICCall",
+        "Naturals",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "bf678196a636c9621149d45ecc70968ec479cc2d064ccbd7a656468209231cdd"
+    },
+    {
+      "case": "Order",
+      "entry": "Order",
+      "result": "checked",
+      "generated": 1273,
+      "distinct": 346,
+      "queued": 0,
+      "loadedModules": [
+        "AsyncDelivery",
+        "ICCall",
+        "Naturals",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "493fd0bc814545fa6dd91ab8dc800bb3e329384ec6728b3ed54a2fd2762b48f7"
+    },
+    {
+      "case": "Progress",
+      "entry": "AsyncDelivery",
+      "result": "checked",
+      "generated": 883,
+      "distinct": 238,
+      "queued": 0,
+      "loadedModules": [
+        "AsyncDelivery",
+        "ICCall",
+        "Naturals",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "37dd6d03a49fd74723e3324c1143736f5ba4ace24def7ac3a8a2dc67fce36ec9"
+    },
+    {
+      "case": "Base",
+      "entry": "DeliveryInduction",
+      "result": "checked",
+      "generated": 2,
+      "distinct": 1,
+      "queued": 0,
+      "loadedModules": [
+        "AsyncDelivery",
+        "DeliveryInduction",
+        "ICCall",
+        "Naturals",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "cd8d10de833ecb38b2760c205d15814baac61a522885be5fd5ef8544ab93a79c"
+    },
+    {
+      "case": "Step",
+      "entry": "DeliveryInduction",
+      "result": "checked",
+      "generated": 3288,
+      "distinct": 576,
+      "queued": 0,
+      "loadedModules": [
+        "AsyncDelivery",
+        "DeliveryInduction",
+        "ICCall",
+        "Naturals",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "ad7aa6811ad4522ae51cbb59029a332c81f9ff6c5d73845e9acb5c8fbd8d2138"
+    },
+    {
+      "case": "CallTurns",
+      "entry": "CallTurns",
+      "result": "checked",
+      "generated": 259,
+      "distinct": 144,
+      "queued": 0,
+      "loadedModules": [
+        "CallTurns",
+        "ICRules",
+        "Naturals"
+      ],
+      "configSha256": "3782bc43d770ee41318e8693020a81839e5c2a8ab76655d203b1258754333d11"
+    },
+    {
+      "case": "DeliveryCluster",
+      "entry": "DeliveryCluster",
+      "result": "checked",
+      "generated": 124434,
+      "distinct": 43931,
+      "queued": 0,
+      "loadedModules": [
+        "DeliveryCluster",
+        "FiniteSets",
+        "ICRules",
+        "Naturals",
+        "Sequences"
+      ],
+      "configSha256": "3385b117d76bc9418ff293024e168ead3a4d7da883dbfbadfd61de721e45855c"
+    },
+    {
+      "case": "NativeCallbacks",
+      "entry": "NativeCallbacks",
+      "result": "checked",
+      "generated": 716,
+      "distinct": 280,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "ICRules",
+        "NativeCallbacks",
+        "Naturals",
+        "Sequences"
+      ],
+      "configSha256": "f6a5fbabda62e3724f090c75e3276e832dc619948378642606c94211f3ae1ada"
+    },
+    {
+      "case": "PriorityAcks",
+      "entry": "PriorityAcks",
+      "result": "checked",
+      "generated": 1299,
+      "distinct": 306,
+      "queued": 0,
+      "loadedModules": [
+        "ICRules",
+        "Naturals",
+        "PriorityAcks",
+        "Sequences"
+      ],
+      "configSha256": "d40df192cbacee216c065f1bcc5bb5076fae50329ef9f6e4da0e01706c25ae49"
+    },
+    {
+      "case": "Directory",
+      "entry": "Directory",
+      "result": "checked",
+      "generated": 323,
+      "distinct": 46,
+      "queued": 0,
+      "loadedModules": [
+        "Directory",
+        "FiniteSets",
+        "Naturals",
+        "OwnerIndexes",
+        "Sequences"
+      ],
+      "configSha256": "77a70866ef8676fb994adb10d135140743b0cb2bb9a584c302ea8b1d27f3b2ca"
+    },
+    {
+      "case": "BookPages",
+      "entry": "BookPages",
+      "result": "checked",
+      "generated": 973,
+      "distinct": 81,
+      "queued": 0,
+      "loadedModules": [
+        "BookPages",
+        "FiniteSets",
+        "Naturals",
+        "OwnerOrdered",
+        "Sequences",
+        "TLC"
+      ],
+      "configSha256": "0b2d14cf6a47766109313d1ebf5555f60cc0c6a042bcc37deec2076126d11e9b"
+    },
+    {
+      "case": "ReceiptQueue",
+      "entry": "ReceiptQueue",
+      "result": "checked",
+      "generated": 25680,
+      "distinct": 2946,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "Naturals",
+        "OwnerSequences",
+        "ReceiptQueue",
+        "Sequences",
+        "TLC"
+      ],
+      "configSha256": "15179fc47851f61ec1870315606956bb6791006d46c560454a4a88d0e7152d36"
+    },
+    {
+      "case": "Settlement",
+      "entry": "Settlement",
+      "result": "checked",
+      "generated": 346,
+      "distinct": 113,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "ICRules",
+        "Naturals",
+        "OwnerLaws",
+        "OwnerTurns",
+        "Rechain",
+        "Recovery",
+        "Sequences",
+        "Settlement",
+        "TLC",
+        "VaultOps"
+      ],
+      "configSha256": "39bd29b7e86b8b5d6c9ff69a179ce1ae6ee45c62c32f92c8ee2d9bcff39298d2"
+    },
+    {
+      "case": "Notices",
+      "entry": "Notices",
+      "result": "checked",
+      "generated": 337,
+      "distinct": 14,
+      "queued": 0,
+      "loadedModules": [
+        "Naturals",
+        "NoticeRules",
+        "Notices"
+      ],
+      "configSha256": "5215bd0431d7d408e8de8792b3910ddf5950e6d1f2138fc53951052007027213"
+    },
+    {
+      "case": "Duplicate",
+      "entry": "Notices",
+      "result": "expected Monotone violation",
+      "generated": 56,
+      "distinct": 7,
+      "queued": 3,
+      "loadedModules": [
+        "Naturals",
+        "NoticeRules",
+        "Notices"
+      ],
+      "configSha256": "729e87940301294a9902970adae52963928cfe21790a8019b79e82dc88827737"
+    },
+    {
+      "case": "OwnerChecks",
+      "entry": "OwnerChecks",
+      "result": "checked",
+      "generated": 1481,
+      "distinct": 74,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "Integers",
+        "Naturals",
+        "Nested",
+        "OwnerChecks",
+        "OwnerLaws",
+        "Rechain",
+        "Sequences",
+        "TLC"
+      ],
+      "configSha256": "0514d94061b599416d27f65dc84762ac314a721a756f00b6e621eecf26964e76"
+    },
+    {
+      "case": "Expiry",
+      "entry": "TransactionExpiry",
+      "result": "checked",
+      "generated": 594,
+      "distinct": 190,
+      "queued": 0,
+      "loadedModules": [
+        "Naturals",
+        "Sequences",
+        "TransactionExpiry"
+      ],
+      "configSha256": "038f8bc1f0e7a60eb7e73607f528be9f393ab7f618d49c812765d9b9fac3d201"
+    },
+    {
+      "case": "ExpiryStep",
+      "entry": "TransactionExpiry",
+      "result": "checked",
+      "generated": 2000,
+      "distinct": 1000,
+      "queued": 0,
+      "loadedModules": [
+        "Naturals",
+        "Sequences",
+        "TransactionExpiry"
+      ],
+      "configSha256": "c83c7fb27c6c67d0b3ff67abf32b8e60c3db07b37141f0e27ac2e6232267df90"
+    },
+    {
+      "case": "Bank",
+      "entry": "ReducerGraph",
+      "result": "checked",
+      "generated": 106,
+      "distinct": 7,
+      "queued": 0,
+      "loadedModules": [
+        "Bank",
+        "FiniteSets",
+        "Integers",
+        "Naturals",
+        "Rechain",
+        "ReducerGraph",
+        "Sequences",
+        "TLC"
+      ],
+      "configSha256": "b4ded824ad9bc187f455cd97483a6c671782e924063b7e87667170008c974931"
+    },
+    {
+      "case": "Nested",
+      "entry": "ReducerGraph",
+      "result": "checked",
+      "generated": 1481,
+      "distinct": 74,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "Integers",
+        "Naturals",
+        "Nested",
+        "OwnerLaws",
+        "Rechain",
+        "ReducerGraph",
+        "Sequences",
+        "TLC"
+      ],
+      "configSha256": "b4ded824ad9bc187f455cd97483a6c671782e924063b7e87667170008c974931"
+    },
+    {
+      "case": "NoticeRules",
+      "entry": "ReducerGraph",
+      "result": "checked",
+      "generated": 169,
+      "distinct": 7,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "Integers",
+        "Naturals",
+        "NoticeRules",
+        "ReducerGraph",
+        "Sequences",
+        "TLC"
+      ],
+      "configSha256": "b4ded824ad9bc187f455cd97483a6c671782e924063b7e87667170008c974931"
+    },
+    {
+      "case": "SequenceGraph",
+      "entry": "ReducerGraph",
+      "result": "checked",
+      "generated": 391,
+      "distinct": 15,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "Integers",
+        "Naturals",
+        "OwnerSequences",
+        "ReducerGraph",
+        "SequenceGraph",
+        "Sequences",
+        "TLC"
+      ],
+      "configSha256": "b4ded824ad9bc187f455cd97483a6c671782e924063b7e87667170008c974931"
+    },
+    {
+      "case": "StreetRows",
+      "entry": "ReducerGraph",
+      "result": "checked",
+      "generated": 1481,
+      "distinct": 74,
+      "queued": 0,
+      "loadedModules": [
+        "FiniteSets",
+        "Integers",
+        "Naturals",
+        "Nested",
+        "OwnerIndexes",
+        "OwnerLaws",
+        "Rechain",
+        "ReducerGraph",
+        "Sequences",
+        "StreetRows",
+        "TLC"
+      ],
+      "configSha256": "b4ded824ad9bc187f455cd97483a6c671782e924063b7e87667170008c974931"
+    },
+    {
+      "case": "BlindRetry",
+      "entry": "AsyncDelivery",
+      "result": "expected NoBlindRetry violation",
+      "generated": 123,
+      "distinct": 62,
+      "queued": 30,
+      "loadedModules": [
+        "AsyncDelivery",
+        "ICCall",
+        "Naturals",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "1d8b158d18d3a07276d9012f2f11b829f26df633708adffc60e117cff28d5a1c"
+    },
+    {
+      "case": "FreeOnTimeout",
+      "entry": "AsyncDelivery",
+      "result": "expected CallbackAccounting violation",
+      "generated": 8,
+      "distinct": 7,
+      "queued": 4,
+      "loadedModules": [
+        "AsyncDelivery",
+        "ICCall",
+        "Naturals",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "3ffb1de8b9c359c898b2fc84f30ddad34f293502e673ddf1c0e5ea8d8dd56ebb"
+    },
+    {
+      "case": "ShipOnAck",
+      "entry": "Order",
+      "result": "expected PaidBeforeShipping violation",
+      "generated": 36,
+      "distinct": 25,
+      "queued": 14,
+      "loadedModules": [
+        "AsyncDelivery",
+        "ICCall",
+        "Naturals",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ],
+      "configSha256": "8351e548f41eedccaa7b94293592820a161ba25fb7d0acb06fe948a92ecbec23"
+    },
+    {
+      "case": "PayAgain",
+      "entry": "Settlement",
+      "result": "expected Once violation",
+      "generated": 72,
+      "distinct": 34,
+      "queued": 15,
+      "loadedModules": [
+        "FiniteSets",
+        "ICRules",
+        "Naturals",
+        "OwnerLaws",
+        "OwnerTurns",
+        "Rechain",
+        "Recovery",
+        "Sequences",
+        "Settlement",
+        "TLC",
+        "VaultOps"
+      ],
+      "configSha256": "0d67533e59737a5a76f0d3d8a4d7a9aefbf389b87674bc0f7d67ba4073a011a9"
+    }
+  ]
+}

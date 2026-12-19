@@ -1,0 +1,275 @@
+{
+  "scope": "Local PocketIC non-replicated queries, sums include page charges. No query billing data. RSX payloads exclude envelopes.",
+  "workload": "One owner, 32 ordinary operations, two unsettled, one pending deposit, 42 committed records. Two fresh runs per build.",
+  "sources": {
+    "runner": "9231361c75a676cc3f58351b0a5d71181ef423c41b7c25a1fa96fc70b08419d9",
+    "priorIdle13": "e085f8f0b7897755d2d0eefc3174e737499af418fe11e2b2df2d5b4f6108ff48",
+    "archive": "6a48ccd1823b08792e7436de154f9d49e9547ac523f4af3ab1a612b8aed1e12a",
+    "c13-a": {
+      "observed": "9d266a234e1f354e4b425f72427d14b352a493492360e1a02ef2ec5e192e7b37",
+      "summary": "b777e3cfe5df24e7a79944be64d3411c367b7457f1dce319536b56f7602b0222"
+    },
+    "c13-b": {
+      "observed": "2f988c93378ee9c81857678f40bb8f052e6d4e4cb7a4c0575818386e18a28cac",
+      "summary": "fc314ec99ef3e7883ab199ee95c46e4e106c44a21209662b9a6eec46f5e382e2"
+    },
+    "c14-a": {
+      "observed": "8352f6c78985bdeaac6e7e2533decba36d6814a21a7bb09c73bfe6600f9ec978",
+      "summary": "55318288e95050a11731d45b83d415e1ecf2bab7aace2542b16d790042bd2c8d"
+    },
+    "c14-b": {
+      "observed": "d2167ea96fd72afe458215902d5cf923bade401c4025e1736aac0eb85c1d9169",
+      "summary": "f74702a2efa43566767e322196d53a86c62389687e22d517d89e77d56a78938f"
+    }
+  },
+  "c13": {
+    "wasmBytes": 3759600,
+    "staticSpan": 368177,
+    "heapBase": 1453632,
+    "resetBytes": 372273,
+    "initialBytes": 31522816,
+    "heapBytes": 31522816,
+    "stableBytes": 0,
+    "customBytes": 128961,
+    "canisterHistoryBytes": 948,
+    "memoryBytes": 35424741,
+    "idleCyclesPerDay": 1769032730,
+    "rows": {
+      "history": {
+        "calls": 1,
+        "request": 3,
+        "reply": 1813,
+        "wireBytes": 1816,
+        "instructions": 1604689,
+        "pageAccessInstructions": 880000,
+        "accessedPages": 11
+      },
+      "balances": {
+        "calls": 1,
+        "request": 1,
+        "reply": 10,
+        "wireBytes": 11,
+        "instructions": 408827,
+        "pageAccessInstructions": 400000,
+        "accessedPages": 5
+      },
+      "capacity": {
+        "calls": 1,
+        "request": 1,
+        "reply": 19,
+        "wireBytes": 20,
+        "instructions": 570637,
+        "pageAccessInstructions": 560000,
+        "accessedPages": 7
+      },
+      "meta": {
+        "calls": 1,
+        "request": 1,
+        "reply": 87,
+        "wireBytes": 88,
+        "instructions": 594599,
+        "pageAccessInstructions": 560000,
+        "accessedPages": 7
+      },
+      "terms": {
+        "calls": 1,
+        "request": 1,
+        "reply": 65,
+        "wireBytes": 66,
+        "instructions": 597219,
+        "pageAccessInstructions": 560000,
+        "accessedPages": 7
+      }
+    },
+    "three": {
+      "calls": 3,
+      "request": 5,
+      "reply": 1842,
+      "wireBytes": 1847,
+      "instructions": 2584153,
+      "pageAccessInstructions": 1840000,
+      "accessedPages": 23
+    },
+    "five": {
+      "calls": 5,
+      "request": 7,
+      "reply": 1994,
+      "wireBytes": 2001,
+      "instructions": 3775971,
+      "pageAccessInstructions": 2960000,
+      "accessedPages": 37
+    }
+  },
+  "c14": {
+    "wasmBytes": 3781589,
+    "staticSpan": 368385,
+    "heapBase": 1453840,
+    "resetBytes": 372481,
+    "initialBytes": 31522816,
+    "heapBytes": 31522816,
+    "stableBytes": 0,
+    "customBytes": 130423,
+    "canisterHistoryBytes": 948,
+    "memoryBytes": 35448192,
+    "idleCyclesPerDay": 1769631857,
+    "rows": {
+      "history": {
+        "calls": 1,
+        "request": 3,
+        "reply": 1813,
+        "wireBytes": 1816,
+        "instructions": 1619844,
+        "pageAccessInstructions": 880000,
+        "accessedPages": 11
+      },
+      "balances": {
+        "calls": 1,
+        "request": 1,
+        "reply": 10,
+        "wireBytes": 11,
+        "instructions": 408880,
+        "pageAccessInstructions": 400000,
+        "accessedPages": 5
+      },
+      "capacity": {
+        "calls": 1,
+        "request": 1,
+        "reply": 19,
+        "wireBytes": 20,
+        "instructions": 570637,
+        "pageAccessInstructions": 560000,
+        "accessedPages": 7
+      },
+      "meta": {
+        "calls": 1,
+        "request": 1,
+        "reply": 87,
+        "wireBytes": 88,
+        "instructions": 594599,
+        "pageAccessInstructions": 560000,
+        "accessedPages": 7
+      },
+      "terms": {
+        "calls": 1,
+        "request": 1,
+        "reply": 65,
+        "wireBytes": 66,
+        "instructions": 597219,
+        "pageAccessInstructions": 560000,
+        "accessedPages": 7
+      },
+      "all": {
+        "calls": 1,
+        "request": 4,
+        "reply": 1873,
+        "wireBytes": 1877,
+        "instructions": 1924683,
+        "pageAccessInstructions": 1200000,
+        "accessedPages": 15
+      },
+      "unsettled": {
+        "calls": 1,
+        "request": 4,
+        "reply": 241,
+        "wireBytes": 245,
+        "instructions": 1007340,
+        "pageAccessInstructions": 880000,
+        "accessedPages": 11
+      }
+    },
+    "three": {
+      "calls": 3,
+      "request": 5,
+      "reply": 1842,
+      "wireBytes": 1847,
+      "instructions": 2599361,
+      "pageAccessInstructions": 1840000,
+      "accessedPages": 23
+    },
+    "five": {
+      "calls": 5,
+      "request": 7,
+      "reply": 1994,
+      "wireBytes": 2001,
+      "instructions": 3791179,
+      "pageAccessInstructions": 2960000,
+      "accessedPages": 37
+    }
+  },
+  "memoryDelta": {
+    "wasmBytes": 21989,
+    "staticSpan": 208,
+    "heapBase": 208,
+    "resetBytes": 208,
+    "initialBytes": 0,
+    "heapBytes": 0,
+    "stableBytes": 0,
+    "customBytes": 1462,
+    "canisterHistoryBytes": 0,
+    "memoryBytes": 23451,
+    "idleCyclesPerDay": 599127
+  },
+  "priorIdle13": {
+    "memoryBytes": 35424207,
+    "canisterHistoryBytes": 414,
+    "heapBytes": 31522816,
+    "idleCyclesPerDay": 1769019088
+  },
+  "changesFromC13": {
+    "historyToHistory": {
+      "calls": 0,
+      "request": 0,
+      "reply": 0,
+      "wireBytes": 0,
+      "instructions": 15155,
+      "pageAccessInstructions": 0,
+      "accessedPages": 0,
+      "instructionsPct": 0.944,
+      "wirePct": 0
+    },
+    "historyToFull": {
+      "calls": 0,
+      "request": 1,
+      "reply": 60,
+      "wireBytes": 61,
+      "instructions": 319994,
+      "pageAccessInstructions": 320000,
+      "accessedPages": 4,
+      "instructionsPct": 19.941,
+      "wirePct": 3.359
+    },
+    "threeToFull": {
+      "calls": -2,
+      "request": -1,
+      "reply": 31,
+      "wireBytes": 30,
+      "instructions": -659470,
+      "pageAccessInstructions": -640000,
+      "accessedPages": -8,
+      "instructionsPct": -25.52,
+      "wirePct": 1.624
+    },
+    "fiveToFull": {
+      "calls": -4,
+      "request": -3,
+      "reply": -121,
+      "wireBytes": -124,
+      "instructions": -1851288,
+      "pageAccessInstructions": -1760000,
+      "accessedPages": -22,
+      "instructionsPct": -49.028,
+      "wirePct": -6.197
+    },
+    "historyToUnsettled": {
+      "calls": 0,
+      "request": 1,
+      "reply": -1572,
+      "wireBytes": -1571,
+      "instructions": -597349,
+      "pageAccessInstructions": 0,
+      "accessedPages": 0,
+      "instructionsPct": -37.225,
+      "wirePct": -86.509
+    }
+  }
+}

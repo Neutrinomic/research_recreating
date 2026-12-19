@@ -1,0 +1,71 @@
+{
+  "trials": [
+    "trial.CA0LdgPO",
+    "trial.G9XidZAV",
+    "trial.zdKofH3z"
+  ],
+  "cycles": {
+    "plain": {
+      "min": 22378496620,
+      "median": 22378496620,
+      "max": 22378496620,
+      "phaseMedians": {
+        "review": 50206464,
+        "admit": 50206464,
+        "execute": 22278083692
+      }
+    },
+    "returns": {
+      "min": 22528878226,
+      "median": 22528878226,
+      "max": 22528878226,
+      "phaseMedians": {
+        "review": 59602464,
+        "admit": 59615392,
+        "execute": 22409660370
+      }
+    },
+    "trades": {
+      "min": 22378553713,
+      "median": 22378553713,
+      "max": 22378553713,
+      "phaseMedians": {
+        "review": 50206464,
+        "admit": 50219392,
+        "execute": 22278127857
+      }
+    },
+    "connected": {
+      "min": 22479697935,
+      "median": 22479697935,
+      "max": 22479697935,
+      "phaseMedians": {
+        "review": 56484176,
+        "admit": 56484320,
+        "execute": 22366729439
+      }
+    }
+  },
+  "paired": {
+    "returns": {
+      "baseline": "plain",
+      "deltas": [
+        150381606,
+        150381606,
+        150381606
+      ],
+      "medianCycles": 150381606,
+      "medianPercent": 0.672
+    },
+    "connected": {
+      "baseline": "trades",
+      "deltas": [
+        101144222,
+        101144222,
+        101144222
+      ],
+      "medianCycles": 101144222,
+      "medianPercent": 0.452
+    }
+  }
+}

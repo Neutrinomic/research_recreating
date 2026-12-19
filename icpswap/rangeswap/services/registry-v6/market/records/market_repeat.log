@@ -1,0 +1,6 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+FEE_RECEIVER_PEERS {"pool":"ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369","registry":"d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b","localFixtures":false}
+Verified catalog image 4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161
+Protocol principal, LP fee split and timed withdrawal verified 11n 9n
+Registry-created empty pool, LP-funded market and timed receiver audit verified. d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/registry-v6/market/records/market_repeat.json

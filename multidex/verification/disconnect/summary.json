@@ -1,0 +1,111 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "runner": "0660421bb49052ef3ba9969bfb8a82af74caad3b1f2e51fb5de099588611974a",
+  "WalletSafe": {
+    "config": "41f8937688d130bb4a87bea330cda599b2c99904ee747e02c80837b9804e6ae3",
+    "distinctStates": 6038,
+    "witnesses": [
+      "NeverDefault",
+      "NeverZero",
+      "NeverExact",
+      "NeverPartial",
+      "NeverHard",
+      "NeverDisarm",
+      "NeverBeforeEntry",
+      "NeverClamp",
+      "NeverIntruder",
+      "NeverCancel",
+      "NeverOldDeadline",
+      "NeverReplay",
+      "NeverRejected",
+      "NeverRebuilt",
+      "NeverRenewed",
+      "NeverPaused",
+      "NeverStaleArm",
+      "NeverPausedArm"
+    ],
+    "outcome": "bounded",
+    "modules": {
+      "Disconnect": "295948ebc6d1556934e9f2ae4981c5652f119a56b3737ae627128956ebb63e4b",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "Cleanup": {
+    "config": "8e31a62d4208518cf1f1216c2b8b4db3c01a40cec49eee30eb7fcd221895e6ae",
+    "distinctStates": 6038,
+    "witnesses": [],
+    "outcome": "bounded",
+    "modules": {
+      "Disconnect": "295948ebc6d1556934e9f2ae4981c5652f119a56b3737ae627128956ebb63e4b",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "stall": {
+      "config": "b1d8780ff02065cf54b744adf4c88f3258ee881c73acb80bc021350ef664ade5",
+      "refuted": "Cleanup"
+    },
+    "legacy": {
+      "config": "a14da250327c7d4f6750e31c1715a159be7d219f03066f5eea7987d398d18e2a",
+      "refuted": "WalletSafe"
+    },
+    "late": {
+      "config": "199072ee7560c3561084a7cea2d372a79b3e33bcc60638224344d10d4a81fa3a",
+      "refuted": "WalletSafe"
+    },
+    "revive": {
+      "config": "5108ece6a72810a6393c87052334daf16103168a8ec3604c64366cf9fde02615",
+      "refuted": "WalletSafe"
+    },
+    "foreign": {
+      "config": "576c6db23b02dbae6da09f41726b1e99279ed7a7065202b00d126e35e89022d5",
+      "refuted": "WalletSafe"
+    },
+    "partial": {
+      "config": "688194bc7dc465aaa3f25d9d964c6e5689349e9a55757d09f2fa30e6e65fd751",
+      "refuted": "WalletSafe"
+    },
+    "hard": {
+      "config": "58e8ed4ffe0f5e56cceca96c6b17b7c50acc7fca45f95d87dc5558199f79d17e",
+      "refuted": "WalletSafe"
+    },
+    "replay": {
+      "config": "cfbf82883d1fe19a2f9569e5e0b673af9a21ca970a9c850ca53815e576f2f1d5",
+      "refuted": "WalletSafe"
+    },
+    "reject": {
+      "config": "a6f28f52697f6eb2a1e75f440491060c8c03a868e98c63733be1bb2106d49875",
+      "refuted": "WalletSafe"
+    },
+    "disarm": {
+      "config": "7bf77f20dcc4bf98ba430b74683f9fb13333c922eb87e40cc9b8e78d9692818b",
+      "refuted": "WalletSafe"
+    },
+    "passive": {
+      "config": "956e129b005a8a156638745a884f09bc95981d9363ac0b013c7e5a22f9555ec2",
+      "refuted": "WalletSafe"
+    },
+    "keep": {
+      "config": "59b22ed2186e1123a126b0045592f87ed8499fc6737a42bbb320e8340209b8f9",
+      "refuted": "WalletSafe"
+    },
+    "split": {
+      "config": "e1f2cda50c90e5c3299bf261ceb61913a46b2477ad9358c4775802c12b23a79b",
+      "refuted": "WalletSafe"
+    },
+    "generation": {
+      "config": "fe8a024dcd0ba621cd65242667d42308df16970ec87a0afd929e869c34d0c60e",
+      "refuted": "WalletSafe"
+    },
+    "rollback": {
+      "config": "4fe022605978dea9c23362da264c5e82f375d8c0f71bfdf1c890c5331e5a6145",
+      "refuted": "WalletSafe"
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "scope": "Local PocketIC exercises of selected paths. No equivalence or production claim.",
+  "images": {
+    "pool": {
+      "wasm": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+      "manifest": "703069f83c1fe54da78e487a900b8d3fb3de026f1f59b18a3c9a51c4d9cb54e1"
+    },
+    "fees": {
+      "wasm": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7",
+      "manifest": "c517354fd04a3d4c0f063b0307700e19cfcee451e052bde1fa95017b49f04dd7"
+    },
+    "registry": {
+      "wasm": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+      "manifest": "3bdeadc650cc946ce6d86cad596cff18c1eef99aedfa316deb20df5bf9ff1915"
+    },
+    "installer": {
+      "wasm": "c0ae66293b410e7fef5e42d80973e7408d7177dc152d1c11b076e71da4d0954d",
+      "manifest": "c3cba18d2606ab957a84e8406ea46f881527cf04ad67c16aae8701d56ddc47ff"
+    }
+  },
+  "journeys": {
+    "J1": [
+      "catalog",
+      "trader",
+      "pages"
+    ],
+    "J2": [
+      "catalog",
+      "wallet",
+      "authority"
+    ],
+    "J3": [
+      "trader",
+      "icrc"
+    ],
+    "J4": [
+      "trader",
+      "pool"
+    ],
+    "J5": [
+      "returns"
+    ],
+    "J6": [
+      "trader",
+      "pool"
+    ],
+    "J7": [
+      "trader",
+      "pool"
+    ],
+    "J8": [
+      "icrc",
+      "wallet"
+    ],
+    "J9": [
+      "wallet",
+      "pool"
+    ],
+    "J10": [
+      "wallet",
+      "pool"
+    ],
+    "J11": [
+      "wallet",
+      "pool"
+    ],
+    "J12": [
+      "wallet",
+      "catalog",
+      "pages"
+    ],
+    "J13": [
+      "wallet",
+      "pool"
+    ],
+    "J14": [
+      "wallet",
+      "pool"
+    ],
+    "J15": [
+      "wallet",
+      "registry",
+      "pricing"
+    ],
+    "J16": [
+      "wallet",
+      "registry",
+      "pricing"
+    ],
+    "J17": [
+      "trader",
+      "icrc"
+    ],
+    "J18": [
+      "icrc",
+      "audit"
+    ],
+    "J19": [
+      "fees",
+      "routes",
+      "paired"
+    ],
+    "J20": [
+      "receiver",
+      "history",
+      "audit",
+      "catalog"
+    ],
+    "J21": [
+      "registry",
+      "authority",
+      "installer",
+      "batch",
+      "setup",
+      "pages"
+    ],
+    "J22": [
+      "returns",
+      "registry"
+    ]
+  },
+  "records": {
+    "trader": {
+      "path": "services/journeys13/trader.json",
+      "sha256": "7cba2551b6112831ac5e05d14c1ee73041c63596188263bee76840c79fbed52a"
+    },
+    "pricing": {
+      "path": "services/creator/pricing/target/release/activation.json",
+      "sha256": "e73631c33ee2835851a1d6627095bd02bcef0431813b59e7bf98b0bbf3f2a7e7",
+      "overlap": "a2b084eb72f157560671181c5b028e9713164a3ef75fdb7054be35ded154a08e"
+    },
+    "routes": {
+      "path": "services/fees-v3/evidence.json",
+      "sha256": "6d9184c346505a82e7636a1f1325e81aec8d0fd8d9c5750bd8848a5150958aa8"
+    },
+    "paired": {
+      "path": "services/journeys13/fees/successor.json",
+      "sha256": "09311558a43a45bbffebcaa212afdc4cb4f8a2978cd11b8832ee24527fda459f"
+    },
+    "pages": {
+      "path": "services/journeys13/catalog/target/size-v4/run-1797663863.json",
+      "sha256": "9a171ef81b335d167b493da0d419d3d60095e1275d4c53d49e75d307729986db",
+      "bundle": "76c37456c7b93408d450270977a09e65b03e05b6d02dc0ec1541fe5f780c8ec8"
+    },
+    "catalog": {
+      "path": "services/journeys13/catalog/evidence.json",
+      "sha256": "f36bff7573bb608e92ee8878322a11d8c6d644ed0c1e868b58f3d8fe735d5b27"
+    },
+    "wallet": {
+      "path": "services/journeys13/wallet/evidence.json",
+      "sha256": "a50c2d8d3ec5433067183c9093454c371ec3e5076fde2a064827e944d15aeb1e"
+    },
+    "returns": {
+      "path": "services/journeys13/returns/evidence.json",
+      "sha256": "dad4259df0a925ea15af17cc5c3cd497f7b2138eccca1bd9970e224ab7abc342"
+    },
+    "fees": {
+      "path": "services/journeys13/fees/evidence.json",
+      "sha256": "7ced758dcacd8a6205ecd3bba73f4070631eab7ce3af52041a54789d3dfc3cbb"
+    },
+    "pool": {
+      "path": "evidence/transactions13.json",
+      "sha256": "297ffa4d3e87ad98c8975273e6ecfc982cfd3c827c89de961a16b9e4c4cd7513"
+    },
+    "registry": {
+      "path": "evidence/registry13.json",
+      "sha256": "8f876c9f85a2d375e91c34cfd8c13ea6d92ec6defa0914202d620fa876e92a8d"
+    },
+    "icrc": {
+      "path": "evidence/registered13v4.json",
+      "sha256": "ee2b856f5ea0eb4fdb298181ad7279a4da80a97a0aec5291464c65d2b16db3a8"
+    },
+    "receiver": {
+      "path": "services/transaction-receiver/evidence.json",
+      "sha256": "09b55718930c32f7e2fe37dd6eced3e54d42b6f8f3d3a494e9ed50b0999d037f"
+    },
+    "history": {
+      "path": "services/transaction-history/evidence.json",
+      "sha256": "5924bcfc5724c7f1209f4c8e28fe640053868cd338a5bb691b17fecc434d4d1f"
+    },
+    "audit": {
+      "path": "services/transaction-audit/target/run-_cvuafz8/replay.json",
+      "sha256": "3fc056ee4e48a65f55917f9ecc754192b785a54980fd82a161720d5f9264091f"
+    },
+    "authority": {
+      "path": "services/authority-checks/target/checked/report.json",
+      "sha256": "c74be1f975b101089eab8211843964879611acbb1a41a86cb6248d4b777ead6a"
+    },
+    "installer": {
+      "path": "services/release-images-v2/evidence.json",
+      "sha256": "309825891af725054c5748471c967c2a5928c53ac1578c023c86f3c995e7b2bb"
+    },
+    "batch": {
+      "path": "services/installer-roster/evidence.json",
+      "sha256": "eae5d8bc4bb331fda32e045411bf90b49627b15df77e859d39b87845420966ca"
+    },
+    "setup": {
+      "path": "services/installation-cost/evidence.json",
+      "sha256": "1e1042fc5027950d8dbfd1eece2c3e8e5619584cdebb557556e7b79e7deb91fb"
+    }
+  },
+  "plans": {
+    "services/transaction-history/target/checked/report.json": {
+      "checks": 15,
+      "sha256": "ebd92e3b10cc4229e4d2057abc36304336176c8835078f6117fce87e95f8a1d6"
+    },
+    "services/transaction-receiver/target/checked/report.json": {
+      "checks": 14,
+      "sha256": "905aa4fcd8d1301d981ec490498b731326395da9c3c054067d6cfab765ca2ae4"
+    },
+    "services/transaction-audit/target/checked/report.json": {
+      "checks": 10,
+      "sha256": "b795b17418bf1dba3ff71a8f3bd325547344541d33d35efec3bd1f3e08d15f9f"
+    },
+    "services/authority-checks/target/checked/report.json": {
+      "checks": 13,
+      "sha256": "c74be1f975b101089eab8211843964879611acbb1a41a86cb6248d4b777ead6a"
+    },
+    "services/installation-cost/target/checked/report.json": {
+      "checks": 34,
+      "sha256": "8d9d2849a20e7b74d435c9eaaf7cf01b0caf4759ea6c2a73283d65e5ece4534e"
+    },
+    "services/installer-roster/target/checked/report.json": {
+      "checks": 15,
+      "sha256": "912f93f5d04db93454835306a985df3f33a10e5c3e9a4ecb1d886944ca3362b5"
+    },
+    "target/installer13-roster/exact/checked/report.json": {
+      "checks": 42,
+      "sha256": "468bf769649372da57f3ae27f240450c5c904ee8059b22e2a70fb44ec5c4d2cd"
+    },
+    "services/creator/pricing/target/release/report.json": {
+      "checks": 17,
+      "sha256": "ead5f21427cebf8a89fd9f1b986fee06b1b24c104ff97b7c74fea188dc293773"
+    },
+    "services/fees-v3/target/checked/report.json": {
+      "checks": 31,
+      "sha256": "f4458c2b949ae7042eab0fbc7b44147c0baa6a12cf42876b5b2862a9d188e513"
+    },
+    "services/journeys13/fees/target/run.QfY6FRxI/checked/report.json": {
+      "checks": 25,
+      "sha256": "70812b3a79432861848629a3d45f58a824e5fdbb40f66a3b9422c334e4843823"
+    }
+  }
+}

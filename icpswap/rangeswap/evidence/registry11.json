@@ -1,0 +1,84 @@
+{
+  "archived_inputs": 709,
+  "common_inputs": 138,
+  "implementation": "unresolved",
+  "installed": {
+    "consent": "9f97fd85699f20d2dafd50558c4692c58c1263425291cb1286a9c9c323844b39",
+    "consent-keep": "f12f4952ccb729ab30aed52946cee80767fffd3147ed215604140b5574ddaec6",
+    "continuity": "db989062fee2adc28783ab3fbc688711b2df5facc460f5591ad8a015124f6928",
+    "controller-race": "c0cefe51171f9e6dd4d64d9bb88d3f8a529bc6d806121f3f6b9e6d162ff4af4e",
+    "controls": "fe5b1aba683c112ba9329691d393a6834a67179ccc2bf121913afada7813fa96",
+    "fresh10": "b393365fb27702b4280dec71e8d41e1af132f841972cb0a2ef426b16a3dea4fe",
+    "growth": "c2df33b6dbb37dbba5262e22b7e79504ef318a143ec3c92f33eb13cfdddc59e3",
+    "keep": "b81c8bf7755b25cd47e842730363bd0108860e9f23db28936df019bfc2980d6a",
+    "keep-v1": "11fa76ee6c786cdbf7b03edea706dd34c73821e621251c6393a7034c56a941a6",
+    "provision": "61cc4cf6b7402d556e693f792686206656f2e553e425d4400ac58cf5fc722298",
+    "rehearse": "bdb06896daa7e602591cfdfe57eabaed5af8ec585ad6481517bcdc2e559b97e1",
+    "rotation10-drift": "2d71db634d9e84eced37224b3e9af77f74fa69cf71edeb30db6fefc1ef28edc3",
+    "rotation10-local": "4be6090af587b4e5e21ba999760db8ff610f45a07d22af78e1b37ec3b2005aeb",
+    "rotation11-drift": "c2d07546d421cae531bfd11ba393b4f1ef2f9d720613b3967d6c7b72f7fca647",
+    "rotation11-fresh": "e00347bfed2b1d0df8bcccb7b20945188342556b4ea810ca5b64bd27717fb77e",
+    "rotation11-local-linked": "634d117e25d844f90373a8b2386c753ab1c899d6fc6db6fe28cb7cdeb3152f0f",
+    "rotation11-local-single": "21cbac20b8509663bdd2ff76b6df7180dd3516f63314cf1fd51cdbca397af147",
+    "scale": "7971ae1f994c939ad0f42ddc1353e53d2585be43299e068f77e184860d506f41"
+  },
+  "keep_log": "6268363924adef793256ad11833217656c42479482a45871dcbb221e0b8ef6ca",
+  "manifest": "32e985a7388ba82cab779049e2f3e8b635502fb025dc12e4eb31adaffde97739",
+  "plan": {
+    "archived_inputs": 688,
+    "checks": 79,
+    "linked_reports": 78,
+    "outputs": 19,
+    "proof_inputs": 138,
+    "report_sha256": "f28fffdfbe8967ceeefb93aec44f2aa0c7c9492d05e97f7be590016e73d4390f",
+    "result": "archived bytes match pinned run",
+    "scenarios": 16,
+    "wasm_sha256": "159bde052743f9c597b0fab8b810ee3b8786e42ab8b2c90277d974a1ab7bd015"
+  },
+  "pocket_ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "predecessor": "ee4ac234548f9f9ae3883cb2b4f166dc1cedd33877c38d76bf3806b439be9224",
+  "saturation": {
+    "codes": {
+      "pages": 512,
+      "rows": 16382,
+      "sha256": "a9c6753aa3aa4fb9186862ddc68535a2fdb192ec6a1890c76550fdc7c6f8a41c"
+    },
+    "cycles": "99451859459797",
+    "heap": "54460416",
+    "ledger": "2054",
+    "list": {
+      "bytes": 39927,
+      "sha256": "e4538193069e3e1d9cbf7cb4e9b085adff6e19ecaf48558461b854a8a14a875d"
+    },
+    "records": "33802",
+    "registryCycles": "485916338082",
+    "seconds": 112.78253442600001,
+    "stable": "0",
+    "step": "saturated",
+    "wasm": "17f1fc93d7f16a527420a18f130b358ec4bdd78a74f74a9a23e5e0b2b907c26a"
+  },
+  "scale_log": "1a6f19d160c7d780c1df8f84e15006492f29e0c74b20f198f6f31e18276ab2b3",
+  "settlement": {
+    "admissions": 34819,
+    "cycles": "99392183634526",
+    "exits": 1024,
+    "finalHistory": {
+      "pages": 512,
+      "rows": 16382,
+      "sha256": "06bab00ccfb93150888ce3354f7a2f37c009997930d78de1788ae223f2a44677"
+    },
+    "finalWallets": {
+      "bytes": 39927,
+      "sha256": "2f5118919901b6a85ffcc06e9581111b5e0d22b39377ada9e1ffe2298e289c2f"
+    },
+    "heap": "71761920",
+    "paid": "6152",
+    "records": "36880",
+    "registryCycles": "45541315794",
+    "seconds": 16.30198795900002,
+    "stable": "0",
+    "step": "settled",
+    "wasm": "17f1fc93d7f16a527420a18f130b358ec4bdd78a74f74a9a23e5e0b2b907c26a"
+  },
+  "strict_registry": "17f1fc93d7f16a527420a18f130b358ec4bdd78a74f74a9a23e5e0b2b907c26a"
+}

@@ -1,0 +1,59 @@
+version = 1
+inputs = [
+    "proof", "src", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "build.rs", "design",
+    "test/package.json", "test/package-lock.json", "test/rehearse.mjs", "test/chunked.mjs", "test/audit.mjs",
+    "peers/ledger/src", "peers/ledger/Cargo.toml", "peers/ledger/Cargo.lock",
+    "peers/ledger/ledger.did", "peers/ledger/idl.mjs",
+    "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm",
+    "tools/audit/check.py"
+]
+
+[[claim]]
+id = "SafeAudit"
+property = "Each page is restricted to current controllers. The reader accepts a projection only after authenticating the complete prefix."
+assumptions = ["Two actions, one reader, symbolic certificate and digest equality, retained local blocks and no archive. Controllers can retain records they previously read."]
+
+[[check]]
+name = "history"
+kind = "model"
+claims = ["SafeAudit"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PoolAudit.tla",
+           "--tlc-jar", "{tlc}", "--witness", "NeverHeld", "--witness", "NeverPaid",
+           "--witness", "NeverRevoked", "--out-dir", "{out}"]
+
+[[check]]
+name = "skip-guard"
+kind = "control"
+claims = ["SafeAudit"]
+violation = "SafeAudit"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PoolAudit.tla",
+           "--tlc-jar", "{tlc}", "--config", "proof/GuardFault.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "accept-partial"
+kind = "control"
+claims = ["SafeAudit"]
+violation = "SafeAudit"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PoolAudit.tla",
+           "--tlc-jar", "{tlc}", "--config", "proof/PartialFault.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refusal"
+kind = "custom"
+claims = ["SafeAudit"]
+command = ["cargo", "test", "--offline", "--locked", "--lib",
+           "book::audit::tests::replay_fails_closed", "--", "--exact"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SafeAudit"]
+command = ["{cli}", "build", "--features", "local-fixtures", "--name", "rangeswap", "--locked", "--source-file",
+           "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm", "--out-dir", "{out}"]
+
+[[check]]
+name = "installed"
+kind = "installed"
+claims = ["SafeAudit"]
+command = ["{cli}", "test", "--artifact", "{run}/build/rangeswap.manifest.json",
+           "--scenario", "test/audit.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]

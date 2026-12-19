@@ -1,0 +1,86 @@
+version = 1
+inputs = ["proof","client.mjs","client.test.mjs","scenario.mjs"]
+
+[[claim]]
+id = "SafeCreatorExit"
+property = "Each exit requires fresh approval, exhausted ordinary tries and no other owner claims. Recovery preserves ordinary numbers and reserves the full gross until confirmation. Ambiguous ledger results cannot admit another attempt."
+assumptions = ["Finite client model with one owner, one gross balance, up to two exit attempts and a fixed ordinary stream. High 7 abstracts the exhausted ordinary identifier. Staleness abstracts observed changes to identity, fee, amount, deadline or state. The registry authenticates caller and ledger evidence. No guaranteed progress, remote data authenticity or implementation correspondence."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["SafeCreatorExit"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverPending", "--witness", "NeverBlocked", "--witness", "NeverPaid", "--witness", "NeverRetried", "--out-dir", "{out}"]
+
+[[check]]
+name = "claims"
+kind = "control"
+claims = ["SafeCreatorExit"]
+violation = "SafeCreatorExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/claims.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "approval"
+kind = "control"
+claims = ["SafeCreatorExit"]
+violation = "SafeCreatorExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/approval.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["SafeCreatorExit"]
+violation = "SafeCreatorExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "partial"
+kind = "control"
+claims = ["SafeCreatorExit"]
+violation = "SafeCreatorExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/partial.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "ordinary"
+kind = "control"
+claims = ["SafeCreatorExit"]
+violation = "SafeCreatorExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/ordinary.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "resend"
+kind = "control"
+claims = ["SafeCreatorExit"]
+violation = "SafeCreatorExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/resend.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "evidence"
+kind = "control"
+claims = ["SafeCreatorExit"]
+violation = "SafeCreatorExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorExit.tla", "--config", "proof/evidence.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["SafeCreatorExit"]
+command = ["node", "proof/pins.mjs"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["SafeCreatorExit"]
+command = ["node", "--test", "client.test.mjs"]
+
+[[check]]
+name = "wire-final"
+kind = "custom"
+claims = ["SafeCreatorExit"]
+command = ["python3", "-I", "-B", "proof/check_wire.py", "../../../target/reg11-strict/release/build/registry.manifest.json", "../../../target/reg12-strict/final/build/registry.manifest.json"]
+
+[[check]]
+name = "installed-final"
+kind = "custom"
+claims = ["SafeCreatorExit"]
+command = ["{cli}", "test", "--artifact", "../../../target/reg12-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

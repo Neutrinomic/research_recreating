@@ -1,0 +1,10 @@
+CATALOG_PEERS {"registry":"be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"}
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+CATALOG_MARKET {"pool":"ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369","registry":"be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b","baseline":"ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2","paid":128,"ledgers":128}
+CATALOG_V1 {"cached":64,"refused":[65,128],"fills":2,"saved":1,"staged":1,"followers":64,"cycles":"99994476910174"}
+CATALOG_V2 {"wasm":"4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161","retained":64,"registered":128,"oldClient":128,"pageMax":64,"emptyBeforeLast":127,"fills":3,"saved":3,"registryExamined":128,"direct":4,"retired":"267","net":[2997,2996],"replayPaid":false,"visibleAlice":[1,64],"visibleBob":[2,3],"catalogCyclesAtStart":"99994476910174","catalogCyclesAtEnd":"99972923713525"}
+Local KEEP rehearsal passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/catalog14/managed/target/exact.HoNoR6ZV/report.json
+
+real	1m3.345s
+user	1m12.488s
+sys	0m35.438s

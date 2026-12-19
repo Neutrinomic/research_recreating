@@ -1,0 +1,67 @@
+version = 1
+inputs = ["proof","check.py","scenario.mjs","replay.rs","archive.mjs","tip.mjs","attest.py","controls.py","pins.json","package.json","package-lock.json"]
+
+[[claim]]
+id = "SafeReplay"
+property = "A complete authenticated replay preserves every ordinary and renewal row by owner, namespace, selected asset and ID, even at the last ordinary ID."
+assumptions = ["Two owners, two assets, eight abstract admissions, including two records with the same renewal ID and a second attempt. Payment outcomes share admission records here. The installed case checks actual per-leg events. Archive authentication and the ordinary ID exhaustion prefix are abstract. Three denotes the last representable ordinary ID."]
+
+[[check]]
+name = "replay"
+kind = "model"
+claims = ["SafeReplay"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RenewalReplay.tla", "--tlc-jar","{tlc}", "--witness","NeverPaid", "--witness","NeverSharedNumber", "--witness","NeverRefused", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-AliasAsset"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RenewalReplay.tla", "--config","proof/AliasAsset.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-AliasOrdinary"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RenewalReplay.tla", "--config","proof/AliasOrdinary.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-AliasOwner"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RenewalReplay.tla", "--config","proof/AliasOwner.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Prefix"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RenewalReplay.tla", "--config","proof/Prefix.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Unverified"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RenewalReplay.tla", "--config","proof/Unverified.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Gap"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RenewalReplay.tla", "--config","proof/Gap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "replay-evidence"
+kind = "custom"
+claims = ["SafeReplay"]
+command = ["python3", "-I", "-B", "attest.py"]
+
+[[check]]
+name = "evidence-faults"
+kind = "custom"
+claims = ["SafeReplay"]
+command = ["python3", "-I", "-B", "controls.py"]

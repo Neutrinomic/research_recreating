@@ -1,0 +1,984 @@
+{
+  "batches": {
+    "run-8u2evzp4": {
+      "above": {
+        "log": "8312b177d3e72f8fe641210833d0e4e6f3a9ffa85baa856c6ff23ce96d44e412",
+        "report": "6592d0d8112a51bb30613b0966a3e44c3f73a9d254b9455def9446f60c4f5f60"
+      },
+      "below": {
+        "log": "ecb4ccf1ca016f251287101548570219fa941db244d7849a0d1e39c22956565e",
+        "report": "7d1ab5cf7a6f3a77b758a77dada0d3b82e2ff777769e770997b591e373c264cb"
+      },
+      "consent": {
+        "log": "4a6f8119a7814ffb6fdc522f128ec5fee9c49daaa90b87771282d5b471d79f02",
+        "report": "ec53ca8dae9680e12b587ddbebe2bfacfa193a14f67e53a8fc2c19a3b371d2ea"
+      },
+      "creator": {
+        "log": "b6cba97056d424ad63a4435bf5974b3eff1d60a309900fac88e05075969e85ba",
+        "report": "f759952fd7a5693618e790a847b2c06ebee24800b423f885abdd4b983cd52654"
+      },
+      "delivery": {
+        "log": "f167712b8fd2fec9aea63dda6809fdd67b4ed0261b92d5f6ecb4dfc574f831c4",
+        "report": "fb0e25ebec0c70cd05f8e294b6e1d99e561beb8f4ff3ba67febbe1e14f99af63"
+      },
+      "equal": {
+        "log": "b1c043c349435f395a2e2d9a6d739aca0b9e241daa8c8041dd53ed15154c4c75",
+        "report": "80d937b60aa5c86574ca9e9dbaff14f28584c2b22a7cc0ce7e78ae645a05d966"
+      },
+      "funding": {
+        "log": "b8137bdaf1ec17e162fe3fcb69310cdd7bb03ef6d2ef7b3800099b9f0fc3fa8e",
+        "report": "5ab87a0d974b867f70da748d0a2e23fb3622e0ee17d9be8d3608e584660877ca"
+      },
+      "handoff": {
+        "log": "0abb32de3216417386b880e606bdc69e1ef43da1d801a10a29ef60c76d7e5e33",
+        "report": "45aa238d6f80be2a99e23f0ee4fc3713f9ee55629180bdd77a63877322f1ab64"
+      },
+      "history": {
+        "log": "78b56e570626ec738d6ca5e37f13ac8d7c7346c34c2dc4543b9ee812b2db8fcb",
+        "report": "ab127cb4791d5489b9d2a968808d63074309ae57b64d3544fbcbdbcb38c4d9cf"
+      },
+      "identity": {
+        "log": "8cb297655493504804d7b32d648cd9d46e55d1111497e197694d0af5511d59a0",
+        "report": "db8cca09b23ab706c59cde7293a661bc9427312f74ecb2e07cef0f891081d4f0"
+      },
+      "manager": {
+        "log": "eb9dc318e4ca71440f0769d46112bd3eb17f2079568b6a32889c733ba7839c7e",
+        "report": "74b6fb8c8b373f04d8fe8062073bd2ef83af79c1b754aae15c8bbd1196723adb"
+      },
+      "market": {
+        "log": "2ba7a8cebb609c77976549ae26d02a055c5652da397b8f6f4ca169816e75ba99",
+        "report": "d8b76ae22d3f8b629f4db74de6619f5c8112f430c3fea1cb36d1d93df62c5de6"
+      },
+      "mixed": {
+        "log": "fa57c9e6e002c084b8ffaf8f2d8eeb0760982e1a6d4a45fbaacdb14f635d49c8",
+        "report": "d564343a8056490342a50ad05ce8004a8eb39e4f6e635a91a2cff067d29d455c"
+      },
+      "official": {
+        "log": "781ce4cd0bbf26055af5f0826d2d2b323e7638a77147fb359d3fec0c5b75b147",
+        "report": "1485eb49e2581e0ea512da7ac4c6a63d3f2494980f1ea6e3b16a70805f1cdcc1"
+      },
+      "overlap": {
+        "log": "20ff69d7889e8be0533a35e757a8c7d3fab10507af7fc303f3afd3a488af3356",
+        "report": "ba7f29191b13dcef140f26c5d0e6cd551d0461719756b5f24d4758743bf1bc76"
+      },
+      "owner": {
+        "log": "43613a092f7483be62c5d48c9bebe04e1dbb90cac02825d8b72b72a69dd36a81",
+        "report": "1bad0e094efd322b5045e9a01def3e80d7942b0d9eb914412f697ba409f67040"
+      },
+      "positions": {
+        "log": "f80d21b228992afe946909f8cf5e102ddeebe05cf394c1d51f407a679aff580f",
+        "report": "a9c0907c67949eb64072863e80bf9ca7ec86c612837bb6740107a8eccb446982"
+      },
+      "receipts": {
+        "log": "91ea6dd422fee688c42ef3cf69081e49f709472f5f228f07f86eb4c9e9c41123",
+        "report": "16b57daaea6a8cfb46bd451abe17b207c329fba91d599f97888c0dd540b878a4"
+      },
+      "replacement": {
+        "log": "a10980d509a49e9200bbb0b32c5ca6add41f117d0028d92ae8150d049f4c4ff8",
+        "report": "6881ebcd35365870cc3ffea9574af29c2884390ef02ffcf0db78a8f163523a8d"
+      },
+      "returns": {
+        "log": "4594bcf3256ecd6d805acfe0434ada953d7d4c366537b07ba0f5eb2c621c79df",
+        "report": "a0f1847d56c534509854c7b02ad99aa61d607a73111aab9a7b5460859c3edfaf"
+      },
+      "route": {
+        "log": "4d22ae79bc6dc851449afa934be766132c669f0afeaa0766b8d2753165285ae3",
+        "report": "1a005a1e4644ffe9632f5b0f3c03cff9caa24b25d16c3e3a67957abed239cab9"
+      },
+      "trader": {
+        "log": "ea087c38e7085786397904351434685ae5c896bade76e68b424acf824c54fc2d",
+        "report": "0bc2c5aa9c99db816d05e15f1bca5c2a6d621c0598bb3f979cffe90cf08be589"
+      }
+    }
+  },
+  "earlierUpgrade": {
+    "claims": "dfc970bb6882a7979b459c50060ca07d6db214f49ad3e28cbfc4cbc9cb2c5093",
+    "recordedPayment": {
+      "block": "6",
+      "fee": "3",
+      "gross": "7",
+      "net": "4"
+    },
+    "report": "5b8593c9f00e39512c356a7a1ab9e2cbfbb817098d79fc9420a4fcbe0041dc2f"
+  },
+  "images": {
+    "catalog": {
+      "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+    },
+    "fees": {
+      "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+      "wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+    },
+    "pool": {
+      "manifest": "cd2d682dc9b8b460cdf2507dfe88cee02b3bad608d4d8ea1b095ad81cb2b9864",
+      "wasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069"
+    },
+    "registry": {
+      "manifest": "6a3d636309bafb538a70922d5994deeb341d0ca42157abc840dc444f85311032",
+      "wasm": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+    }
+  },
+  "inputs": "6b0dab9b066e4d952783bda2b623a7803965ff77fa0cf056e5848c0450424c30",
+  "journeys": {
+    "J1": {
+      "cases": [
+        "market",
+        "trader"
+      ],
+      "name": "Discover"
+    },
+    "J10": {
+      "cases": [
+        "positions",
+        "market"
+      ],
+      "name": "Check income and claim"
+    },
+    "J11": {
+      "cases": [
+        "positions",
+        "replacement"
+      ],
+      "name": "Reduce or close"
+    },
+    "J12": {
+      "cases": [
+        "positions",
+        "market"
+      ],
+      "name": "Find or transfer a position"
+    },
+    "J13": {
+      "cases": [
+        "positions",
+        "replacement"
+      ],
+      "name": "Place and monitor"
+    },
+    "J14": {
+      "cases": [
+        "positions",
+        "replacement"
+      ],
+      "name": "Cancel and close"
+    },
+    "J15": {
+      "cases": [
+        "creator",
+        "handoff",
+        "overlap",
+        "trader"
+      ],
+      "name": "Create"
+    },
+    "J16": {
+      "cases": [
+        "identity",
+        "overlap",
+        "creator"
+      ],
+      "name": "Return an unused passcode"
+    },
+    "J17": {
+      "cases": [
+        "trader",
+        "owner",
+        "mixed",
+        "route"
+      ],
+      "name": "Resume from activity"
+    },
+    "J18": {
+      "cases": [
+        "manager",
+        "receipts",
+        "owner"
+      ],
+      "name": "Investigate"
+    },
+    "J19": {
+      "cases": [
+        "market",
+        "delivery"
+      ],
+      "name": "Collect protocol revenue"
+    },
+    "J2": {
+      "cases": [
+        "consent",
+        "handoff",
+        "identity"
+      ],
+      "name": "Authorize"
+    },
+    "J20": {
+      "cases": [
+        "market",
+        "delivery",
+        "history",
+        "owner"
+      ],
+      "name": "Export activity"
+    },
+    "J21": {
+      "cases": [
+        "manager",
+        "trader"
+      ],
+      "name": "Govern and upgrade"
+    },
+    "J22": {
+      "cases": [
+        "returns",
+        "manager",
+        "positions"
+      ],
+      "name": "Retire"
+    },
+    "J3": {
+      "cases": [
+        "trader",
+        "funding",
+        "route"
+      ],
+      "name": "Fund"
+    },
+    "J4": {
+      "cases": [
+        "trader",
+        "official"
+      ],
+      "name": "Withdraw"
+    },
+    "J5": {
+      "cases": [
+        "returns"
+      ],
+      "name": "Recover a wrong token"
+    },
+    "J6": {
+      "cases": [
+        "trader",
+        "positions"
+      ],
+      "name": "Preview"
+    },
+    "J7": {
+      "cases": [
+        "trader",
+        "delivery"
+      ],
+      "name": "Spend unused funds"
+    },
+    "J8": {
+      "cases": [
+        "official",
+        "below",
+        "equal",
+        "above"
+      ],
+      "name": "Pay from the wallet"
+    },
+    "J9": {
+      "cases": [
+        "handoff",
+        "funding",
+        "positions"
+      ],
+      "name": "Open or add to a position"
+    }
+  },
+  "priorMethodCounts": {
+    "Changed": 19,
+    "Local": 112,
+    "Open": 4,
+    "Partial": 128,
+    "Source": 0
+  },
+  "priorOpen": [
+    "batchSetPoolIcrc28TrustedOrigins",
+    "batchAddPoolControllers",
+    "batchRemovePoolControllers",
+    "batchAddInstallerControllers"
+  ],
+  "results": {
+    "above": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "THRESHOLD15": {
+          "available": 0,
+          "block": "7",
+          "fee": 3,
+          "inputNet": 8,
+          "outputNet": 2993,
+          "outputReserved": 2995,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "refund": 1,
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "reserved": 4,
+          "residual": 4
+        }
+      },
+      "scenario": "b0c0863bb8a33a284f2f8aabcede900777551c92df5398c785e68197db5542a1",
+      "ticks": 192,
+      "transcript": "8e8d8eb2e98c45e2bb17397796f2601554d76e134b5da17479de5d0faff2ec32"
+    },
+    "below": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "THRESHOLD15": {
+          "available": 2,
+          "block": "7",
+          "fee": 3,
+          "inputNet": 9,
+          "outputNet": 2993,
+          "outputReserved": 2995,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "refund": 0,
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "reserved": 0,
+          "residual": 2
+        }
+      },
+      "scenario": "8360b9a718dc87597cf02ccfd88c033f442a998f343b03b1faa2a84cb4e1c4fb",
+      "ticks": 191,
+      "transcript": "cae21937d79c712ca75322f0e1ecb1c346fdb2b357317a9c8c997c20e4e4bdd8"
+    },
+    "consent": {
+      "checkedMessages": [
+        "ICRC-10, both ICRC-21 displays and all six creator methods verified. Activation used the exact signed Q96 price. No preview changed funds, approvals or tickets."
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {},
+      "scenario": "448b3e18e6dffcf48a637d27043bc9c117771c5854b902631ad469a70dbc8443",
+      "ticks": 143,
+      "transcript": "db3bc28eecc99e4bca42c717449c3d6ddba003092db705bb4581d4c87332e231"
+    },
+    "creator": {
+      "checkedMessages": [
+        "Verified stale 8/6 refusal, post-insert guard, return and reconciled exit offline, then 8/8 at 0.25 through V7 activation."
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {},
+      "scenario": "85417dea8df545e8b572ced7d1d37c756d4ef9ffe605e3a211cc7f3cf1cc03bb",
+      "ticks": 90,
+      "transcript": "f42cea30da5db27c42884a834ba772a9618a1170a453423346f81690415c794c"
+    },
+    "delivery": {
+      "checkedMessages": [
+        "Protocol principal, LP fee split and timed withdrawal verified 11n 9n"
+      ],
+      "installed": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "observed": {
+        "DELIVERY15": {
+          "acknowledged": 6,
+          "catalog": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+          "catalogSaved": 1,
+          "confirmed": [
+            1,
+            0,
+            1
+          ],
+          "effective": 20000,
+          "gross": 11,
+          "mirror": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "net": 9,
+          "paused": [
+            0,
+            1,
+            0
+          ]
+        },
+        "FEE_RECEIVER_PEERS": {
+          "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "localFixtures": false,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+        }
+      },
+      "scenario": "c78396adab52d1a80b07892f931d0a53d30d421b5a4385ed3513a11be6d949cf",
+      "ticks": 261,
+      "transcript": "e883ce8d2998933731567fd1061015a0caa055adc2307704d529e45da88f865b"
+    },
+    "equal": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "THRESHOLD15": {
+          "available": 3,
+          "block": "7",
+          "fee": 3,
+          "inputNet": 10,
+          "outputNet": 2993,
+          "outputReserved": 2995,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "refund": 0,
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "reserved": 0,
+          "residual": 3
+        }
+      },
+      "scenario": "61227ea3527c86f8f22e4dbe2f75519b949e6265e07c53f2b7a8e52f8fa780e0",
+      "ticks": 191,
+      "transcript": "0bdf6ce916201f10f5133f7dab0c471f7d09c8ba61f548a52d489121a6831f8d"
+    },
+    "funding": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Wallet LP recovery verified": {
+          "creation": "10",
+          "liquidity": "1001550",
+          "owner": "6k4m3-id2wn-n6fr2-oz5br-pabq2-y7ceo-r3mph-pbudf-wsca3-4lxtv-xae",
+          "pool": "xgyck-y3777-77777-aaabq-cai",
+          "poolWasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "position": "1"
+        }
+      },
+      "scenario": "a9a063a64d52179a6dbb9cea1aac782e73548a2c1b6062192609f932b2bec528",
+      "ticks": 161,
+      "transcript": "4b29fcc546cda9615d10724cab13d1c8ca37d1ea43632885482d970558f4b9fa"
+    },
+    "handoff": {
+      "checkedMessages": [
+        "Verified 38 external inputs including the unseeded pool and registry.",
+        "Candidate15 and registry V7 validated all 12 approved submissions across six methods, both ICRC-21 displays and exact Wire bytes."
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Wallet handoff verified": {
+          "creation": "14",
+          "creator": "cjdob-vqund-2xlcs-veent-cn5cy-tlh5n-r26h6-ycjqx-dpxfn-o2mti-gae",
+          "debit": [
+            "2825",
+            "12000"
+          ],
+          "liquidity": "973636",
+          "mode": 1,
+          "pool": "xgyck-y3777-77777-aaabq-cai",
+          "poolWasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "position": "1"
+        }
+      },
+      "scenario": "460d754a8a35ce91353abcce1059bd2f5329f233afdfbec79303addc2812ed8c",
+      "ticks": 160,
+      "transcript": "813704fe73de5354d7b10ddcae10948acf5e5a28cabea3fe0c5d372c45d39d93"
+    },
+    "history": {
+      "checkedMessages": [
+        "Verified February archive cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Certified recovery": {
+          "archivedA": 10,
+          "controls": 22,
+          "credit": 100,
+          "index": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "replay": false
+        },
+        "ICRC_EXPORT": {
+          "acknowledged": 8,
+          "certifiedLegs": 9,
+          "held": 198,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "sequence": 8,
+          "transaction": 9
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3825182,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+        }
+      },
+      "scenario": "facb04d4dc806ad7c99217364406b9e9af2a4b94d615dd2af80a23547c457041",
+      "ticks": 366,
+      "transcript": "7e2aef30eeea5679f63541eed51f5c19eae26523834a2da7c5d5cdb80e03fe68"
+    },
+    "identity": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "RETURN15": {
+          "credit": 3,
+          "net": 6,
+          "paidBlock": "5",
+          "recovered": 3,
+          "repriced": 5,
+          "restored": 8,
+          "staleOwnerRejected": true
+        }
+      },
+      "scenario": "1454d35cddfd834f15a4379d22483fc72c706f2b686a0e2fc4fd3f2df638a86b",
+      "ticks": 79,
+      "transcript": "d2d8207dbef91bbfdbd3f89034a424ec63e39681dbc97eb054f0ad601b12f251"
+    },
+    "manager": {
+      "checkedMessages": [
+        "Caller-scoped history, refundable rights during an uncertain payout, withdrawal, realized surplus, recovery and refusal verified.",
+        "Authenticated Rechain observations of pool role, order and mode changes. Later mode retained. 6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+        "Admin and validator separation, stale versions, controller drift, two-pool roles, orders, modes and retirement verified."
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "MANAGER_CONTROLS": {
+          "batches": 30,
+          "results": [
+            true,
+            false,
+            true
+          ],
+          "revision": "79"
+        }
+      },
+      "scenario": "2f3e3a8b38c16b9366bc67af35b33c240a287c8cbbc70da3c38898cf2a643985",
+      "ticks": 572,
+      "transcript": "f1737ce8948d49553eea3e9d72ed617e7e14caf3ac4ba1e5ee7b8e60f5a2d79b"
+    },
+    "market": {
+      "checkedMessages": [
+        "Protocol principal, LP fee split and timed withdrawal verified 11n 9n",
+        "Verified catalog image 4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+        "Registry-created empty pool, LP-funded market and timed receiver audit verified. 041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+      ],
+      "installed": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "observed": {
+        "FEE_RECEIVER_PEERS": {
+          "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "localFixtures": false,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+        }
+      },
+      "scenario": "3e7e3a047412d0cc8ad20d2ff2e87dede611bc4d5e64a210ff2266d992b4f813",
+      "ticks": 235,
+      "transcript": "d4a921f4d2a59431ec95cd85b94ac2fd4665df3c55a463b1dbfe7f961d045211"
+    },
+    "mixed": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "OWNER_ACTIVITY_MIXED": {
+          "creation": "10",
+          "ownerRows": 46,
+          "paidBlock": "5",
+          "records": "81",
+          "transactions": 47,
+          "unknownBlock": "9"
+        },
+        "OWNER_ACTIVITY_PEERS": {
+          "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+        }
+      },
+      "scenario": "efc4608d4f827b078d3606739b9da35ff2887c299169a4fdbabb275bfeeb807a",
+      "ticks": 206,
+      "transcript": "6959982475e20d3d56aac169ff06257d5ee1372ae316721c972fa0890b855d5b"
+    },
+    "official": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3825182,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+        }
+      },
+      "scenario": "814207fdb9e99044322c633910abfd619a7ec1e0239702130686558d8cae8301",
+      "ticks": 291,
+      "transcript": "ad41657a24a1272c41c6a6655947ff11eb74a305737a85cb8d3a536816a3caa8"
+    },
+    "overlap": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "PROMPT15": {
+          "acceptedResumed": 2,
+          "net": 6,
+          "poolHash": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "returned": 3,
+          "staleDeclineReleased": 2
+        }
+      },
+      "scenario": "e58f932fc8f62a1f235ac13d255db99ffa74457c56a830c462246839a80c45d2",
+      "ticks": 78,
+      "transcript": "9c5b44257df8ce901d496c70216f8ec4148e1ee9e9fb8d8fa1e0c5044db13d02"
+    },
+    "owner": {
+      "checkedMessages": [
+        "Verified February archive cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Certified recovery": {
+          "archivedA": 10,
+          "controls": 22,
+          "credit": 100,
+          "index": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "replay": false
+        },
+        "ICRC_EXPORT": {
+          "acknowledged": 8,
+          "certifiedLegs": 9,
+          "held": 198,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "sequence": 8,
+          "transaction": 9
+        },
+        "ICRC_OWNER": {
+          "archivedBlock": 5,
+          "credit": 100,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "privateAcks": 8,
+          "queries": 30,
+          "recovered": 8,
+          "requests": 7,
+          "reserved": 198,
+          "unresolved": 7
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3825182,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+        }
+      },
+      "scenario": "271b8e7bf383cd479be74290a8660c7eaf2373b53eec85f9b14b266d52f3ab6e",
+      "ticks": 366,
+      "transcript": "998560c2b546f9ab519a7911d9c04dccf00afed74291d7e536013a9a988d2d38"
+    },
+    "positions": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Wallet positions verified": {
+          "actual": "666201",
+          "feeReturned": "3451",
+          "floor": "661023",
+          "freshMinimum": "1149",
+          "order": "1",
+          "partialBurn": "767630",
+          "poolWasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "quote": "667700",
+          "rejectedMinimum": "1183"
+        }
+      },
+      "scenario": "806322092c949e2f145221dab4d33e7d25a959dbdc8fe1d7621dd8633f3d3fe6",
+      "ticks": 181,
+      "transcript": "33301bb13c33d86ec58ee3a5d72ca60d83493f05d800d4d0b9401dc0010d00fd"
+    },
+    "receipts": {
+      "checkedMessages": [
+        "Verified February archive cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Certified recovery": {
+          "archivedA": 10,
+          "controls": 22,
+          "credit": 100,
+          "index": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "replay": false
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3825182,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+        }
+      },
+      "scenario": "cc07610fb82e4023b77d56ff00fc81ff177eb140ccd24eab803c34aaf93051da",
+      "ticks": 350,
+      "transcript": "ef561798301e433beaa2cf0b02f7d50360b5009d25a7fbdc17343891994d962a"
+    },
+    "replacement": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "Wallet creation continuity verified": {
+          "automaticId": "4",
+          "creation": "10",
+          "exit": "9",
+          "fresh": "xt7th-zt777-77777-aaaca-cai",
+          "fundingBlock": "11",
+          "old": "xgyck-y3777-77777-aaabq-cai",
+          "payoutBlock": "12",
+          "poolWasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "replacement": "15"
+        }
+      },
+      "scenario": "c6c5fdd80bc36b4972c5ec7872b805b0d326f8459f20c380d8924d1f8f3db8fb",
+      "ticks": 206,
+      "transcript": "54508ed76d2743a33eac40e546080c05c66f13f887fa04dd0be4bc040d52d339"
+    },
+    "returns": {
+      "checkedMessages": [
+        "Verified both return blocks xbze6-vd777-77777-aaaba-cai 5n 6n net each 97n",
+        "Verified both return blocks xi2pc-dl777-77777-aaaaq-cai 14n 15n net each 98n",
+        "Verified both return blocks xt7th-zt777-77777-aaaca-cai 3n 4n net each 96n",
+        "Verified V7 same-pair replacement with both generations funded xgyck-y3777-77777-aaabq-cai xu6vt-ul777-77777-aaacq-cai"
+      ],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {},
+      "scenario": "ab337dc105a276b0ccd5b1dc1a1184ee638d472562e568a15de767d9afedbe54",
+      "ticks": 224,
+      "transcript": "0f8bf85415708871bd0e8ef6bb8c73d7c566088f48f292033e7fb73ad6e55a69"
+    },
+    "route": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "PROVISIONED": {
+          "bytes": 3825182,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "version": "1"
+        },
+        "STANDARD": {
+          "admissionCalls": 3,
+          "creation": "9",
+          "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+          "newAllowance": 102,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "pullCredit": 100,
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "reservedOther": 70,
+          "retries": 0,
+          "stagingCredit": 98,
+          "vault": 198,
+          "wallet": 9794
+        }
+      },
+      "scenario": "608e4023254c2c4f10de577f92aee6f2bcc4dea98e48de2bd8ebda41c11f8072",
+      "ticks": 165,
+      "transcript": "61ea1f2486326ac55a194f7a422d1260f9c0d7623a39b7a5914db3a648f4c81c"
+    },
+    "trader": {
+      "checkedMessages": [],
+      "installed": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+      "observed": {
+        "OWNER15": {
+          "after": 0,
+          "before": 1,
+          "entries": 3,
+          "stalePageRejected": true,
+          "transaction": 5,
+          "uncertain": 2995
+        },
+        "TRADER15": {
+          "block": "7",
+          "completed": 5,
+          "creation": "8",
+          "fee": 10,
+          "net": 2993,
+          "output": 2995,
+          "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+          "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c",
+          "residual": 985,
+          "used": 3015
+        }
+      },
+      "scenario": "7a4ad56da4981c0ffb476f2e90fc74d92158f66adaa6987f1ddf8f53e2aafa5c",
+      "ticks": 182,
+      "transcript": "3ebb8cb221cf69dd93f331d15a4de6e8c539289cb4039cc5abe18db176bd9946"
+    }
+  },
+  "scope": "Local fresh PocketIC replays. Historical method inventory and KEEP evidence are separate.",
+  "upstream": "5975bb2b3467c08d3e6efff057cc0582ca0342f8"
+}

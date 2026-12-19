@@ -1,0 +1,22 @@
+{
+  "shared": {
+    "profile/minute.mjs": "416a4fbdd4670bf0ae83a034a186cbfe6bea0335d76690496effe23899699d29",
+    "test/package-lock.json": "4a386cb1400e3ca1d153627060574f5ff5d3d1fc65269dfaec397d2996437579",
+    "test/package.json": "6a460318940ec65b1fb788f895d68940cbecd3888c3cd5f5e1bf18ebcfb1c0a2",
+    "test/node_modules/.package-lock.json": "20f140d644a94c080913d7dea281cc0ecf2036a2f7e83af4d7e40a59e86122e5"
+  },
+  "v4": {
+    "fees.manifest.json": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d",
+    "fees.wasm": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89",
+    "fees.wire.json": "319b0cd6b93f57ba34ee6c3f37d5d9a2993a0ed24d23ec7bc73f9cd786628974",
+    "fees.wire.codec.mjs": "d117747ff6eebe864e7e14cbd02391b803451bbaf760d90081000afbecff33b7",
+    "fees.wire.runtime.mjs": "1403a98d4f9ccaee0b8a353e77eb1416343243d8383b86d4a190b15041459167"
+  },
+  "v5": {
+    "fees.manifest.json": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+    "fees.wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+    "fees.wire.json": "319b0cd6b93f57ba34ee6c3f37d5d9a2993a0ed24d23ec7bc73f9cd786628974",
+    "fees.wire.codec.mjs": "d117747ff6eebe864e7e14cbd02391b803451bbaf760d90081000afbecff33b7",
+    "fees.wire.runtime.mjs": "1403a98d4f9ccaee0b8a353e77eb1416343243d8383b86d4a190b15041459167"
+  }
+}

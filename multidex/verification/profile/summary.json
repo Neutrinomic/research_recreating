@@ -1,0 +1,221 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "ProfileSafety",
+  "runner": "bea0f9cafc6d8081729e71a4a5dd4f4d25e79651c5855fe968d5e38675447e5b",
+  "model": {
+    "config": "ac8c998f45da92db4893c5ad98f74ee414c05d6c811ffab357868a2b65673620",
+    "distinctStates": 215,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverDirty",
+      "NeverEqual",
+      "NeverLater",
+      "NeverCredited",
+      "NeverLastCredit",
+      "NeverRebound",
+      "NeverBackoff",
+      "NeverRepublished",
+      "NeverDrained",
+      "NeverAnonymous",
+      "NeverFirstLocal",
+      "NeverEmptyLocal",
+      "NeverServer",
+      "NeverPrivate",
+      "NeverInvisible",
+      "NeverDraft",
+      "NeverForeign",
+      "NeverEditTrap",
+      "NeverLost",
+      "NeverQuota",
+      "NeverMaximum",
+      "NeverBadLast",
+      "NeverBadRecent",
+      "NeverTooMany",
+      "NeverStale",
+      "NeverEvicted",
+      "NeverRetouch",
+      "NeverRecreated",
+      "NeverBefore",
+      "NeverOne",
+      "NeverBoth",
+      "NeverRenewed",
+      "NeverSpared",
+      "NeverPrepared",
+      "NeverUncertain",
+      "NeverBusy",
+      "NeverCreditTrap",
+      "NeverBare",
+      "NeverExpiredCredit",
+      "NeverDuplicate",
+      "NeverDirect",
+      "NeverPull",
+      "NeverPush",
+      "NeverLateOpen",
+      "NeverEdited"
+    ],
+    "modules": {
+      "Profile": "cbd01dc34177962f9180e0371b307c44b59d9950be8a539eb1ec4d96fbd28176",
+      "ICQuery": "132590cc749dec62b87a4c294f1777606440041f2f50ef34ff768ef336dae669",
+      "ICCycles": "b4dacc7574c9d7b74a6e35f6f6f1103976b1186d85ea6dedc05d68e02c65b133",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "progress": {
+    "config": "6f8f5017aa4a0507e9cfc0561d6b0b39007232fb56cb1820798c460ded4d9b53",
+    "distinctStates": 215,
+    "outcome": "bounded",
+    "witnesses": [],
+    "modules": {
+      "Profile": "cbd01dc34177962f9180e0371b307c44b59d9950be8a539eb1ec4d96fbd28176",
+      "ICQuery": "132590cc749dec62b87a4c294f1777606440041f2f50ef34ff768ef336dae669",
+      "ICCycles": "b4dacc7574c9d7b74a6e35f6f6f1103976b1186d85ea6dedc05d68e02c65b133",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "boundary": {
+      "config": "72fccf07eaea6c82e1af1380d7e8fe51f0529ca99aa30c0f563790e259780f2f",
+      "refuted": "ProfileSafety"
+    },
+    "unbounded": {
+      "config": "a8ebf00f6416f3b69dd7564f15d89b65b48d9c162ea3e4f5b97bfa5637ba7451",
+      "refuted": "ProfileSafety"
+    },
+    "resurrect": {
+      "config": "8afb5e8b6a73142f336628b0d8729bf81ab14938a8adfca4da58d14a122e5458",
+      "refuted": "ProfileSafety"
+    },
+    "reset": {
+      "config": "7a531ee9eb8431bfed3175d8787022aafb88134bbeb3b1ceca5baff55099467e",
+      "refuted": "ProfileSafety"
+    },
+    "lru": {
+      "config": "240217bb2045335fdb0108d914b5fd4a09c6924bb8cafa85436eb267d5aab250",
+      "refuted": "ProfileSafety"
+    },
+    "cap": {
+      "config": "87b95ee022e7212dd0fcda9805b6d3a55d57d7bb4e40e15d157b1d76702d4eb8",
+      "refuted": "ProfileSafety"
+    },
+    "clobber": {
+      "config": "c32fdd39541022e83ca5724ec6a4594d493f9189f7376e33d042eabddf358e66",
+      "refuted": "ProfileSafety"
+    },
+    "ignore": {
+      "config": "97ef18477e840c1ff06d2f16521ec748a4366b4adf127b4090e9959dc4df9305",
+      "refuted": "ProfileSafety"
+    },
+    "touch": {
+      "config": "1416997d3924b57feeeee7cec6d481a6506b886ebd20a6725543728b5e26375b",
+      "refuted": "ProfileSafety"
+    },
+    "reuse": {
+      "config": "8d543778f9e9d26a3adc54c4368bffded91d27e1d3eaeeabce58cdc8a2d4835b",
+      "refuted": "ProfileSafety"
+    },
+    "avatar": {
+      "config": "22f178e09c5e6163848cc780ea70dc771a3455e221fb4d16984dd532c69686e8",
+      "refuted": "ProfileSafety"
+    },
+    "scope": {
+      "config": "c3c610d96f44cfddadb1f9d9e1d7e0527c1d2be1aa722db3988c0cc6d9b8166e",
+      "refuted": "ProfileSafety"
+    },
+    "guest": {
+      "config": "26cfacd13d7800f7e1ee4c6632ef7e75301aee858666d2b65ca3e5905a27c71e",
+      "refuted": "ProfileSafety"
+    },
+    "lazy": {
+      "config": "1bd431f4409723a2b752c5be66ff9e92388d31672a994e6e03e5223e4e694425",
+      "refuted": "ProfileSafety"
+    },
+    "cas": {
+      "config": "6cf5c7bc8c37145de519d657cb05a06cce25cbce0414406919b3c7a73f42b1a0",
+      "refuted": "ProfileSafety"
+    },
+    "quota": {
+      "config": "e4b698368995f4be0037b0aeafd2ee71eca5db98b4707408ef365c08e63ef36d",
+      "refuted": "ProfileSafety"
+    },
+    "size": {
+      "config": "b2de5273b9581783710d669711cd94f21ec43da88c7627a3b5eb0d836c7a2fc0",
+      "refuted": "ProfileSafety"
+    },
+    "proof": {
+      "config": "9fd07cbbe3cc72d63070aea878ebd6bb9046fb1a444f96c125131da4431c1711",
+      "refuted": "ProfileSafety"
+    },
+    "twice": {
+      "config": "c3c654dbe905423fa8cfb7e755e211da946c3ab5b89f3e2d6c76dc66e00aa149",
+      "refuted": "ProfileSafety"
+    },
+    "push": {
+      "config": "b185e4859d5f5bcc1d6baf144b16f9d1c84ddfb83fe0bf236e65f4645b156514",
+      "refuted": "ProfileSafety"
+    },
+    "early": {
+      "config": "7dfc6fa55eef6496daad10ca6e31582c5f35a09c7770a434fbf9b6289e03b5f7",
+      "refuted": "ProfileSafety"
+    },
+    "grant": {
+      "config": "6c383474e8f23ebdd2549b70a738bda18de664bfe8b03ab32c5a732bb09d24c8",
+      "refuted": "ProfileSafety"
+    },
+    "initialWake": {
+      "config": "3d8e1595ed297b0b52fe150b0bc092e4c11fa819a0d5394db2d85c0a1f6afd84",
+      "refuted": "ProfileSafety"
+    },
+    "earlier": {
+      "config": "3729dc3ffd6b463d1f8cd01f9f09045ec35ab8a020a5216c9b32d7104f652a5f",
+      "refuted": "ProfileSafety"
+    },
+    "equalWake": {
+      "config": "b4a40d3be10c505debc050d8c5c393062cd7bff491bb7833609045354336e0e0",
+      "refuted": "ProfileSafety"
+    },
+    "lateWake": {
+      "config": "0f36250890c631c9bd973280debbc16c1bb86a7d92aae86e5ac8ce550c238e69",
+      "refuted": "ProfileSafety"
+    },
+    "rollback": {
+      "config": "5db0fb315fb9fc525fc9921a25d014552e42924407bb62cb2b04be759410a6b9",
+      "refuted": "ProfileSafety"
+    },
+    "creditWake": {
+      "config": "e6bd98b3c1d3a1a4f7af5a10483a97167e1a741d8d28347555c8a9a7ffca6d11",
+      "refuted": "ProfileSafety"
+    },
+    "leak": {
+      "config": "8f1c7f2bde64b7179806d2d0016713bf143784fe62db6c58376a646ae093479a",
+      "refuted": "ProfileSafety"
+    },
+    "visible": {
+      "config": "ae481620a738604681127eba39119f13d7a859a19ab1cf908c2aa64f03bca21c",
+      "refuted": "ProfileSafety"
+    },
+    "cached": {
+      "config": "f9fe23f6a512cc66c382afbcb3441cf879ba59fe07509894dd9b4afcd22b8501",
+      "refuted": "ProfileSafety"
+    },
+    "forgetAlarm": {
+      "config": "d57cf0139a212fffc65ad4809f03230f787aed410baf0fccde71c408d3a9db44",
+      "refuted": "ProfileSafety"
+    },
+    "premature": {
+      "config": "c7d33de7e7857f6850e034636b2513a314e89cb6cdf9c49aa878a2264e638302",
+      "refuted": "ProfileSafety"
+    },
+    "stall": {
+      "config": "f8f3ff2aba23efd4e1d34fdd49d09ab47fd6a71b60dc9ea708933fbfe3ee8781",
+      "refuted": "AlarmProgress"
+    }
+  }
+}

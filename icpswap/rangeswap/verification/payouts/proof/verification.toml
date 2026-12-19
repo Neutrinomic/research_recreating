@@ -1,0 +1,20 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeWake"
+property = "Every eligible unsent leg remains covered by the current or next pass. Neither uncertain nor fee-held legs may be automatically assigned."
+assumptions = ["Four index entries, one slot per page, one stale NO_SEND, one policy reopening and one transient reset. Admission uses at most one unit of capacity. The model checks wake coverage, not fairness of external scheduling or ledger completion."]
+
+[[check]]
+name = "sweep"
+kind = "model"
+claims = ["SafeWake"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PayoutWake.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverLate", "--witness", "NeverRecovered", "--witness", "NeverBusy", "--witness", "NeverIdle", "--out-dir", "{out}"]
+
+[[check]]
+name = "unsafe-retry"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PayoutWake.tla", "--config", "proof/Fault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

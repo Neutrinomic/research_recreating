@@ -1,0 +1,3 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+RETURN15 {"staleOwnerRejected":true,"repriced":5,"credit":3,"recovered":3,"restored":8,"net":6,"paidBlock":"5"}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-5w_ubhss/identity/report.json

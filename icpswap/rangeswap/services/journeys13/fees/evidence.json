@@ -1,0 +1,68 @@
+{
+  "scope": "J19 local PocketIC, bounded models, no implementation proof",
+  "run": "target/run.QfY6FRxI",
+  "images": {
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "fees": "19b93cba998d545ad3f333e05961a5b584bcaf479b99e0ae55faa84b46a1b2a0",
+    "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+    "catalog": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+  },
+  "host": {
+    "cli": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "tlc": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+  },
+  "reports": {
+    "design": "555177aa883206747264fb6608ef78d3ebed974e7c44674c23ca4eeb8f8bb648",
+    "checked": "70812b3a79432861848629a3d45f58a824e5fdbb40f66a3b9422c334e4843823"
+  },
+  "models": {
+    "states": {
+      "SafePrice": 270,
+      "SafeReceipt": 22,
+      "SafeRecovery": 63,
+      "SafeOperatorRead": 8833,
+      "SafeRoutes": 64,
+      "Backed": 29
+    },
+    "witnesses": 25,
+    "controls": [
+      "zero",
+      "resend",
+      "release",
+      "disclosure",
+      "partial_import",
+      "treasury-omitrights-fault",
+      "treasury-retry-fault"
+    ]
+  },
+  "receiptAndLogSha256": {
+    "rehearse": "0ceb4eadc55f42d53c145b4939e5aa9689fc24a10a3fc2236bec5df59250ef5c",
+    "protocol": "eedfcf0b7078b13457067e653a71df279de3cc4ab21ffec6f60c0476a5ee77c3",
+    "market": "017438eba4237936f1827ba78c6587cecfc4760a83bb7c52cc20c7cfcbb97141",
+    "registry": "e60994dbb6cf22ac9cc9e8b53b7a34168274f1113e5f02a1ef22011c8ee87505",
+    "overflow": "cf45d926f5400435b73f6865667f46f671231cd648aed9ca18927cb339f7e31c",
+    "operations": "ea0b7d42d147d0707d8af54518df5408a64ec2263ed1232227fe8a2a4c72b214",
+    "operator_reads": "c7f45f498d567e403345425d4b99ea628ace4811efa4e129b86e2f4c4f23db0d",
+    "keep": "2da52bce69817d793b5877484dbb139de3306ee52473bd027f6834dcb1ccf8f3",
+    "settlement": "4dc94c2b2dd8632f87d71c6f0834e07d18805d5e0673a19c4adf410d15b79315",
+    "repeat": "efe5c66160bd078f9fceb7d7850b93bd97c24bd3b97aa60eb50dbfd9e4ca3605",
+    "trace": "7ef3a20fc2d8922aecde96ef41f38e1262ae15aa2e9959b1b4cfd641c8df8932"
+  },
+  "receiverMethods": 27,
+  "settlementAtoms": {
+    "treasuryGross": "3",
+    "treasuryNet": "1",
+    "protocolGross": "1199",
+    "protocolNet": "1197",
+    "input": "1198",
+    "deposit": "1192",
+    "staged": "2",
+    "minimum": "1123",
+    "output": "1183",
+    "governanceNet": "1177",
+    "refunded": "3",
+    "backedWallets": "21"
+  }
+}

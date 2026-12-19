@@ -1,0 +1,17 @@
+e12f59bd7a807ad1bfe7be4f8410db5d05d81de01ba1715a63bf1a4c96e34631  scenario.py
+0e61e6d239b3e6d11494968d8475891757af8b347d58aa33d60c36b68d581279  registered.mjs
+703112bc429d9931fe72aa09ab7eacb453d86ba783c68cd797452a581dd06da9  ../../../test/wallet/registered13.mjs
+a62376135556742d448c9b50b8d278b77050e7597a4eaf068cb5e903f70eec74  ../../../test/wallet/wallet.mjs
+68587bff8117a1fb71e36ff956e2cdb0f8852c6271a591f7737a2d045e28728f  ../../../test/wallet/accounting.mjs
+920b7301930cbf20d4135da500cf792969af2a9997e65e7fe2345a011dc02211  ../../../test/wallet/prices.mjs
+e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f  ../../../test/rehearse.mjs
+f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22  ../../../test/chunked.mjs
+19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35  ../../../peers/ledger/idl.mjs
+1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789  ../../../test/package-lock.json
+b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3  ../../registry/test/wallet.mjs
+aee9d49cbb4b889adf13c1c50201826d96536a5f22c3fcc0e623d06e4ca02e77  ../../registry/test/provision.mjs
+a5556bdbbbb4bb44680dbe6b3af1ae076dbbfc528350a540bd66043ad3241b59  ../../registry/test/rehearse.mjs
+c6579f8510927962bc36beb9c397212ecdab52f87e9150098c002eb8bd3380f1  ../../registry/test/package-lock.json
+9a9437293eda92db513f78541eb2a823d922459e433f8af45a6f7a69313873c4  ../../owner-activity/client.mjs
+442440cb1a922cbbde5ec0f96b6af22e24366796fa1b760cb54a795c239984d9  ../../owner-activity/receipt.mjs
+d36a922830630b6d95d2f2681ed6a2e16dd9a398be9d9a9c31d874607a3fa886  ../../owner-activity/test/wallet.mjs

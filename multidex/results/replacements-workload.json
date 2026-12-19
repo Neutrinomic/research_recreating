@@ -1,0 +1,1046 @@
+{
+  "identity": {
+    "wasm": "69d57c17326a6efe5940ec40dccaa2eb17f1bd5f373e9f7189a316999cee2345",
+    "profiler": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+    "node": "v24.22.3"
+  },
+  "inputs": {
+    "/srv/shared/exptemp_multidex/exchange/artifacts/replacements/exchange.manifest.json": "c1265584c21080c7359e6533445953a37da613f5ca3aa17b7340d1ad95e1c18d",
+    "test/load.mjs": "70e578c4b9855eb577ad73b0b7fc1b1417cae1c34a0b15fa03e0b09e6a246977",
+    "test/ledgers.mjs": "9d6c730580f64d3baccd042c55d57f2d04d9594c0c8424f78a0d82ced71dbfeb",
+    "test/chunked.mjs": "56cf0b20e24a7f3ade3bdbbef28c59e07df041f89db97d100e007c64fb5c774e",
+    "test/package-lock.json": "2186506f85cdfcef620f4f08496034a5ac2ac579914671faf9ef5768879a70dd",
+    "measurement/profile.mjs": "19586ebc8b62d60f70e7659ed136959b177c03f29eae528b06a49b762eda2ee2",
+    "measurement/report.mjs": "529d5700b763eb713c1ece1e0bb77643becffafd223aaa4e9f9bf1971ef52c84",
+    "measurement/run.sh": "681d6e4592345eb49c042aebb8da2cf0ca2402cc1515bc129387e7c5084c2412"
+  },
+  "tools": [
+    "cdk-rsx-cli 0.1.5",
+    "pocket-ic-server 16.1.0"
+  ],
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD Ryzen Threadripper PRO 3975WX 32-Cores",
+    "availableParallelism": 64
+  },
+  "timed": [
+    {
+      "seats": 2,
+      "width": 1,
+      "count": 288,
+      "p50Ms": 5.289,
+      "p95Ms": 7.488,
+      "completed": 288,
+      "fills": 144,
+      "refused": 0,
+      "timeouts": 0,
+      "undrained": 0,
+      "maxRounds": 1,
+      "firstWave": {
+        "count": 36,
+        "p50Ms": 5.194,
+        "p95Ms": 7.626
+      },
+      "lastWave": {
+        "count": 36,
+        "p50Ms": 5.697,
+        "p95Ms": 7.553
+      },
+      "cyclesPerUpdate": 17651728.208,
+      "seconds": 1.574,
+      "updatesPerSec": 182.939,
+      "fillsPerSec": 91.469,
+      "trialUpdatesPerSec": [
+        176.96,
+        185.07,
+        187.105
+      ]
+    },
+    {
+      "seats": 2,
+      "width": 6,
+      "count": 288,
+      "p50Ms": 13.002,
+      "p95Ms": 16.063,
+      "completed": 288,
+      "fills": 144,
+      "refused": 0,
+      "timeouts": 0,
+      "undrained": 0,
+      "maxRounds": 1,
+      "firstWave": {
+        "count": 36,
+        "p50Ms": 12.419,
+        "p95Ms": 13.455
+      },
+      "lastWave": {
+        "count": 36,
+        "p50Ms": 14.708,
+        "p95Ms": 17.317
+      },
+      "cyclesPerUpdate": 12058203.021,
+      "seconds": 0.802,
+      "updatesPerSec": 359.255,
+      "fillsPerSec": 179.627,
+      "trialUpdatesPerSec": [
+        347.215,
+        354.924,
+        376.923
+      ]
+    },
+    {
+      "seats": 12,
+      "width": 1,
+      "count": 288,
+      "p50Ms": 5.206,
+      "p95Ms": 7.841,
+      "completed": 288,
+      "fills": 144,
+      "refused": 0,
+      "timeouts": 0,
+      "undrained": 0,
+      "maxRounds": 1,
+      "firstWave": {
+        "count": 36,
+        "p50Ms": 5.238,
+        "p95Ms": 8.47
+      },
+      "lastWave": {
+        "count": 36,
+        "p50Ms": 4.917,
+        "p95Ms": 7.687
+      },
+      "cyclesPerUpdate": 17848744.646,
+      "seconds": 1.592,
+      "updatesPerSec": 180.899,
+      "fillsPerSec": 90.45,
+      "trialUpdatesPerSec": [
+        168.117,
+        180.649,
+        196.08
+      ]
+    },
+    {
+      "seats": 12,
+      "width": 6,
+      "count": 288,
+      "p50Ms": 13.119,
+      "p95Ms": 16.467,
+      "completed": 288,
+      "fills": 144,
+      "refused": 0,
+      "timeouts": 0,
+      "undrained": 0,
+      "maxRounds": 1,
+      "firstWave": {
+        "count": 36,
+        "p50Ms": 12.406,
+        "p95Ms": 16.956
+      },
+      "lastWave": {
+        "count": 36,
+        "p50Ms": 13.281,
+        "p95Ms": 15.025
+      },
+      "cyclesPerUpdate": 12255219.458,
+      "seconds": 0.798,
+      "updatesPerSec": 360.686,
+      "fillsPerSec": 180.343,
+      "trialUpdatesPerSec": [
+        331.058,
+        355.532,
+        402.549
+      ]
+    }
+  ],
+  "sustained": {
+    "seats": 12,
+    "width": 6,
+    "count": 1152,
+    "p50Ms": 14.43330700000024,
+    "p95Ms": 17.572935000000143,
+    "maxMs": 23.530523999999787,
+    "ms": 3359.5765309999997,
+    "completed": 1152,
+    "fills": 576,
+    "refused": 0,
+    "timeouts": 0,
+    "maxOutstanding": 6,
+    "undrained": 0,
+    "maxRounds": 1,
+    "updatesPerSec": 342.90035942628157,
+    "fillsPerSec": 171.45017971314078,
+    "firstWave": {
+      "count": 12,
+      "p50Ms": 12.760807000000113,
+      "p95Ms": 15.048987000000125,
+      "maxMs": 15.048987000000125,
+      "ms": 33.23173200000019,
+      "completed": 12,
+      "fills": 6,
+      "refused": 0,
+      "timeouts": 0,
+      "maxOutstanding": 6,
+      "undrained": 0,
+      "maxRounds": 1,
+      "updatesPerSec": 361.10064922285517,
+      "fillsPerSec": 180.55032461142758
+    },
+    "lastWave": {
+      "count": 12,
+      "p50Ms": 16.360365999999885,
+      "p95Ms": 17.750364999999874,
+      "maxMs": 17.750364999999874,
+      "ms": 39.0449609999996,
+      "completed": 12,
+      "fills": 6,
+      "refused": 0,
+      "timeouts": 0,
+      "maxOutstanding": 6,
+      "undrained": 0,
+      "maxRounds": 1,
+      "updatesPerSec": 307.33799426768854,
+      "fillsPerSec": 153.66899713384427
+    },
+    "cyclesPerUpdate": 12915276.219,
+    "proof": {
+      "orders": 1152,
+      "fills": 576,
+      "receipts": [
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96,
+        96
+      ],
+      "cancellations": 0,
+      "reconciledLedgers": 5
+    },
+    "pages": 6,
+    "lastOrderId": 1152,
+    "replayedOrderId": 12,
+    "payout": {
+      "ms": 14.722405999999864,
+      "poll": 2,
+      "cycleDelta": 44247008
+    }
+  },
+  "funding": [
+    {
+      "seats": 2,
+      "kind": "pull",
+      "count": 12,
+      "p50Ms": 15.608,
+      "p95Ms": 18.308,
+      "maxPolls": 2,
+      "cyclesPerPayment": 42152726
+    },
+    {
+      "seats": 2,
+      "kind": "withdraw",
+      "count": 6,
+      "p50Ms": 15.314,
+      "p95Ms": 16.35,
+      "maxPolls": 2,
+      "cyclesPerPayment": 44197844
+    },
+    {
+      "seats": 12,
+      "kind": "pull",
+      "count": 72,
+      "p50Ms": 14.659,
+      "p95Ms": 17.916,
+      "maxPolls": 2,
+      "cyclesPerPayment": 42083897
+    },
+    {
+      "seats": 12,
+      "kind": "withdraw",
+      "count": 6,
+      "p50Ms": 14.07,
+      "p95Ms": 18.003,
+      "maxPolls": 2,
+      "cyclesPerPayment": 44308463
+    }
+  ],
+  "collisions": {
+    "count": 72,
+    "p50Ms": 10.319,
+    "p95Ms": 13.472,
+    "codes": {
+      "0": 12,
+      "10": 60
+    }
+  },
+  "capacity": {
+    "count": 72,
+    "p50Ms": 11.194,
+    "p95Ms": 16.443,
+    "codes": {
+      "7": 72
+    }
+  },
+  "sweep30": {
+    "count": 12,
+    "p50Ms": 4.31,
+    "p95Ms": 6.466,
+    "codes": {
+      "0": 12
+    }
+  },
+  "profiles": [
+    {
+      "seats": 2,
+      "traces": {
+        "pull": [
+          {
+            "entry": "canister_update execute_transfer",
+            "instructions": 2279416,
+            "pageInstructions": 1920000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 15,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 86)",
+            "instructions": 1937552,
+            "pageInstructions": 1600000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 12,
+            "dirty": 8,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 412530,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_global_timer",
+            "instructions": 576926,
+            "pageInstructions": 560000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_update <cdk-rsx internal> timer_executor",
+            "instructions": 2166055,
+            "pageInstructions": 1920000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 15,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 1149)",
+            "instructions": 563630,
+            "pageInstructions": 560000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 412530,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ],
+        "empty-book": [
+          {
+            "entry": "canister_query book",
+            "instructions": 411422,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ],
+        "early-rest": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2143970,
+            "pageInstructions": 1920000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 15,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "early-cross": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2154393,
+            "pageInstructions": 1920000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 15,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "late-rest": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2324625,
+            "pageInstructions": 2080000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 16,
+            "dirty": 10,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "late-cross": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2335002,
+            "pageInstructions": 2080000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 16,
+            "dirty": 10,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "sweep": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2639530,
+            "pageInstructions": 2240000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 17,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "full-book": [
+          {
+            "entry": "canister_query book",
+            "instructions": 2108866,
+            "pageInstructions": 800000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 10,
+            "dirty": 0,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "cancel": [
+          {
+            "entry": "canister_update cancel",
+            "instructions": 2482474,
+            "pageInstructions": 2240000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 17,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "withdraw": [
+          {
+            "entry": "canister_update execute_transfer",
+            "instructions": 2612697,
+            "pageInstructions": 2240000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 17,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 86)",
+            "instructions": 2065649,
+            "pageInstructions": 1760000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 13,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 412740,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_global_timer",
+            "instructions": 577511,
+            "pageInstructions": 560000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_update <cdk-rsx internal> timer_executor",
+            "instructions": 2586546,
+            "pageInstructions": 2320000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 18,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 1149)",
+            "instructions": 564019,
+            "pageInstructions": 560000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 412740,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ],
+        "replay": [
+          {
+            "entry": "canister_update execute_transfer",
+            "instructions": 656359,
+            "pageInstructions": 640000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 6,
+            "dirty": 2,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "seats": 12,
+      "traces": {
+        "pull": [
+          {
+            "entry": "canister_update execute_transfer",
+            "instructions": 2279416,
+            "pageInstructions": 1920000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 15,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 86)",
+            "instructions": 1937552,
+            "pageInstructions": 1600000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 12,
+            "dirty": 8,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 412530,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_global_timer",
+            "instructions": 576926,
+            "pageInstructions": 560000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_update <cdk-rsx internal> timer_executor",
+            "instructions": 2166055,
+            "pageInstructions": 1920000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 15,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 1149)",
+            "instructions": 563630,
+            "pageInstructions": 560000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 412530,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ],
+        "empty-book": [
+          {
+            "entry": "canister_query book",
+            "instructions": 411422,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ],
+        "early-rest": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2308230,
+            "pageInstructions": 2080000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 16,
+            "dirty": 10,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "early-cross": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2318653,
+            "pageInstructions": 2080000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 16,
+            "dirty": 10,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "late-rest": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2328640,
+            "pageInstructions": 2080000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 16,
+            "dirty": 10,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "late-cross": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2499480,
+            "pageInstructions": 2240000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 17,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "sweep": [
+          {
+            "entry": "canister_update order",
+            "instructions": 2643576,
+            "pageInstructions": 2240000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 17,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "full-book": [
+          {
+            "entry": "canister_query book",
+            "instructions": 2108866,
+            "pageInstructions": 800000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 10,
+            "dirty": 0,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "cancel": [
+          {
+            "entry": "canister_update cancel",
+            "instructions": 2487054,
+            "pageInstructions": 2240000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 17,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "withdraw": [
+          {
+            "entry": "canister_update execute_transfer",
+            "instructions": 2617869,
+            "pageInstructions": 2240000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 17,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 86)",
+            "instructions": 2108710,
+            "pageInstructions": 1760000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 13,
+            "dirty": 9,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 413000,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_global_timer",
+            "instructions": 577511,
+            "pageInstructions": 560000,
+            "callPerform": 1,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_update <cdk-rsx internal> timer_executor",
+            "instructions": 2593706,
+            "pageInstructions": 2320000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 18,
+            "dirty": 11,
+            "truncated": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "entry": "callback (table index 1149)",
+            "instructions": 564019,
+            "pageInstructions": 560000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 4,
+            "dirty": 3,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "entry": "canister_query transfer_status",
+            "instructions": 413000,
+            "pageInstructions": 400000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 5,
+            "dirty": 0,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ],
+        "replay": [
+          {
+            "entry": "canister_update execute_transfer",
+            "instructions": 656619,
+            "pageInstructions": 640000,
+            "callPerform": 0,
+            "heapPages": 481,
+            "stablePages": 0,
+            "touched": 6,
+            "dirty": 2,
+            "truncated": [
+              true,
+              false,
+              true
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

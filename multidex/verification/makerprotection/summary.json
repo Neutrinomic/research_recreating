@@ -1,0 +1,272 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "MakerProtectionSafety",
+  "runner": "81ac4e4ff558a1896dce032fd99d2cb70d8a912b2884d14507d333e3b7940244",
+  "model": {
+    "config": "943096fa5a837a4ace8960fb2f83a4b14cf37796c0f871b787558486ff885e7f",
+    "distinctStates": 177,
+    "outcome": "bounded",
+    "schedules": 55,
+    "witnesses": [
+      "NeverEligible",
+      "NeverBidCeil",
+      "NeverAskFloor",
+      "NeverBoundary",
+      "NeverPast",
+      "NeverNewer",
+      "NeverEqual",
+      "NeverClear",
+      "NeverPoolClear",
+      "NeverMarketClear",
+      "NeverCancel",
+      "NeverFresh",
+      "NeverFallback",
+      "NeverDelayed",
+      "NeverTooLate",
+      "NeverPool",
+      "NeverSibling",
+      "NeverProtectedSelf",
+      "NeverAuthority",
+      "NeverFokReject",
+      "NeverFokSelf",
+      "NeverFokFill",
+      "NeverStallKill",
+      "NeverTrap",
+      "NeverLost"
+    ],
+    "modules": {
+      "MakerProtection": "16cc451ae9cc6e243e50cbcdfc21475fc198807af3a6d4aac7e87fc44371378e",
+      "ICSystemTasks": "d82e9a9030e627b5ba0c360aa33a4df6c7af6eb6c9e07816741d06db4c60cd05",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "amm": {
+      "config": "122620ddbda7b4dd278afc51be52617f7419f36d09ab4a6858c18e75adc8e05a",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "ammStall",
+      "step": 1
+    },
+    "armPool": {
+      "config": "0a31f2a8f577c43b3281b926916f9ae3152b41913f5378a9a5e77ef04cf5f632",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "poolArm",
+      "step": 1
+    },
+    "ask": {
+      "config": "4a9fbbe0f53df969e0d486f2c22704bbbb7851b3329bf305a756a85bea8330bc",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "ask",
+      "step": 1
+    },
+    "authority": {
+      "config": "1d1ce0259e35e85c3d413d9c3523646c3640cf137e53b21e1f0b4b076f0d1d40",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "alias",
+      "step": 1
+    },
+    "bid": {
+      "config": "110002aa894c53666e359a31e07afe7ba63ce8906249b2e4b671c915a7159adb",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "bid",
+      "step": 1
+    },
+    "clear": {
+      "config": "b618665ca3c5ca3f1ee16b657e0b869fea6be6d8f77a85d76dd6d83fac5d426f",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "post",
+      "step": 2
+    },
+    "clock": {
+      "config": "2d551086a39b3c0e910bedf47af73f33e9c26dce1a1aafc933b4c5e183f71da2",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "dispatch",
+      "step": 1
+    },
+    "demotion": {
+      "config": "628511b0eac3742cdb766cf32fac84f406c7e9b08145125c3d075f258be10044",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "demote",
+      "step": 3
+    },
+    "dispatch": {
+      "config": "807fd1cec214bd2235a2cb2d3abf29c892558d1d871482ace9fcfe0082e43c70",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "equal",
+      "step": 2
+    },
+    "dust": {
+      "config": "a4a3acecf4fff89d36db53bb911cc9c0e0adad98baa0f28f8adce1f453f26bf0",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "bid",
+      "step": 1
+    },
+    "early": {
+      "config": "31c557df842528963cc3d72c67907c9bfde2c996f3f0efb31dfc45617d63a516",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "age",
+      "step": 1
+    },
+    "empty": {
+      "config": "7492635753f6b1ff6a82ce5b859a9e137cdc04e972c94a1af453663140060732",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "empty",
+      "step": 1
+    },
+    "equalLand": {
+      "config": "39cb1fcea5e5db6a388df9ba0f7f9caeeda454f6be27e36cc654c3d7657dcd3c",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "land",
+      "step": 2
+    },
+    "expiry": {
+      "config": "64eb0a98b856f5f688b3d9e808e07d709a5e853ebcb8dbcf5e54d3b3133e536b",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "selfExpired",
+      "step": 1
+    },
+    "fee": {
+      "config": "738deab49301a2b1773d46bbdfaceb7a7a809f5a8ded95a713893cea8ec645b0",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "siblings",
+      "step": 1
+    },
+    "fok": {
+      "config": "439902e1fb2cfeda2abb96163bbc5dc25f2c69e8a0f6dfad9a4a087f758105a6",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "fokTimeout",
+      "step": 1
+    },
+    "funding": {
+      "config": "05e1115ecb59994114e43b7c1ba1afe53ee040e166bfeec8ba82f4cba52ba410",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "unfunded",
+      "step": 1
+    },
+    "inherit": {
+      "config": "3b9b43d15ada592a6fbdc031a87ca345dedf3b55192f57720ecf6a7d9311b7f3",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "inherited",
+      "step": 2
+    },
+    "killNewer": {
+      "config": "1dbc069885bf30ad795c53598b6d13da599bdeca2a302b03ca89d731a616b883",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "kill",
+      "step": 3
+    },
+    "late": {
+      "config": "13d6793d6aebc27928175636a2d3ac3a05661786cc68934aefe47ba193811545",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "tooLate",
+      "step": 2
+    },
+    "market": {
+      "config": "6f678aa17971d5e9bafa1faf167e093dc8be6dbe3388f427bd15287d4e998fb1",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "market",
+      "step": 1
+    },
+    "newer": {
+      "config": "2d3a2f851792748db6c2775b74200cda34fc29b5ec5a4686c27b4273fde3dec0",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "newer",
+      "step": 3
+    },
+    "priority": {
+      "config": "983ba095da0c954e381529524bdf5490d6ffd03ff4ac778327151fbf09ce3aca",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "selfExpired",
+      "step": 1
+    },
+    "proximity": {
+      "config": "3ec0ff0f981e36f864ff44826b2837a63ce54e960f8bb654fbc668a36b336da4",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "truncate",
+      "step": 1
+    },
+    "raw": {
+      "config": "4ce872c452568dc250bf45dee4bcad73d532b96c9389ae9da82fb65379f7b155",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "siblings",
+      "step": 1
+    },
+    "rawClear": {
+      "config": "a0c7d2c62dbdc0695b97a81f6cb2112acf7946cfb40a2de0723e326e890c978a",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "poolKill",
+      "step": 3
+    },
+    "recipient": {
+      "config": "2da2f792706fe4a5ba51dad1482aa37ef8dabef81bb35f9f37ca1b3c42d701d7",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "siblings",
+      "step": 1
+    },
+    "repeat": {
+      "config": "372e587262c6cd6df60f7b148f39f8f2af0e3e42d4c00cc43732daf6cd06ad8e",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "lost",
+      "step": 2
+    },
+    "round": {
+      "config": "5eabd24f2aec2fa4dcecbcf3b2e6a717a879fc3cc7499030933c67c9030b2d7b",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "ask",
+      "step": 1
+    },
+    "scope": {
+      "config": "e72b83cd4c26b8c07bfda2ada5e37dffeb4da509c23baab3c4787b5c2bd7e112",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "otherTimeout",
+      "step": 2
+    },
+    "sibling": {
+      "config": "85c43e3dedaa7ce10910b3f196fee4f25907e862862b6dad52fc237707b59503",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "alias",
+      "step": 2
+    },
+    "sideEffect": {
+      "config": "a74d212bec95657b5d2f253389f57a36baf9bde4ca2913089c07dfb40cc049fe",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "short",
+      "step": 1
+    },
+    "tier": {
+      "config": "7d4508bbc7bac3c392d8993e06cbc2b96b273618bee3a7d41b4b6f174039e0c3",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "level",
+      "step": 1
+    },
+    "trap": {
+      "config": "73ce4d411e50cf84dadd885d1f93345930d4be6c48a39641c3b8f063cb061edd",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "callback",
+      "step": 2
+    },
+    "ttl": {
+      "config": "4e1ce463bd60e8a2b0b5b57d9216d224184d8d405cc1903f3a261b62cb84c45b",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "delayed",
+      "step": 2
+    },
+    "unpriced": {
+      "config": "65b338002fe895423bea4e3b6663447c7b0674a31d7d66d91ed6582967196730",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "unpriced",
+      "step": 1
+    },
+    "visits": {
+      "config": "f40d50f7e87c4c05ce3764c8a8b8b777552dc01433297f2428ab22758303199a",
+      "refuted": "MakerProtectionSafety",
+      "schedule": "siblings",
+      "step": 1
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "identity": {
+    "manifest": "3a2ee6a6726461429682c11aaf0dd2a77ee0f0b93022a050dc1056b2136469db",
+    "wasm": "c9a9537f1dbde954f54758941517c765fe64d6d20deeb6cce1bc781e49fa204a",
+    "wire": "b1327e95a4cc8c4e12653943dd90d5c5b0639f214e976d0533d44b66405eef1f",
+    "localSources": 305,
+    "inputs": {
+      "verification/stages/decision_rollback.py": "1e86344cccee5fe0ea370d9b945c2951b90029bc0ca8a96edd6c3768b53e84c5",
+      "verification/paired/rollback.py": "8115651c824895ebeb1a943c7a7d3425abbd6ffc0cd4e50fb830e785fa3e3ee0",
+      "verification/route/probe.py": "6cd0625e71360c16720327aacab6f81f48ceb96b297c29afa56329e6e56201bc",
+      "verification/staging/API.md": "2c1b90ea13014612900b0e0098349a4623a08d4f99c896ecae2031c35df4c046",
+      "verification/staging/CONTRACT.md": "02d0f1f80c98ee1b58cdbd71806c5cd528406ca10c6018e02df9428aa4baf3a4",
+      "ledger-fixtures/release.json": "f3bc3cceb5f761cd426081f84d3b2720657d34d7157d4a7f7e3dbaee42564263",
+      "ledger-fixtures/pin.mjs": "42c1a45e30fa96745610554234cc779506c17523b46404d610054e7e8fce1512",
+      "verification/handle-trap.mjs": "c53df6aa255a581eec9da0d91115f46945b186beb4e63f40a533ae2b67707771",
+      "verification/handles/rollback.py": "347f57ccbadcae39f1f17e8078b5dd48f4529ec0c2834aec4448256219cb6ce9",
+      "verification/handles/cancel_rollback.py": "4904e81934880064107d9b0b752c3206c4a6ba1979bf0d1baf50e86eba8b7c72",
+      "verification/closure/rollback.py": "1bfbec2bc10c559ad3a394f2d17bd59072c71845fe037afc685793658bbe8ef6",
+      "verification/closure/cancel_rollback.py": "d57675109969562ec5001eec077a3ae58227e7e7668514cc4a5649b7c9a24edf",
+      "verification/orderhandles/INTEGRATION.md": "ea0a770e9afc42ecc806a728b0f511a9051d8acc0f42bb91b8def167cc8bb4e8",
+      "verification/orderhandles/OrderHandles.tla": "9c7f29b4c3a2624222bdccb3a2bdfa6ad675baa188accec362641459e7c7a948"
+    },
+    "patches": {
+      "src/venue/handles.rs": "e6bcf10f080d99ffb86fac762e8ef1d7874b96943e8ac38f9d0b762c55fee80a",
+      "src/venue/reducer.rs": "b47fee3caf76338d1e97ff60cc23531b49534f384cf68487f97159d38ec4e790",
+      "src/venue/mod.rs": "cfa412ae5f15f0a0a030d7ce837aec87936e6fd130474bbed73a0031e6eac35d",
+      "src/venue/stage_api.rs": "cf25c28a579f2da052a814a21115ad4b5f1f1c4c0614fd81c4163f4383a37d8c"
+    },
+    "wrapper": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+  },
+  "runner": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "diagnostics": [
+    "LOCAL_HANDLE_RESOLVED",
+    "LOCAL_HANDLE_DRAFT",
+    "LOCAL_HANDLE_WALLET",
+    "LOCAL_HANDLE_BOOK",
+    "LOCAL_HANDLE_LISTENER",
+    "LOCAL_HANDLE_REPLY"
+  ],
+  "builds": {
+    "baseline": {
+      "manifest": "ecc1f6060bab7f0f84b894f2d6bc77483582a94ad61aeaa1c1b36b112d674b93",
+      "wasm": "15a57ec68a5ce36ab8f49f2d8b89e6345ea851e1ea03b077db8e87f1a41e051d",
+      "wire": "b1327e95a4cc8c4e12653943dd90d5c5b0639f214e976d0533d44b66405eef1f"
+    },
+    "candidate": {
+      "manifest": "47a8660a669ae3a4a6c398cccd5b6abab12c80d38070ad33b56379c15798942b",
+      "wasm": "ce36f365a14bb896d2965939173bc864a22795c0cf5560cbfe86defb57b33fa3",
+      "wire": "b1327e95a4cc8c4e12653943dd90d5c5b0639f214e976d0533d44b66405eef1f"
+    }
+  },
+  "reports": {
+    "trap": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 12519,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.h11jxgw4/staged-decision-run.zf5jkk79/verification/stage-trap.mjs",
+        "sha256": "c53df6aa255a581eec9da0d91115f46945b186beb4e63f40a533ae2b67707771"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "baseline": {
+        "bytes": 462186,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.h11jxgw4/probe/artifacts/trap/exchange.manifest.json",
+        "sha256": "ecc1f6060bab7f0f84b894f2d6bc77483582a94ad61aeaa1c1b36b112d674b93"
+      },
+      "stages": [
+        {
+          "step": 1,
+          "candidate": {
+            "bytes": 467483,
+            "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.h11jxgw4/probe/artifacts/clean/exchange.manifest.json",
+            "sha256": "47a8660a669ae3a4a6c398cccd5b6abab12c80d38070ad33b56379c15798942b"
+          },
+          "preflight": {
+            "baseline": {
+              "compiler": {
+                "identity": "c265f3f2ab2f4afc9625067fc9b00144fb2e78460db65976b58a0c99846c9579",
+                "raw": "c265f3f2ab2f4afc9625067fc9b00144fb2e78460db65976b58a0c99846c9579",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.h11jxgw4/probe/artifacts/trap/exchange.manifest.json",
+              "wasm_sha256": "15a57ec68a5ce36ab8f49f2d8b89e6345ea851e1ea03b077db8e87f1a41e051d"
+            },
+            "candidate": {
+              "compiler": {
+                "identity": "c265f3f2ab2f4afc9625067fc9b00144fb2e78460db65976b58a0c99846c9579",
+                "raw": "c265f3f2ab2f4afc9625067fc9b00144fb2e78460db65976b58a0c99846c9579",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.h11jxgw4/probe/artifacts/clean/exchange.manifest.json",
+              "wasm_sha256": "ce36f365a14bb896d2965939173bc864a22795c0cf5560cbfe86defb57b33fa3"
+            },
+            "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+            "status": "compiler-policy-match"
+          },
+          "check": "Six cancellation traps preserved the live bid, competing key, both wallets, lease and Rechain tip. After KEEP one ID cancellation refunded 50550500 quote atoms. Both key retries and the repeated ID left two fills and all five ledgers unchanged.",
+          "verified": true
+        }
+      ],
+      "ticks": {
+        "submitted": 74,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "control": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 56,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.h11jxgw4/staged-decision-run.zf5jkk79/verification/stage-control.mjs",
+        "sha256": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "artifact": {
+        "bytes": 572759,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/closure/exchange.manifest.json",
+        "sha256": "3a2ee6a6726461429682c11aaf0dd2a77ee0f0b93022a050dc1056b2136469db"
+      },
+      "assertionsPassed": true,
+      "ticks": {
+        "submitted": 59,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "installedWasmSha256": "c9a9537f1dbde954f54758941517c765fe64d6d20deeb6cce1bc781e49fa204a"
+    }
+  },
+  "observations": {
+    "trap": {
+      "key": 41,
+      "id": 3,
+      "otherId": 1,
+      "otherKey": 3,
+      "heldBefore": 60560500,
+      "heldAfter": 10010000,
+      "freeBefore": 38814250,
+      "freeAfter": 89364750,
+      "returned": 50550500,
+      "fills": 2,
+      "fees": 225750,
+      "filled": 150000000,
+      "commits": 1,
+      "ledgers": 5
+    },
+    "control": {
+      "key": 41,
+      "id": 3,
+      "otherId": 1,
+      "otherKey": 3,
+      "heldBefore": 60560500,
+      "heldAfter": 10010000,
+      "freeBefore": 38814250,
+      "freeAfter": 89364750,
+      "returned": 50550500,
+      "fills": 2,
+      "fees": 225750,
+      "filled": 150000000,
+      "commits": 1,
+      "ledgers": 5
+    }
+  },
+  "receiptSha256": "340e881fa83f4e2e6ec37d9a87118b1eb91b0416afb151c5b559124be57635d8"
+}

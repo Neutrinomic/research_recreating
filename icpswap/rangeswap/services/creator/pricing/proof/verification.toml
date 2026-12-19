@@ -1,0 +1,124 @@
+version = 1
+inputs = ["proof", "client.mjs", "client.test.mjs", "scenario.mjs", "overlap.mjs"]
+
+[[claim]]
+id = "SafeScale"
+property = "Every launch checks both display scales before preview, confirmation and submission. A mismatch or failed read invalidates approval. Returns, withdrawals and reconciliation do not need pair metadata."
+assumptions = ["One authenticated session and immutable terms. Independent observations summarize both ledger decimal responses, including failure. The wallet clock and journal are trusted. A final observation can precede a later ledger change. The three checkpoints for recovery abstract the existing client guards. No liveness claim."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["SafeScale"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Scale.tla", "--config", "proof/good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverPrice", "--witness", "NeverReject", "--witness", "NeverExitOffline", "--witness", "NeverWithdraw", "--witness", "NeverRecover", "--witness", "NeverInvalidate", "--out-dir", "{out}"]
+
+[[check]]
+name = "preview"
+kind = "control"
+claims = ["SafeScale"]
+violation = "SafeScale"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Scale.tla", "--config", "proof/preview.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "approval"
+kind = "control"
+claims = ["SafeScale"]
+violation = "SafeScale"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Scale.tla", "--config", "proof/approval.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "journal"
+kind = "control"
+claims = ["SafeScale"]
+violation = "SafeScale"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Scale.tla", "--config", "proof/journal.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "oneSide"
+kind = "control"
+claims = ["SafeScale"]
+violation = "SafeScale"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Scale.tla", "--config", "proof/oneSide.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "blockExit"
+kind = "control"
+claims = ["SafeScale"]
+violation = "SafeScale"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Scale.tla", "--config", "proof/blockExit.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafePrompt"
+property = "A stale review cannot become current or send an update. Pre-send cancellation releases the client's own journal entry. An uncertain update retains it."
+assumptions = ["One wallet prompt can be superseded once, including immediately before publication, dispatch or reply. The journal atomically inserts and deletes exact entries. Only the wrapped registry adapter can submit. A pinned registry error receipt with zero request and ticket proves non-admission. Other uncertain replies give no authority to discard."]
+
+[[check]]
+name = "session"
+kind = "model"
+claims = ["SafePrompt"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Session.tla", "--config", "proof/session.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverStaleReview", "--witness", "NeverLateCancel", "--witness", "NeverRetained", "--witness", "NeverForeign", "--witness", "NeverRefusal", "--out-dir", "{out}"]
+
+[[check]]
+name = "publish"
+kind = "control"
+claims = ["SafePrompt"]
+violation = "SafePrompt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Session.tla", "--config", "proof/publish.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "submit"
+kind = "control"
+claims = ["SafePrompt"]
+violation = "SafePrompt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Session.tla", "--config", "proof/submit.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "orphan"
+kind = "control"
+claims = ["SafePrompt"]
+violation = "SafePrompt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Session.tla", "--config", "proof/orphan.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "drop"
+kind = "control"
+claims = ["SafePrompt"]
+violation = "SafePrompt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Session.tla", "--config", "proof/drop.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "refusal"
+kind = "control"
+claims = ["SafePrompt"]
+violation = "SafePrompt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Session.tla", "--config", "proof/refusal.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["SafeScale","SafePrompt"]
+command = ["sha256sum","--check","proof/dependencies.sha256"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["SafeScale","SafePrompt"]
+command = ["node","--test","client.test.mjs"]
+
+[[check]]
+name = "activation"
+kind = "custom"
+claims = ["SafeScale","SafePrompt"]
+command = ["{cli}","test","--artifact","../../../target/reg13-strict/final/build/registry.manifest.json","--scenario","scenario.mjs","--output","{out}.json"]
+
+[[check]]
+name = "replay"
+kind = "custom"
+claims = ["SafeScale","SafePrompt"]
+command = ["{cli}","test","--artifact","../../../target/reg13-strict/final/build/registry.manifest.json","--scenario","scenario.mjs","--output","{out}.json"]
+
+[[check]]
+name = "overlap"
+kind = "custom"
+claims = ["SafeScale","SafePrompt"]
+command = ["{cli}","test","--artifact","../../../target/reg13-strict/final/build/registry.manifest.json","--scenario","overlap.mjs","--output","{out}.json"]

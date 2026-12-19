@@ -1,0 +1,29 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "PoolClosureSafety"
+property = "An admitted owner request after explicit consent either returns the original receipt or closes an unused key without moving funds. Both owners retain their full return rights."
+assumptions = [
+  "Two funded, debt-free pools. Two existing seats. Zero, one or two spare ordinary records, and 126, 127 or 128 prior closures for the first owner.",
+  "Trusted complete owner reads with stale responses possible. One fixed installation and five unchanged test ledgers. Purely local transfer.",
+  "Bounded design only. No implementation evidence or eventual progress is claimed."
+]
+
+[[check]]
+name = "pool-closure"
+kind = "model"
+claims = ["PoolClosureSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PoolClosure.tla",
+           "--witness", "NeverUndelivered", "--witness", "NeverOriginal", "--witness", "NeverLate",
+           "--witness", "NeverReserved", "--witness", "NeverTrap", "--witness", "NeverFundTrap",
+           "--witness", "NeverDelayedRecovery", "--witness", "NeverSecondRead", "--witness", "NeverQuota",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "closure-trap"
+kind = "control"
+claims = ["PoolClosureSafety"]
+violation = "PoolClosureSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PoolClosure.tla",
+           "--config", "proof/Trap.cfg","--tlc-jar", "{tlc}", "--out-dir", "{out}"]

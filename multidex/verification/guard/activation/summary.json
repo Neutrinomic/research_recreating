@@ -1,0 +1,299 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "controls": {
+    "authority": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate"
+    ],
+    "conflict": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace",
+      "Replay"
+    ],
+    "downgrade": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace"
+    ],
+    "early": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Replace"
+    ],
+    "epoch": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate"
+    ],
+    "keep": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Upgrade"
+    ],
+    "legacy": [
+      "Upgrade"
+    ],
+    "recheck": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replay"
+    ],
+    "rotation": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Advance"
+    ],
+    "stale": [
+      "Upgrade",
+      "Advance",
+      "Activate"
+    ],
+    "terms": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace"
+    ],
+    "three": [
+      "Upgrade",
+      "Activate"
+    ],
+    "trap": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate"
+    ],
+    "twice": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Activate"
+    ],
+    "unpriced": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Replace"
+    ]
+  },
+  "distinctStates": 347,
+  "generatedStates": 2641,
+  "implementation": "unresolved",
+  "inputs": {
+    "proof/GuardActivation.cfg": "b51f8f67dd86a00bf03881beb3ac46934be3dff2c72e77a107ed9d6be8a4658f",
+    "proof/GuardActivation.tla": "620f572ffddf33b3e19773bf8cff6032f41af401cb85a9966c77d35dc5121b60",
+    "proof/authority.cfg": "69bebcb90df652be51e670d341daf9ae755b4bb96cfb8a5236ea174e0e71bfc3",
+    "proof/conflict.cfg": "c59e1c939fbef5515ea583edb2eb5d9cf0e65d5ae92d039dbfa0262f8d49ebb5",
+    "proof/downgrade.cfg": "d3b4e249bc85d275b74e6a0452d557ca441af77a6f5533d79c210da3198b3aad",
+    "proof/early.cfg": "d0e8ed748c60cc62025eb8c30048fabe964efc3579a9ce69d8147f7d3a3126b0",
+    "proof/epoch.cfg": "6c2fe3365ff428c5bd12509328fc13ec2d16078bae80727af7663c387d012258",
+    "proof/keep.cfg": "2dd450959c653f449ea584ff3bd33ec5d5960cd0628281ec146ef0206dcca4a9",
+    "proof/legacy.cfg": "09f6acb195c9b3db141252609f56f2c565d0c6f7704766746a5e901e32f443d0",
+    "proof/recheck.cfg": "fbf62e5e849f28c0a3e92ddf122eb00b1ef2189f50a95d27960b6614ec95cecb",
+    "proof/rotation.cfg": "875d78c2aa3cfd5485266f35e0046a87d82c16e6149242dd4f717ee2b24982b6",
+    "proof/stale.cfg": "2b6a973e5236a19e9a969c53dceb3345229bdc850c737a267d33e707bddf7023",
+    "proof/terms.cfg": "70843f2ad482425ed1d42f3eb56c0649ef7bba1bff93fd47e350325e4bbf7feb",
+    "proof/three.cfg": "3deadd82c669567005443add8d54d10e51a7cff894b0bdabf73e4fc52aca2470",
+    "proof/trap.cfg": "f53102f50b5ae01f8665536613edce12e4c52618ee6034afdb97be17d3f4c21f",
+    "proof/twice.cfg": "5d423e27255c89e6fa322eb5c9a50caa1dba880c0e1c26fdcc57996c01ba9846",
+    "proof/unpriced.cfg": "f846a9b4d30c406d33e359247723b58990f4a5a589b86cd0e3fcd096ec98f9e8",
+    "proof/verification.toml": "c600fdb94dc54daf8818ca1051ef27f04ebe49b907fee4c6ba42e4cd4114ad86"
+  },
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "modules": {
+    "GuardActivation": "620f572ffddf33b3e19773bf8cff6032f41af401cb85a9966c77d35dc5121b60",
+    "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+    "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+    "ICInstall": "0b98d97cc0ab2aa44eaae357b5c63f18492ee96594a03af3ee47d6d5fc5b08ed",
+    "ICManagement": "60f964993ed77f2413c5be87ae5d3e2e02f6bd94d5a6970bbc467d0d8fdd3933",
+    "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+    "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+  },
+  "property": "GuardActivationSafety",
+  "runner": {
+    "check.py": "4b2b691505ed583d6bfa873a02f5c26e07ab642aec1505fe467ea81514178272",
+    "rehearse.sh": "e5266bc2dba331e716ea260450591fae27185ec8a22a5c2a99e376831c51107c"
+  },
+  "status": "design-checked",
+  "target": "ic",
+  "witnesses": {
+    "NeverAccepted": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace",
+      "Advance",
+      "Advance",
+      "Advance",
+      "Replay"
+    ],
+    "NeverAgain": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Advance",
+      "Activate"
+    ],
+    "NeverAge": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Replace"
+    ],
+    "NeverBlocked": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Advance",
+      "Replace"
+    ],
+    "NeverCancelled": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Advance",
+      "Advance",
+      "Replace",
+      "Replay"
+    ],
+    "NeverChanged": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace",
+      "Advance",
+      "Advance",
+      "Replay"
+    ],
+    "NeverConflict": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace",
+      "Replay"
+    ],
+    "NeverDenied": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate"
+    ],
+    "NeverEarly": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Replace"
+    ],
+    "NeverEpoch": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate"
+    ],
+    "NeverFull": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate"
+    ],
+    "NeverKeep": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace",
+      "Upgrade"
+    ],
+    "NeverLegacy": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Replace",
+      "Activate",
+      "Advance",
+      "Advance",
+      "Replay"
+    ],
+    "NeverOld": [
+      "Upgrade",
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Advance",
+      "Replay"
+    ],
+    "NeverPostTrap": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace",
+      "Upgrade"
+    ],
+    "NeverRequote": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Replace"
+    ],
+    "NeverRotation": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate",
+      "Advance",
+      "Advance",
+      "Replace"
+    ],
+    "NeverStale": [
+      "Upgrade",
+      "Advance",
+      "Activate"
+    ],
+    "NeverThree": [
+      "Upgrade",
+      "Activate"
+    ],
+    "NeverTrap": [
+      "Upgrade",
+      "Advance",
+      "Advance",
+      "Activate"
+    ]
+  }
+}

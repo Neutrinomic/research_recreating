@@ -1,0 +1,132 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "ExitSafety",
+  "runner": "9b8038ac87dd960fff0a00b29b19803f2cf992889f702c1ab216538d93732678",
+  "model": {
+    "config": "e1b81c6d84c2fe1eb3a805ac711f33c9447d7430d2c625521c13614f4577ecff",
+    "distinctStates": 74,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverBefore",
+      "NeverAfter",
+      "NeverFirst",
+      "NeverSecond",
+      "NeverReverse",
+      "NeverOwner",
+      "NeverTrap",
+      "NeverLostExit",
+      "NeverLate"
+    ],
+    "modules": {
+      "Exit": "028aeb48cb118cceae930181a8c7f9e175a8b118167e718b15df4177a885b114",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "blank": {
+      "config": "29b292ed1e7c9cc5733c9efad4038b0203b6179746e5b5a2736037de396dd86d",
+      "refuted": "ExitSafety",
+      "at": "Read"
+    },
+    "borrow": {
+      "config": "610216d32a449db02f2a803ed4755afd0c13a5369b5e9df457fbdfae50f41645",
+      "refuted": "ExitSafety",
+      "at": "Request"
+    },
+    "clear": {
+      "config": "68f9d1ea0bd61ee9df5746408e0797835ef3bbc797891de4c76c9323860ca25e",
+      "refuted": "ExitSafety",
+      "at": "ExitRead"
+    },
+    "drop": {
+      "config": "ea8b1e8eb3d78e2b2bf936fb7cb28583d3b5d03b52bb432af24ac1d54ec3c2ce",
+      "refuted": "ExitSafety",
+      "at": "Review"
+    },
+    "dropExit": {
+      "config": "4b979c4c85f1d9fdc5179c80940469185efa472bf6ad07a3098083b140e819e9",
+      "refuted": "ExitSafety",
+      "at": "Read"
+    },
+    "emptyExit": {
+      "config": "30079611bd8bc0457b012aae56b7018a67f60db2355f6ee9d5b85e94fe182f73",
+      "refuted": "ExitSafety",
+      "at": "ExitRead"
+    },
+    "exchange": {
+      "config": "d50648ec3be7f30f77fa8a55bc8d8e16524bc3fe2450ccf86abf0e948c710f02",
+      "refuted": "ExitSafety",
+      "at": "Review"
+    },
+    "fee": {
+      "config": "f4497dff7107f887cd3b3b4d1c783bf3d9503fa1d3dbae668378b82da3b164b2",
+      "refuted": "ExitSafety",
+      "at": "Reserve"
+    },
+    "forget": {
+      "config": "cf541d22347fff859463be871ede28f02d4d7df019b9c2189ec7a9fe37c5b1b8",
+      "refuted": "ExitSafety",
+      "at": "Request"
+    },
+    "key": {
+      "config": "16a81a025629b459677b66b69b4b41a41c812f4038921752328e48a20cdbe5e1",
+      "refuted": "ExitSafety",
+      "at": "Review"
+    },
+    "old": {
+      "config": "e63a779d371d9546760b44b5ec4b986faf5ee74a13f608a1940c19fc73a00e07",
+      "refuted": "ExitSafety",
+      "at": "Review"
+    },
+    "over": {
+      "config": "3f8b43b915cd9edd6f73dbf323aebcd55f07bdeb1d4fa975843c5aa15614327e",
+      "refuted": "ExitSafety",
+      "at": "Review"
+    },
+    "overwrite": {
+      "config": "77f46cea3be1358f91c18c51765e75ffce7f666cc720536fe2c778357e8e8240",
+      "refuted": "ExitSafety",
+      "at": "Review"
+    },
+    "owner": {
+      "config": "9cadb43528b43f484e01f5ab7f1c36880bbf180d900c0a385fcf3ef4b77d02f2",
+      "refuted": "ExitSafety",
+      "at": "Review"
+    },
+    "reissue": {
+      "config": "2610a63c7b6ff1d8259eafff2b836d1f9e989410f3d6f959fd153c7a3a673c6b",
+      "refuted": "ExitSafety",
+      "at": "Retry"
+    },
+    "reload": {
+      "config": "4a4aebb442ecaa86e28ae6f508325acbcc8905c60a4bea2b789765e8d03c280a",
+      "refuted": "ExitSafety",
+      "at": "Reload"
+    },
+    "stale": {
+      "config": "bf68c75729fac60b7eb1d3724c01ab09b84aabfffa9ca3afd925e1b7f8240d42",
+      "refuted": "ExitSafety",
+      "at": "Reserve"
+    },
+    "terms": {
+      "config": "599eb3300374ecdd9452416139dc68b9b3e50118dea53d75107c3216fc589f3a",
+      "refuted": "ExitSafety",
+      "at": "Read"
+    },
+    "trap": {
+      "config": "8bac1983b82be7da99dfe426b1eabdda3b7f014f8360d8aeb81c854274010de9",
+      "refuted": "ExitSafety",
+      "at": "Request"
+    },
+    "wrongExit": {
+      "config": "a97edf997a67279612a8d3a55b46bb4d5d87dfaebc45931f06a199b1b9f68286",
+      "refuted": "ExitSafety",
+      "at": "ExitRead"
+    }
+  }
+}

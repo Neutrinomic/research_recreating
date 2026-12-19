@@ -1,0 +1,237 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SoleSafe"
+property = "Only verified targets, hashes, original owners and exclusive root control permit opening. A closed sale can never redirect control or return it on success. Refund authorization is independent of controller recovery."
+assumptions = ["Two immutable apps, two bids, one delayed settings request at a time. Honest management plane, no subnet admins, immutable trusted Civic roles and one pinned original fallback per app. Sweep abstracts all confirmed individual stakes and ICP ledger effects. No upgrade or application business logic modeled beyond its authorization gate.", "Owner consent and management read authentication are trusted predicates. No mutable fallback recipient. No sale actor other than the original owners and Root can change app controllers."]
+
+[[check]]
+name = "sole"
+kind = "model"
+claims = ["SoleSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/SoleRoot.cfg",
+           "--witness", "NeverRejectedOwner",
+           "--witness", "NeverDenied",
+           "--witness", "NeverRefused",
+           "--witness", "NeverExtra",
+           "--witness", "NeverHash",
+           "--witness", "NeverTarget",
+           "--witness", "NeverLateHandoff",
+           "--witness", "NeverPartialRollback",
+           "--witness", "NeverBid",
+           "--witness", "NeverLive",
+           "--witness", "NeverAborted",
+           "--witness", "NeverRefundFirst",
+           "--witness", "NeverRestoreFirst",
+           "--witness", "NeverRecovery",
+           "--witness", "NeverRetried",
+           "--witness", "NeverLateDuplicate",
+           "--witness", "NeverAfterTrap",
+           "--witness", "NeverMismatch",
+           "--witness", "NeverOutcomeLock",
+           "--witness", "NeverDue",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultforged"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultforged.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultextra"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultextra.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faulthash"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faulthash.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faulttarget"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faulttarget.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultearlyopen"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultearlyopen.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultexpiredopen"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultexpiredopen.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultreopen"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultreopen.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultsubstitute"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultsubstitute.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultassume"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultassume.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultbadevidence"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultbadevidence.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultredirect"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultredirect.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultwithhold"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultwithhold.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultcreditdenial"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultcreditdenial.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultrelease"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultrelease.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "faultunauthorized"
+kind = "control"
+claims = ["SoleSafe"]
+violation = "SoleSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Faultunauthorized.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "MemberProgress"
+property = "A due timer or helper can close the sale. Committed stakes can reach live governance and aborted accepted bids can be refunded without any controller service."
+assumptions = ["Two immutable apps, two bids, one delayed settings request at a time. Honest management plane, no subnet admins, immutable trusted Civic roles and one pinned original fallback per app. Sweep abstracts all confirmed individual stakes and ICP ledger effects. No upgrade or application business logic modeled beyond its authorization gate.", "Weak fairness for advancing time, successful wakes or helpers and successful ledger, stake and activation operations. No controller fairness or outcome delivery assumed."]
+
+[[check]]
+name = "members"
+kind = "model"
+claims = ["MemberProgress"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Members.cfg",
+           "--witness", "NeverDue",
+           "--witness", "NeverRefundFirst",
+           "--witness", "NeverLive",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stallednowake"
+kind = "control"
+claims = ["MemberProgress"]
+violation = "MemberProgress"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Stallednowake.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stalledwithhold"
+kind = "control"
+claims = ["MemberProgress"]
+violation = "MemberProgress"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Stalledwithhold.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stalledwaitreceipt"
+kind = "control"
+claims = ["MemberProgress"]
+violation = "MemberProgress"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Stalledwaitreceipt.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "ControllerProgress"
+property = "Each app handed over before or during a cancelled launch or held during an aborted sale eventually returns to the fixed, verified original owner set."
+assumptions = ["Two immutable apps, two bids, one delayed settings request at a time. Honest management plane, no subnet admins, immutable trusted Civic roles and one pinned original fallback per app. Sweep abstracts all confirmed individual stakes and ICP ledger effects. No upgrade or application business logic modeled beyond its authorization gate.", "Additionally require terminal outcome observation, eventual submitted handoff, dispatch, successful outcome or timeout and exact evidence. Repeated settings attempts are eventually serviced. No external mutation after restitution."]
+
+[[check]]
+name = "authorities"
+kind = "model"
+claims = ["ControllerProgress"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Authorities.cfg",
+           "--witness", "NeverBlocked",
+           "--witness", "NeverAborted",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stalledcontroller"
+kind = "control"
+claims = ["ControllerProgress"]
+violation = "ControllerProgress"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/SoleRoot.tla", "--config", "proof/Stalledcontroller.cfg",
+           "--out-dir", "{out}"]

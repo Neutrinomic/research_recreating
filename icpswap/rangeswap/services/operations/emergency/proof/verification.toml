@@ -1,0 +1,47 @@
+version = 1
+inputs = ["proof", "pause.mjs", "pause.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "GuardedPause"
+property = "A single approved direct pause sends once at most after matching enrollment and policy checks. A lost reply can only establish a current pause through a fresh observation."
+assumptions = ["One client instance and an initially open activation, a preflight drift, optional trading with a changing IC version, one delivery and one observation. The signer, registry, generated clients and read provenance are trusted. A change after the final check can race delivery. The model establishes no global lock or guarantee of availability."]
+
+[[check]]
+name = "pause"
+kind = "model"
+claims = ["GuardedPause"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/EmergencyPause.tla", "--tlc-jar", "{tlc}", "--witness", "NeverBusy", "--witness", "NeverLost", "--witness", "NeverUnknown", "--witness", "NeverDrift", "--witness", "NeverExpired", "--witness", "NeverLock", "--witness", "NeverRefused", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Approval"
+kind = "control"
+claims = ["GuardedPause"]
+violation = "GuardedPause"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/EmergencyPause.tla", "--tlc-jar", "{tlc}", "--config", "proof/EmergencyPauseApproval.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Stale"
+kind = "control"
+claims = ["GuardedPause"]
+violation = "GuardedPause"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/EmergencyPause.tla", "--tlc-jar", "{tlc}", "--config", "proof/EmergencyPauseStale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Repeat"
+kind = "control"
+claims = ["GuardedPause"]
+violation = "GuardedPause"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/EmergencyPause.tla", "--tlc-jar", "{tlc}", "--config", "proof/EmergencyPauseRepeat.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Unverified"
+kind = "control"
+claims = ["GuardedPause"]
+violation = "GuardedPause"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/EmergencyPause.tla", "--tlc-jar", "{tlc}", "--config", "proof/EmergencyPauseUnverified.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "unit"
+kind = "custom"
+claims = ["GuardedPause"]
+command = ["node", "--test", "pause.test.mjs"]

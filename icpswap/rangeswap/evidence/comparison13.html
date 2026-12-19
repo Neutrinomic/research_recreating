@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>RangeSwap 13 and ICPSwap V3 pool costs</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff;--ink:#172b37;--faint:#526371;--rule:#d8e0e5;--track:#eef2f4;--ours:#00746b;--theirs:#ab6214;--focus:#3c63c4}
+@media(prefers-color-scheme:dark){:root{--paper:#141c21;--ink:#ecf3f5;--faint:#b7c8cf;--rule:#384751;--track:#25343b;--ours:#52cdbf;--theirs:#e6ac64;--focus:#86b6fe}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.48 var(--font-sans,system-ui,sans-serif);color:var(--ink);background:var(--paper)}
+main{margin:auto;max-width:760px;padding:clamp(12px,3vw,26px)}
+h1{font-size:clamp(20px,4vw,25px);letter-spacing:-.03em;line-height:1.2;margin:0}
+header,.line,.legend,.bar,.key{display:flex;align-items:center;gap:12px}
+header,.line{justify-content:space-between;flex-wrap:wrap}
+header label{margin-left:0;font-size:13px;font-weight:550;color:var(--faint)}
+select{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:7px;padding:6px;cursor:pointer}
+small,.line span,.units{font-size:13px;color:var(--faint)}
+nav{display:flex;gap:4px;padding:4px;background:var(--track);border-radius:10px;margin:17px 0}
+button{flex:1;font:inherit;font-weight:600;cursor:pointer;background:transparent;color:inherit;padding:8px 3px;border:0;border-radius:7px;line-height:1.2}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.legend{gap:16px;flex-wrap:wrap}
+.key{gap:6px;font-weight:550;font-size:13px}
+i{width:11px;height:11px;border-radius:3px}
+.ours{background:var(--ours)}
+.theirs{background:var(--theirs)}
+label{display:flex;align-items:center;gap:5px;font-size:13px;margin-left:auto;cursor:pointer}
+input{accent-color:var(--ours);margin:0;width:15px;height:15px}
+.units{margin:8px 0 2px}
+section{margin:15px 0 0}
+.line{line-height:1.35;margin-bottom:5px;gap:3px 8px}
+.line span{font-variant-numeric:tabular-nums}
+strong{font-weight:620}
+.bar{margin:3px 0;gap:10px}
+.track{flex:1;background:var(--track);border-radius:4px;overflow:hidden}
+.track div{height:13px;border-radius:4px}
+.num{text-align:right;font-size:13px;font-variant-numeric:tabular-nums;min-width:8ch}
+.exact .num{min-width:20ch}
+p{margin:18px 0 5px;border-top:1px solid var(--rule);padding-top:13px;font-weight:550}
+footer small{display:block}
+footer small+small{margin-top:8px}
+a{color:inherit;text-underline-offset:2px}
+@media(max-width:480px){.legend{gap:6px 12px}.line span,.key,label,.units,small{font-size:12px}button{font-size:13px}label{margin-left:0}.num{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Pool costs on PocketIC</h1>
+<label>Compare against <select id="baseline"><option value="upstream">ICPSwap V3</option><option value="before">RangeSwap 12</option></select></label></header>
+<nav aria-label="Measurement"><button id="trades" type="button" aria-pressed="true">Per operation</button><button id="daily" type="button" aria-pressed="false">Quiet days</button><button id="quiet" type="button" aria-pressed="false">Cumulative</button></nav>
+<div class="legend"><span class="key"><i class="theirs"></i><span id="baseName">ICPSwap V3</span></span><span class="key"><i class="ours"></i>RangeSwap 13</span><label><input id="exact" type="checkbox">Exact cycles</label></div>
+<div class="units" id="units"></div>
+<div id="rows"></div>
+<noscript>Enable JavaScript to compare costs, or use the linked measurements below.</noscript>
+<footer>
+<p id="note" role="status"></p>
+<small id="scope"></small>
+<small><a href="paired-build13.json">Paired trades</a> · Quiet days for <a href="idle13.json">build 13</a> and <a href="idle12.json">build 12</a></small>
+</footer>
+</main>
+<script>
+'use strict';
+const measurements={"upstream": {"swaps": [["Opening a liquidity position", 90547928, 33391202], ["Swaps from pool credit", 227782258.65625, 27601183.625], ["Swaps from a wallet", 343999459.46875, 116740978.4375]], "days": [[3033959718, 1790289991], [1246013961, 1764166272], [1171913804, 1769080213], [1172714042, 1770288224]], "idle": [1171873283, 1769019088]}, "before": {"swaps": [["Opening a liquidity position", 32908240, 33391202], ["Swaps from pool credit", 27156745.125, 27601183.625], ["Swaps from a wallet", 115409449.5, 116740978.4375]], "days": [[1786572271, 1790289991], [1760772462, 1764166272], [1765676950, 1769080213], [1766882636, 1770288224]], "idle": [1765615680, 1769019088]}};
+const buttons=['trades','daily','quiet'];
+const get=id=>document.getElementById(id);
+function add(to,tag,css,text=''){
+  const node=document.createElement(tag);
+  node.className=css;
+  node.textContent=text;
+  to.append(node);
+  return node;
+}
+
+const exactFormat=new Intl.NumberFormat('en-US',{maximumFractionDigits:8});
+const format=v=>exactFormat.format(v);
+const less=(a,b)=>a===b?'Equal cost':Math.abs((b/a-1)*100).toFixed(2)+'% '+(b<a?'less':'more')+' for build 13';
+const difference=(a,b)=>format(Math.round(Math.abs(b-a)/1e6))+' million cycles '+(b<a?'lower':'higher');
+let view='trades';
+function show(id){
+  view=id;
+  const source=get('baseline').value;
+  const old=source==='upstream'?'ICPSwap V3':'RangeSwap 12';
+  get('baseName').textContent=old;
+  const {days,swaps,idle}=measurements[source];
+  const totals=[0,0];
+  const cumulative=days.map(pair=>pair.map((v,j)=>totals[j]+=v));
+  for(const name of buttons) get(name).setAttribute('aria-pressed',String(name===id));
+  const trades=id==='trades',daily=id==='daily',exact=get('exact').checked;
+  const amount=trades?1e6:1e9;
+  const suffix=trades?'per operation':daily?'per quiet day':'since the last trade';
+  get('units').textContent=(exact?'Cycles':trades?'Millions of cycles':'Billions of cycles')+' '+suffix;
+  const rows=trades?swaps:(daily?days:cumulative).map((pair,i)=>[(daily?'Day ':'Through day ')+(i+1),...pair]);
+  const max=Math.max(...rows.flatMap(r=>r.slice(1)));
+  const list=get('rows');
+  list.classList.toggle('exact',exact);
+  list.replaceChildren();
+  for(const [label,a,b] of rows){
+    const row=add(list,'section','');
+    const caption=add(row,'div','line');
+    add(caption,'strong','',label);
+    add(caption,'span','',less(a,b));
+    for(const [key,value,name] of [['theirs',a,old],['ours',b,'RangeSwap 13']]){
+      const group=add(row,'div','bar');
+      const track=add(group,'div','track');
+      track.setAttribute('aria-hidden','true');
+      add(track,'div',key).style.width=(100*value/max)+'%';
+      const text=exact?format(value):(value/amount).toFixed(trades?2:3);
+      const n=add(group,'span','num',text);
+      n.title=name+' · '+format(value)+' cycles';
+      group.setAttribute('role','img');
+      group.setAttribute('aria-label',name+', '+format(value)+' cycles');
+    }
+  }
+
+  const crossover=cumulative.findIndex(pair=>pair[1]>pair[0]);
+  const tradeNote=source==='upstream'?'Build 13 saved the most on swaps from pool credit. Both pools delivered equal gross output on each route.':'Build 13 used slightly more cycles than build 12 on all three operations. Gross trade outputs matched.';
+  const quietNote=(crossover>0?'Build 13 used fewer cycles through day '+crossover+'. ':'')+'By day four, build 13’s total was '+difference(...totals)+'.';
+  get('note').textContent=trades?tradeNote:daily?'Build 13’s cost was '+difference(...days[0])+' on day one and '+difference(...days[3])+' on day four.':quietNote;
+  get('scope').textContent=trades?'Three runs per pool with one funded range. Each trade figure is the median of three averages over 32 trades. Costs exclude other canisters and ledger fees.':'Four simulated days after 64 trades, with no new operations. Includes scheduled work, with one measured status probe deducted per pool per day. The reported idle charge alone was '+format(idle[1])+' cycles per day on build 13 and '+format(idle[0])+' on '+old+'.';
+}
+for(const id of buttons) get(id).addEventListener('click',()=>show(id));
+get('baseline').addEventListener('change',()=>show(view));
+get('exact').addEventListener('change',()=>show(view));
+show(view);
+</script>
+</body>
+</html>

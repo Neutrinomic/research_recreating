@@ -1,0 +1,11 @@
+{
+  "name": "rangeswap-governance-review",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "devDependencies": {"typescript":"5.9.3", "@types/node":"24.19.5"},
+  "dependencies": {
+    "@dfinity/pic": "0.16.1",
+    "@icp-sdk/core": "6.1.0"
+  }
+}

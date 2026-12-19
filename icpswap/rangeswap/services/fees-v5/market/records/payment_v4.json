@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 1793,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/test/keep.mjs",
+    "sha256": "f347500a9a9c3ce1644f5987664247b33eb51f9e7449d259f97cb860beba6705"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "baseline": {
+    "bytes": 214204,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/fees-v4/target/exact/build/fees.manifest.json",
+    "sha256": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d"
+  },
+  "stages": [
+    {
+      "step": 1,
+      "candidate": {
+        "bytes": 219510,
+        "path": "/srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/target/exact/build/fees.manifest.json",
+        "sha256": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45"
+      },
+      "preflight": {
+        "baseline": {
+          "compiler": {
+            "identity": "37cba0df20c88f836cc6a3efa80dc3504a7aa2bdcd64358c5dc1e3bc646d4619",
+            "raw": "37cba0df20c88f836cc6a3efa80dc3504a7aa2bdcd64358c5dc1e3bc646d4619",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_icpswap/rangeswap/services/fees-v4/target/exact/build/fees.manifest.json",
+          "wasm_sha256": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89"
+        },
+        "candidate": {
+          "compiler": {
+            "identity": "37cba0df20c88f836cc6a3efa80dc3504a7aa2bdcd64358c5dc1e3bc646d4619",
+            "raw": "37cba0df20c88f836cc6a3efa80dc3504a7aa2bdcd64358c5dc1e3bc646d4619",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/target/exact/build/fees.manifest.json",
+          "wasm_sha256": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+        },
+        "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+        "status": "compiler-policy-match"
+      },
+      "check": "Recovered one committed transfer after KEEP. Both clients read the matching receipt.",
+      "verified": true
+    }
+  ],
+  "ticks": {
+    "submitted": 256,
+    "asynchronous": 0,
+    "completed": 0
+  }
+}

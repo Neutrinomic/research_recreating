@@ -1,0 +1,33 @@
+{
+  "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+  "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+  "raw": "cee94523bf426c72d8f3f00692aa09000ab5b569c58306f42d8ed4dcf5d455fc",
+  "archivedInputs": 1300,
+  "identical": [
+    "rangeswap.inspect.json",
+    "rangeswap.memory.json",
+    "rangeswap.metadata.json.gz",
+    "rangeswap.origin.json",
+    "rangeswap.policies.json",
+    "rangeswap.raw.policies.json",
+    "rangeswap.raw.wasm",
+    "rangeswap.source-archive.json.gz",
+    "rangeswap.source-before.json",
+    "rangeswap.toolchain.txt",
+    "rangeswap.wasm",
+    "rangeswap.wasm-tool",
+    "rangeswap.wire.codec.mjs",
+    "rangeswap.wire.codec.mts",
+    "rangeswap.wire.json",
+    "rangeswap.wire.runtime.mjs",
+    "rangeswap.wire.runtime.mts",
+    "rangeswap.wire.ts"
+  ],
+  "elapsed": [
+    155.006677207,
+    183.045198397
+  ],
+  "newManifest": "3243fd49119e221ff9b0e2d13bbd81ce91d86ac30f17b22f111900ded5b3a1d3",
+  "log": "980b2bcb6a4c253f2b7029e3471cad2fa2e45b14d86529a66ada7a5281e95f8a",
+  "verification": "3d03d120a88866cddb3924ac0b0bb5d0f3cd9337fec858a6ac63cbb2cfbbe79d"
+}

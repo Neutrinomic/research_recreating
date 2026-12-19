@@ -1,0 +1,206 @@
+{
+  "C14": {
+    "memory": {
+      "data_end": 1453825,
+      "heap_base": 1453840,
+      "startup_reset_bytes": 372481
+    },
+    "outputs": 19,
+    "sha256": {
+      "manifest.json": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+      "policies.json": "0194e37454aab6a353b89a20fd9d9b3cced7578fd640c6128b1a33d82a000660",
+      "raw.wasm": "cee94523bf426c72d8f3f00692aa09000ab5b569c58306f42d8ed4dcf5d455fc",
+      "source-archive.json.gz": "0253c94e69a10aac9a28e7501986bde99b4d72ced36bbc6892fff4ddf56b495e",
+      "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "wire.json": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+    },
+    "sources": 1300,
+    "wasmBytes": 3781589
+  },
+  "equalOutputs": [
+    "toolchain.txt",
+    "wasm-tool",
+    "wire.codec.mjs",
+    "wire.codec.mts",
+    "wire.json",
+    "wire.runtime.mjs",
+    "wire.runtime.mts",
+    "wire.ts"
+  ],
+  "memoryInitialBytes": 31522816,
+  "modules": {
+    "raw.wasm": {
+      "bytes": [
+        4317895,
+        4318055
+      ],
+      "changedSections": [
+        {
+          "bytes": [
+            25,
+            25
+          ],
+          "section": "global"
+        },
+        {
+          "bodies": 3950,
+          "bytes": [
+            3270214,
+            3270214
+          ],
+          "changedBodies": 2283,
+          "section": "code"
+        },
+        {
+          "bytes": [
+            367726,
+            367886
+          ],
+          "section": "data"
+        },
+        {
+          "bytes": [
+            44158,
+            44158
+          ],
+          "section": "custom/icp:private cdk-rsx-compatibility"
+        }
+      ],
+      "embeddedPaths": [
+        [
+          "/build/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/payment.rs",
+          "/build/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/swap.rs"
+        ],
+        [
+          "/srv/shared/exptemp_icpswap/rangeswap/services/journeys14/rebuild/target/intermediate/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/payment.rs",
+          "/srv/shared/exptemp_icpswap/rangeswap/services/journeys14/rebuild/target/intermediate/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/swap.rs"
+        ]
+      ],
+      "pathBytesAdded": 158
+    },
+    "wasm": {
+      "bytes": [
+        3781589,
+        3781749
+      ],
+      "changedSections": [
+        {
+          "bytes": [
+            25,
+            25
+          ],
+          "section": "global"
+        },
+        {
+          "bodies": 3953,
+          "bytes": [
+            3270725,
+            3270725
+          ],
+          "changedBodies": 2284,
+          "section": "code"
+        },
+        {
+          "bytes": [
+            367708,
+            367868
+          ],
+          "section": "data"
+        },
+        {
+          "bytes": [
+            44158,
+            44158
+          ],
+          "section": "custom/icp:private cdk-rsx-compatibility"
+        },
+        {
+          "bytes": [
+            1283,
+            1283
+          ],
+          "section": "custom/icp:public cdk-rsx-memory-profile"
+        }
+      ],
+      "embeddedPaths": [
+        [
+          "/build/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/payment.rs",
+          "/build/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/swap.rs"
+        ],
+        [
+          "/srv/shared/exptemp_icpswap/rangeswap/services/journeys14/rebuild/target/intermediate/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/payment.rs",
+          "/srv/shared/exptemp_icpswap/rangeswap/services/journeys14/rebuild/target/intermediate/wasm64-unknown-unknown/release/build/rangeswap/762500ee3285455a/out/swap.rs"
+        ]
+      ],
+      "pathBytesAdded": 158
+    }
+  },
+  "operatorCounts": {
+    "operators": 1367385,
+    "simd_operators": 30621
+  },
+  "order": [
+    "C14",
+    "relocated"
+  ],
+  "policies": {
+    "compilerFingerprintsRecomputed": [
+      "c18e5f84695fa8b8964f0c3275bf1e9e1487f386638060795eeab97d5ba8fab0",
+      "5e845958fe21bc1f553c4a0dfb99812dcff53518f48704e7215dfdabbf6e6a4a"
+    ],
+    "differentFlags": [
+      [
+        "--remap-path-prefix=/srv/shared/exptemp_icpswap/rangeswap/target/src-candidate13=/workspace",
+        "--remap-path-prefix=/srv/shared/exptemp_icpswap/rangeswap/services/journeys14/rebuild/target/source=/workspace"
+      ],
+      [
+        "--remap-path-prefix=/srv/shared/exptemp_icpswap/rangeswap/target/src-candidate13/target=/build",
+        "--remap-path-prefix=/srv/shared/exptemp_icpswap/rangeswap/services/journeys14/rebuild/target/source/target=/build"
+      ]
+    ],
+    "equalNonCompiler": 25,
+    "sameContext": "95e5ed902607e18c9743948f84142895ae3acf66d5314e79e5789d9ca7876563"
+  },
+  "receipts": {
+    "preflight": "compiler-policy-mismatch",
+    "sha256": {
+      "build.log": "3bb1cdae137195ab56890910a37d267672d7cc92ef296ab23a4c4183c4cdc488",
+      "preflight.log": "1be58817c9d29409f669135105c5f00ada833afe6204450b55930c56c9fddc27",
+      "verify.again": "84e7be62693cca94fbf0d533b88b434bb25ce733feb92a1598e67ac94e983a07",
+      "verify.log": "84e7be62693cca94fbf0d533b88b434bb25ce733feb92a1598e67ac94e983a07"
+    }
+  },
+  "relocated": {
+    "memory": {
+      "data_end": 1453985,
+      "heap_base": 1454000,
+      "startup_reset_bytes": 372641
+    },
+    "outputs": 19,
+    "sha256": {
+      "manifest.json": "bcba5509f4ca2f3e5a3d8b967a95995d538bb7d4d4f032fe4706f2b03c88c1d3",
+      "policies.json": "a3c41f20eba525eb8cde2d5739c6dcc42c0d76e8596069c475851ea99d069325",
+      "raw.wasm": "2a0d978922f50033dedfe6facecd7f28a4b7bb41951229f5b7e1e5a2bdb16161",
+      "source-archive.json.gz": "947bff3824314702c92f3c715a0613d25b81e955a908502ed91bb5a2617e4352",
+      "wasm": "b0bbf0e85125b8985808e61dcbcbd5143ca93a248804a87f2fcaa72df75f10a2",
+      "wire.json": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+    },
+    "sources": 1300,
+    "wasmBytes": 3781749
+  },
+  "scope": "Offline relocation negative control only. No installation or wallet use.",
+  "sourcesCompared": {
+    "externalFiles": 716,
+    "fixtures": {
+      "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+      "target/trusted_cycles.wasm": "32ba59a33e47a6543c6766797e6f864a910607d0873d09f4e3560064cfd66604"
+    },
+    "projectFiles": 584,
+    "projectPathToSha256MapDigest": "18d7d8c21bb72f4a249be3623ee33ba4495c7ae044c2d5c249f271b072c25741"
+  },
+  "takt": {
+    "crate::workflows::payment": "d849df8768cda1f8b1ff6f9206fa53b34d7325c6f9e734b24a35eed624157b47",
+    "crate::workflows::swap": "296fc0c63c5e0d1e55a64240790843f41242d48884770b45f3abdb251c8f6023"
+  },
+  "wireMethods": 106
+}

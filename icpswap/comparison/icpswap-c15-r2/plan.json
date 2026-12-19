@@ -1,0 +1,57 @@
+{
+  "comparison": "icpswap-c15-r2",
+  "date": "2026-12-19",
+  "origin": "icpswap-c15-r1",
+  "scope": "Retrospective audit of R1. Same builds and measurements. Rate the formal evidence in each repository for each named design property, separately from tests and audit history. No new overall index. Preserve the three R1 submissions unchanged.",
+  "planSHA256": "f4d8ba46fa365a0deacc71f856aa538a21bc7314ab55d2c3a2f94a1a3d3c029d",
+  "subjects": {
+    "A": "ICPSwap source at 5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+    "B": "RangeSwap application model sources and recorded results, with C15, registry V7, receiver V5, catalog V2 as implementation targets. No SDK examples."
+  },
+  "claims": [
+    [
+      "P",
+      "Payout",
+      "Preserve gross value across one payout, holds and dust."
+    ],
+    [
+      "V",
+      "Vault",
+      "Protect another owner's reserved amount during a competing spend."
+    ],
+    [
+      "S",
+      "Swap step",
+      "Round a single exact-input step and refuse it without changing the book."
+    ],
+    [
+      "D",
+      "Delivery",
+      "Distinguish settlement from application of a delivered record."
+    ],
+    [
+      "H",
+      "Claim history",
+      "Couple an accepted protocol claim to receiver credit and its public history entry."
+    ],
+    [
+      "U",
+      "Receiver upgrade",
+      "Preserve the payment hold across an upgrade and avoid a second transfer."
+    ],
+    [
+      "R",
+      "Registry rotation",
+      "Reject unauthorized or stale image transitions in a registry rotation."
+    ]
+  ],
+  "levels": [
+    "No reproducible application-specific formal result located for this property in the reviewed tree.",
+    "A checkable specification and recorded successful formal check of the named property.",
+    "A checked model with a reachable witness and a deliberate fault that violates the named property.",
+    "An inductive argument over arbitrary modeled steps with a solver-checked base and preservation, a reachable example and a failing control.",
+    "A formally checked model plus reviewed qualification of this property against traces or steps of the exact target executable. State the tested scope.",
+    "A machine-checked proof relating the relevant executable behavior to this property for every allowed execution under explicit assumptions."
+  ],
+  "rules": "Record the highest supported level per claim on each side. Levels describe kinds of evidence, not equal distances, maturity, safety or coverage. 4 requires an implementation link but need not use induction. Mark U for inaccessible or disputed evidence. Zero concerns the reviewed artifacts alone. Tests, audits for a different revision, mathematical examples, source similarity and comparison-harness checks cannot establish any formal level. Compute a median only per claim with all three reviews and no unresolved factual dispute. Display raw votes and limitations. No sums or composite. Separately audit each R1 row for scope and whether its measured boundary supports its label."
+}

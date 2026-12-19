@@ -1,0 +1,124 @@
+{
+  "claims": {
+    "P": {
+      "title": "One payout, one destination",
+      "question": "Can a lost reply turn into spendable credit?",
+      "rule": "The original gross amount always equals the sum of the reserve, returned credit, wallet proceeds and fee. A timeout alone keeps the full hold. Repeated evidence cannot pay twice.",
+      "mutation": "Change the timeout rule to release the hold before the ledger decides. Z3 finds a step from InFlight to Released with the peer still pending. The preservation check fails.",
+      "limit": "One token and one dispatch. Fees stay fixed, evidence is honest and amounts are mathematical integers. This excludes the C15 fee retry path and machine overflow.",
+      "observed": "The installed C15 scenarios sampled residuals just below, equal to and above a fee of three atoms.",
+      "path": "Sent → Landed → Lost → Confirmed → Replay"
+    },
+    "V": {
+      "title": "Two owners, one vault",
+      "question": "Can a balance check miss a one-atom loss?",
+      "rule": "Every owner retains their own entitlement through fills, spending, withdrawals and late receipts. A debit known to the ledger but unconfirmed locally appears in the reconciliation exactly once.",
+      "mutation": "Allow a spend to use a reserved atom. Ada’s refund falls from 985 to 984. Both cash totals still balance. The owner-level invariant fails. The injected change is in a copy of the model.",
+      "limit": "Two owners and one asset, atomic local steps, fixed fee and honest final evidence. The original fault spends Ada’s own hold. Bo’s account is unchanged.",
+      "observed": "The separate reachable path starts from initial funds. It rules out a counterexample that only exists in an unreachable state.",
+      "path": "Partial → Raid"
+    },
+    "S": {
+      "title": "One price step",
+      "question": "Does a refused swap leave the book unchanged?",
+      "rule": "The model compares the rounded input and output with exact rational inequalities for one swap step in either direction. A zero return or a missed minimum leaves the original book intact.",
+      "mutation": "Round output up. The invariant fails on Execute because the output can exceed the allowed rounded amount.",
+      "limit": "Scale 16, fee 1/10, three starting prices, three liquidity values and gross inputs 1–10. Full Q96 arithmetic, overflow and multi-tick trades are outside this model.",
+      "observed": "Independent integer vectors and the paired swap runs test separate examples. Matching final state cannot prove every intermediate fill."
+    },
+    "D": {
+      "title": "Record delivery",
+      "question": "Does a network acknowledgement mean the record was applied?",
+      "rule": "Transport, application and confirmation are separate. A duplicate import must leave the trade volume unchanged. Catalog and private export cursors advance independently.",
+      "mutation": "Treat transport acceptance as confirmation while application is paused. The model reaches a false confirmation after two actions.",
+      "limit": "Starts after a completed swap of 20,000 atoms. One observed payout, one source, a six-record page and one retry. Eventual delivery and durable storage are outside scope.",
+      "observed": "The installed check sees 11 gross and 9 net. It exercises the delivery channels on a local fixture. No identical Reactor interface was required of ICPSwap."
+    },
+    "H": {
+      "title": "Claim history",
+      "question": "Can a public claim appear without receiver credit?",
+      "rule": "A successful discharge credits the configured receiver, clears the counters and records the two gross amounts together. A replay cannot credit them twice.",
+      "mutation": "Omit the credit but write the history row. The invariant fails when collection runs.",
+      "limit": "One pool, one receiver, four amount pairs, a seven-day gate and a short retained prefix. This is an internal credit. External payment happens separately.",
+      "observed": "A previously upgraded pool exposed three of five claims. Its legacy-gap label tells the reader that the visible amounts exclude an older prefix."
+    },
+    "U": {
+      "title": "Upgrade boundary",
+      "question": "Was the payment already reserved during KEEP?",
+      "rule": "The model carries receiver credit through the pool upgrade. Its Read step creates a payment hold after Keep. It checks duplicate dispatch in that later phase.",
+      "mutation": "Resend while waiting for evidence. A second debit violates the invariant. The trace shows exactly when the hold first becomes possible.",
+      "limit": "The original collector model covers a C14 → C15 pool upgrade with a bound V5 receiver, trusted roster and one retry. It leaves open what happens to a payment already held at KEEP.",
+      "observed": "In a separate installed protocol-claims test, seven reserved atoms survived KEEP. The owner resumed the withdrawal and received four after a three-atom fee at block 6. In the collector booking test only the receiver’s confirmation remained pending."
+    },
+    "R": {
+      "title": "Registry rotation",
+      "question": "Can a stale approval authorize a new image?",
+      "rule": "A target requires a valid approved path and an unchanged guard at commit. A competing transition can invalidate the saved revision.",
+      "mutation": "Reuse stale authority after a competing transition. The final commit violates GuardedRotation.",
+      "limit": "One active creation, one rotation and duplicate refusal. Observations must be truthful. A different registry protocol can have different safeguards.",
+      "observed": "Registry V7 accepts a specific predecessor. An older image or a cross-stack migration needs separate evidence."
+    }
+  },
+  "rows": {
+    "C01": {
+      "label": "Payout design",
+      "group": "design",
+      "boundary": "The original LP credit can be spent before its worker runs. C15 reserves immediately. The score records source protections. The timing race was never paired."
+    },
+    "C02": {
+      "label": "Trade fixture",
+      "group": "paired",
+      "boundary": "Both reached matching quotes and closing states on one narrow market. C15 direct fills were checked in aggregate. The fixture cannot establish general AMM correctness."
+    },
+    "C03": {
+      "label": "Recovery design",
+      "group": "design",
+      "boundary": "No paired lost-reply injection. C15 has a separate receipt test. An unresolved payment can still remain on hold indefinitely. G2 is open."
+    },
+    "C04": {
+      "label": "Artifact checklist",
+      "group": "artifacts",
+      "boundary": "Three points come from fixtures and local runs. Only one separates these products on formal work. The checklist has no separate point for induction."
+    },
+    "C05": {
+      "label": "Upgrade artifacts",
+      "group": "artifacts",
+      "boundary": "A populated C14 → C15 KEEP is a same-stack rehearsal. Moving ICPSwap state to C15 remains untested. G4 is open."
+    },
+    "C06": {
+      "label": "Service features",
+      "group": "design",
+      "boundary": "Five feature groups exist on both sides. Six of 22 journeys have matched outcomes and two more occur during setup. The 263-method inventory stops at build 13."
+    },
+    "C07": {
+      "label": "Authority design",
+      "group": "design",
+      "boundary": "Checks policy provisions in source. It leaves paired privilege refusals, treasury boundaries and the actual controller configuration unresolved. G3 is open."
+    },
+    "C08": {
+      "label": "Owner API",
+      "group": "design",
+      "boundary": "Consent, quote, refusal, history and request identity are API affordances. There was no human signing, browser or task-completion study."
+    },
+    "C09": {
+      "label": "Wallet p95",
+      "group": "paired",
+      "boundary": "Median of three per-run p95s, 32 wallet swaps each. Excludes approval and quote. Both wait for wallet credit and C15 also waits for its paid status. Shared local host."
+    },
+    "C10": {
+      "label": "Active pool cycles",
+      "group": "paired",
+      "boundary": "Only wallet swaps earn points. Ledger and fleet costs are excluded. C15 used more memory and more cycles over the four quiet days."
+    },
+    "C11": {
+      "label": "Sustained scale",
+      "group": "unknown",
+      "boundary": "384 completed credit swaps per side across short bursts. One and four staged calls do not establish sustainable throughput or safe rollover. Both remain unknown."
+    },
+    "C12": {
+      "label": "Operator reads",
+      "group": "design",
+      "boundary": "Diagnostics and status pages were inspected. No paired operator drill measured detection time, recovery time or successful restoration."
+    }
+  }
+}

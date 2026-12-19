@@ -1,0 +1,73 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Storage"
+property = "Migrating and extending pool indexes preserves existing payouts and ownership, leaves room for full exits and never commits a quote alone."
+assumptions = ["Four IDs, three live positions, one prior reserved payout, two owners, five ordinary rows. Each close reserves one atom. Crossing stands for one validated trade. Only whole owner conversion or whole rollback is modeled. No instructions, allocation failure, actual ticks, wallets or liveness claim."]
+
+[[check]]
+name = "capacity"
+kind = "model"
+claims = ["Storage"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Capacity.tla", "--config", "proof/safe.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverMigrated", "--witness", "NeverShared", "--witness", "NeverCapacity", "--witness", "NeverExit", "--witness", "NeverCrossed", "--out-dir", "{out}"]
+
+[[check]]
+name = "owner"
+kind = "control"
+claims = ["Storage"]
+violation = "Storage"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Capacity.tla", "--config", "proof/owner.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "payout"
+kind = "control"
+claims = ["Storage"]
+violation = "Storage"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Capacity.tla", "--config", "proof/payout.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve"
+kind = "control"
+claims = ["Storage"]
+violation = "Storage"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Capacity.tla", "--config", "proof/reserve.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "speculative"
+kind = "control"
+claims = ["Storage"]
+violation = "Storage"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Capacity.tla", "--config", "proof/speculative.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "Headroom"
+property = "Historical C10 continuations replay under their original guard. New obligations reserve larger close capacity and never force new exposure onto an owner using protected exits."
+assumptions = ["Two close rights, two withdrawal rights and one pending operation with pessimistic debt. One accepted row costs at most two records. No activation cost. An old continuation can only occur during authenticated replay. A protected or high-id recipient cannot receive a transfer."]
+
+[[check]]
+name = "admission"
+kind = "model"
+claims = ["Headroom"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Admission.tla", "--config", "proof/normal.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverLegacyEdge", "--witness", "NeverReactivated", "--witness", "NeverFallback", "--witness", "NeverClosed", "--witness", "NeverTransferred", "--out-dir", "{out}"]
+
+[[check]]
+name = "late"
+kind = "control"
+claims = ["Headroom"]
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Admission.tla", "--config", "proof/late.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "thin"
+kind = "control"
+claims = ["Headroom"]
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Admission.tla", "--config", "proof/thin.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recipient"
+kind = "control"
+claims = ["Headroom"]
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Admission.tla", "--config", "proof/recipient.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

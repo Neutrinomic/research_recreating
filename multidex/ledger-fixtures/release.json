@@ -1,0 +1,10 @@
+{
+  "tag": "ledger-suite-icrc-2026-03-09",
+  "commit": "cf41372e3d4dc1accfe2c09a7969f8bddc729dc1",
+  "fileHash": {
+    "SHA256SUMS": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+    "ledger.did": "02a42599e3d2036a19dcfa53db04ad5a5271b0bd78ac1a5986b3dd361f33a99c",
+    "ic-icrc1-ledger.wasm.gz": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+    "ic-icrc1-ledger.wasm": "a273d741019b4324b22e2e64cfb0239de148ae9693e8801102a04118dfd383c0"
+  }
+}

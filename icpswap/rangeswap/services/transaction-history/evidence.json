@@ -1,0 +1,134 @@
+{
+  "scope": "Local PocketIC and read-only views. The verified receiver drives 29 mixed records per fixture with dispatch paused, lost acknowledgement, restart, block zero, fee refusal, dust, delegated transfer and automatic exit.",
+  "limits": "Finite categories and sampled runs. The host supplies the matching observation and enforces privacy. No remote endpoint or production deployment.",
+  "receiverEvidenceSha256": "09b55718930c32f7e2fe37dd6eced3e54d42b6f8f3d3a494e9ed50b0999d037f",
+  "tools": {
+    "node": "24.22.3",
+    "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "tlcJarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+  },
+  "proof": {
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "qualified": false,
+    "reportSha256": "ebd92e3b10cc4229e4d2057abc36304336176c8835078f6117fce87e95f8a1d6",
+    "nativeTests": 9,
+    "checks": [
+      {
+        "name": "good",
+        "status": "bounded",
+        "distinctStates": 196,
+        "witnesses": [
+          "NeverFresh",
+          "NeverRecovered",
+          "NeverUnknown",
+          "NeverOther",
+          "NeverHidden"
+        ]
+      },
+      {
+        "name": "pending",
+        "status": "fault-detected"
+      },
+      {
+        "name": "stale",
+        "status": "fault-detected"
+      },
+      {
+        "name": "skip",
+        "status": "fault-detected"
+      },
+      {
+        "name": "publish",
+        "status": "fault-detected"
+      },
+      {
+        "name": "release",
+        "status": "fault-detected"
+      },
+      {
+        "name": "held",
+        "status": "fault-detected"
+      },
+      {
+        "name": "zero",
+        "status": "fault-detected"
+      },
+      {
+        "name": "owner",
+        "status": "fault-detected"
+      },
+      {
+        "name": "invent",
+        "status": "fault-detected"
+      },
+      {
+        "name": "write",
+        "status": "fault-detected"
+      },
+      {
+        "name": "dependencies",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "view",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "installed",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "upgraded",
+        "status": "app-command-passed"
+      }
+    ]
+  },
+  "fresh": {
+    "version": "candidate13",
+    "wasmSha256": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "reportSha256": "bdc5a7d23da9235f42ddff018914c20c25bf977a277c3aca9ccd5d6c29a63520",
+    "scenarioSha256": "c8aa1c65989d4df21569a806baf8a2866d455190e66a63cdddb6e3eb647dd2cd",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "ticks": {
+      "submitted": 183,
+      "asynchronous": 0,
+      "completed": 0
+    }
+  },
+  "upgrade": {
+    "version": "upgrade1213",
+    "wasmSha256": "f54b247e3f65cc3bc397fde618210c7deca53dd3026a3373a2fe6cdd970cfc8b",
+    "reportSha256": "3649bbd9cf941884e558653316ad56c77d39b2925d272e390c1b2a668700c016",
+    "scenarioSha256": "a9582b722a831fef5406a593ef93c02c6a233c6e61642d3fff6c120c14eb029f",
+    "baselineSha256": "14c1f58b191a7fe7281897d07012e1e844fc5cb390475037bddb1ebb1733096a",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "ticks": {
+      "submitted": 210,
+      "asynchronous": 0,
+      "completed": 0
+    }
+  },
+  "inputs": {
+    "history.mjs": "83a1750dff1815b246ec558d580f9c05c8ce130ac761c564e7e0cb3ed60a58d9",
+    "history.test.mjs": "e9f486470b5f7449e7759612a812d7f0656eda63550ccbdf55347bc9b7ceb321",
+    "package-lock.json": "7b3a8edf341364788698e70aadcf16364caddf8db8ea52696f34da40b2c84f70",
+    "package.json": "cd8f0d411cc8f1b073f148e823b0543c597c6e9dfc96b97cc01c3bde8f0e51a6",
+    "proof/HistoryView.tla": "64114ab555f2e1a83cbb31787f061a1223db0e41c8b927066cb2dad463307516",
+    "proof/dependencies.sha256": "86f51036535993ad01bf8732b4543be69896a78fac7aff67780ed9ce831cb4ee",
+    "proof/good.cfg": "10c5f99c887d2692cc27e564316c08bbd4e6c02c4b7818b6eeeebbb82c0927e0",
+    "proof/held.cfg": "acc6674d2d747ac3e200b9c7673c0062816c8a72e1214d5250cb3633017b2a4f",
+    "proof/invent.cfg": "8831425847787801ffed4427fae9e5f6234b48c9d5bf949380208e8e5e9acf9b",
+    "proof/owner.cfg": "85769ba96da0bfa463781f96a62517a17ebc3b2970b7793eb8f365298bdc38d8",
+    "proof/pending.cfg": "2cd489f6470a324b53ba087392a49fba02bab64b93d7f56c2a4edc293f11de14",
+    "proof/publish.cfg": "49f37f30c2f05bd523a67522431f793faaae4fd29f66bc69a606253750fceb8f",
+    "proof/release.cfg": "b826628bf8dac6cac503d6f0ba2cb7086acbcd682963f763852d4ae5d8468c46",
+    "proof/skip.cfg": "f97548d80e6fd6c7750fbf08bc3eb615f8b2b6c023f5d8fdf943ad3456e0a69c",
+    "proof/stale.cfg": "38da60b8cf5205bc5a1c30c9492d9cbe726a4e7621c539ebce9afbf044c09833",
+    "proof/verification.toml": "ec827dc5ab6eeaf42b0ba2934c908cc14fabebefbef75d44fccfaa95f67c5823",
+    "proof/write.cfg": "3f665a0ff164200c5d16360a3e6e69b2c866586f25e3acd79ecc0d027ddfebba",
+    "proof/zero.cfg": "ade4ddacda4295632690e4e93193cc3fb098813674999d91c3cbf4afbc99102e",
+    "scenario.mjs": "c8aa1c65989d4df21569a806baf8a2866d455190e66a63cdddb6e3eb647dd2cd",
+    "upgrade.mjs": "a9582b722a831fef5406a593ef93c02c6a233c6e61642d3fff6c120c14eb029f"
+  }
+}

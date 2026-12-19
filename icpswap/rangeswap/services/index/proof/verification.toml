@@ -1,0 +1,254 @@
+version = 1
+inputs = ["test/growth.mjs","test/growth-profile.mjs","test/growth-keep.mjs","test/growth_seed.rs","GROWTH.md","test/consent.mjs","test/consent-keep.mjs","proof","src","Cargo.toml","Cargo.lock","CONSENT.md","OPERATIONS.md","test/migrate.mjs","test/operators.mjs","test/rollback.mjs","README.md","DISCOVERY.md","test/package.json","test/package-lock.json","test/rehearse.mjs","test/registry.mjs","discovery.mjs","test/discovery.mjs","test/discovery.test.mjs","rust-toolchain.toml"]
+
+[[claim]]
+id = "WholeSnapshot"
+property = "The published ownership set is always one whole pool revision, including after a retry."
+assumptions = ["Two positions and two revisions. Accepted ownership changes strictly advance the pool record number. A page is bracketed by matching records and committed against its original staging cursor."]
+
+[[check]]
+name = "snapshot"
+kind = "model"
+claims = ["WholeSnapshot"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Snapshot.tla", "--tlc-jar", "{tlc}", "--witness", "NeverPublished", "--witness", "NeverStale", "--witness", "NeverRestarted", "--witness", "NeverResumed", "--out-dir", "{out}"]
+
+[[check]]
+name = "snapshot-fault"
+kind = "control"
+claims = ["WholeSnapshot"]
+violation = "WholeSnapshot"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Snapshot.tla", "--tlc-jar", "{tlc}", "--config", "proof/SnapshotFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ExactPrefix"
+property = "Volume and export receipts cover contiguous, deduplicated prefixes of one trusted pool feed."
+assumptions = ["One registered pool and two immutable, authenticated fills. Controller marks a persisted prefix in sequence order. Includes skipped or late replies, excludes local integer overflow and reinstallation."]
+
+[[check]]
+name = "feed"
+kind = "model"
+claims = ["ExactPrefix"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Feed.tla", "--tlc-jar", "{tlc}", "--witness", "NeverReplay", "--witness", "NeverRecovery", "--witness", "NeverPending", "--witness", "NeverRefusal", "--out-dir", "{out}"]
+
+[[check]]
+name = "feed-fault"
+kind = "control"
+claims = ["ExactPrefix"]
+violation = "ExactPrefix"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Feed.tla", "--tlc-jar", "{tlc}", "--config", "proof/FeedFault.cfg", "--out-dir", "{out}"]
+[[claim]]
+id = "Monotonic"
+property = "After publication at a newer pool record number no older callback can undo the result, including after a timeout or callback trap."
+assumptions = ["One Rechain ownership change, one slow final read with retries, and one competing refresh. Response execution is optional. No reinstallation or truncation of the authority."]
+
+[[check]]
+name = "late"
+kind = "model"
+claims = ["Monotonic"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/LateReply.tla", "--tlc-jar", "{tlc}", "--witness", "NeverFenced", "--witness", "NeverLostRecovery", "--witness", "NeverTrapRecovery", "--witness", "NeverLate", "--out-dir", "{out}"]
+
+[[check]]
+name = "late-fault"
+kind = "control"
+claims = ["Monotonic"]
+violation = "Monotonic"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/LateReply.tla", "--tlc-jar", "{tlc}", "--config", "proof/LateReplyFault.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["Growth","Consent","WholeSnapshot","ExactPrefix","Monotonic","Scoped"]
+command = ["cargo","test","--locked","--offline","--lib"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["Growth","Consent","WholeSnapshot","ExactPrefix","Monotonic","Authoritative","Scoped"]
+command = ["{cli}","build","--name","catalog","--locked","--archive-sources",
+  "--source-file","CONSENT.md",
+  "--source-file","DISCOVERY.md",
+  "--source-file","GROWTH.md",
+  "--source-file","OPERATIONS.md",
+  "--source-file","README.md",
+  "--source-file","discovery.mjs",
+  "--source-file","proof/CatalogPolicy.cfg",
+  "--source-file","proof/CatalogPolicy.tla",
+  "--source-file","proof/CatalogPolicyFault.cfg",
+  "--source-file","proof/Consent.cfg",
+  "--source-file","proof/Consent.tla",
+  "--source-file","proof/ConsentAccountFault.cfg",
+  "--source-file","proof/ConsentWriteFault.cfg",
+  "--source-file","proof/Feed.cfg",
+  "--source-file","proof/Feed.tla",
+  "--source-file","proof/FeedFault.cfg",
+  "--source-file","proof/Growth.cfg",
+  "--source-file","proof/Growth.tla",
+  "--source-file","proof/GrowthFault.cfg",
+  "--source-file","proof/LateReply.cfg",
+  "--source-file","proof/LateReply.tla",
+  "--source-file","proof/LateReplyFault.cfg",
+  "--source-file","proof/RecoveryLookup.cfg",
+  "--source-file","proof/RecoveryLookup.tla",
+  "--source-file","proof/RecoveryLookupFault.cfg",
+  "--source-file","proof/Snapshot.cfg",
+  "--source-file","proof/Snapshot.tla",
+  "--source-file","proof/SnapshotFault.cfg",
+  "--source-file","proof/verification.toml",
+  "--source-file","src/consent.rs",
+  "--source-file","src/directory/memory/mod.rs",
+  "--source-file","src/directory/memory/v1.rs",
+  "--source-file","src/directory/mod.rs",
+  "--source-file","src/directory/tests.rs",
+  "--source-file","src/lib.rs",
+  "--source-file","src/operators.rs",
+  "--source-file","src/peers.rs",
+  "--source-file","src/root/memory/mod.rs",
+  "--source-file","src/root/memory/v1.rs",
+  "--source-file","src/root/memory/v2.rs",
+  "--source-file","src/root/mod.rs",
+  "--source-file","test/consent-keep.mjs",
+  "--source-file","test/consent.mjs",
+  "--source-file","test/discovery.mjs",
+  "--source-file","test/discovery.test.mjs",
+  "--source-file","test/growth-keep.mjs",
+  "--source-file","test/growth-profile.mjs",
+  "--source-file","test/growth.mjs",
+  "--source-file","test/growth_seed.rs",
+  "--source-file","test/migrate.mjs",
+  "--source-file","test/operators.mjs",
+  "--source-file","test/package-lock.json",
+  "--source-file","test/package.json",
+  "--source-file","test/registry.mjs",
+  "--source-file","test/rehearse.mjs",
+  "--source-file","test/rollback.mjs",
+  "--source-file","../../test/rehearse.mjs","--source-file","../../test/chunked.mjs","--source-file","../../peers/ledger/idl.mjs","--source-file","../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm","--source-file","../registry/test/rehearse.mjs","--source-file","../registry/test/wallet.mjs","--out-dir","{out}"]
+
+[[check]]
+name = "installed"
+kind = "installed"
+claims = ["WholeSnapshot","ExactPrefix","Monotonic"]
+command = ["{cli}","test","--artifact","{run}/build/catalog.manifest.json","--scenario","test/rehearse.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "registry"
+kind = "installed"
+claims = ["WholeSnapshot"]
+command = ["{cli}","test","--artifact","{run}/build/catalog.manifest.json","--scenario","test/registry.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "retention"
+kind = "installed"
+claims = ["WholeSnapshot","ExactPrefix","Monotonic"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/catalog.manifest.json","--candidate","{run}/build/catalog.manifest.json","--scenario","test/rehearse.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+[[claim]]
+id = "Authoritative"
+property = "Direct client discovery binds a page to the current registry generation or the exact historical creation. A stale catalog cannot substitute the active generation or its owner."
+assumptions = ["A trusted registry and pool with stable principals. One pair, two owners, one retirement and replacement. Reads are honest. The claim is about the final observed revision. A later change may immediately supersede it."]
+
+[[check]]
+name = "recovery-lookup"
+kind = "model"
+claims = ["Authoritative"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RecoveryLookup.tla", "--tlc-jar", "{tlc}", "--witness","NeverHolding","--witness","NeverTransferred","--witness","NeverReplaced","--witness","NeverRetired","--witness","NeverRetry","--out-dir","{out}"]
+
+[[check]]
+name = "recovery-lookup-fault"
+kind = "control"
+claims = ["Authoritative"]
+violation = "Authoritative"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RecoveryLookup.tla", "--tlc-jar", "{tlc}", "--config","proof/RecoveryLookupFault.cfg","--out-dir","{out}"]
+[[check]]
+name = "discovery-client"
+kind = "custom"
+claims = ["Authoritative"]
+command = ["node","--test","test/discovery.test.mjs"]
+
+[[check]]
+name = "discovery"
+kind = "installed"
+claims = ["Authoritative"]
+command = ["{cli}","test","--artifact","{run}/build/catalog.manifest.json","--scenario","test/discovery.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+[[claim]]
+id = "Scoped"
+property = "Catalog administrator grants are controller-owned. Operators can refresh and ingest only and a replaced grant cannot authorize a stale callback, even after re-adding the same principal."
+assumptions = ["One controller, one operator, one guest, one pending callback, three policy revisions, and atomic Store writes. Management controller changes are checked separately at runtime."]
+
+[[check]]
+name = "catalog-policy"
+kind = "model"
+claims = ["Scoped"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/CatalogPolicy.tla","--tlc-jar","{tlc}","--witness","NeverRefresh","--witness","NeverIngest","--witness","NeverRefused","--witness","NeverRevoked","--witness","NeverReadded","--witness","NeverReplay","--out-dir","{out}"]
+
+[[check]]
+name = "catalog-policy-fault"
+kind = "control"
+claims = ["Scoped"]
+violation = "Scoped"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/CatalogPolicy.tla","--tlc-jar","{tlc}","--config","proof/CatalogPolicyFault.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "operators"
+kind = "installed"
+claims = ["Scoped","WholeSnapshot","ExactPrefix"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/catalog.manifest.json","--candidate","{run}/build/catalog.manifest.json","--scenario","test/operators.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[claim]]
+id = "Consent"
+property = "A preview binds the caller and exact operation to a known catalog pool, never starts a live check and cannot edit a preference."
+assumptions = ["Two signed accounts, one anonymous caller, a known and an unknown pool, two visibility states, one cooldown and one request. Wire and Candid decoding and display content are tested separately."]
+
+[[check]]
+name = "consent"
+kind = "model"
+claims = ["Consent"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Consent.tla","--tlc-jar","{tlc}","--witness","NeverPin","--witness","NeverHide","--witness","NeverUnsigned","--witness","NeverRemoval","--witness","NeverHidden","--witness","NeverCooldown","--witness","NeverMalformed","--witness","NeverUnknown","--out-dir","{out}"]
+
+[[check]]
+name = "consent-write-fault"
+kind = "control"
+claims = ["Consent"]
+violation = "Consent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Consent.tla","--tlc-jar","{tlc}","--config","proof/ConsentWriteFault.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "consent-account-fault"
+kind = "control"
+claims = ["Consent"]
+violation = "Consent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Consent.tla","--tlc-jar","{tlc}","--config","proof/ConsentAccountFault.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "wallet-consent"
+kind = "installed"
+claims = ["Consent"]
+command = ["{cli}","test","--artifact","{run}/build/catalog.manifest.json","--scenario","test/consent.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "wallet-keep"
+kind = "installed"
+claims = ["Consent","Scoped","WholeSnapshot","ExactPrefix"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/catalog.manifest.json","--candidate","{run}/build/catalog.manifest.json","--scenario","test/consent-keep.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[claim]]
+id = "Growth"
+property = "Each pool keeps its original prefix. Competing final replies cannot overfill the shared extension or spend another pool's prefix."
+assumptions = ["Two pools, one reserved row per pool, two shared rows and two pending requests of up to two rows. The model covers row counts only. Earlier prefix, deduplication and callback checks still apply."]
+
+[[check]]
+name = "growth"
+kind = "model"
+claims = ["Growth"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Growth.tla","--tlc-jar","{tlc}","--witness","NeverBusy","--witness","NeverSplit","--witness","NeverContended","--witness","NeverShortRetry","--witness","NeverProtected","--witness","NeverSaved","--out-dir","{out}"]
+
+[[check]]
+name = "growth-fault"
+kind = "control"
+claims = ["Growth"]
+violation = "Growth"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Growth.tla","--tlc-jar","{tlc}","--config","proof/GrowthFault.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "growth-installed"
+kind = "installed"
+claims = ["Growth","ExactPrefix"]
+command = ["{cli}","test","--artifact","{run}/build/catalog.manifest.json","--scenario","test/growth.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]

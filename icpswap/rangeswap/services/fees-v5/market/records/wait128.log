@@ -1,0 +1,8 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+FEE_RECEIVER_PEERS {"pool":"ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369","registry":"be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b","localFixtures":false}
+J19_SYNC {"limit":128,"used":128,"listed":128,"pages":[32,32,32,32,0],"tokens":128,"receiverBefore":"99912272384116","receiverAfter":"99912159466152","receiverDelta":"112917964"}
+J19_SYNC {"limit":128,"used":128,"listed":128,"pages":[32,32,32,32,0],"tokens":128,"receiverBefore":"99911996975626","receiverAfter":"99911885000428","receiverDelta":"111975198"}
+J19_SYNC {"limit":128,"used":128,"listed":126,"pages":[32,32,32,30],"tokens":127,"receiverBefore":"99891186415915","receiverAfter":"99891082436573","receiverDelta":"103979342"}
+J19_EXIT {"route":127,"listed":126,"used":128,"paid":96,"wallet":192,"commands":385}
+J19_WAIT_KEEP {"routes":128,"retained":257,"delay":1800,"firstAutomatic":258,"secondAutomatic":259,"paidBefore":96,"commands":385,"retired":[0,127],"wallet":192}
+Local KEEP rehearsal passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/target/market-uxs0ylwp/wait128.json

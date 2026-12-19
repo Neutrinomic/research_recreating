@@ -1,0 +1,64 @@
+{
+  "workflows": {
+    "rangeswap.payment": {
+      "graphSha256": "8bdc4ae399e63f7417d91ab84fbb20864c41773d5ff03b907a7a9d97248371fd",
+      "steps": {
+        "CheckReservation": {
+          "next": "Save the exact transfer terms and the worker generation. Check them again when sending.",
+          "risk": "A hold or fee change keeps the money reserved. A fee amendment requires fresh consent before any send.",
+          "title": "Check one promised payment",
+          "what": "The pool checks who should receive this payment, which token to send and the amount already set aside."
+        },
+        "Resolve": {
+          "next": "The user can view the receipt or withdraw restored funds in a new operation.",
+          "risk": "Two payments can have the same amount and recipient. Each requires its own matching receipt or final refusal.",
+          "title": "Apply the ledger result",
+          "what": "The pool checks the original payment details and records the result once. A proven refusal restores the gross amount to available funds."
+        },
+        "Transfer": {
+          "next": "Return the evidence to the pool. Reconcile a missing or unclear result against the original transfer.",
+          "risk": "A timeout leaves the reservation intact. The ledger may already have paid.",
+          "title": "Ask the ledger to pay",
+          "what": "The worker checks the generation, recipient, policy, fee and unsent reservation. It marks the transfer sent in the same turn that issues the call."
+        },
+        "Updated": {
+          "next": "The operation is settled when every required payment has a final result.",
+          "risk": "An outstanding refund may still need investigation after the output arrives.",
+          "title": "Check the remaining payments",
+          "what": "This payment has a final result. The pool keeps separate records for the trade and each refund."
+        }
+      },
+      "version": 1
+    },
+    "rangeswap.swap": {
+      "graphSha256": "1e0a170519ec4c5d7dca0378bc0214a4a4aba5e8334127075bc5e1d1373efbd7",
+      "steps": {
+        "Authorize": {
+          "next": "Proceed only if funding is still authorized and has not already started. Direct trades from pool balances use a separate local action.",
+          "risk": "A changed amount or destination needs a new request. An expired request cannot start a transfer.",
+          "title": "Check the signed trade",
+          "what": "Only fresh wallet requests reach this step. The pool returns saved results for repeats and refuses conflicting or retired request numbers. It checks owner, pair, fees, expiry and fill instructions."
+        },
+        "Decide": {
+          "next": "A refused trade after funding reserves the input for return. A partial fill can create an output payment and an input refund.",
+          "risk": "An amount no larger than its transfer fee stays in the user's available pool balance.",
+          "title": "Check the price again",
+          "what": "The pool checks the current liquidity, minimum and permission for a partial fill. It records the trade and sets aside any wallet payments in the same update."
+        },
+        "Fund": {
+          "next": "Lock confirmed input to this request. A confirmed transfer or definitive refusal goes to the decision step.",
+          "risk": "A missing reply may hide a successful transfer. Pause and reconcile the same request before proceeding.",
+          "title": "Move the input into the pool",
+          "what": "At send time the pool rechecks consent, expiry, generation and policy. It requests one approved transfer or sweeps staged funds into the vault. Only that transfer can fund the trade."
+        },
+        "Recorded": {
+          "next": "The scheduler starts a separate payment for each eligible leg. A trade with no such legs needs no delivery.",
+          "risk": "The wallet may still be waiting for funds when the trade decision appears.",
+          "title": "See the trade decision",
+          "what": "The user can see the final fill or refusal. Each reserved payment has its own status."
+        }
+      },
+      "version": 1
+    }
+  }
+}

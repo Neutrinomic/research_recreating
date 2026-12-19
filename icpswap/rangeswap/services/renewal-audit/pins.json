@@ -1,0 +1,22 @@
+{
+  "manifests": [
+    "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64",
+    "20c2740beae29de1a7264c28b2ac2f2fa1770929bc3dbf5767f52b5fef5de745"
+  ],
+  "images": [
+    "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "e8152a649ca122a5501923fff552b51d773d3de4432feface2b7ac38c0775f25"
+  ],
+  "helpers": {
+    "test/continued.mjs": "6258246c6572c8e7113ce20c7fa472bc255c27f5d95b44ce45a25475db681898",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "test/renewal/terminal.mjs": "b46e986c7c326aba87e816010b05045a1ce8fb9d7f20430757c05ae57fa5ffb5",
+    "test/renewal/recovery.mjs": "4133c7cd52f9c1cf7b011239bc1b78cca3f93ecc3a57703ec5008e97dfb18d33",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "services/backup/verify.mjs": "3f843be2a79736813bc438b47d99d34219540ad6c61b08349554aa2ae819779e",
+    "services/backup/fixture.mjs": "e92b521ed2478de1409ddb31c61e3fe665d60ce3a8acf143c62b15c3d23ce1b7",
+    "services/upgrades/pocket.mjs": "1c769a979ce35e6714ba0ee52fbfbd0595cec8da1672eebc9a42f96187b8eba0"
+  }
+}

@@ -1,0 +1,20 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeWake"
+property = "Only the current generation can burn a converted order. A reversal restores the position, and a stopped worker permits an owner exit without a second burn."
+assumptions = ["One order, two generations, one transient reset, arbitrarily reordered wakeups. Stop groups withdrawal-only, disablement, retirement and exhausted worker budget. History commit and promise creation are atomic. This is a finite safety check, not a scheduler fairness claim."]
+
+[[check]]
+name = "wakeup"
+kind = "model"
+claims = ["SafeWake"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WakeOrder.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverRestored", "--witness", "NeverReversed", "--witness", "NeverReleased", "--witness", "NeverReordered", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["SafeWake"]
+violation = "SafeWake"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WakeOrder.tla", "--config", "proof/Fault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

@@ -1,0 +1,151 @@
+version = 1
+inputs = ["proof","inputs.sha256","reader.mjs","reader.test.mjs","bounds.test.mjs","scenario.mjs","handoff.mjs","DESIGN.md"]
+
+[[claim]]
+id = "ClaimPreview"
+property = "A claim excludes principal and accounts for LP fees separately for each position. A fee-only claim estimate matches the wallet net, ledger fees and pool credit of two successful claims. A stopped payout can leave reserved atoms with lower wallet proceeds."
+assumptions = ["One token at a time with fixed earned amounts after protocol share. Two distinct positions, fees of zero, two or three and six representative income amounts. The projection assumes no market or fee changes and full collection. A dispatch failure or changed fee stops this trace before any retries. No claim is authorized by the reader."]
+[[check]]
+name = "claims"
+kind = "model"
+claims = ["ClaimPreview"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Claims.tla", "--tlc-jar", "{tlc}", "--witness", "NeverDust", "--witness", "NeverBoth", "--witness", "NeverFree", "--witness", "NeverHeld", "--out-dir", "{out}"]
+
+[[check]]
+name = "claimsPrincipal"
+kind = "control"
+claims = ["ClaimPreview"]
+violation = "ClaimPreview"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Claims.tla", "--tlc-jar", "{tlc}", "--config", "proof/ClaimsPrincipal.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "claimsEqual"
+kind = "control"
+claims = ["ClaimPreview"]
+violation = "ClaimPreview"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Claims.tla", "--tlc-jar", "{tlc}", "--config", "proof/ClaimsEqual.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "claimsPool"
+kind = "control"
+claims = ["ClaimPreview"]
+violation = "ClaimPreview"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Claims.tla", "--tlc-jar", "{tlc}", "--config", "proof/ClaimsPool.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "CompleteIncome"
+property = "Publish only complete, strictly ordered positions for the selected owner and creation. Both fee totals and every income row must agree. Discard a failed read, changed revision or cancelled scan."
+assumptions = ["Empty account or two pages of two IDs each, one selected registry generation, trusted explicit owner and Wire responses except one injected second-page fault. Monotone Rechain counts through each source's final read. Cancellation on session change. No atomic cross-service snapshot or eventual completion guarantee."]
+
+[[check]]
+name = "pages"
+kind = "model"
+claims = ["CompleteIncome"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverFull", "--witness", "NeverEmpty", "--witness", "NeverMismatch", "--witness", "NeverInterrupted", "--witness", "NeverChanged", "--witness", "NeverCancelled"]
+
+[[check]]
+name = "pages-caller"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesCaller.cfg"]
+
+[[check]]
+name = "pages-omitted"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesOmitted.cfg"]
+
+[[check]]
+name = "pages-duplicate"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesDuplicate.cfg"]
+
+[[check]]
+name = "pages-code"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesCode.cfg"]
+
+[[check]]
+name = "pages-id"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesId.cfg"]
+
+[[check]]
+name = "pages-row"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesRow.cfg"]
+
+[[check]]
+name = "pages-total"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesTotal.cfg"]
+
+[[check]]
+name = "pages-interrupted"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesInterrupted.cfg"]
+
+[[check]]
+name = "pages-pool"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesPool.cfg"]
+
+[[check]]
+name = "pages-registry"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesRegistry.cfg"]
+
+[[check]]
+name = "pages-cancel"
+kind = "control"
+claims = ["CompleteIncome"]
+violation = "CompleteIncome"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Pages.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/PagesCancel.cfg"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["CompleteIncome","ClaimPreview"]
+command = ["sha256sum","--check","--strict","inputs.sha256"]
+
+[[check]]
+name = "unit"
+kind = "custom"
+claims = ["CompleteIncome","ClaimPreview"]
+command = ["node","--test","reader.test.mjs","bounds.test.mjs"]
+
+[[check]]
+name = "regression"
+kind = "custom"
+claims = ["CompleteIncome","ClaimPreview"]
+command = ["node","--test","../reader.test.mjs","../../index/test/discovery.test.mjs","../../../test/wallet/wallet.test.mjs","../../liquidity-client/client.test.mjs"]
+
+[[check]]
+name = "income"
+kind = "custom"
+claims = ["CompleteIncome","ClaimPreview"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","test","--pocket-ic","{pocketic}","--artifact","../../../target/reg14-strict/final/build/registry.manifest.json","--scenario","scenario.mjs","--output","{out}.json"]
+
+[[check]]
+name = "handoff"
+kind = "custom"
+claims = ["CompleteIncome","ClaimPreview"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","test","--pocket-ic","{pocketic}","--artifact","../../../target/reg14-strict/final/build/registry.manifest.json","--scenario","handoff.mjs","--output","{out}.json"]

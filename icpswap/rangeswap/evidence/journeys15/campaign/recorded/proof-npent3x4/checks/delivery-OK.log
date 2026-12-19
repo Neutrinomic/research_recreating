@@ -1,0 +1,7 @@
+Safety: bounded, 50 distinct states
+NeverFrame: witness, 5 distinct states
+NeverIndependent: witness, 47 distinct states
+NeverRejected: witness, 17 distinct states
+NeverCommitted: witness, 11 distinct states
+NeverComplete: witness, 50 distinct states
+NeverOnlyPrivate: witness, 10 distinct states

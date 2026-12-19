@@ -1,0 +1,1656 @@
+{
+  "widths": {
+    "64": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "32": "b74fcab634d130099c3d4f4162aab55c75a1b58ce38b3c22c76debbc91e8d0f3"
+  },
+  "upstream": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+  "pocket": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "routes": {
+    "upstream": {
+      "openCycles": 90547928,
+      "directCycles": 227782258.65625,
+      "walletCycles": 343999459.46875,
+      "finalHeapBytes": 10158080,
+      "memoryBytes": 12050759,
+      "reportedIdleCyclesPerDay": 1171873283
+    },
+    "candidate": {
+      "openCycles": 32907860,
+      "directCycles": 27156337.6875,
+      "walletCycles": 115407722.375,
+      "finalHeapBytes": 31522816,
+      "memoryBytes": 35183168,
+      "reportedIdleCyclesPerDay": 1762861013
+    },
+    "wasm32": {
+      "openCycles": 27924872,
+      "directCycles": 22409517.8125,
+      "walletCycles": 94096922.71875,
+      "finalHeapBytes": 31522816,
+      "memoryBytes": 34923370,
+      "reportedIdleCyclesPerDay": 1756223683
+    }
+  },
+  "stages": {
+    "upstream": {
+      "installed": {
+        "heap": 2293760,
+        "memory": 4186439,
+        "idle": 970955314,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 2293760,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "initialized": {
+        "heap": 3932160,
+        "memory": 5824839,
+        "idle": 1012813224,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 3932160,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "active": {
+        "heap": 3932160,
+        "memory": 5824839,
+        "idle": 1012813224,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 3932160,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "first-deposit": {
+        "heap": 3932160,
+        "memory": 5824839,
+        "idle": 1012813224,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 3932160,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "minted": {
+        "heap": 4325376,
+        "memory": 6218055,
+        "idle": 1022859123,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 4325376,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "funded": {
+        "heap": 4325376,
+        "memory": 6218055,
+        "idle": 1022859123,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 4325376,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "direct-1": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "direct-4": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "direct-8": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "direct-16": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "direct-32": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "direct-drained": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "wallet-1": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "wallet-4": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "wallet-8": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "wallet-16": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "wallet-32": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "wallet-drained": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-start": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-control": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-1": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-5": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-15": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-30": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-60": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-120": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-240": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-480": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-720": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-1080": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-1440": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-2880": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-4320": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      },
+      "quiet-5760": {
+        "heap": 10158080,
+        "memory": 12050759,
+        "idle": 1171873283,
+        "parts": {
+          "wasm_binary_size": 1848190,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 10158080,
+          "global_memory_size": 1024,
+          "custom_sections_size": 30763
+        }
+      }
+    },
+    "candidate": {
+      "installed": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "initialized": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "active": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "first-deposit": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "minted": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "funded": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "direct-1": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "direct-4": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "direct-8": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "direct-16": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "direct-32": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "direct-drained": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "wallet-1": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "wallet-4": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "wallet-8": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "wallet-16": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "wallet-32": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "wallet-drained": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-start": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-control": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-1": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-5": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-15": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-30": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-60": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-120": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-240": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-480": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-720": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-1080": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-1440": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-2880": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-4320": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      },
+      "quiet-5760": {
+        "heap": 31522816,
+        "memory": 35183168,
+        "idle": 1762861013,
+        "parts": {
+          "wasm_binary_size": 3532593,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114929
+        }
+      }
+    },
+    "wasm32": {
+      "installed": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "initialized": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "active": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "first-deposit": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "minted": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "funded": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "direct-1": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "direct-4": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "direct-8": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "direct-16": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "direct-32": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "direct-drained": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "wallet-1": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "wallet-4": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "wallet-8": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "wallet-16": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "wallet-32": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "wallet-drained": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "quiet-start": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "quiet-control": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      },
+      "quiet-1440": {
+        "heap": 31522816,
+        "memory": 34923370,
+        "idle": 1756223683,
+        "parts": {
+          "wasm_binary_size": 3272793,
+          "log_memory_store_size": 12288,
+          "wasm_chunk_store_size": 0,
+          "canister_history_size": 414,
+          "stable_memory_size": 0,
+          "snapshots_size": 0,
+          "wasm_memory_size": 31522816,
+          "global_memory_size": 128,
+          "custom_sections_size": 114931
+        }
+      }
+    }
+  },
+  "daily": {
+    "initial64": {
+      "upstream": [
+        {
+          "raw": 3049585242,
+          "probes": 11,
+          "adjusted": 3032359242
+        }
+      ],
+      "candidate": [
+        {
+          "raw": 1798637383,
+          "probes": 11,
+          "adjusted": 1781411383
+        }
+      ]
+    },
+    "quiet64": {
+      "upstream": [
+        {
+          "raw": 3035525718,
+          "probes": 1,
+          "adjusted": 3033959718
+        }
+      ],
+      "candidate": [
+        {
+          "raw": 1785384993,
+          "probes": 1,
+          "adjusted": 1783818993
+        }
+      ]
+    },
+    "quiet32": {
+      "upstream": [
+        {
+          "raw": 3035525718,
+          "probes": 1,
+          "adjusted": 3033959718
+        }
+      ],
+      "wasm32": [
+        {
+          "raw": 1775556379,
+          "probes": 1,
+          "adjusted": 1773990379
+        }
+      ]
+    },
+    "days64": {
+      "upstream": [
+        {
+          "raw": 3035525718,
+          "probes": 1,
+          "adjusted": 3033959718
+        },
+        {
+          "raw": 1247579961,
+          "probes": 1,
+          "adjusted": 1246013961
+        },
+        {
+          "raw": 1173479804,
+          "probes": 1,
+          "adjusted": 1171913804
+        }
+      ],
+      "candidate": [
+        {
+          "raw": 1785384993,
+          "probes": 1,
+          "adjusted": 1783818993
+        },
+        {
+          "raw": 1759591305,
+          "probes": 1,
+          "adjusted": 1758025305
+        },
+        {
+          "raw": 1764488141,
+          "probes": 1,
+          "adjusted": 1762922141
+        }
+      ]
+    },
+    "four64": {
+      "upstream": [
+        {
+          "raw": 3035525718,
+          "probes": 1,
+          "adjusted": 3033959718
+        },
+        {
+          "raw": 1247579961,
+          "probes": 1,
+          "adjusted": 1246013961
+        },
+        {
+          "raw": 1173479804,
+          "probes": 1,
+          "adjusted": 1171913804
+        },
+        {
+          "raw": 1174280042,
+          "probes": 1,
+          "adjusted": 1172714042
+        }
+      ],
+      "candidate": [
+        {
+          "raw": 1785384993,
+          "probes": 1,
+          "adjusted": 1783818993
+        },
+        {
+          "raw": 1759591305,
+          "probes": 1,
+          "adjusted": 1758025305
+        },
+        {
+          "raw": 1764488141,
+          "probes": 1,
+          "adjusted": 1762922141
+        },
+        {
+          "raw": 1765691946,
+          "probes": 1,
+          "adjusted": 1764125946
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "64": {
+      "wallet": {
+        "gross": "96",
+        "wallet": true,
+        "replicated": "19083886",
+        "query": "2766059",
+        "n": 18,
+        "r": 14,
+        "truncated": 0,
+        "executionDebit": 108167772,
+        "pageShare": 0.787,
+        "pagesRead": "17",
+        "pagesWritten": "11"
+      },
+      "direct": {
+        "gross": "98",
+        "wallet": false,
+        "replicated": "4592754",
+        "query": "995959",
+        "n": 5,
+        "r": 4,
+        "truncated": 0,
+        "executionDebit": 29185508,
+        "pageShare": 0.802,
+        "pagesRead": "16",
+        "pagesWritten": "10"
+      }
+    },
+    "32": {
+      "wallet": {
+        "gross": "96",
+        "wallet": true,
+        "replicated": "17958657",
+        "query": "2279383",
+        "n": 18,
+        "r": 14,
+        "truncated": 0,
+        "executionDebit": 87958657,
+        "pageShare": 0.787,
+        "pagesRead": "14",
+        "pagesWritten": "10"
+      },
+      "direct": {
+        "gross": "98",
+        "wallet": false,
+        "replicated": "4090421",
+        "query": "915984",
+        "n": 5,
+        "r": 4,
+        "truncated": 0,
+        "executionDebit": 24090421,
+        "pageShare": 0.783,
+        "pagesRead": "11",
+        "pagesWritten": "7"
+      }
+    }
+  }
+}

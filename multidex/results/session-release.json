@@ -1,0 +1,1851 @@
+{
+  "scope": "Local test principals only. The deployed-system correspondence is unresolved.",
+  "wasm": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+  "manifest": "c68272e99dba25435fa0c2775b911b6ec070e612003f38bd006b9e676055ecc6",
+  "localSources": 225,
+  "ledger": "a273d741019b4324b22e2e64cfb0239de148ae9693e8801102a04118dfd383c0",
+  "coreDesign": {
+    "sha256": "56a96a2ca9af6144db6bb05e6d237917d650781eed11ddc7cc3fda3d511e61dd",
+    "checks": 23,
+    "witnesses": 206,
+    "controls": 104
+  },
+  "exchangeDesign": {
+    "sha256": "eb66f42d8cc823e87db7b5b4841319bcdab61f28f2647744f21714ab8913a8fb",
+    "checks": 7,
+    "witnesses": 83,
+    "controls": 66,
+    "matched": true,
+    "reportSha256": "fad1486efc695b939666ea3adca6236dcba49d95f73dd947cd03328a765fa759",
+    "checkedSummarySha256": "eb66f42d8cc823e87db7b5b4841319bcdab61f28f2647744f21714ab8913a8fb"
+  },
+  "sdkExamples": {
+    "tlaModules": 92,
+    "smtFiles": 14
+  },
+  "supplementalModels": {
+    "cli": "cdk-rsx-cli 0.1.5",
+    "target": "ic",
+    "jarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "summaries": {
+      "auxiliary.json": "0f15e9ce941ef34e05377b2eca43daaf88e30394f00e243fe050c6b50ea4be47",
+      "freeze/summary.json": "6246cf7a72206bf06b651aaf0b97ac8d6ae84b42185a7586cf233d8d93f2ba20",
+      "disconnect/summary.json": "b54d2cee1e573a8ac4fb85e27a0a27b4ded7a29111694676a6770e8e3a858116",
+      "maker/summary.json": "f39138b6b689207dde19431c0afdcc8290b8410fb6ac55f98817f29ee26f0f10",
+      "session/summary.json": "e4b9a154f5b7b56d1618d74ace8753b0da2b335c57ba51b078616f614b4ebe1c",
+      "tabs/summary.json": "2a601cd4562551d2f65718f92ed5faad6a183bb6bdc4b721d7ff9ba458fe507b"
+    },
+    "checks": {
+      "Rescue": {
+        "states": 54,
+        "witnesses": 5,
+        "controls": 7
+      },
+      "Journal": {
+        "states": 10914,
+        "witnesses": 4,
+        "controls": 4
+      },
+      "Lanes": {
+        "states": 203,
+        "witnesses": 4,
+        "controls": 5
+      },
+      "Freeze": {
+        "states": 187,
+        "witnesses": 23,
+        "controls": 20
+      },
+      "Disconnect": {
+        "states": 6038,
+        "witnesses": 18,
+        "controls": 14
+      },
+      "DisconnectCleanup": {
+        "states": 6038,
+        "witnesses": 0,
+        "controls": 1
+      },
+      "Maker": {
+        "states": 484,
+        "witnesses": 23,
+        "controls": 19
+      },
+      "Session": {
+        "states": 3055,
+        "witnesses": 23,
+        "controls": 24
+      },
+      "Tabs": {
+        "states": 1090,
+        "witnesses": 16,
+        "controls": 18
+      }
+    }
+  },
+  "verificationFiles": {
+    "verification/release.py": "36e67c311a07fb9a717786b28e594d34bc02df258961363e28263210363ee31b",
+    "verification/check.sh": "91d2d7dcbcf9c61be725922c81aedb3b61f024fd3179072d2bf4571b9bc52b96",
+    "verification/paths.sh": "f0a830ebd275b5dd4cb72acc77a25a7b7e801943af4a9ef1954a862604e0b4e6",
+    "verification/auxiliary.py": "6760a13c7c00ce120b9d8a7bcde655b66c82d5340ce7a7f814943e6a5df46d50",
+    "verification/disconnect/check.py": "0660421bb49052ef3ba9969bfb8a82af74caad3b1f2e51fb5de099588611974a",
+    "verification/disconnect/Disconnect.tla": "295948ebc6d1556934e9f2ae4981c5652f119a56b3737ae627128956ebb63e4b",
+    "verification/disconnect/Disconnect.cfg": "41f8937688d130bb4a87bea330cda599b2c99904ee747e02c80837b9804e6ae3",
+    "verification/disconnect/Progress.cfg": "8e31a62d4208518cf1f1216c2b8b4db3c01a40cec49eee30eb7fcd221895e6ae",
+    "verification/maker/check.py": "cb5c3cd67e3d256b9ed4c8f78f7668e2f7af9951018b3757773d9f1088bae0e3",
+    "verification/maker/Maker.tla": "4179f7c89bc644f762868d0762972c8a68c8813fe113eb941a5a20382822e71f",
+    "verification/maker/Maker.cfg": "8e916849cc838dfebbdfca1fc4ae02df09326ec5299f63e040533e8781bfb6ba",
+    "verification/maker-journey.mjs": "7134930ace47c5b9093108a912e22210d423cd67e2f3130dc21e4d876f9fe706",
+    "verification/keep-capacity.mjs": "d27bf5a0499e3b2546446a73be46bd41c3b4e61c3a67369df7491ebd6b3144dc",
+    "verification/session/check.py": "967fe9bb983559dc474a53a43515d70173b27da800f756bdb0c0dfbff9a27b04",
+    "verification/session/Session.tla": "07b256554e345bf94aced413f0f289566095b2737e4f64ad9c2cd63ea2c462f2",
+    "verification/session/Session.cfg": "db0fc9f3d2ef4fe5b7fbbcfd6ae4425ba9c06930cc58a80a67df8ef3dc1db602",
+    "verification/tabs/check.py": "6ba77f68a915981f5253fb01891fdc5d592264838b3a17b91991203706fcffa0",
+    "verification/tabs/Tabs.tla": "361211f16daa94300d180133e4fd9d4c3ec74e9f959c7a4a8994e97b963cbabd",
+    "verification/tabs/Tabs.cfg": "c2ba995a29392975b2fb0e62c0c9034dd4456a1c8dcdd20e3ce92ab42c3a1956",
+    "verification/execution.mjs": "797ca9e9998d6d38291145caf7235188ca7a3f2c482f9b4698f030f01a099d9e",
+    "verification/conservation.mjs": "d41a81ce4348ce3793af522beccb9937312bf30213a6c1ebbd1000bfc794d127",
+    "verification/freeze/check.py": "052de5fdd56174f54386c578379533096dddcf209718dcf58e128db0344ba986",
+    "verification/record.py": "dd52a6e3695a452a8266eff2ffee3933de98a39fb97a9ef601c85845b0c01613",
+    "coverage/cases.tsv": "7853468234e9f694acfa4522bd2e50fc0b273e142a6d8f1c36c953edc8ca2a86",
+    "coverage/check.py": "5b86b0ffb2466d70ae1a1b7554aa5bbac863d61bef1d389c7ad764ad6bdd1447",
+    "coverage/local.json": "a5313ba66e292d23021e5ad5a10685a2339277bbe170f34dee53dd808862e6dd",
+    "coverage/test_check.py": "6e6fdca61990532fb7cbfb41611561162434e04c7b84b72521ef7a81cc156e7a",
+    "results/session-cases.json": "fb4e643e4d1fd0e9eef38305f8130cac3aafda5d310a19bfe27e68430ecc3f8a",
+    "MULTIDEX.md": "3d7ee84514ca8523fc83fc2fa1077721c2c49081e9fd89b64f19dad529ce5243",
+    "PARITY.md": "d52e7cdb9475d1a6e051c43f4fb20e9dcfea8fba0f27a580e7ed8385f0078643"
+  },
+  "reviewedBaseline": {
+    "localSources": 127,
+    "archive": "7a9cca40e4e1ce0cf37a5d8558b665d39901d60f7a46f6403a9f8d7dc5bac95d",
+    "manifest": "21ec51e19b76a31845ed4d494b277c49723ec84c6efd120746e821a3a2cf975e"
+  },
+  "neonBaseline": {
+    "localSources": 197,
+    "archive": "610023242c86a47ebf064e48b6130e3edcc2e33f4f1e5beb38a3a28f7195d803",
+    "manifest": "e931a3f0178982be4ae59f311fe1f981885a7dbdd5478cace020accdeec5f950",
+    "wasm": "10c5b3f1a3399405b8f96ec4c6414cddfe0db1a0cd6e62882d0dc4aea048f391",
+    "releaseSha256": "1bb8aa31b493b15bf25b5321c0703bf38b744665555ed705a6cb75019024be81",
+    "frozenInputs": {
+      "src/spot.rs": "f7009e02b57fe52a3d4530b44debb0cae1c4c8f545c3db3f03924b24f6353d1d",
+      "src/state.rs": "332acc867ec4c46736668c0540941385c6624496013859497ede2ecba08cf0e3",
+      "src/root/memory/v1.rs": "84c5de8bb8448cc906112b4a6e87e19e93f620c9262a498e81e6bf6061bb1790",
+      "src/venue/memory/v1.rs": "9c531ec1f0b8a6ac7afd65f0e1a7474c6cbd0938bab9ea0bb7765f4db53a2142",
+      "src/workflows/settlement/memory/v1.rs": "dff9db34284d723fea2ac479902c60e302718ecea3fcab1bdec7264a993571c7"
+    }
+  },
+  "candidateSourceArchive": "5244c1ff7a2f26d289da7253c6d3bc10c47abb0862abe76fd2240c20c20d154f",
+  "nativeWitnessReplay": {
+    "scope": "Native projections of ordered recovery witnesses. Peer events and rollback supplied.",
+    "manifest": "c68272e99dba25435fa0c2775b911b6ec070e612003f38bd006b9e676055ecc6",
+    "wasm": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+    "sourceFiles": 64,
+    "driver": "5680b47d52edb87de376296ff58309cc0f05e83c79b8ae8540a2a50e098f68bb",
+    "checker": "a79a6ecabfe803cbb0f55fb807c5127201e5a4b75f2e78023dc761d5e504ce03",
+    "observations": 86,
+    "witnesses": {
+      "NeverPremature": {
+        "observations": 3,
+        "log": "9005bd921e896c97a810738781fa6c7702558f42d79e1a3ca97c9894d4d98ee1"
+      },
+      "NeverArchive": {
+        "observations": 6,
+        "log": "5094666fa4299104cff0ce426fb327dcd266a164af6e01cd88f7a338c4b97b0d"
+      },
+      "NeverGap": {
+        "observations": 6,
+        "log": "52224a039ba45d78ae56444bbafbd4d015186d9825a6853b50f9240f20057f65"
+      },
+      "NeverPartial": {
+        "observations": 7,
+        "log": "e9fa55de9da83c36dfa24a155b98964ffb80357312421b4ab3f28c3165e304d5"
+      },
+      "NeverPayout": {
+        "observations": 9,
+        "log": "6efa32b355edc974fbaa52360937f136252e84bf2daf6af3e9d2cc256af5cf92"
+      },
+      "NeverPull": {
+        "observations": 9,
+        "log": "09224df3e7602c2176db48500bc13f532584d6388468236a1c39119029fe071b"
+      },
+      "NeverReturn": {
+        "observations": 8,
+        "log": "9f262385fe64ca97346e1d07da5aa9def1945be0d22b70db8fb62217dc61e5dd"
+      },
+      "NeverNoCredit": {
+        "observations": 6,
+        "log": "cdc1a99840ad516442527b6a914646447a4b69fe7ef9d1be60858d0f39d2973f"
+      },
+      "NeverLate": {
+        "observations": 4,
+        "log": "8fead44aeadb9b721507d13167805892d2e0e379c77fcfffd548739ec96c587c"
+      },
+      "NeverQueued": {
+        "observations": 4,
+        "log": "b7eb02cc944bcc55bdc90629ba34b99c022974b36e4b10407f66185c854a9301"
+      },
+      "NeverTrap": {
+        "observations": 4,
+        "log": "0900d399a84dc02358aa03ffa11631c7a3822a51315d3273aa5bebe5031c4f3c"
+      },
+      "NeverStale": {
+        "observations": 8,
+        "log": "8de583f7b8952bbbf00c7c4db0fd0fcfb664647324bd8fdda4ccfa15e546ad97"
+      },
+      "NeverDuplicate": {
+        "observations": 6,
+        "log": "370f7fd36b529199de633b1c3f569bd998e6e561acc28faa71d393a98deb27c5"
+      },
+      "NeverWrongPeer": {
+        "observations": 6,
+        "log": "10f994af8dddb2793efaad29a55667e40e88a0807542ef3add2f551565fb84d1"
+      }
+    }
+  },
+  "native": 96,
+  "decimalTests": 18,
+  "ordinaryCalls": {
+    "sampledLocal": [
+      "cancel",
+      "early-cross",
+      "early-rest",
+      "empty-book",
+      "full-book",
+      "late-cross",
+      "late-rest",
+      "replay",
+      "sweep"
+    ],
+    "localCallPerform": 0,
+    "paymentLedger": 1,
+    "paymentTimer": 1
+  },
+  "settlement": {
+    "sha256": "76c2381268ae45c5435bd7a012cbf539cefbd1d2eb6b703a534565b244329ce9",
+    "target": "ic",
+    "assumptionIds": [
+      "ic",
+      "rust",
+      "sdk",
+      "binding:/Types/Memory",
+      "binding:/Types/Data",
+      "binding:/Types/Error",
+      "binding:/Types/Operations",
+      "handler:/States/Post/Handler",
+      "operation-model",
+      "composed-scope",
+      "local-resolution"
+    ],
+    "implementation": "unresolved",
+    "status": "conditional",
+    "states": 31552,
+    "witnesses": [
+      "NeverBlocked",
+      "NeverBoth",
+      "NeverCollision",
+      "NeverRecovered",
+      "NeverReplay",
+      "NeverRolledBack"
+    ]
+  },
+  "installed": {
+    "rehearse": {
+      "sha256": "d396fcf834cdecb2f0de62603222851a4a34f97b43c808784120d7ab69569975",
+      "submissions": 201,
+      "scenarioSha256": "2534c3fc342864bc60bd4cff785031603c2d2670895515ff7fb909d0929f72f4"
+    },
+    "allowance": {
+      "sha256": "f95409f8d0ad41bcc46de1317ebe7b104d7e202a8d6201d766d7168cb79ddc8e",
+      "submissions": 54,
+      "scenarioSha256": "dbecce60d855696cab82596d78f8cd18ee90f1ff435924fa860f5b18f71b9724"
+    },
+    "push": {
+      "sha256": "2b2a1bab8e5c09ff0b06d6293701898a0c0deeea3b8720282720611ad28e099b",
+      "submissions": 123,
+      "scenarioSha256": "535d5f9ddfec87bda3a85dc8b0155126e3e840603b17a4dee2b3a4de6a5f1920"
+    },
+    "recovery": {
+      "sha256": "2007a5985140755c48a16ed7ab38cfa168f4041218bc8281ac06e82322a97dcc",
+      "submissions": 63,
+      "scenarioSha256": "7e293f8fdac7ed0e1799e78d83aa58ffa0fea92fa77b9623a025f39040103a9c"
+    },
+    "spot": {
+      "sha256": "d056c53bfe6df0fc49509d42f6dc5ff0dd0ee7c953df0e0a0cc6a313da5c3ff6",
+      "submissions": 168,
+      "scenarioSha256": "647c515ab62434371b83b23450d445094fc2694ca38c7c32473025ce4317ec5f"
+    },
+    "route": {
+      "sha256": "1fb6774d2d5ca676502b47d93f662e6cbe6623cdfc9974e266cf4d1a491073c1",
+      "submissions": 63,
+      "scenarioSha256": "ff754dd219e37ce2d0c8a1429d5dc4f907d1364c5a85c05511156d63577852f2"
+    },
+    "market": {
+      "sha256": "6cf0bd7973c79bf8743ebfc623c90fc9edd8dfed764a8c9def66b7b4aff1da5b",
+      "submissions": 53,
+      "scenarioSha256": "321a4a5eb615c0bbb3691229ad4a24c25d9488f2742311a38fecd17913ea252e"
+    },
+    "desk": {
+      "sha256": "b1c054740fdfad695d2e3edc7715fda3cdeabdf9c74222452bbf9cf01cafbc26",
+      "submissions": 392,
+      "scenarioSha256": "9cc65dc4ce558bfe0b460ddfad3ef0b5b8740b170d4e80a59cb0bdee41723a98"
+    },
+    "exits": {
+      "sha256": "700ac3a3c3bdf4d0f3d55dc2bcdf4a063cda1b564246a8740d0bf2869baa9112",
+      "submissions": 204,
+      "scenarioSha256": "d9deed1e02aecc97a20586faad123b4d49cfa3e9cd2442bdeafde58820b9a7cd"
+    },
+    "deficit": {
+      "sha256": "ca79610403f04ef434dddec832d4f7169a741fa34633efd3531c2f275dcd3514",
+      "submissions": 121,
+      "scenarioSha256": "cf952f5a48eeea6afa5d61aff49972a23d519d869577f7d3edb23c44b8fd8639"
+    },
+    "paths": {
+      "sha256": "0d9c3d9772423357cf4a3a168b53dcd4ad8c1ae38a0766379dd6d94c47b67726",
+      "submissions": 210,
+      "scenarioSha256": "25396285a9d2d32aa244d253ffd812e5f4b87602f05cf2ae884db1cda825515f"
+    },
+    "pressure": {
+      "sha256": "5091d8e2b5d41535502cb09a996e7515c243cfe9c5611bb3faac0b4954720c38",
+      "submissions": 113,
+      "scenarioSha256": "c334af254c1f7b491fae1fdc6707623bdb56eb925210a414ba0ccfffa5af3b24"
+    },
+    "pull-recovery": {
+      "sha256": "45a132dea631d08c59227973d32d36d079bf2c792a386d3ac06ba8c1b1f5ea47",
+      "submissions": 124,
+      "scenarioSha256": "e28dbe11fda5a154e901d9f163ca04e63dd7d29754cc89fc4daee6d7af6ca30f"
+    },
+    "proceeds": {
+      "sha256": "750c291ca485e6f63febb31746482b3ab6342ce0b3c38c85bcb19b4497e728ef",
+      "submissions": 115,
+      "scenarioSha256": "9c6793871f87cf863cca9d4dddee31283b8262489edfcbbd9a44c7e1e9c77786"
+    },
+    "audit-race": {
+      "sha256": "8878f8c9fd88f625ba7f952e4d4fd5d25124b0917a5a5312171172bc0b849786",
+      "submissions": 133,
+      "scenarioSha256": "9d72071f73c68622d098783b7438573696a729eff2322dc117f6bd8c102e5208"
+    },
+    "swap-expiry": {
+      "sha256": "7d7b78e8587e6aa4f3d351c8a334277b05b5994ecc84a7f86beb353e32026192",
+      "submissions": 50,
+      "scenarioSha256": "df5c900fd1c1d2c1e15424e8f5491bdefa5dac4a859e6bb4ea5397985d417379"
+    },
+    "maker-journey": {
+      "sha256": "77e819013129419b3ea53f3ac98d51a715fd5e0c2469277b3ea455f1ed5a382f",
+      "submissions": 113,
+      "scenarioSha256": "7134930ace47c5b9093108a912e22210d423cd67e2f3130dc21e4d876f9fe706"
+    },
+    "execution": {
+      "sha256": "3c674a9a0e05f0e7a3279159ceb9ecba4f23c6eb64fdaa5397fb591c5fd65db1",
+      "submissions": 144,
+      "scenarioSha256": "797ca9e9998d6d38291145caf7235188ca7a3f2c482f9b4698f030f01a099d9e"
+    },
+    "conservation": {
+      "sha256": "5df4f9246de88e8c5f284a78c5212daee2271aa3a5becbd26cc81b58e6b6a686",
+      "submissions": 439,
+      "scenarioSha256": "d41a81ce4348ce3793af522beccb9937312bf30213a6c1ebbd1000bfc794d127"
+    },
+    "keep-capacity": {
+      "sha256": "a1d6abad4d9c329c1b4ae4a3ee27c0e0ebcadc0db26d91370dea7bfd467860a8",
+      "submissions": 124,
+      "scenarioSha256": "d27bf5a0499e3b2546446a73be46bd41c3b4e61c3a67369df7491ebd6b3144dc",
+      "check": [
+        "After KEEP, one recorded sweep released 128 orders across 16 wallets and four paused books. All five ledger histories stayed unchanged."
+      ],
+      "baseline": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    },
+    "keep-rehearse": {
+      "sha256": "893956d0abce8a0eb49d738f0da6d4c095fb27734c2d21ede3295eab8f41c74a",
+      "submissions": 229,
+      "scenarioSha256": "2534c3fc342864bc60bd4cff785031603c2d2670895515ff7fb909d0929f72f4",
+      "check": "Five reserves, caller receipts and payout deduplication survive KEEP.",
+      "baseline": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    },
+    "keep-upgrade": {
+      "sha256": "50d111c042588142fdd868fe293a7efc095b4c1f6a660426b7427d7f29c6c81d",
+      "submissions": 146,
+      "scenarioSha256": "c71802fd7438664a2df07240c3ee46e6e3b916fccfcce584ee212d8239ab7cf6",
+      "check": "Paused KEEP retained a live order, a prepared payout and an uncertain debit. Both payouts settled once, the archived push was credited once and a fresh ckETH pull reconciled.",
+      "baseline": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    },
+    "keep-rejected": {
+      "sha256": "085472c11573ba8234d24d61ade8fc9c5b53b7393067e0a8b9d31f8ede063e21",
+      "submissions": 112,
+      "scenarioSha256": "c71802fd7438664a2df07240c3ee46e6e3b916fccfcce584ee212d8239ab7cf6",
+      "check": "Rejected KEEP retained the paid but unposted withdrawal. Manual SDK resume posted that block once, leaving the other locks and trading pause intact.",
+      "baseline": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    },
+    "keep-frozen": {
+      "sha256": "608b8690459b4b058972511beb07b095eb58324fb4186ae61376a1ed0a4b6338",
+      "submissions": 94,
+      "scenarioSha256": "344a131c7098f2f5d6fd8d2d58f76206fae8f3e0a89e4c148f6dd8b9407a3db7",
+      "check": [
+        "Both freezes survived KEEP. Repairing the audited asset left the other asset frozen.",
+        "The first repair and the second freeze survived KEEP. Final repair allowed explicit reopening.",
+        "Reopening survived KEEP. The original USD payout reached its owner exactly once."
+      ],
+      "baseline": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    },
+    "keep-maker": {
+      "sha256": "fd3d99e92f00bc25eed065c7cf861fb3b0b62f87085e0a90cbde9f3bf0824491",
+      "submissions": 76,
+      "scenarioSha256": "efbdf1e905e3d0f72f7b37f00e26dedb90aaf43ac62d5e91188350683115ecc7",
+      "check": [
+        "The funded partial order and SOL freeze survived conversion. Repair, replacement and arming succeeded.",
+        "KEEP preserved the armed cutoff. The replacement retry had no effect and expiry refunded only its owner during pause."
+      ],
+      "baseline": "10c5b3f1a3399405b8f96ec4c6414cddfe0db1a0cd6e62882d0dc4aea048f391",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    },
+    "keep-bridge": {
+      "sha256": "7f374093a626bcce3e1f1f462c799d662701a7daf8ce582ec5c09c7e1324caeb",
+      "submissions": 243,
+      "scenarioSha256": "316a84bae8d3cd1d3850e5613cba17e3cf49468f1e895c542f48f3453f8de3c3",
+      "check": "Changed-image KEEP preserved the full ordinary table and both blocked exits. Evidence released the unpaid lock and five verified payouts emptied both accounts without reusing an old intent.",
+      "baseline": "c79849ad68e23f2011acf8b873aad4ed839252dbfdb70386a9b7d62807e34784",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    },
+    "keep-reopen": {
+      "sha256": "907ba55f69cc6394dc38aa843f0fe03ba13779c5c1386de314e661ed69c9ceb6",
+      "submissions": 280,
+      "scenarioSha256": "316a84bae8d3cd1d3850e5613cba17e3cf49468f1e895c542f48f3453f8de3c3",
+      "check": "Same-image KEEP preserved retired receipts, a full ordinary table and an unpaid lock. Recovery and five verified payouts emptied both accounts without reusing an old intent.",
+      "baseline": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4",
+      "candidate": "be1f133bc4ed06ae8b962911164ee4ceef3bd6ef90cc5ea2811d963004e347f4"
+    }
+  },
+  "journeys": {
+    "desk": {
+      "journey": "Local ICRC desk",
+      "widths": [
+        320,
+        375,
+        720,
+        1024,
+        1366
+      ],
+      "requests": 226,
+      "confirmedDeposits": 6,
+      "offlineCancellation": true,
+      "exactMaximum": true,
+      "feeDriftPreflight": true,
+      "swapEstimate": true,
+      "reviewedRetry": true,
+      "allowanceRevoked": true,
+      "keyboardReview": true,
+      "manualBlockRecovery": true,
+      "atomicSwap": true,
+      "directBlock": "2",
+      "withdrawalBlock": "4",
+      "onePartialFill": true,
+      "recoveredByKey": true,
+      "delayedDirectCredit": true,
+      "privateExports": 3,
+      "recoveryPages": 3,
+      "absentPayoutUnlocked": true,
+      "guest": {
+        "identity": "signed out",
+        "viewport": [
+          320,
+          568
+        ],
+        "coldStart": "unavailable",
+        "route": "markets/ckBTC-ckUSDC",
+        "depthReads": [
+          4,
+          1,
+          4,
+          1
+        ],
+        "walletReads": 0,
+        "clearedOnSwitchAndBack": true,
+        "focusAfterPrompt": "user"
+      },
+      "session": {
+        "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+        "initial": {
+          "now": "1620416029921000200",
+          "free": "154884000",
+          "held": "0",
+          "locked": "0"
+        },
+        "resting": {
+          "now": "1620416031418000101",
+          "free": "154882748",
+          "held": "1252",
+          "locked": "0"
+        },
+        "terminal": {
+          "now": "1620416032842000100",
+          "free": "154884000",
+          "held": "0",
+          "locked": "0"
+        },
+        "expectedHold": "1252",
+        "commands": [
+          {
+            "type": "order",
+            "user": "Alice",
+            "key": "12646147723316649362",
+            "token": 1,
+            "amount": "100000",
+            "price": "125000000",
+            "side": 0,
+            "kind": 0,
+            "deadline": "0"
+          },
+          {
+            "type": "order",
+            "user": "Alice",
+            "key": "2507186434915522565",
+            "token": 1,
+            "amount": "100000",
+            "price": "125000000",
+            "side": 0,
+            "kind": 0,
+            "deadline": "0"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "21",
+            "route_peer": "0",
+            "key": "12646147723316649362",
+            "side": 0,
+            "kind": 0,
+            "status": 3,
+            "amount": "100000",
+            "price": "125000000",
+            "filled": "0",
+            "remaining": "100000",
+            "gross": "0",
+            "fee": "0",
+            "held": "0",
+            "created_ns": "1620416031418000101",
+            "deadline_ns": "0"
+          },
+          {
+            "id": "22",
+            "route_peer": "0",
+            "key": "2507186434915522565",
+            "side": 0,
+            "kind": 0,
+            "status": 3,
+            "amount": "100000",
+            "price": "125000000",
+            "filled": "0",
+            "remaining": "100000",
+            "gross": "0",
+            "fee": "0",
+            "held": "0",
+            "created_ns": "1620416032150000001",
+            "deadline_ns": "0"
+          }
+        ],
+        "notices": [
+          "Submitting one reviewed instruction\u2026",
+          "Order #22 \u00b7 Resting \u00b7 0 ckBTC filled \u00b7 0 ckUSDC in fees.",
+          "Submitting one reviewed instruction\u2026",
+          "Order #22 \u00b7 Cancelled \u00b7 0 ckBTC filled \u00b7 0 ckUSDC in fees."
+        ],
+        "unconfirmedKey": "16982107561913881625",
+        "submittedOnce": true,
+        "noResubmitOnReconnect": true,
+        "oldResponseIgnored": true
+      },
+      "concurrentApproval": true,
+      "keyboardTrade": true,
+      "guideTopics": 20,
+      "signedOut": true,
+      "lateSnapshotIgnored": true,
+      "interruptedConsent": true,
+      "lostThinSwap": true,
+      "rollingCancellation": true,
+      "boundedBulkCancel": true,
+      "reviewedReplacement": true
+    },
+    "execution": {
+      "auditTrail": {
+        "customers": [
+          "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+          "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae"
+        ],
+        "assets": [
+          "ckUSDC",
+          "ckBTC"
+        ],
+        "balances": [
+          "free",
+          "held",
+          "locked"
+        ],
+        "initial": {
+          "at": "1620328630000000032",
+          "wallets": [
+            [
+              [
+                "100000000",
+                "0",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "2100000000",
+                "0",
+                "0"
+              ]
+            ]
+          ]
+        },
+        "commands": [
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "10",
+              1,
+              "2000000000",
+              "50000000",
+              3,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "11",
+              1,
+              "100000000",
+              "51000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "12",
+              0,
+              "2000000001",
+              "51000000",
+              0,
+              "1"
+            ],
+            "expected": 12,
+            "actual": 12
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "cancel",
+              "10"
+            ],
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "cancel",
+              "999"
+            ],
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "13",
+              0,
+              "2000000000",
+              "50000000",
+              3,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "13",
+              0,
+              "2000000000",
+              "50000000",
+              3,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "14",
+              0,
+              "2000000001",
+              "50000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "14",
+              0,
+              "2000000001",
+              "50000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "15",
+              0,
+              "2000000001",
+              "51000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "15",
+              0,
+              "2000000001",
+              "51000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "15",
+              0,
+              "2000000001",
+              "51000000",
+              0,
+              "0"
+            ],
+            "expected": 10,
+            "actual": 10
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "16",
+              0,
+              "2000000001",
+              "51000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "16",
+              0,
+              "2000000001",
+              "51000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "cancel",
+              "16"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "cancel",
+              "10"
+            ],
+            "expected": 13,
+            "actual": 13
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "cancel",
+              "11"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "cancel",
+              "11"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "20",
+              1,
+              "999",
+              "10000000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "21",
+              1,
+              "1000",
+              "10000000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "22",
+              1,
+              "1999",
+              "10000000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "23",
+              1,
+              "2000",
+              "10000000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "24",
+              0,
+              "5999",
+              "10000000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "24",
+              0,
+              "5999",
+              "10000000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "25",
+              0,
+              "5998",
+              "10000000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "30",
+              1,
+              "2000",
+              "10000000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "31",
+              0,
+              "2000",
+              "10000000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "31",
+              0,
+              "2000",
+              "10000000000",
+              2,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "32",
+              0,
+              "2000",
+              "10000000000",
+              0,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "cancel",
+              "32"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "cancel",
+              "32"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "40",
+              1,
+              "4000",
+              "10000000000",
+              0,
+              "1620328638000000000"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "maker_batch",
+              [
+                {
+                  "key": "41",
+                  "asset": 1,
+                  "side": 0,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "deadline_ns": "1620328634000000000",
+                  "post_only": false
+                },
+                {
+                  "key": "42",
+                  "asset": 1,
+                  "side": 0,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "deadline_ns": "0",
+                  "post_only": true
+                }
+              ]
+            ],
+            "expected": [
+              12,
+              0
+            ],
+            "actual": [
+              12,
+              0
+            ]
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "cancel",
+              "40"
+            ],
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "40",
+              1,
+              "4000",
+              "10000000000",
+              0,
+              "1620328638000000000"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "40",
+              1,
+              "4000",
+              "10000000000",
+              0,
+              "1620328639000000000"
+            ],
+            "expected": 10,
+            "actual": 10
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "43",
+              0,
+              "2000",
+              "10000000000",
+              1,
+              "1620328638000000000"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "44",
+              0,
+              "2000",
+              "10000000000",
+              1,
+              "0"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "order",
+              1,
+              "40",
+              1,
+              "4000",
+              "10000000000",
+              0,
+              "1620328638000000000"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "lbccn-tbmfz-kreer-54uv4-izgty-ayyla-gpyxy-t6di5-xxskv-m7wdm-2qe",
+            "command": [
+              "order",
+              1,
+              "43",
+              0,
+              "2000",
+              "10000000000",
+              1,
+              "1620328638000000000"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "cancel",
+              "40"
+            ],
+            "expected": 0,
+            "actual": 0
+          },
+          {
+            "caller": "o7ziv-jqv5p-klr7p-4nec6-uabkh-36mr6-vhdfk-hhhxg-fo57c-2bw5n-oae",
+            "command": [
+              "cancel",
+              "40"
+            ],
+            "expected": 0,
+            "actual": 0
+          }
+        ],
+        "expectedTrades": [
+          [
+            "10",
+            "16",
+            "2000000000",
+            "50000000"
+          ],
+          [
+            "20",
+            "25",
+            "999",
+            "10000000000"
+          ],
+          [
+            "21",
+            "25",
+            "1000",
+            "10000000000"
+          ],
+          [
+            "22",
+            "25",
+            "1999",
+            "10000000000"
+          ],
+          [
+            "23",
+            "25",
+            "2000",
+            "10000000000"
+          ],
+          [
+            "40",
+            "43",
+            "2000",
+            "10000000000"
+          ]
+        ],
+        "terminal": {
+          "at": "1620328638000000014",
+          "wallets": [
+            [
+              [
+                "89981996",
+                "0",
+                "0"
+              ],
+              [
+                "2000007998",
+                "0",
+                "0"
+              ]
+            ],
+            [
+              [
+                "10002996",
+                "0",
+                "0"
+              ],
+              [
+                "99992002",
+                "0",
+                "0"
+              ]
+            ]
+          ],
+          "receipts": [
+            {
+              "orders": [
+                {
+                  "id": "3",
+                  "route_peer": "0",
+                  "key": "13",
+                  "side": 0,
+                  "kind": 3,
+                  "status": 5,
+                  "amount": "2000000000",
+                  "price": "50000000",
+                  "filled": "0",
+                  "remaining": "2000000000",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000047",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "4",
+                  "route_peer": "0",
+                  "key": "14",
+                  "side": 0,
+                  "kind": 2,
+                  "status": 5,
+                  "amount": "2000000001",
+                  "price": "50000000",
+                  "filled": "0",
+                  "remaining": "2000000001",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000053",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "5",
+                  "route_peer": "0",
+                  "key": "15",
+                  "side": 0,
+                  "kind": 2,
+                  "status": 5,
+                  "amount": "2000000001",
+                  "price": "51000000",
+                  "filled": "0",
+                  "remaining": "2000000001",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000059",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "6",
+                  "route_peer": "0",
+                  "key": "16",
+                  "side": 0,
+                  "kind": 0,
+                  "status": 3,
+                  "amount": "2000000001",
+                  "price": "51000000",
+                  "filled": "2000000000",
+                  "remaining": "1",
+                  "gross": "10000000",
+                  "fee": "10000",
+                  "held": "0",
+                  "created_ns": "1620328630000000067",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "11",
+                  "route_peer": "0",
+                  "key": "24",
+                  "side": 0,
+                  "kind": 2,
+                  "status": 5,
+                  "amount": "5999",
+                  "price": "10000000000",
+                  "filled": "0",
+                  "remaining": "5999",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000088",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "12",
+                  "route_peer": "0",
+                  "key": "25",
+                  "side": 0,
+                  "kind": 2,
+                  "status": 2,
+                  "amount": "5998",
+                  "price": "10000000000",
+                  "filled": "5998",
+                  "remaining": "0",
+                  "gross": "5998",
+                  "fee": "4",
+                  "held": "0",
+                  "created_ns": "1620328630000000095",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "13",
+                  "route_peer": "0",
+                  "key": "30",
+                  "side": 1,
+                  "kind": 0,
+                  "status": 3,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "filled": "0",
+                  "remaining": "2000",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328632000000000",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "14",
+                  "route_peer": "0",
+                  "key": "31",
+                  "side": 0,
+                  "kind": 2,
+                  "status": 5,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "filled": "0",
+                  "remaining": "2000",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328632000000002",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "15",
+                  "route_peer": "0",
+                  "key": "32",
+                  "side": 0,
+                  "kind": 0,
+                  "status": 3,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "filled": "0",
+                  "remaining": "2000",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328632000000009",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "17",
+                  "route_peer": "0",
+                  "key": "42",
+                  "side": 0,
+                  "kind": 3,
+                  "status": 5,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "filled": "0",
+                  "remaining": "2000",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328634000000000",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "18",
+                  "route_peer": "0",
+                  "key": "43",
+                  "side": 0,
+                  "kind": 1,
+                  "status": 2,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "filled": "2000",
+                  "remaining": "0",
+                  "gross": "2000",
+                  "fee": "2",
+                  "held": "0",
+                  "created_ns": "1620328637000000000",
+                  "deadline_ns": "1620328638000000000"
+                },
+                {
+                  "id": "19",
+                  "route_peer": "0",
+                  "key": "44",
+                  "side": 0,
+                  "kind": 1,
+                  "status": 3,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "filled": "0",
+                  "remaining": "2000",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328638000000000",
+                  "deadline_ns": "0"
+                }
+              ],
+              "fills": [
+                {
+                  "id": "1",
+                  "key": "16",
+                  "side": 0,
+                  "maker": false,
+                  "amount": "2000000000",
+                  "price": "50000000",
+                  "gross": "10000000",
+                  "fee": "10000",
+                  "at_ns": "1620328630000000067"
+                },
+                {
+                  "id": "2",
+                  "key": "25",
+                  "side": 0,
+                  "maker": false,
+                  "amount": "999",
+                  "price": "10000000000",
+                  "gross": "999",
+                  "fee": "0",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "3",
+                  "key": "25",
+                  "side": 0,
+                  "maker": false,
+                  "amount": "1000",
+                  "price": "10000000000",
+                  "gross": "1000",
+                  "fee": "1",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "4",
+                  "key": "25",
+                  "side": 0,
+                  "maker": false,
+                  "amount": "1999",
+                  "price": "10000000000",
+                  "gross": "1999",
+                  "fee": "1",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "5",
+                  "key": "25",
+                  "side": 0,
+                  "maker": false,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "gross": "2000",
+                  "fee": "2",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "6",
+                  "key": "43",
+                  "side": 0,
+                  "maker": false,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "gross": "2000",
+                  "fee": "2",
+                  "at_ns": "1620328637000000000"
+                }
+              ]
+            },
+            {
+              "orders": [
+                {
+                  "id": "1",
+                  "route_peer": "0",
+                  "key": "10",
+                  "side": 1,
+                  "kind": 3,
+                  "status": 2,
+                  "amount": "2000000000",
+                  "price": "50000000",
+                  "filled": "2000000000",
+                  "remaining": "0",
+                  "gross": "10000000",
+                  "fee": "5000",
+                  "held": "0",
+                  "created_ns": "1620328630000000033",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "2",
+                  "route_peer": "0",
+                  "key": "11",
+                  "side": 1,
+                  "kind": 0,
+                  "status": 3,
+                  "amount": "100000000",
+                  "price": "51000000",
+                  "filled": "0",
+                  "remaining": "100000000",
+                  "gross": "0",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000034",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "7",
+                  "route_peer": "0",
+                  "key": "20",
+                  "side": 1,
+                  "kind": 0,
+                  "status": 2,
+                  "amount": "999",
+                  "price": "10000000000",
+                  "filled": "999",
+                  "remaining": "0",
+                  "gross": "999",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000083",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "8",
+                  "route_peer": "0",
+                  "key": "21",
+                  "side": 1,
+                  "kind": 0,
+                  "status": 2,
+                  "amount": "1000",
+                  "price": "10000000000",
+                  "filled": "1000",
+                  "remaining": "0",
+                  "gross": "1000",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000084",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "9",
+                  "route_peer": "0",
+                  "key": "22",
+                  "side": 1,
+                  "kind": 0,
+                  "status": 2,
+                  "amount": "1999",
+                  "price": "10000000000",
+                  "filled": "1999",
+                  "remaining": "0",
+                  "gross": "1999",
+                  "fee": "0",
+                  "held": "0",
+                  "created_ns": "1620328630000000085",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "10",
+                  "route_peer": "0",
+                  "key": "23",
+                  "side": 1,
+                  "kind": 0,
+                  "status": 2,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "filled": "2000",
+                  "remaining": "0",
+                  "gross": "2000",
+                  "fee": "1",
+                  "held": "0",
+                  "created_ns": "1620328630000000086",
+                  "deadline_ns": "0"
+                },
+                {
+                  "id": "16",
+                  "route_peer": "0",
+                  "key": "40",
+                  "side": 1,
+                  "kind": 0,
+                  "status": 4,
+                  "amount": "4000",
+                  "price": "10000000000",
+                  "filled": "2000",
+                  "remaining": "2000",
+                  "gross": "2000",
+                  "fee": "1",
+                  "held": "0",
+                  "created_ns": "1620328633000000000",
+                  "deadline_ns": "1620328638000000000"
+                }
+              ],
+              "fills": [
+                {
+                  "id": "1",
+                  "key": "10",
+                  "side": 1,
+                  "maker": true,
+                  "amount": "2000000000",
+                  "price": "50000000",
+                  "gross": "10000000",
+                  "fee": "5000",
+                  "at_ns": "1620328630000000067"
+                },
+                {
+                  "id": "2",
+                  "key": "20",
+                  "side": 1,
+                  "maker": true,
+                  "amount": "999",
+                  "price": "10000000000",
+                  "gross": "999",
+                  "fee": "0",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "3",
+                  "key": "21",
+                  "side": 1,
+                  "maker": true,
+                  "amount": "1000",
+                  "price": "10000000000",
+                  "gross": "1000",
+                  "fee": "0",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "4",
+                  "key": "22",
+                  "side": 1,
+                  "maker": true,
+                  "amount": "1999",
+                  "price": "10000000000",
+                  "gross": "1999",
+                  "fee": "0",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "5",
+                  "key": "23",
+                  "side": 1,
+                  "maker": true,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "gross": "2000",
+                  "fee": "1",
+                  "at_ns": "1620328630000000095"
+                },
+                {
+                  "id": "6",
+                  "key": "40",
+                  "side": 1,
+                  "maker": true,
+                  "amount": "2000",
+                  "price": "10000000000",
+                  "gross": "2000",
+                  "fee": "1",
+                  "at_ns": "1620328637000000000"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "fills": 6,
+      "quoteFeeAtoms": "15008",
+      "cutoffNs": "1620328638000000000",
+      "lastFillNs": "1620328637000000000",
+      "expiredAttemptNs": "1620328638000000000"
+    },
+    "conservation": {
+      "seed": 1296324657,
+      "owners": 3,
+      "ledgers": 5,
+      "deposits": 11,
+      "payments": 16,
+      "checks": 154,
+      "orders": 72,
+      "fills": 30,
+      "vaultAtoms": "85187",
+      "treasuryAtoms": "85200",
+      "remainingCustomerClaims": 0
+    }
+  },
+  "localReview": {
+    "cases": [
+      "D-02",
+      "J-01",
+      "J-07",
+      "T-02"
+    ],
+    "sha256": "fb4e643e4d1fd0e9eef38305f8130cac3aafda5d310a19bfe27e68430ecc3f8a",
+    "manifest": "c68272e99dba25435fa0c2775b911b6ec070e612003f38bd006b9e676055ecc6",
+    "sameRun": true
+  },
+  "exitAcceptance": {
+    "publicRelease": "blocked",
+    "previousManifestSha256": "21ec51e19b76a31845ed4d494b277c49723ec84c6efd120746e821a3a2cf975e",
+    "receiptSha256": {
+      "exits": "700ac3a3c3bdf4d0f3d55dc2bcdf4a063cda1b564246a8740d0bf2869baa9112",
+      "keep-bridge": "7f374093a626bcce3e1f1f462c799d662701a7daf8ce582ec5c09c7e1324caeb",
+      "keep-reopen": "907ba55f69cc6394dc38aa843f0fe03ba13779c5c1386de314e661ed69c9ceb6"
+    },
+    "freshInstall": "After ordinary capacity filled, cancellation and repeated payouts retained exit access. Paged ledger evidence distinguished an absent payment from a paid but unposted withdrawal. Replay preserved the final zero reserve."
+  },
+  "loadTests": {
+    "12-1-1": {
+      "sha256": "7ea59ec794ee9a714cf116de6a977588b54396012a30f617acd42d280bee68b4",
+      "submissions": 223,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-1-2": {
+      "sha256": "7ea59ec794ee9a714cf116de6a977588b54396012a30f617acd42d280bee68b4",
+      "submissions": 223,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-1-3": {
+      "sha256": "7ea59ec794ee9a714cf116de6a977588b54396012a30f617acd42d280bee68b4",
+      "submissions": 223,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-1-profile": {
+      "sha256": "7ea59ec794ee9a714cf116de6a977588b54396012a30f617acd42d280bee68b4",
+      "submissions": 223,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-6-1": {
+      "sha256": "333e793f332e321570d5b68c682d39ad54b8ad217e371ef304185595c509516a",
+      "submissions": 118,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-6-2": {
+      "sha256": "333e793f332e321570d5b68c682d39ad54b8ad217e371ef304185595c509516a",
+      "submissions": 118,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-6-3": {
+      "sha256": "333e793f332e321570d5b68c682d39ad54b8ad217e371ef304185595c509516a",
+      "submissions": 118,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-1": {
+      "sha256": "aa727ac42672b7b083135ad7734fb10ca51c93da9a0ba2592c5e67b5b6b8b7f3",
+      "submissions": 183,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-2": {
+      "sha256": "aa727ac42672b7b083135ad7734fb10ca51c93da9a0ba2592c5e67b5b6b8b7f3",
+      "submissions": 183,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-3": {
+      "sha256": "aa727ac42672b7b083135ad7734fb10ca51c93da9a0ba2592c5e67b5b6b8b7f3",
+      "submissions": 183,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-profile": {
+      "sha256": "aa727ac42672b7b083135ad7734fb10ca51c93da9a0ba2592c5e67b5b6b8b7f3",
+      "submissions": 183,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-6-1": {
+      "sha256": "4c5324a0a8c8b98b31cd4ec4fe3ca07a5217ae956e0c58919e14dba23a7bf973",
+      "submissions": 78,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-6-2": {
+      "sha256": "4c5324a0a8c8b98b31cd4ec4fe3ca07a5217ae956e0c58919e14dba23a7bf973",
+      "submissions": 78,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-6-3": {
+      "sha256": "4c5324a0a8c8b98b31cd4ec4fe3ca07a5217ae956e0c58919e14dba23a7bf973",
+      "submissions": 78,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    }
+  },
+  "profileSummary": "62d9c7f6a079b798696aefaec21ea28f06d42fb1132f259f7f3b1f92014cc17b"
+}

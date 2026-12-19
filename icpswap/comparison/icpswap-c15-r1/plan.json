@@ -1,0 +1,227 @@
+{
+  "comparison": "icpswap-c15-r1",
+  "profiles": [
+    "DEX",
+    "governance and treasury"
+  ],
+  "exclude": "No ballot/quorum engine in scope. No real wallet UX or mainnet. Original-to-rewrite migration untested.",
+  "original": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+  "A": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+  "B": {
+    "catalog": {
+      "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+    },
+    "fees": {
+      "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+      "wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+    },
+    "pool": {
+      "manifest": "cd2d682dc9b8b460cdf2507dfe88cee02b3bad608d4d8ea1b095ad81cb2b9864",
+      "wasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069"
+    },
+    "registry": {
+      "manifest": "6a3d636309bafb538a70922d5994deeb341d0ca42157abc840dc444f85311032",
+      "wasm": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+    }
+  },
+  "protocol": "info/RSX-COMPARISON.md",
+  "specification": "SPEC.md",
+  "reviewers": [
+    "Astra",
+    "Fable",
+    "Neon"
+  ],
+  "gates": [
+    "Matched transaction outcomes",
+    "Receipt-based settlement under uncertainty",
+    "Authorization and surplus preservation",
+    "Populated migration and recovery",
+    "Independent candidate review"
+  ],
+  "bench": "Pilot 4 per route excluded. Three fresh pairs of 32 direct then 32 wallet swaps each, 100 atoms alternating, pair order AB AB BA BA. Same initial inventory, fee 2, 3000 ppm, spacing 60, tick 0. Query, approval and fixture work excluded from submission times. Credit response vs wallet final receipt checked by polling. Per-run nearest rank p50 and p95 from monotonic host clock, range and median over pairs. Terminal balances incl allowances compared after drain (5 simulated seconds + 16 ticks). Timings exploratory on shared host, flag spread or changes under 10%. Core cycles use full route including one status probe, no funds sent. One separately adjusted 4-day idle observation (12 ticks per simulated minute), optional repeats. Separate outcome, instruction and scale plans in sibling folders.",
+  "rubric": "One point per documented test for C01–08 and C12. Score design by source, not a guarantee of implementation. C02 requires installed receipts. C04 and C05 points for available artifacts only. No credit for unsubstantiated documentation. U when evidence cannot decide applicability/behavior, rather than failure inferred from missing data. C09-10 thresholds descending for scores 1 to 5 inclusive, 0 above. Local comparison bands from previous benchmark and pilot, not production targets. C11 unknown without a measured ceiling and rollover. Use named source or artifact references. Median per side on complete triples only. Categories intentionally narrow. No winner if gates unresolved.",
+  "thresholds": {
+    "C09": [
+      400,
+      200,
+      100,
+      50,
+      25
+    ],
+    "C10": [
+      800,
+      400,
+      200,
+      100,
+      50
+    ]
+  },
+  "criteria": [
+    {
+      "id": "C01",
+      "name": "Custody",
+      "weight": 15,
+      "journeys": "J3 J4 J8 J11 J14",
+      "subject": "Design protections for payout ownership",
+      "checks": [
+        "Check owner at debit",
+        "Bind recipient to owner or authorized terms",
+        "Remove explicit withdrawals from available before dispatch",
+        "Reserve automatic LP exits above fee before dispatch",
+        "Keep dust spendable at or below fee"
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "Trade math",
+      "weight": 12,
+      "journeys": "J6 J7 J8 J9",
+      "subject": "Correctness of the repeated narrow-range fixture",
+      "checks": [
+        "Initial liquidity 1001550",
+        "All alternating quotes agree",
+        "Every wallet credit equals gross less fee",
+        "End-of-credit route market and balance equality",
+        "End-of-wallet route market and balance equality"
+      ]
+    },
+    {
+      "id": "C03",
+      "name": "Recovery",
+      "weight": 12,
+      "journeys": "J4 J5 J17 J18",
+      "subject": "Evidence-based recovery design",
+      "checks": [
+        "Track unresolved work",
+        "Retain outcome beyond an unreadable reply",
+        "Match evidence to original transfer",
+        "Owner can supply or trigger reconciliation",
+        "Replay a confirmed outcome without another dispatch"
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "Verification",
+      "weight": 10,
+      "journeys": "J3 J7 J8 J21",
+      "subject": "Artifacts available for this comparison",
+      "checks": [
+        "Automated fixtures in tree",
+        "Reproducible local installation receipt",
+        "Paired installed state checks",
+        "Application model with a failing control",
+        "Evidence mapping model steps to this exact build with explicit qualification"
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "Evolution",
+      "weight": 10,
+      "journeys": "J17 J20 J21",
+      "subject": "Published upgrade and maintenance provisions",
+      "checks": [
+        "Persist owned balances",
+        "Retain or fence pending work",
+        "Capture backup or snapshot",
+        "Document a populated prior-version upgrade with an old client",
+        "Record a populated rejection with preserved predecessor state"
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "Functionality",
+      "weight": 10,
+      "journeys": "J1–J22",
+      "subject": "Availability of service capabilities",
+      "checks": [
+        "Pool discovery and creation",
+        "Credit and wallet swap",
+        "LP transfer and close",
+        "Place and cancel range order",
+        "Protocol collection and receiver accounting"
+      ]
+    },
+    {
+      "id": "C07",
+      "name": "Authority",
+      "weight": 7,
+      "journeys": "J2 J16 J19 J21 J22",
+      "subject": "Governance and treasury design",
+      "checks": [
+        "Privileged changes require an authorized principal",
+        "Separate validation or review of changes",
+        "Distinct entry and exit policies",
+        "Treasury transfer cap based on earned surplus after liabilities",
+        "Record governance steps with target and outcome"
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "User experience",
+      "weight": 7,
+      "journeys": "J2 J4 J8 J17",
+      "subject": "Information an owner can access via API",
+      "checks": [
+        "Consent preview",
+        "Quote before action",
+        "Actionable refusal detail",
+        "Private owner history with identifiable settlement legs",
+        "Reopen an interrupted request by stable user-supplied identity"
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "Performance",
+      "weight": 5,
+      "journeys": "J8",
+      "subject": "Median of three per-run p95 wallet times, ms",
+      "checks": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "Cycle cost",
+      "weight": 5,
+      "journeys": "J8",
+      "subject": "Median of three pool cycle means per wallet trade, millions",
+      "checks": [
+        "numeric"
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "Scale",
+      "weight": 4,
+      "journeys": "J7 J8 J9",
+      "subject": "Sustained throughput ceiling and safe rollover",
+      "checks": [
+        "unknown"
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "Operations",
+      "weight": 3,
+      "journeys": "J18 J20 J21 J22",
+      "subject": "Operator tools and diagnostics",
+      "checks": [
+        "Inspect unsettled obligations",
+        "Inspect cycle or health status",
+        "Inspect queued or held transfers",
+        "Read or export activity",
+        "Identify a recorded historical boundary or gap"
+      ]
+    }
+  ],
+  "pins": {
+    "info/RSX-COMPARISON.md": "cbb42e0e7f1e0986bd51da516c7cef20932f0f7efe36ad69b700af4b65f3150b",
+    "SPEC.md": "250f75d1549e8fd86200a75d7f1fb4931b2672a18bce4a3c713f27f4db2a0202",
+    "PARITY.md": "046e6036b6a8f2ace31d09d291ed53d0e0263fd5c6cf09fb8d4fb1e2fee20822",
+    "comparison/icpswap-c15-r1/bench/active.mjs": "c5596bc3492e960a4c75bbb055b11bd074e47c04afd0cbb5375abefaa2379ac5",
+    "comparison/icpswap-c15-r1/bench/idle.mjs": "cdab0491c92991232d10ea8a770e3856e6b91d234ed9410d9477d9e46bd81e14",
+    "comparison/icpswap-c15-r1/bench/run.sh": "477c8c0af65e0edd4521139a370295ca671d741c4e939b942ab983ab88e4a1de",
+    "rangeswap/services/journeys15/evidence.json": "9ad0c5fe30992d618a5eb15bb2263f0982c68acfba7140786880a0759701c896"
+  }
+}

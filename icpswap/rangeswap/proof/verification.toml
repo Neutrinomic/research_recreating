@@ -1,0 +1,578 @@
+# Design only. Each control must refute its claim with a TLC counterexample.
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeFunding"
+property = "An allowance-funded request locks only funds received, at most once despite lost or repeated evidence."
+assumptions = ["One authenticated intent for four units, fee one, a possible revocation and an honest ICRC-2 ledger at fixed time. No eventual receipt assumed."]
+
+[[check]]
+name = "funding"
+kind = "model"
+claims = ["SafeFunding"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Funding.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverFunded",
+           "--witness", "NeverRecovered",
+           "--witness", "NeverRevoked",
+           "--witness", "NeverReplay",
+           "--witness", "NeverConflict",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "funding-fault"
+kind = "control"
+claims = ["SafeFunding"]
+violation = "SafeFunding"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Funding.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/FundingFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeTrade"
+property = "Competing fills respect remaining liquidity and signed minimums. Inputs and outputs are partitioned into locks, trades, reservations and dust."
+assumptions = ["Two traders request four atoms apiece against five or six units of capacity. One-for-one abstract price, fee one on withdrawals. Funding is confirmed. No full-width AMM claim."]
+
+[[check]]
+name = "trade"
+kind = "model"
+claims = ["SafeTrade"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Trade.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverPartial",
+           "--witness", "NeverDust",
+           "--witness", "NeverFullRefusal",
+           "--witness", "NeverSlippage",
+           "--witness", "NeverExpiredRefund",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "trade-fault"
+kind = "control"
+claims = ["SafeTrade"]
+violation = "SafeTrade"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Trade.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TradeFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeSettlement"
+property = "Every promised leg remains reserved until proven success or refusal, and a delivered amount cannot be spent from the pool again."
+assumptions = ["Two independent legs of two gross units with fee one. Single dispatch per leg, a worker restart and immutable per-leg ledger truth. Holds and unknown results may persist."]
+
+[[check]]
+name = "settlement"
+kind = "model"
+claims = ["SafeSettlement"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Settlement.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverHeld",
+           "--witness", "NeverUncertain",
+           "--witness", "NeverBothPaid",
+           "--witness", "NeverReleasedSpend",
+           "--witness", "NeverRecovered",
+           "--witness", "NeverRestarted",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "settlement-fault"
+kind = "control"
+claims = ["SafeSettlement"]
+violation = "SafeSettlement"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Settlement.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/SettlementFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeEvidence"
+property = "Only a verified matching ICRC-3 transfer can consume an unknown payout reservation."
+assumptions = ["One requested output, two blocks including one archived block, symbolic digest, ledger identity, authenticity and freshness as trusted inputs. Incomplete evidence may remain unresolved."]
+
+[[check]]
+name = "history"
+kind = "model"
+claims = ["SafeEvidence"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/History.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverArchivedZero",
+           "--witness", "NeverWrongReceipt",
+           "--witness", "NeverBadTip",
+           "--witness", "NeverPartial",
+           "--witness", "NeverRecovered",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "history-fault"
+kind = "control"
+claims = ["SafeEvidence"]
+violation = "SafeEvidence"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/History.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/HistoryFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeLiquidity"
+property = "Tick indexes and active liquidity match the live positions after every mint, burn or crossing."
+assumptions = ["Three fixed IDs held by two owners across two adjacent ranges. Two initial units per mint. No fees, transfers or token pricing in this projection."]
+
+[[check]]
+name = "liquidity"
+kind = "model"
+claims = ["SafeLiquidity"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Liquidity.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverBalancedCross",
+           "--witness", "NeverPartialPair",
+           "--witness", "NeverClosedLeft",
+           "--witness", "NeverDeniedBurn",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "liquidity-fault"
+kind = "control"
+claims = ["SafeLiquidity"]
+violation = "SafeLiquidity"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Liquidity.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/LiquidityFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeOrderExit"
+property = "A range order exits at most once, with the full burn and each payment reserved or left as dust. A fill requires the far boundary at execution."
+assumptions = ["One position, two directions, seven ticks and symbolic token amounts. One trap, watchdog retry and a stale worker event. Progress and ledger delivery are separate."]
+
+[[check]]
+name = "rangeorders"
+kind = "model"
+claims = ["SafeOrderExit"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/RangeOrders.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverInterior",
+           "--witness", "NeverLowerFill",
+           "--witness", "NeverRecoveredFill",
+           "--witness", "NeverBouncedCancel",
+           "--witness", "NeverRefused",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "rangeorders-fault"
+kind = "control"
+claims = ["SafeOrderExit"]
+violation = "SafeOrderExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/RangeOrders.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RangeOrdersFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeCreation"
+property = "Competing creators publish one pool at most and never spend a returned or unbacked entitlement."
+assumptions = ["One canonical key, two prepaid creators with one attempt each. Honest installer retaining results by generation. Returning an unused right credits the manager wallet atomically. No physical deployment guarantee."]
+
+[[check]]
+name = "creation"
+kind = "model"
+claims = ["SafeCreation"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Creation.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverLatePublication",
+           "--witness", "NeverRecoveredTrap",
+           "--witness", "NeverRefusalThenSuccess",
+           "--witness", "NeverUnusedRefund",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "creation-fault"
+kind = "control"
+claims = ["SafeCreation"]
+violation = "SafeCreation"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Creation.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CreationFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafePriceStep"
+property = "A step cannot overpay output, undercharge curve input, exceed its budget or commit zero output or a missed minimum."
+assumptions = ["One step, Q=16, 10% fee, start prices 14, 16 or 18, liquidity 9, 12 or 16, four-unit distance, gross 1 to 10, minimum 0, 2 or 4. No wide integer or multi-tick guarantee."]
+
+[[check]]
+name = "pricestep"
+kind = "model"
+claims = ["SafePriceStep"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/PriceStep.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverToken0Partial",
+           "--witness", "NeverToken1Partial",
+           "--witness", "NeverCrossed",
+           "--witness", "NeverZeroRefusal",
+           "--witness", "NeverSlippageRefusal",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "pricestep-fault"
+kind = "control"
+claims = ["SafePriceStep"]
+violation = "SafePriceStep"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/PriceStep.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/PriceStepFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeRecord"
+property = "A confirmed ICRC-1 payout can be recorded once and replayed. A transport ACK alone must never complete indexing."
+assumptions = ["One successful transfer and one redacted index event. Honest receiver, one stream, immutable ID, replayable owner actions. Includes busy history, traps and lost ACK. Excludes real scheduling, archive retention and liveness."]
+
+[[check]]
+name = "recorddelivery"
+kind = "model"
+claims = ["SafeRecord"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/RecordDelivery.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverDelayedRecord",
+           "--witness", "NeverAckBeforeIndex",
+           "--witness", "NeverReconciled",
+           "--witness", "NeverTimeout",
+           "--witness", "NeverDelivered",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "recorddelivery-fault"
+kind = "control"
+claims = ["SafeRecord"]
+violation = "SafeRecord"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/RecordDelivery.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RecordDeliveryFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeWalletSwap"
+property = "A wallet-funded decision partitions the input, conserves each ledger through fees, replays recorded actions and closes only after every required payout is confirmed."
+assumptions = ["Two fee-burning ledgers, a successful four-unit pull, one partial fill of two or a full refund, one send per leg. Late transfer allowed. Admission, refusal and history evidence are checked in separate models."]
+
+[[check]]
+name = "walletswap"
+kind = "model"
+claims = ["SafeWalletSwap"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletSwap.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverRefundFirst",
+           "--witness", "NeverOutputFirst",
+           "--witness", "NeverBoth",
+           "--witness", "NeverFullRefund",
+           "--witness", "NeverLost",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "walletswap-fault"
+kind = "control"
+claims = ["SafeWalletSwap"]
+violation = "SafeWalletSwap"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletSwap.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/WalletSwapFault.cfg", "--out-dir", "{out}"]
+# Additional review claims
+[[claim]]
+id = "SafeAdmission"
+property = "An owner cannot reuse an admitted request number after restart, expiry or compaction. Pending decisions retain room to finish."
+assumptions = ["One pool, two authenticated owners, three keys, three intents, two clock values, one restart and four abstract history slots. Durable owner counters, no storage byte accounting."]
+
+[[check]]
+name = "admission"
+kind = "model"
+claims = ["SafeAdmission"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Admission.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverSharedNumber",
+           "--witness", "NeverRetryFull",
+           "--witness", "NeverConflict",
+           "--witness", "NeverBusy",
+           "--witness", "NeverFinishFull",
+           "--witness", "NeverRenewed",
+           "--witness", "NeverNextNumber",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "admission-fault"
+kind = "control"
+claims = ["SafeAdmission"]
+violation = "SafeAdmission"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Admission.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/AdmissionFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeStaged"
+property = "Only the matching completed sweep into the default vault can fund a deposit or trade. A top-up alone never creates pool credit."
+assumptions = ["Two competing requests share 102 staged atoms after a top-up. One ICRC-1 ledger with alternate fee outcomes, one owner, exact request comparison and trustworthy replies."]
+
+[[check]]
+name = "staged"
+kind = "model"
+claims = ["SafeStaged"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Staged.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverStagingOnly",
+           "--witness", "NeverDeposit",
+           "--witness", "NeverSwap",
+           "--witness", "NeverRecovered",
+           "--witness", "NeverWrongReceipt",
+           "--witness", "NeverFeeRefusal",
+           "--witness", "NeverReplay",
+           "--witness", "NeverDenied",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "staged-fault"
+kind = "control"
+claims = ["SafeStaged"]
+violation = "SafeStaged"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Staged.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/StagedFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeReceipts"
+property = "Verified history cannot skip an in-flight receipt or settle the wrong obligation even after an interrupted scan."
+assumptions = ["Two equal pre-dispatched ICRC-1 payouts with distinct memos, an alternate source and a foreign ledger, one crash, symbolic authenticated history and fixed time."]
+
+[[check]]
+name = "receipts"
+kind = "model"
+claims = ["SafeReceipts"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Receipts.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverInFlightZero",
+           "--witness", "NeverWrongLeg",
+           "--witness", "NeverLookalike",
+           "--witness", "NeverForeign",
+           "--witness", "NeverRecovered",
+           "--witness", "NeverReplay",
+           "--witness", "NeverBoth",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "receipts-fault"
+kind = "control"
+claims = ["SafeReceipts"]
+violation = "SafeReceipts"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Receipts.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/ReceiptsFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeVault"
+property = "An unrelated spend cannot consume a reserved refund. Ledger cash plus paid gross awaiting confirmation matches separate pool and owner claims."
+assumptions = ["One ledger, two wallets, five units of inventory, four locked units, two existing credits and one payout per owner. Fee 1 or a final fee refusal."]
+
+[[check]]
+name = "vault"
+kind = "model"
+claims = ["SafeVault"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Vault.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverLockedSpend",
+           "--witness", "NeverDustSpend",
+           "--witness", "NeverReserved",
+           "--witness", "NeverPaidPending",
+           "--witness", "NeverReleasedSpend",
+           "--witness", "NeverOtherPaid",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "vault-fault"
+kind = "control"
+claims = ["SafeVault"]
+violation = "SafeVault"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Vault.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/VaultFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeDispatch"
+property = "A prepared worker must hold current authority when sending. A deadline or stale ticket cannot establish delivery or refusal."
+assumptions = ["One reserved payment, at most two policy changes or rotations, fixed terms, an immutable verdict and honest final evidence. No eventual response required."]
+
+[[check]]
+name = "dispatch"
+kind = "model"
+claims = ["SafeDispatch"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverHold",
+           "--witness", "NeverFeeChange",
+           "--witness", "NeverReprepared",
+           "--witness", "NeverUncertain",
+           "--witness", "NeverLate",
+           "--witness", "NeverRefused",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dispatch-fault"
+kind = "control"
+claims = ["SafeDispatch"]
+violation = "SafeDispatch"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DispatchFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeEntitlement"
+property = "Issuance and return apply once. A returned entitlement restores the original price even after repricing or lost replies."
+assumptions = ["One creator, one prepaid manager wallet, one pair and tier, price 3 or 5, distinct command receipts and atomic consumption. No external wallet withdrawal."]
+
+[[check]]
+name = "entitlement"
+kind = "model"
+claims = ["SafeEntitlement"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Entitlement.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverIssueRecovered",
+           "--witness", "NeverRefusalRecovered",
+           "--witness", "NeverReturnPending",
+           "--witness", "NeverOriginalRefund",
+           "--witness", "NeverSpent",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "entitlement-fault"
+kind = "control"
+claims = ["SafeEntitlement"]
+violation = "SafeEntitlement"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Entitlement.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/EntitlementFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeUpgrade"
+property = "An upgrade preserves a deferred refund and mode, checks authority, drains physical work and keeps business fenced across restore."
+assumptions = ["One V1 to V2 KEEP, one already paid output, one deferred refund, one Reactor exchange and a possible policy change. Bounded IC install semantics with sufficient resources."]
+
+[[check]]
+name = "upgrade"
+kind = "model"
+claims = ["SafeUpgrade"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Upgrade.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverPhysical",
+           "--witness", "NeverUncertain",
+           "--witness", "NeverLateAck",
+           "--witness", "NeverRevoked",
+           "--witness", "NeverRetargeted",
+           "--witness", "NeverRollback",
+           "--witness", "NeverRestored",
+           "--witness", "NeverResumed",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "upgrade-fault"
+kind = "control"
+claims = ["SafeUpgrade"]
+violation = "SafeUpgrade"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Upgrade.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/UpgradeFault.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "Progress"
+property = "A continuously eligible payment is eventually sent. A calling task reaches a known or blocked state and available final evidence is recorded."
+assumptions = ["Weak fairness for successful local preparation, send, deadline and finalization on this leg. At most two policy or worker changes. No ledger or evidence fairness."]
+
+[[check]]
+name = "progress"
+kind = "model"
+claims = ["Progress"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DispatchProgress.cfg",
+           "--witness", "NeverLate",
+           "--witness", "NeverRefused",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "progress-starvesender"
+kind = "control"
+claims = ["Progress"]
+violation = "Progress"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DispatchStarveSender.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "progress-starverecorder"
+kind = "control"
+claims = ["Progress"]
+violation = "Progress"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DispatchStarveRecorder.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "progress-starvedeadline"
+kind = "control"
+claims = ["Progress"]
+violation = "Progress"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DispatchStarveDeadline.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "ClosureAfterSend"
+property = "A dispatched payment eventually closes if a final ledger verdict and evidence become available."
+assumptions = ["The same local weak fairness as Progress plus weak fairness for a final ledger decision and publication of its authentic evidence. Continued ambiguity excludes this guarantee."]
+
+[[check]]
+name = "closureaftersend"
+kind = "model"
+claims = ["ClosureAfterSend"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DispatchEvidence.cfg",
+           "--witness", "NeverUncertain",
+           "--witness", "NeverLate",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "closureaftersend-noevidence"
+kind = "control"
+claims = ["ClosureAfterSend"]
+violation = "ClosureAfterSend"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Dispatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DispatchNoEvidence.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "IndexCompletion"
+property = "The immutable notification eventually receives both transport acknowledgement and a business result."
+assumptions = ["One payment and one ordered frame. Weak fairness for ledger success, storage commit, send, receive, consumer commit, result and resolution. Strong fairness for ACK across retransmissions."]
+
+[[check]]
+name = "indexcompletion"
+kind = "model"
+claims = ["IndexCompletion"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/RecordDelivery.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RecordDeliveryProgress.cfg",
+           "--witness", "NeverAckBeforeIndex",
+           "--witness", "NeverDelivered",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "indexcompletion-weakack"
+kind = "control"
+claims = ["IndexCompletion"]
+violation = "IndexCompletion"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/RecordDelivery.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RecordDeliveryWeakAck.cfg",
+           "--out-dir", "{out}"]

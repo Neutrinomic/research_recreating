@@ -1,0 +1,105 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "GuardedRotation"
+property = "All fifteen earlier suffixes and the two new suffixes reach their exact targets. Build 15 requires build 14 immediately before it. A crossed target, malformed lineage or stale authorization leaves the prior pin and revision intact."
+assumptions = ["One active creation and truthful bounded IC evidence. A valid local guard includes authorization, final revision, no lock and approval. A competing transition can invalidate that guard at each await. The six reviewed terminal labels are distinct. Build 15 fresh and KEEP share a digest. candidate14 and upgrade1314 share a single digest. This model checks one rotation and duplicate refusal."]
+
+[[check]]
+name = "rotate"
+kind = "model"
+claims = ["GuardedRotation"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Good.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverDirect","--witness","NeverLinked","--witness","NeverTrail","--witness","NeverSeries","--witness","NeverFourth","--witness","NeverLater","--witness","NeverCross","--witness","NeverMissing","--witness","NeverController","--witness","NeverStale","--witness","Never15Direct","--witness","Never15Linked","--witness","NeverSkip14","--witness","NeverUnreviewed"]
+
+[[check]]
+name = "bad-Cross"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Cross.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Cap3"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Cap3.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Anchor"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Anchor.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Controller"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Controller.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Reinstall"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Reinstall.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Issuer"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Issuer.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Clock"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Clock.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Version"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Version.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Stale"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Activation"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Activation.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-After"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/After.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Skip14"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Skip14.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Unreviewed"
+kind = "control"
+claims = ["GuardedRotation"]
+violation = "GuardedRotation"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Rotation.tla","--config","proof/Unreviewed.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+

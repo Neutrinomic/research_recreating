@@ -1,0 +1,969 @@
+{
+  "S": {
+    "source": "proof/PriceStep.tla",
+    "sha256": "f7f7dac087997032746a0255649d74cc77be3171d5e7c01e9b9b8f7f36684c5f",
+    "invariant": "SafePriceStep",
+    "states": 1080,
+    "witnesses": {
+      "NeverToken0Partial": [
+        "Execute"
+      ],
+      "NeverToken1Partial": [
+        "Execute"
+      ],
+      "NeverCrossed": [
+        "Execute"
+      ],
+      "NeverZeroRefusal": [
+        "Execute"
+      ],
+      "NeverSlippageRefusal": [
+        "Execute"
+      ]
+    },
+    "controls": {
+      "pricestep-fault": [
+        "Execute"
+      ]
+    },
+    "example": "pricestep-fault",
+    "plan": "8947e85278306d5f9b6d713bfcdda52a8999c202432c660c556e20e957594d5e",
+    "qualified": false,
+    "implementation": "unresolved"
+  },
+  "D": {
+    "source": "services/journeys15/proof/IndependentDelivery.tla",
+    "sha256": "7b666243e870528ec06ab51423c6a1a2035ea7cea220934c7ec724df229c7cd0",
+    "invariant": "IndependentDelivery",
+    "states": 50,
+    "witnesses": {
+      "NeverFrame": [
+        "Push",
+        "Transport"
+      ],
+      "NeverIndependent": [
+        "Push",
+        "Transport",
+        "Import",
+        "Save",
+        "Reject",
+        "Backup",
+        "Repeat"
+      ],
+      "NeverRejected": [
+        "Import",
+        "Save",
+        "Reject"
+      ],
+      "NeverCommitted": [
+        "Push",
+        "Transport",
+        "Apply"
+      ],
+      "NeverComplete": [
+        "Push",
+        "Transport",
+        "Apply",
+        "Confirm",
+        "Import",
+        "Save",
+        "Reject",
+        "Backup",
+        "Repeat"
+      ],
+      "NeverOnlyPrivate": [
+        "Reject",
+        "Backup"
+      ]
+    },
+    "controls": {
+      "delivery-Frame": [
+        "Push",
+        "Transport"
+      ],
+      "delivery-Catalog": [
+        "Import",
+        "Save"
+      ],
+      "delivery-Credit": [
+        "Import",
+        "Save"
+      ],
+      "delivery-Generation": [
+        "Reject"
+      ],
+      "delivery-Private": [
+        "Reject",
+        "Backup"
+      ],
+      "delivery-Twice": [
+        "Import",
+        "Save",
+        "Reject",
+        "Backup",
+        "Repeat"
+      ],
+      "delivery-Duplicate": [
+        "Import",
+        "Save",
+        "Reject",
+        "Backup",
+        "Repeat"
+      ],
+      "delivery-Transfer": [
+        "Import",
+        "Save"
+      ]
+    },
+    "example": "delivery-Frame",
+    "plan": "cd7838601c1900f0a487e50640831d41a3abe9f0afa4a480285f014489dbf6bb",
+    "qualified": false,
+    "implementation": "unresolved"
+  },
+  "H": {
+    "source": "services/protocol-claims/proof/ProtocolClaims.tla",
+    "sha256": "d619773210fb704d55db4537e433a6ddfdce69d25756d003afde81d90f2e0111",
+    "invariant": "ClaimHistory",
+    "states": 176,
+    "witnesses": {
+      "NeverBoth": [
+        "Start",
+        "Realize",
+        "Collect"
+      ],
+      "NeverBoundary": [
+        "Start",
+        "Realize",
+        "Collect"
+      ],
+      "NeverRetired": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect"
+      ],
+      "NeverEarly": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Page"
+      ],
+      "NeverDenied": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Page"
+      ],
+      "NeverEmpty": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Page"
+      ],
+      "NeverPinned": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page"
+      ],
+      "NeverLegacy": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Page"
+      ],
+      "NeverSuffix": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page"
+      ],
+      "NeverReplay": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page"
+      ],
+      "NeverInvalid": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page"
+      ]
+    },
+    "controls": {
+      "claims-Policy": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect"
+      ],
+      "claims-Early": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect"
+      ],
+      "claims-Retire": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect"
+      ],
+      "claims-Failed": [
+        "Start",
+        "Realize",
+        "Collect"
+      ],
+      "claims-Replay": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry"
+      ],
+      "claims-Credit": [
+        "Start",
+        "Realize",
+        "Collect"
+      ],
+      "claims-Stamp": [
+        "Start",
+        "Realize",
+        "Collect"
+      ],
+      "claims-Amount": [
+        "Start",
+        "Realize",
+        "Collect"
+      ],
+      "claims-Private": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Page"
+      ],
+      "claims-Legacy": [
+        "Start"
+      ],
+      "claims-Reverse": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page"
+      ],
+      "claims-High": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page"
+      ],
+      "claims-Cursor": [
+        "Start",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page",
+        "Realize",
+        "Collect",
+        "Retry",
+        "Page"
+      ]
+    },
+    "example": "claims-Credit",
+    "plan": "c319f5f5f082d9eb36a289920409c2ac9f3e16d65fbabb49bed22cad20b414e9",
+    "qualified": false,
+    "implementation": "unresolved"
+  },
+  "U": {
+    "source": "services/collector15/proof/Collector.tla",
+    "sha256": "ed35c357fff0bc9ef5bd350551640eae7be0f95736a4b35fbc69f4bacb624ae8",
+    "invariant": "ReceiverKeep",
+    "states": 526,
+    "witnesses": {
+      "NeverCorrection": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "NeverBound": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "NeverUnbound": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep"
+      ],
+      "NeverOverlap": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "NeverTransfer": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep"
+      ],
+      "NeverSame": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "NeverRecovered": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep"
+      ],
+      "NeverFresh": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake"
+      ],
+      "NeverPaid": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Evidence",
+        "Status",
+        "Retry",
+        "Finish"
+      ],
+      "NeverBelow": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Wait",
+        "Retry",
+        "Finish"
+      ],
+      "NeverDust": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Retry",
+        "Finish"
+      ],
+      "NeverLost": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Wait",
+        "Retry",
+        "Finish"
+      ],
+      "NeverMissing": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Wait",
+        "Retry",
+        "Finish"
+      ],
+      "NeverProved": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Wait",
+        "Evidence",
+        "Status",
+        "Retry",
+        "Finish"
+      ],
+      "NeverRace": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Retry"
+      ]
+    },
+    "controls": {
+      "collector-Swap": [
+        "Bind",
+        "Early",
+        "Probe"
+      ],
+      "collector-Rows": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "collector-Guess": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "collector-Bystander": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "collector-NoLP": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "collector-Twice": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review"
+      ],
+      "collector-Drop": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep"
+      ],
+      "collector-Omit": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep"
+      ],
+      "collector-Restore": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep"
+      ],
+      "collector-Replay": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep"
+      ],
+      "collector-Stale": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm"
+      ],
+      "collector-Spend": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read"
+      ],
+      "collector-Timeout": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Wait"
+      ],
+      "collector-Resend": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Wait"
+      ],
+      "collector-NetLog": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Evidence"
+      ],
+      "collector-Gross": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Evidence",
+        "Status"
+      ],
+      "collector-Dust": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Retry",
+        "Finish"
+      ],
+      "collector-Trust": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Send",
+        "Wait",
+        "Retry",
+        "Finish"
+      ],
+      "collector-Again": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Retry"
+      ],
+      "collector-Repeat": [
+        "Bind",
+        "Early",
+        "Probe",
+        "Review",
+        "Keep",
+        "Confirm",
+        "Wake",
+        "Read",
+        "Retry"
+      ]
+    },
+    "example": "collector-Resend",
+    "plan": "554c966347bc42a955d75336de6cb36072904b033b241c6f62cc3e4e64c0eb1f",
+    "qualified": false,
+    "implementation": "unresolved"
+  },
+  "R": {
+    "source": "services/protocol-claims/registry/proof/Rotation.tla",
+    "sha256": "635c9b7708e48b184cf74ef6c97c0d57abdd3087b00d9a1024664f1bb8231ccd",
+    "invariant": "GuardedRotation",
+    "states": 2308,
+    "witnesses": {
+      "NeverDirect": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "NeverLinked": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "NeverTrail": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "NeverSeries": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "NeverFourth": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "NeverLater": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "NeverCross": [
+        "Observe"
+      ],
+      "NeverMissing": [
+        "Observe",
+        "Observe",
+        "Observe"
+      ],
+      "NeverController": [
+        "Observe",
+        "Observe",
+        "Observe"
+      ],
+      "NeverStale": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Race",
+        "Commit"
+      ],
+      "Never15Direct": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "Never15Linked": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit",
+        "Repeat"
+      ],
+      "NeverSkip14": [
+        "Observe"
+      ],
+      "NeverUnreviewed": [
+        "Observe"
+      ]
+    },
+    "controls": {
+      "bad-Cross": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Cap3": [
+        "Observe",
+        "Observe",
+        "Observe"
+      ],
+      "bad-Anchor": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Controller": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Reinstall": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Issuer": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Clock": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Version": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Stale": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Race",
+        "Commit"
+      ],
+      "bad-Activation": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-After": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Skip14": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ],
+      "bad-Unreviewed": [
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Observe",
+        "Commit"
+      ]
+    },
+    "example": "bad-Stale",
+    "plan": "c1000da02a4581ee7fb813f6fe2ed717028eb8f901b35bcc6368f7f2d61ed006",
+    "qualified": false,
+    "implementation": "unresolved"
+  },
+  "P": {
+    "source": "math/Payout.smt2",
+    "sha256": "9deb09dfb19b89b9f430dd227d455024905b1617de1218d9df5a1a1322730fe8",
+    "checks": {
+      "initial": "sat",
+      "initialStep": "sat",
+      "base": "unsat",
+      "enabled": "sat",
+      "inputCoverage": "unsat",
+      "preservation": "unsat",
+      "guarantee:Immutable": "unsat",
+      "consequence": "unsat",
+      "cover:initial:AtFee": "sat",
+      "cover:initial:FreeLedger": "sat",
+      "path:Sent,Landed,Lost,Confirmed,Replay": "sat",
+      "path:Sent,Lost,Denied,Restored,Replay": "sat"
+    },
+    "solver": "Z3 version 4.15.4 - 64 bit",
+    "control": "preservation",
+    "result": "sat",
+    "controlSHA256": "e923f30f6958ed95f6e56964f742cf08b0bf4cf55546b82379eed6afc6253bdc"
+  },
+  "V": {
+    "source": "math/Vault.smt2",
+    "sha256": "3f59717fee632c35b26c5e46741418d3b0169f4d49f4ef06682c0d27fe015407",
+    "checks": {
+      "initial": "sat",
+      "initialStep": "sat",
+      "base": "unsat",
+      "enabled": "sat",
+      "inputCoverage": "unsat",
+      "preservation": "unsat",
+      "guarantee:Frame": "unsat",
+      "consequence": "unsat",
+      "path:OldOnly,Blocked,Partial,Other,PaidA,Blocked,PaidB,ConfirmB,ConfirmA,Replay": "sat",
+      "path:Partial,Blocked,Refuse,Blocked,Release,Replay,UseCredit": "sat",
+      "path:AtFee,UseCredit": "sat",
+      "path:FullRefund,PayAll": "sat",
+      "path:FullFill": "sat"
+    },
+    "solver": "Z3 version 4.15.4 - 64 bit",
+    "control": "preservation",
+    "result": "sat",
+    "controlSHA256": "bb8054507861e8b2304c060dc7779b08f39be5c6c02c87f8b13601afe9667318",
+    "spend": {
+      "guarded": {
+        "funded": 4000,
+        "filled": 3015,
+        "available": 0,
+        "held": 985,
+        "remaining": 985,
+        "spent": 0,
+        "inventoryChange": 0
+      },
+      "altered": {
+        "funded": 4000,
+        "filled": 3015,
+        "available": 0,
+        "held": 985,
+        "remaining": 984,
+        "spent": 1,
+        "inventoryChange": 1
+      }
+    }
+  }
+}

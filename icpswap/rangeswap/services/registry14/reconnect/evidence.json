@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "runner": "13c2f49c67fb8fb50540686e4504b5e9c0546bfa883e958c76f05d32edea75d0",
+  "inputs": {
+    "pocket-ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "cdk-rsx": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c",
+    "scenario.mjs": "e9dd66c1536873ded6e787fdf72aaff8f5874717c665445a42d2c794b6f7296f"
+  },
+  "modules": "8a01d84fe2cf6e7d6c6fbd40cc4eed9fd2e17eeae30dc0b6ce17649751b0d512",
+  "manifests": {
+    "reg13-strict/final/build": "3bdeadc650cc946ce6d86cad596cff18c1eef99aedfa316deb20df5bf9ff1915",
+    "reg14-strict/final/build": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+    "candidate9": "7ba3462efbcc6736a67d466938c75e592017e71d5a57757a5487ebe35d7255db",
+    "upgrade910": "f7eca4c5348897efb1b2f2127c9f9d8726300df65bcedb54c1a8aceae146c524",
+    "upgrade911": "c9ee2c836275b6f95aed9ce965a04e23f1d11f2fb978e862b7a2c496e1278fb3",
+    "upgrade91112": "396059d8f8c0df3e2baf777174a4ee908f8e6282e5f094df6a5900c64865ed28",
+    "upgrade9111213": "644bd983e89e59f48ff38624527fca4527478d2d4884ec7db235a5b3c41e45f0",
+    "upgrade911121314": "912503f8a8f5fb741acee8f715f5ee3b7016093b1f5071bd114cb1fe29e63d32"
+  },
+  "report": "7f7ca453cb81120a425fd352ab222480a93d39e3a9d0320ff8288a5baabcd365",
+  "log": "1bc663e36621014d307a0068f3ff3ff812af3ed955c875c438b9b67ecff6f933",
+  "observed": {
+    "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "from": "cf9114e39707ad1cce04fc8f1f45169adb13d2a8e9085e6bc02309fbab036414",
+    "to": "04e93e79e5a9cca701a4c437ef952bad31bed44671625dc69d5ff4e106a4ffdf",
+    "pool": "xgyck-y3777-77777-aaabq-cai",
+    "creation": "10",
+    "replies": [
+      2,
+      2
+    ],
+    "versions": [
+      "218",
+      "220",
+      "221"
+    ],
+    "changes": [
+      21,
+      22
+    ],
+    "balances": [
+      {
+        "pool": "195000",
+        "lp": "0",
+        "registry": "0",
+        "creator": "0",
+        "blocks": "2"
+      },
+      {
+        "pool": "195000",
+        "lp": "0",
+        "registry": "16",
+        "creator": "0",
+        "blocks": "9"
+      }
+    ],
+    "settled": [
+      {
+        "pool": "192001",
+        "lp": "2996",
+        "registry": "0",
+        "creator": "0",
+        "blocks": "3"
+      },
+      {
+        "pool": "192001",
+        "lp": "2997",
+        "registry": "16",
+        "creator": "0",
+        "blocks": "10"
+      }
+    ]
+  }
+}

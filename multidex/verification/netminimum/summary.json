@@ -1,0 +1,178 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "NetMinimumSafety",
+  "runner": "5251708f9641151f0c51f4b3b991170091267ef0e27c142dcef35572ce472287",
+  "model": {
+    "config": "ca715ac267c253e1c2062584bc938ec300b74eca3dc493c8a1d0aca842609587",
+    "distinctStates": 118,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverEqual",
+      "NeverAbove",
+      "NeverAbsMiss",
+      "NeverRatioMiss",
+      "NeverFraction",
+      "NeverSlack",
+      "NeverLargerSale",
+      "NeverFull",
+      "NeverPartial",
+      "NeverOver",
+      "NeverBand",
+      "NeverSlippage",
+      "NeverBid",
+      "NeverAsk",
+      "NeverSpent",
+      "NeverSubsidy",
+      "NeverEmptySource",
+      "NeverEmptyTarget",
+      "NeverDown",
+      "NeverUp",
+      "NeverEdit",
+      "NeverExpired",
+      "NeverZeroAbs",
+      "NeverZeroRatio",
+      "NeverZeroSize",
+      "NeverLost",
+      "NeverTrap",
+      "NeverRecovery",
+      "NeverReplay",
+      "NeverRestored",
+      "NeverLateReplay",
+      "NeverLateRetry",
+      "NeverConflictAbs",
+      "NeverConflictRatio",
+      "NeverConflictMode"
+    ],
+    "modules": {
+      "NetMinimum": "e8c3d9c750ac464606670d1ec1a2437af7f41d3007c687327d883d1d86dc9cf3",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "ceil": {
+      "config": "c0ff9d4415da70bb01590382f8c0face4c8c51e6d88735a14f32513faa0cde85",
+      "refuted": "NetMinimumSafety"
+    },
+    "makerSum": {
+      "config": "fccabd878af22ba0ff14f85ac8f767c84bb501a7c691deecafe062ff7ac76cd7",
+      "refuted": "NetMinimumSafety"
+    },
+    "takerSum": {
+      "config": "f69ceaf052b07422b875c04b1cf9950fb2944564dfc26feb930c6e5a714fe19d",
+      "refuted": "NetMinimumSafety"
+    },
+    "splitSum": {
+      "config": "8bd88b387730f38173a085efe7e78a069f122d35d548c9cb03d63ec4d355ff5b",
+      "refuted": "NetMinimumSafety"
+    },
+    "gross": {
+      "config": "98264ef1cad09b13fd278e2f333019b7f915087bdc63d9bb2563d2e09d3287fb",
+      "refuted": "NetMinimumSafety"
+    },
+    "skipFee": {
+      "config": "c3de039a64abf3fe37a983866729b127d65fc466976aa9207f0e29a24ccc496a",
+      "refuted": "NetMinimumSafety"
+    },
+    "cash": {
+      "config": "4e6d4d173ce2c53b767ddfba54522aae361594fb8fe9e17fb2ab4d974ffa42bf",
+      "refuted": "NetMinimumSafety"
+    },
+    "absolute": {
+      "config": "8c438bf082646a9af71a59e69f1acce6d82837d5a675a5495994a490c323e510",
+      "refuted": "NetMinimumSafety"
+    },
+    "divide": {
+      "config": "f706b28926f7f2c9e241e6ca260ed0a5d0918dbf5673b3bc8ae213271d927740",
+      "refuted": "NetMinimumSafety"
+    },
+    "strict": {
+      "config": "a1394406c4b6791ef2e1af20e907ac8c8da20c6335c728fd49efe856ce564874",
+      "refuted": "NetMinimumSafety"
+    },
+    "ratio": {
+      "config": "6cb7cd79ea655db2909afb7d5edec49fdd578568dbf9f27328e06fcf4ddc77b1",
+      "refuted": "NetMinimumSafety"
+    },
+    "size": {
+      "config": "492529ee64354f43b6d5d071680c83a70ff9549733d32d676145370c62d03143",
+      "refuted": "NetMinimumSafety"
+    },
+    "partial": {
+      "config": "2dd50090abc8e2c57870bd2c455acd953022ea2b21fc3fc05f0861d050d744e0",
+      "refuted": "NetMinimumSafety"
+    },
+    "oldHold": {
+      "config": "dce39d5802fb6a735c90cb92557809e398063dad5f331120016c7fa51509af54",
+      "refuted": "NetMinimumSafety"
+    },
+    "either": {
+      "config": "7e0135bdb20cf041e194ed293f9f27a4181e45cd8fe03360c941ee1a9a680ea7",
+      "refuted": "NetMinimumSafety"
+    },
+    "floor": {
+      "config": "9cf36e08c09b6f2858a7809143c3af0adec99bb7c11a465ebf7196b88f58f6d1",
+      "refuted": "NetMinimumSafety"
+    },
+    "cap": {
+      "config": "c43988c23b7d51c4654f5ce641f613d0a8ab6131ae49362090d9bdffdd67bd22",
+      "refuted": "NetMinimumSafety"
+    },
+    "sourceOnly": {
+      "config": "34c778a074f262af654b7599380b1c4893a351097caab8b58d613eaccf170cc7",
+      "refuted": "NetMinimumSafety"
+    },
+    "payEmpty": {
+      "config": "51f194fc86175a7a161184d9a8640e46ae16a781c29cad7eac29264ebd277b63",
+      "refuted": "NetMinimumSafety"
+    },
+    "release": {
+      "config": "3f5e701c53a290a14e5cf234adbf008c0f08cb8288903c41d8ee7168b15219a8",
+      "refuted": "NetMinimumSafety"
+    },
+    "call": {
+      "config": "2792ca9cb398f6da70812baa03a236a7b33fc7e0589ebe5b109052095902bb5f",
+      "refuted": "NetMinimumSafety"
+    },
+    "expiryFirst": {
+      "config": "5cc043efab53456c0a26947b04ccd6f2aff45be3b66afc8606b82ded0a7a61cf",
+      "refuted": "NetMinimumSafety"
+    },
+    "repeat": {
+      "config": "5400e016f1e72c261a3e460b555dc129af4b81c14ea417172b30308d3a3c3332",
+      "refuted": "NetMinimumSafety"
+    },
+    "reuse": {
+      "config": "a8240ed2e5d4ae22a236da63b302194b63ea2708b004e16e51181640d2359dd5",
+      "refuted": "NetMinimumSafety"
+    },
+    "deadline": {
+      "config": "1ae7736f9a63696574a7c9bdcd82727805bda9659091a3d0c06ea60b0b668748",
+      "refuted": "NetMinimumSafety"
+    },
+    "zero": {
+      "config": "7be2f56d8d55af355a00fae79c2cab1c5c2ac635b0f4ad4df4234fc40dbdae3d",
+      "refuted": "NetMinimumSafety"
+    },
+    "trap": {
+      "config": "666ad392241a9cf88e2121473435f4dc438b88a2ce395c9c00dfa3301791f752",
+      "refuted": "NetMinimumSafety"
+    },
+    "record": {
+      "config": "b159c1ab7f4d7d951b145bd21310833ad3e78b5a2c5fe93e5e959ad0dc1133f3",
+      "refuted": "NetMinimumSafety"
+    },
+    "edit": {
+      "config": "3e3c95e87ecacfa27ee788da39cbede824e2e18c2ff8abdc6a3772aebfbd73ed",
+      "refuted": "NetMinimumSafety"
+    },
+    "stale": {
+      "config": "2868e6d15cfbfac7497cd1b005410d9d5e379be9832b32bed3ca3e3a8df869ac",
+      "refuted": "NetMinimumSafety"
+    }
+  }
+}

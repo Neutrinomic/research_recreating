@@ -1,0 +1,129 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "MarketSafety",
+  "runner": "af12f403aff89d03c43a38b6060dcd8eee1816c804a97c75c27218227aa82249",
+  "model": {
+    "config": "568e927801c0e444869f6176bf4830dc9c151480226d5ab17303722796d2f7a2",
+    "distinctStates": 316,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverGroup",
+      "NeverExact",
+      "NeverWide",
+      "NeverCursor",
+      "NeverTrap",
+      "NeverPinned",
+      "NeverFull",
+      "NeverWindow",
+      "NeverMarket",
+      "NeverEmpty",
+      "NeverInterval",
+      "NeverGuest",
+      "NeverLate",
+      "NeverLateError",
+      "NeverABA",
+      "NeverFailed",
+      "NeverWrong"
+    ],
+    "modules": {
+      "Market": "b5341250ee1b104c4e36e7b2a3ee6004d0cf941ed9c7a81933110a307d0d656b",
+      "ICQuery": "132590cc749dec62b87a4c294f1777606440041f2f50ef34ff768ef336dae669",
+      "ICCycles": "b4dacc7574c9d7b74a6e35f6f6f1103976b1186d85ea6dedc05d68e02c65b133",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "boundary": {
+      "config": "dd4b494362ee9a303c00b122f0c65cd0b8e17bc1886a81d2a55df6e7c462bba5",
+      "refuted": "MarketSafety"
+    },
+    "base": {
+      "config": "2733fb194e60ed941af70712f6afceac1778e7a700751c8714df65e7d496ebe7",
+      "refuted": "MarketSafety"
+    },
+    "ties": {
+      "config": "895caf85befba5db5008b8888c8e3bcedb2c421fbec7529e9ba74af78c5b35d9",
+      "refuted": "MarketSafety"
+    },
+    "foreign": {
+      "config": "30d84e20b474f9c5cac39f04e5b09df70b0e456b1359d09d2bc4cdd631dc98e8",
+      "refuted": "MarketSafety"
+    },
+    "repeat": {
+      "config": "9d1692e9501879a5f1c1fb2122402f92b6b9acafd3a03305665bf1f3e707d11b",
+      "refuted": "MarketSafety"
+    },
+    "private": {
+      "config": "b9147c0848169993284a46ee4d9233e42d7ef84d248df7e0488e0b52fed02c00",
+      "refuted": "MarketSafety"
+    },
+    "day": {
+      "config": "826fc946a39a34e8e16ffc18fa2015f1f78964a470909e708e37fbc1840dc64e",
+      "refuted": "MarketSafety"
+    },
+    "cap": {
+      "config": "6cde90b14388821000ea87b8ee13f7d62f52ac2c5f714d002ba67a1aa0aca472",
+      "refuted": "MarketSafety"
+    },
+    "round": {
+      "config": "ab5a810dc9776c2485d3e4ddbbe1453cbf46f95f2bd5e8bb0ae397cabd46e835",
+      "refuted": "MarketSafety"
+    },
+    "cursor": {
+      "config": "45cb039dc1974b5fb983acafa91eb8c03cbdcdae9e8ee6ef00a436c850190660",
+      "refuted": "MarketSafety"
+    },
+    "side": {
+      "config": "892c02f1ed65aeb0609ec29c8e7b1b3fb7572a4e4450b56deda08da630ee3e33",
+      "refuted": "MarketSafety"
+    },
+    "copy": {
+      "config": "72c0231fd5cadc37ab1939017fc2b58a3d4ca795ab72cb9d3a492099a15638c5",
+      "refuted": "MarketSafety"
+    },
+    "quantity": {
+      "config": "1fb4c74591f0b39354ae97d7ee9002b5010994bf8d995c6cd58d7a10dc3bc40f",
+      "refuted": "MarketSafety"
+    },
+    "trap": {
+      "config": "08e3ab20ec8db1aff211bf99a6c3c4290eaae721f42d10709bf8c9b8821eb79f",
+      "refuted": "MarketSafety"
+    },
+    "pin": {
+      "config": "1be2250c569039d5875a5fdfe76ec5a8e4c9b4aa0682322e6a641b3c5c91d702",
+      "refuted": "MarketSafety"
+    },
+    "rolling": {
+      "config": "d24d1fe7a3acf6456d4993baa81acb1f76cf0d4da395a64f7531a6fd57eda7be",
+      "refuted": "MarketSafety"
+    },
+    "spread": {
+      "config": "c23f145c35a4fd7d397e962d0b0f5b34cd35cef96f1f2b93be18b2afe612246c",
+      "refuted": "MarketSafety"
+    },
+    "retain": {
+      "config": "e1a3f99fa2d5423ddb250b710524d00db4376f77659f23efbfd76ff315f65abc",
+      "refuted": "MarketSafety"
+    },
+    "late": {
+      "config": "d21756fc5f5ab9406cd904ef0a9250fc0f367271b00b67415bbd71e577427309",
+      "refuted": "MarketSafety"
+    },
+    "lateError": {
+      "config": "6c1972a8cdd32a2f478a3a837a266277da36c70a3d9946a1d1c6a7e6342ef275",
+      "refuted": "MarketSafety"
+    },
+    "aba": {
+      "config": "7e238411aacc42fdea683f61bcf24c4ed35e7d64ece5346f7b595f8a8a3bb568",
+      "refuted": "MarketSafety"
+    },
+    "acceptScope": {
+      "config": "388df2f02ba39772225bc3a33d6dc0d908a992f1eff415916d5b9a972d5c1dfa",
+      "refuted": "MarketSafety"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id="SafeEgress"
+property="Retirement preserves a hold. Only an authoritative refusal restores credit or enables another attempt. Extra worker turns respect a separate history budget."
+assumptions=["One gross obligation, two fee attempts per withdrawal, two further exits, two extra worker turns. Unknown calls can only resolve to proof of payment. No progress claim after the last provisioned exit."]
+
+[[check]]
+name="Good"
+kind="model"
+claims=["SafeEgress"]
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Egress.tla","--config","proof/Good.cfg","--tlc-jar","{tlc}","--witness","NeverRecover","--witness","NeverHeld","--witness","NeverRefund","--out-dir","{out}"]
+
+[[check]]
+name="Early"
+kind="control"
+claims=["SafeEgress"]
+violation="SafeEgress"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Egress.tla","--config","proof/Early.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Stall"
+kind="control"
+claims=["SafeEgress"]
+violation="SafeEgress"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Egress.tla","--config","proof/Stall.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Reopen"
+kind="control"
+claims=["SafeEgress"]
+violation="SafeEgress"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Egress.tla","--config","proof/Reopen.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Budget"
+kind="control"
+claims=["SafeEgress"]
+violation="SafeEgress"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Egress.tla","--config","proof/Budget.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Mistake"
+kind="control"
+claims=["SafeEgress"]
+violation="SafeEgress"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Egress.tla","--config","proof/Mistake.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

@@ -1,0 +1,53 @@
+{
+  "scope": "Separate, disposable local installations. One scenario and one identical repeat.",
+  "outcome": {
+    "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+    "creation": "8",
+    "used": 3015,
+    "residual": 985,
+    "fee": 10,
+    "output": 2995,
+    "net": 2993,
+    "block": "7",
+    "completed": 5
+  },
+  "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "refusedFields": [
+    "pool",
+    "registry",
+    "creation",
+    "used",
+    "residual",
+    "fee",
+    "output",
+    "net",
+    "block",
+    "completed"
+  ],
+  "runs": {
+    "current": {
+      "report": "a4b9011599a60cfbe576f4309ece181c33f3ab7701cdb34bf63c77a5eecf2369",
+      "log": "ddf860ddd2bd62746d524cd4a69e7d6a89fdce5855fc84b15fe66066e40ea400"
+    },
+    "repeat": {
+      "report": "a4b9011599a60cfbe576f4309ece181c33f3ab7701cdb34bf63c77a5eecf2369",
+      "log": "688cca4e1d449b7dbfaebbc4f5805f361668a91caf625609fd3c0b6a98f4c05f"
+    }
+  },
+  "inputs": {
+    "test/wallet/registered13.mjs": "703112bc429d9931fe72aa09ab7eacb453d86ba783c68cd797452a581dd06da9",
+    "test/wallet/wallet.mjs": "a62376135556742d448c9b50b8d278b77050e7597a4eaf068cb5e903f70eec74",
+    "test/wallet/accounting.mjs": "68587bff8117a1fb71e36ff956e2cdb0f8852c6271a591f7737a2d045e28728f",
+    "test/wallet/prices.mjs": "920b7301930cbf20d4135da500cf792969af2a9997e65e7fe2345a011dc02211",
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "test/package-lock.json": "1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789",
+    "services/registry/test/package-lock.json": "c6579f8510927962bc36beb9c397212ecdab52f87e9150098c002eb8bd3380f1",
+    "services/registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+    "services/registry/test/provision.mjs": "aee9d49cbb4b889adf13c1c50201826d96536a5f22c3fcc0e623d06e4ca02e77",
+    "services/registry/test/rehearse.mjs": "a5556bdbbbb4bb44680dbe6b3af1ae076dbbfc528350a540bd66043ad3241b59"
+  }
+}

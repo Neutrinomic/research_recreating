@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 5987,
+    "path": "/srv/shared/exptemp_multidex/exchange/target/quota.WSfNZVYK/verification/pools/recovery-quota.mjs",
+    "sha256": "7915eb924ab9510deedfb8c8195b9a78798d1d90ab9fbaf802034ed8038eb477"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "artifact": {
+    "bytes": 593174,
+    "path": "/srv/shared/exptemp_multidex/exchange/artifacts/staged-replace/exchange.manifest.json",
+    "sha256": "03645db9798638c04abc0e27b2c0eaf8d09aed2bc492b46ff1624e637201d558"
+  },
+  "assertionsPassed": true,
+  "ticks": {
+    "submitted": 325,
+    "asynchronous": 0,
+    "completed": 0
+  },
+  "installedWasmSha256": "c0cac23f5c4fffd94ddbc406cd402f66f9527b76616b3fec712500217fb43977"
+}

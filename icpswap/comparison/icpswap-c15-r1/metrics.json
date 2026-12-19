@@ -1,0 +1,1320 @@
+{
+  "direct": [
+    {
+      "p50": {
+        "value": 33.957,
+        "runs": [
+          31.705,
+          33.957,
+          35.456
+        ]
+      },
+      "p95": {
+        "value": 47.279,
+        "runs": [
+          47.279,
+          49.137,
+          46.104
+        ]
+      },
+      "quoteP50": {
+        "value": 12.003,
+        "runs": [
+          11.538,
+          14.002,
+          12.003
+        ]
+      },
+      "cyclesM": {
+        "value": 227.78225865625,
+        "runs": [
+          227.78225865625,
+          227.78225865625,
+          227.78225865625
+        ]
+      },
+      "memoryMB": {
+        "value": 12.050759,
+        "runs": [
+          12.050759,
+          12.050759,
+          12.050759
+        ]
+      },
+      "mintM": {
+        "value": 90.547928,
+        "runs": [
+          90.547928,
+          90.547928,
+          90.547928
+        ]
+      }
+    },
+    {
+      "p50": {
+        "value": 6.041,
+        "runs": [
+          5.965,
+          6.813,
+          6.041
+        ]
+      },
+      "p95": {
+        "value": 8.04,
+        "runs": [
+          7.836,
+          8.703,
+          8.04
+        ]
+      },
+      "quoteP50": {
+        "value": 1.851,
+        "runs": [
+          1.779,
+          1.989,
+          1.851
+        ]
+      },
+      "cyclesM": {
+        "value": 27.601277625,
+        "runs": [
+          27.601277625,
+          27.601277625,
+          27.601277625
+        ]
+      },
+      "memoryMB": {
+        "value": 35.494669,
+        "runs": [
+          35.494669,
+          35.494669,
+          35.494669
+        ]
+      },
+      "mintM": {
+        "value": 33.39131,
+        "runs": [
+          33.39131,
+          33.39131,
+          33.39131
+        ]
+      }
+    }
+  ],
+  "wallet": [
+    {
+      "p50": {
+        "value": 60.125,
+        "runs": [
+          55.678,
+          60.125,
+          64.881
+        ]
+      },
+      "p95": {
+        "value": 71.54,
+        "runs": [
+          70.157,
+          71.54,
+          80.094
+        ]
+      },
+      "quoteP50": {
+        "value": 12.39,
+        "runs": [
+          11.852,
+          12.39,
+          13.895
+        ]
+      },
+      "cyclesM": {
+        "value": 343.99945946875,
+        "runs": [
+          343.99945946875,
+          343.99945946875,
+          343.99945946875
+        ]
+      },
+      "memoryMB": {
+        "value": 12.050759,
+        "runs": [
+          12.050759,
+          12.050759,
+          12.050759
+        ]
+      },
+      "mintM": {
+        "value": 90.547928,
+        "runs": [
+          90.547928,
+          90.547928,
+          90.547928
+        ]
+      }
+    },
+    {
+      "p50": {
+        "value": 32.208,
+        "runs": [
+          32.128,
+          32.208,
+          35.917
+        ]
+      },
+      "p95": {
+        "value": 38.161,
+        "runs": [
+          38.161,
+          37.915,
+          44.922
+        ]
+      },
+      "quoteP50": {
+        "value": 1.29,
+        "runs": [
+          1.29,
+          1.274,
+          1.307
+        ]
+      },
+      "cyclesM": {
+        "value": 116.7412904375,
+        "runs": [
+          116.7412904375,
+          116.7412904375,
+          116.7412904375
+        ]
+      },
+      "memoryMB": {
+        "value": 35.494669,
+        "runs": [
+          35.494669,
+          35.494669,
+          35.494669
+        ]
+      },
+      "mintM": {
+        "value": 33.39131,
+        "runs": [
+          33.39131,
+          33.39131,
+          33.39131
+        ]
+      }
+    }
+  ],
+  "oracle": {
+    "direct": {
+      "gross": "3122",
+      "closing": {
+        "market": {
+          "sqrtPriceX96": "79230536056744494776958460354",
+          "tick": "0",
+          "liquidity": "1001550"
+        },
+        "credit": {
+          "balance0": "5984",
+          "balance1": "5938"
+        },
+        "values": [
+          "50000",
+          "11996",
+          "50000",
+          "50000",
+          "11996",
+          "50000"
+        ]
+      }
+    },
+    "wallet": {
+      "gross": "3119",
+      "closing": {
+        "market": {
+          "sqrtPriceX96": "79232592571037019239137989769",
+          "tick": "1",
+          "liquidity": "1001550"
+        },
+        "credit": {
+          "balance0": "5984",
+          "balance1": "5938"
+        },
+        "values": [
+          "49913",
+          "12019",
+          "48368",
+          "49878",
+          "12054",
+          "48368"
+        ]
+      }
+    }
+  },
+  "idle": [
+    {
+      "probe": 1566000,
+      "daily": [
+        3033959718,
+        1246013961,
+        1171913804,
+        1172714042
+      ],
+      "total": 6624601525
+    },
+    {
+      "probe": 1566000,
+      "daily": [
+        1792089389,
+        1765961670,
+        1770880612,
+        1772089852
+      ],
+      "total": 7101021523
+    }
+  ],
+  "outcomes": {
+    "localOnly": true,
+    "sourceCommit": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+    "original": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+    "rewrite": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+    "pairedRuns": 2,
+    "orders": [
+      "AB",
+      "BA"
+    ],
+    "submittedTicks": [
+      404,
+      404
+    ],
+    "matched": 7,
+    "cases": [
+      "quote",
+      "minimumRefused",
+      "feeRefused",
+      "partial",
+      "withdrawal",
+      "claim",
+      "close"
+    ],
+    "unchanged": [
+      "quote",
+      "minimumRefused",
+      "feeRefused"
+    ],
+    "oracle": {
+      "liquidity": 1001550,
+      "used": 3020,
+      "fee": 10,
+      "gross": 2999,
+      "earned": 9,
+      "claim": 8,
+      "principal": 6009
+    },
+    "payouts": [
+      {
+        "case": "withdrawal",
+        "asset": 1,
+        "gross": 1000,
+        "chargedFee": 2,
+        "net": 998
+      },
+      {
+        "case": "claim",
+        "asset": 0,
+        "gross": 8,
+        "chargedFee": 2,
+        "net": 6
+      },
+      {
+        "case": "close",
+        "asset": 0,
+        "gross": 6009,
+        "chargedFee": 2,
+        "net": 6007
+      }
+    ],
+    "inputOffer": 4000,
+    "remainder": 980,
+    "failedMinimum": 3000,
+    "failedFee": 3,
+    "resultFile": "local-8f1fbwir/results.json",
+    "resultSha256": "9fe81dd0fe21a0cc85d45e60f523f19c44cc81403d1d9237dc6a0eb80bc010dd",
+    "planSha256": "5d3213e37a0f0e5034cb2f2c365530b88dc8691f11640b56faddddf3d832039b",
+    "scenarioSha256": "e146e05466c3b2aac96e915844d7def4f4dec2841370f707f05b6a8a77ed4a08",
+    "checkpoints": {
+      "A": {
+        "initial": {
+          "market": {
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0",
+            "liquidity": "1001550"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "quote": {
+          "market": {
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0",
+            "liquidity": "1001550"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "minimumRefused": {
+          "market": {
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0",
+            "liquidity": "1001550"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "feeRefused": {
+          "market": {
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0",
+            "liquidity": "1001550"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "partial": {
+          "market": {
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272",
+            "liquidity": "0"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "8999"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "withdrawal": {
+          "market": {
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272",
+            "liquidity": "0"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "7999"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "10996",
+            "50000"
+          ],
+          "sub1": "998",
+          "lengths": [
+            "5",
+            "6"
+          ],
+          "positions": 1
+        },
+        "claim": {
+          "market": {
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272",
+            "liquidity": "0"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "7999"
+          },
+          "values": [
+            "50006",
+            "11988",
+            "50000",
+            "50000",
+            "10996",
+            "50000"
+          ],
+          "sub1": "998",
+          "lengths": [
+            "6",
+            "6"
+          ],
+          "positions": 1
+        },
+        "close": {
+          "market": {
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272",
+            "liquidity": "0"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "7999"
+          },
+          "values": [
+            "56013",
+            "5979",
+            "50000",
+            "50000",
+            "10996",
+            "50000"
+          ],
+          "sub1": "998",
+          "lengths": [
+            "7",
+            "6"
+          ],
+          "positions": 0
+        }
+      },
+      "B": {
+        "initial": {
+          "market": {
+            "liquidity": "1001550",
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "quote": {
+          "market": {
+            "liquidity": "1001550",
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "minimumRefused": {
+          "market": {
+            "liquidity": "1001550",
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "feeRefused": {
+          "market": {
+            "liquidity": "1001550",
+            "sqrtPriceX96": "79228162514264337593543950336",
+            "tick": "0"
+          },
+          "credit": {
+            "balance0": "6000",
+            "balance1": "6000"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "partial": {
+          "market": {
+            "liquidity": "0",
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "8999"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ],
+          "sub1": "0",
+          "lengths": [
+            "5",
+            "5"
+          ],
+          "positions": 1
+        },
+        "withdrawal": {
+          "market": {
+            "liquidity": "0",
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "7999"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "10996",
+            "50000"
+          ],
+          "sub1": "998",
+          "lengths": [
+            "5",
+            "6"
+          ],
+          "positions": 1
+        },
+        "claim": {
+          "market": {
+            "liquidity": "0",
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "7999"
+          },
+          "values": [
+            "50006",
+            "11988",
+            "50000",
+            "50000",
+            "10996",
+            "50000"
+          ],
+          "sub1": "998",
+          "lengths": [
+            "6",
+            "6"
+          ],
+          "positions": 1
+        },
+        "close": {
+          "market": {
+            "liquidity": "0",
+            "sqrtPriceX96": "4295128740",
+            "tick": "-887272"
+          },
+          "credit": {
+            "balance0": "2980",
+            "balance1": "7999"
+          },
+          "values": [
+            "56013",
+            "5979",
+            "50000",
+            "50000",
+            "10996",
+            "50000"
+          ],
+          "sub1": "998",
+          "lengths": [
+            "7",
+            "6"
+          ],
+          "positions": 0
+        }
+      }
+    }
+  },
+  "scale": [
+    {
+      "width": 1,
+      "history": 8,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 20.766,
+        "rateRange": [
+          20.702,
+          21.057
+        ],
+        "p50": 47.098,
+        "p50Range": [
+          46.512,
+          47.409
+        ],
+        "p95": 52.182,
+        "p95Range": [
+          51.541,
+          52.795
+        ],
+        "cyclesPer": 266941860.781,
+        "cyclesPerRange": [
+          266941860.781,
+          266941860.781
+        ],
+        "memoryAfter": 12116295.0,
+        "memoryAfterRange": [
+          12116295.0,
+          12116295.0
+        ],
+        "heapAfter": 10223616.0,
+        "heapAfterRange": [
+          10223616.0,
+          10223616.0
+        ],
+        "drainMs": 68.914,
+        "drainMsRange": [
+          68.548,
+          71.52
+        ]
+      },
+      "B": {
+        "rate": 202.296,
+        "rateRange": [
+          186.867,
+          213.517
+        ],
+        "p50": 4.793,
+        "p50Range": [
+          4.313,
+          4.893
+        ],
+        "p95": 6.346,
+        "p95Range": [
+          6.189,
+          6.745
+        ],
+        "cyclesPer": 19432269.812,
+        "cyclesPerRange": [
+          19432269.812,
+          19432269.812
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 36.27,
+        "drainMsRange": [
+          32.225,
+          44.622
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 181.239,
+          "pct": 860.703,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -42.205,
+          "pct": -89.694,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -45.438,
+          "pct": -87.688,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -247509590.969,
+          "pct": -92.72,
+          "consistent": true
+        }
+      }
+    },
+    {
+      "width": 1,
+      "history": 104,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 20.299,
+        "rateRange": [
+          20.226,
+          20.572
+        ],
+        "p50": 48.475,
+        "p50Range": [
+          47.737,
+          48.499
+        ],
+        "p95": 53.65,
+        "p95Range": [
+          52.505,
+          54.722
+        ],
+        "cyclesPer": 267524135.938,
+        "cyclesPerRange": [
+          267518185.031,
+          267524135.938
+        ],
+        "memoryAfter": 12181831.0,
+        "memoryAfterRange": [
+          12181831.0,
+          12181831.0
+        ],
+        "heapAfter": 10289152.0,
+        "heapAfterRange": [
+          10289152.0,
+          10289152.0
+        ],
+        "drainMs": 70.189,
+        "drainMsRange": [
+          67.771,
+          74.615
+        ]
+      },
+      "B": {
+        "rate": 187.534,
+        "rateRange": [
+          175.312,
+          194.142
+        ],
+        "p50": 4.918,
+        "p50Range": [
+          4.895,
+          5.143
+        ],
+        "p95": 7.025,
+        "p95Range": [
+          6.736,
+          7.439
+        ],
+        "cyclesPer": 20285702.938,
+        "cyclesPerRange": [
+          20285702.938,
+          20294669.75
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 36.652,
+        "drainMsRange": [
+          35.27,
+          38.453
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 166.961,
+          "pct": 811.583,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -43.356,
+          "pct": -89.745,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -46.211,
+          "pct": -87.163,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -247238433.0,
+          "pct": -92.417,
+          "consistent": true
+        }
+      }
+    },
+    {
+      "width": 4,
+      "history": 8,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 21.368,
+        "rateRange": [
+          21.352,
+          21.84
+        ],
+        "p50": 179.934,
+        "p50Range": [
+          175.883,
+          180.128
+        ],
+        "p95": 186.762,
+        "p95Range": [
+          182.013,
+          188.407
+        ],
+        "cyclesPer": 265896611.219,
+        "cyclesPerRange": [
+          265896611.219,
+          265896617.125
+        ],
+        "memoryAfter": 12116295.0,
+        "memoryAfterRange": [
+          12116295.0,
+          12116295.0
+        ],
+        "heapAfter": 10223616.0,
+        "heapAfterRange": [
+          10223616.0,
+          10223616.0
+        ],
+        "drainMs": 66.937,
+        "drainMsRange": [
+          65.508,
+          69.162
+        ]
+      },
+      "B": {
+        "rate": 208.177,
+        "rateRange": [
+          191.604,
+          214.663
+        ],
+        "p50": 13.856,
+        "p50Range": [
+          13.838,
+          15.538
+        ],
+        "p95": 19.182,
+        "p95Range": [
+          17.53,
+          23.608
+        ],
+        "cyclesPer": 17807544.125,
+        "cyclesPerRange": [
+          17807543.0,
+          17807544.125
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 30.524,
+        "drainMsRange": [
+          28.678,
+          34.781
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 186.825,
+          "pct": 874.965,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -164.396,
+          "pct": -92.132,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -164.482,
+          "pct": -89.819,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -248089067.094,
+          "pct": -93.303,
+          "consistent": true
+        }
+      }
+    },
+    {
+      "width": 4,
+      "history": 104,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 20.463,
+        "rateRange": [
+          20.17,
+          20.53
+        ],
+        "p50": 187.477,
+        "p50Range": [
+          187.131,
+          188.775
+        ],
+        "p95": 197.982,
+        "p95Range": [
+          196.882,
+          202.304
+        ],
+        "cyclesPer": 266461386.375,
+        "cyclesPerRange": [
+          266455441.375,
+          266461386.375
+        ],
+        "memoryAfter": 12181831.0,
+        "memoryAfterRange": [
+          12181831.0,
+          12181831.0
+        ],
+        "heapAfter": 10289152.0,
+        "heapAfterRange": [
+          10289152.0,
+          10289152.0
+        ],
+        "drainMs": 70.263,
+        "drainMsRange": [
+          59.55,
+          73.385
+        ]
+      },
+      "B": {
+        "rate": 177.046,
+        "rateRange": [
+          154.77,
+          219.479
+        ],
+        "p50": 17.108,
+        "p50Range": [
+          13.484,
+          18.97
+        ],
+        "p95": 22.343,
+        "p95Range": [
+          17.0,
+          24.292
+        ],
+        "cyclesPer": 18656296.438,
+        "cyclesPerRange": [
+          18656296.438,
+          18670263.25
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 37.107,
+        "drainMsRange": [
+          36.818,
+          39.846
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 156.583,
+          "pct": 765.202,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -170.37,
+          "pct": -90.875,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -175.638,
+          "pct": -88.715,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -247805089.938,
+          "pct": -92.998,
+          "consistent": true
+        }
+      }
+    }
+  ],
+  "instructions": {
+    "direct": {
+      "icpswap": {
+        "replicated": {
+          "count": 8,
+          "instructions": 187990198
+        },
+        "query": {
+          "count": 1,
+          "instructions": 85562459
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 338246
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 85562459
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 183200806
+        },
+        "helpers": {
+          "count": 3,
+          "instructions": 2129636
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 491938
+        },
+        "callbacks": {
+          "count": 3,
+          "instructions": 2167818
+        }
+      },
+      "rangeswap": {
+        "replicated": {
+          "count": 4,
+          "instructions": 5165433.5
+        },
+        "query": {
+          "count": 1,
+          "instructions": 1080283.5
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 1080283.5
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 3045070.5
+        },
+        "helpers": {
+          "count": 1,
+          "instructions": 979183
+        },
+        "timers": {
+          "count": 1,
+          "instructions": 577321
+        },
+        "callbacks": {
+          "count": 1,
+          "instructions": 563859
+        }
+      }
+    },
+    "wallet": {
+      "icpswap": {
+        "replicated": {
+          "count": 29,
+          "instructions": 208997921.5
+        },
+        "query": {
+          "count": 1,
+          "instructions": 85576357.5
+        },
+        "inspect": {
+          "count": 1,
+          "instructions": 330105
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 85576357.5
+        },
+        "polls": {
+          "count": 0,
+          "instructions": 0
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 772480.5
+        },
+        "helpers": {
+          "count": 12,
+          "instructions": 102893186.5
+        },
+        "timers": {
+          "count": 2,
+          "instructions": 983876
+        },
+        "callbacks": {
+          "count": 14,
+          "instructions": 104348378.5
+        }
+      },
+      "rangeswap": {
+        "replicated": {
+          "count": 17,
+          "instructions": 20878978
+        },
+        "query": {
+          "count": 4,
+          "instructions": 2423035.5
+        },
+        "inspect": {
+          "count": 0,
+          "instructions": 0
+        },
+        "quote": {
+          "count": 1,
+          "instructions": 1115797
+        },
+        "polls": {
+          "count": 3,
+          "instructions": 1307238.5
+        },
+        "submit": {
+          "count": 1,
+          "instructions": 1087208
+        },
+        "helpers": {
+          "count": 4,
+          "instructions": 9244609
+        },
+        "timers": {
+          "count": 4,
+          "instructions": 2309202
+        },
+        "callbacks": {
+          "count": 8,
+          "instructions": 8237959
+        }
+      }
+    }
+  },
+  "windows": 24,
+  "profileRuns": 3
+}

@@ -1,0 +1,166 @@
+// The runner inserts unmodified modules and extracts from the pinned actor.
+// Each scenario has an independent registry, wallet, loan book and order store.
+import AMM "AMM";
+import Accounts "Accounts";
+import Array "mo:core/Array";
+import BorrowEngine "BorrowEngine";
+import Debug "mo:core/Debug";
+import Fixed "Fixed";
+import Int "mo:core/Int";
+import Iter "mo:core/Iter";
+import List "mo:core/List";
+import Map "mo:core/Map";
+import MarginEngine "MarginEngine";
+import MarginPools "MarginPools";
+import Nat "mo:core/Nat";
+import Option "mo:core/Option";
+import OrderBook "OrderBook";
+import Principal "mo:core/Principal";
+import Runtime "mo:core/Runtime";
+import Text "mo:core/Text";
+import Types "Types";
+
+let alice = Principal.fromBlob("\01");
+let bo = Principal.fromBlob("\02");
+func ammPrincipal() : Principal { Principal.fromBlob("\03") };
+let unit = 100_000_000;
+let usd = Types.QUOTE_TOKEN;
+let btc = "BTC-ICPUSD";
+let eth = "ETH-ICPUSD";
+type Result = { #ok; #err : Text };
+let zeroTime = 1_000_000_000_000 : Int;
+var clock = zeroTime;
+
+func suite(groupName : Text) {
+  clock := zeroTime;
+  let Time = { now = func() : Int { clock } };
+  var msg = { caller = alice };
+  let seasonRecords = List.empty<Nat>();
+  var sealing = false;
+  func requireAuth(p : Principal) { assert p == alice or p == bo };
+  func requireRegistered(p : Principal) { requireAuth(p) };
+  func sealingRefusal() : ?Text { if (sealing) ?"sealed" else null };
+  func isInternalPrincipal(p : Principal) : Bool { p == ammPrincipal() };
+  func fetchInFlightSince(_m : Text, _t : Int, _n : Int) : Bool { false };
+  func revalidateUserOrders(_p : Principal, _t : Int) : Nat { 0 };
+  func bumpUserVersion(_p : Principal) {};
+  func exitFolds(_p : Principal, _t : Int, _d : Bool) : Bool { false };
+  func foldDustExit(_p : Principal, _n : Nat, _k : {#none}) { Debug.todo() };
+  func clearMmShield(_p : Principal, _m : Text) {};
+  func deleveragePool(_id : Nat, _t : Text, _n : Int) {};
+  // Each test uses uncluttered markets with in-band limit prices.
+  func priceBandCheck(_m : Text, _s : Types.Side, _p : Nat) : ?Text { null };
+  func openOrderCapCheck(_p : Principal) : ?Text { null };
+  func levelCapOf() : Nat { 1 };
+  module LiquidityManager {
+    public func levelCapCheck(_o : OrderBook.OrderStore, _m : Text, _s : Types.Side, _p : Nat, _c : Nat) : ?Text { null }
+  };
+  func poolDeleverMark(_p : Principal, _t : Text, _m : Text, _n : Nat) : Nat { Debug.todo() };
+  func quoteFeeFor(_p : Principal, _n : Nat, _k : {#takerDebit}) : Nat { Debug.todo() };
+
+  // @state
+  // @indices
+  // @cash
+  // @pools
+  // @marks
+  // @staging
+  // @create
+  // @fund
+  // @withdraw
+  // @open
+  // @orders
+  // @transfers
+  // @cancel
+
+  func resetRegistry(forSeason : Bool) {
+    // @reset
+  };
+  func setMark(token : Text, mark : Nat, age : Int) {
+    let market = token # "-" # usd;
+    Map.add(markets, Text.compare, market, (token, usd));
+    let pool = AMM.emptyPool(market, token);
+    Map.add(pools, Text.compare, market, {pool with enabled = true; refPrice = mark; refPriceUpdatedNs = Time.now() - age})
+  };
+  setMark("BTC", 100*unit, 0);
+  setMark("ETH", 100*unit, 0);
+  Accounts.addBalance(accounts, ammPrincipal(), usd, 20_000*unit);
+  Accounts.addBalance(accounts, ammPrincipal(), "BTC", 1_000*unit);
+  Accounts.addBalance(accounts, alice, usd, 250*unit);
+  Accounts.addBalance(accounts, bo, usd, 100*unit);
+  func pool(id : Nat) : MarginPools.Pool {
+    switch (getMarginPool(id)) { case (?p) p; case null Debug.todo() }
+  };
+  func create(name : Text, iso : Bool) : Result {
+    switch (createMarginPool(name,iso)) {
+      case (#err(e)) { #err(e) };
+      case (#ok(id)) {
+        let p = pool(id);
+        let who = poolPrincipalOf(id);
+        assert p.id == id and p.name == name and p.owner == msg.caller and p.createdAt == Time.now();
+        assert Map.get(poolByPrincipal, Text.compare, Principal.toText(who)) == ?id;
+        assert MarginEngine.hasAccount(marginAccounts, who);
+        assert not MarginEngine.hasAccount(marginAccounts, msg.caller);
+        let ids = ownedPoolIds(msg.caller);
+        assert ids[ids.size()-1] == id;
+        #ok
+      }
+    }
+  };
+  // Stand in for a price tick that rests the entire limit without filling.
+  // This fixture does not exercise the matching engine.
+  func rest(id : Nat) {
+    let d = switch (Map.get(deferredExecs,Nat.compare,id)) { case (?v) v; case null Debug.todo() };
+    assert d.kind == #limit;
+    assert subReserved(d.owner,d.reservedTok,d.reservedAmt);
+    removeDeferredExec(id);
+    let order = OrderBook.createOrder(orderStore,d.marketId,d.owner,d.side,#limit,d.limitPrice,d.qty,Time.now());
+    Map.add(stagedReleasedAs,Nat.compare,id,order.id)
+  };
+  func classify(x : Result) : Text {
+    switch (x) {
+      case (#ok) "ok";
+      case (#err(e)) {
+        for ((key,tag) in [
+          ("sealed","sealed"), ("Pool name too long","length"), ("Pool name cannot start","leading"),
+          ("Pool name cannot contain","control"), ("Pool limit reached","count"), ("Not your pool","foreign"),
+          ("Not this pool's order","different"), ("Amount must be positive","zero"),
+          ("Insufficient available","wallet"), ("Funding below","minimum"), ("Insufficient free","pool"),
+          ("Withdrawal would","health"), ("oracle price stale","stale"), ("Position value below","dust"),
+          ("Borrow for long failed: Health","leverage"), ("Borrow for long failed: Vault","vault"),
+          ("This is an isolated pool — it has","pending"), ("This is an isolated pool — close","position"),
+          ("Could not stage","full"), ("Order is committed","committed"), ("Order is not open","closed")
+        ].vals()) {
+          if (Text.startsWith(e, #text key)) { return tag }
+        };
+        Debug.print(e); Debug.todo()
+      }
+    }
+  };
+  func show(name : Text, x : Result) {
+    let p = poolPrincipalOf(1);
+    let q = poolPrincipalOf(2);
+    let mode = switch (getMarginPool(1)) { case null 0; case (?a) if(poolIsolated(a)) 1 else 2 };
+    let transfers = getMyPoolTransfers();
+    let seen = getPoolOrders(1);
+    let snapshot = [
+      nextPoolId, Map.size(marginPools), mode,
+      Option.get(Map.get(ownerPoolCount,Text.compare,Principal.toText(alice)),0),
+      Option.get(Map.get(ownerPoolCount,Text.compare,Principal.toText(bo)),0),
+      Accounts.getBalance(accounts,alice,usd), getAvailable(alice,usd), Accounts.getBalance(accounts,bo,usd),
+      Accounts.getBalance(accounts,p,usd), getAvailable(p,usd), Accounts.getBalance(accounts,q,usd),
+      BorrowEngine.debtUsdTotal(loans,p,marginPriceLookup), Map.size(deferredExecs),
+      OrderBook.getUserOpenOrders(orderStore,p).size(), seen.size(), Map.size(poolPositions),
+      if(seen.size() == 0) 0 else seen[0].id, if(seen.size() == 0) 0 else seen[0].quantity,
+      transfers.size(), List.size(accounts.journal)
+    ];
+    var row = groupName # "." # name # " " # classify(x);
+    for (n in snapshot.vals()) { row #= " " # Nat.toText(n) };
+    row #= " T";
+    for (entry in transfers.vals()) {
+      row #= " " # Nat.toText(entry.poolId) # (if (entry.kind == #fund) "+" else "-") # Nat.toText(entry.amount)
+    };
+    Debug.print(row)
+  };
+  // @cases
+};
+// @calls

@@ -1,0 +1,20 @@
+[package]
+name = "catalog"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cdk-rsx = "=0.1.5"
+cdk-rsx-engine-nyxus = "=0.1.5"
+cdk-rsx-memory-abi = "=0.1.5"
+cdk-rsx-store = "=0.1.5"
+cdk-rsx-collections = "=0.1.5"
+ic-wire = "=0.34.10"
+candid = { version = "=0.10.42", default-features = false }
+serde = { version = "1", features = ["derive"] }

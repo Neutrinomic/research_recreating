@@ -1,0 +1,160 @@
+version = 1
+inputs = ["proof", "src", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "build.rs", "design", "test/recovery.mjs", "test/chunked.mjs", "test/rehearse.mjs", "test/package.json", "test/package-lock.json", "peers/ledger/idl.mjs", "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm"]
+
+[[claim]]
+id = "SafeForeign"
+property = "A trusted foreign recovery returns only staged value to the same owner. Reauthorization and concurrent requests cannot replace an unresolved send."
+assumptions = ["Two exact requests for one owner's foreign staging balance of 100, a fee of 2 or 3, one revocation and reauthorization. Honest ICRC ledger and exact evidence. No eventual receipt assumed."]
+
+[[check]]
+name = "foreign"
+kind = "model"
+claims = ["SafeForeign"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Foreign.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverPaid", "--witness", "NeverLate", "--witness", "NeverRecovered",
+           "--witness", "NeverRace", "--witness", "NeverRefused", "--witness", "NeverStale",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "revoked"
+kind = "control"
+claims = ["SafeForeign"]
+violation = "SafeForeign"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Foreign.tla", "--config", "proof/Revoked.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "overwrite"
+kind = "control"
+claims = ["SafeForeign"]
+violation = "SafeForeign"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Foreign.tla", "--config", "proof/Overwrite.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SharedQuota"
+property = "Staged-balance probes and foreign-token withdrawal attempts together consume at most ten calls in a single caller's fixed window."
+assumptions = ["One caller, fixed windows starting at the first charged request and a monotone clock at seconds 0, 59 and 60."]
+
+[[check]]
+name = "quota"
+kind = "model"
+claims = ["SharedQuota"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Quota.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverLimited", "--witness", "NeverReset",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "split"
+kind = "control"
+claims = ["SharedQuota"]
+violation = "SharedQuota"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Quota.tla", "--config", "proof/Split.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeStagedExit"
+property = "Returning a staged pair token never debits the vault, the other token or another owner. A dispatch pause prevents a new send and an index hint cannot prove delivery."
+assumptions = ["Two authenticated owners, two ledgers, transfer fees 2 and 3, 100 staged per account, one caller, a monotone transfer identity and an honest ledger or exact delegated archive. The ledger debit and transfer are atomic."]
+
+[[check]]
+name = "stagedexit"
+kind = "model"
+claims = ["SafeStagedExit"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/StagedExit.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverRetired", "--witness", "NeverFull", "--witness", "NeverExit",
+           "--witness", "NeverArchive", "--witness", "NeverFenced", "--witness", "NeverLate",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "usevault"
+kind = "control"
+claims = ["SafeStagedExit"]
+violation = "SafeStagedExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/StagedExit.tla", "--config", "proof/UseVault.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "ignorepause"
+kind = "control"
+claims = ["SafeStagedExit"]
+violation = "SafeStagedExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/StagedExit.tla", "--config", "proof/IgnorePause.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "trustindex"
+kind = "control"
+claims = ["SafeStagedExit"]
+violation = "SafeStagedExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/StagedExit.tla", "--config", "proof/TrustIndex.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "TrustedExit"
+property = "An eligible caller can return a trusted foreign token from staging in trading, withdrawal-only or retired mode. A pause, deny rule, missing trust, depleted quota or changed generation prevents a new send."
+assumptions = ["One authenticated depositor, an unused ID, an available admission slot, a last available quota call or none, one exact staged balance of 100 at fee 2, an honest ledger and a possible policy or trust change while reading."]
+
+[[check]]
+name = "trustedexit"
+kind = "model"
+claims = ["TrustedExit"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/TrustedExit.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverWithdrawOnly", "--witness", "NeverRetired", "--witness", "NeverUntrusted",
+           "--witness", "NeverDenied", "--witness", "NeverPaused", "--witness", "NeverStale",
+           "--witness", "NeverLimited", "--out-dir", "{out}"]
+
+[[check]]
+name = "oldpolicy"
+kind = "control"
+claims = ["TrustedExit"]
+violation = "TrustedExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/TrustedExit.tla", "--config", "proof/OldPolicy.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "ignoretrust"
+kind = "control"
+claims = ["TrustedExit"]
+violation = "TrustedExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/TrustedExit.tla", "--config", "proof/IgnoreTrust.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "ignorechange"
+kind = "control"
+claims = ["TrustedExit"]
+violation = "TrustedExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/TrustedExit.tla", "--config", "proof/IgnoreChange.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SafeForeign", "SharedQuota", "SafeStagedExit", "TrustedExit"]
+command = ["cargo","test","--locked","--offline","--lib"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SafeForeign", "SharedQuota", "SafeStagedExit", "TrustedExit"]
+command = ["{cli}", "build", "--features", "local-fixtures", "--name", "rangeswap", "--locked", "--source-file", "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm", "--out-dir", "{out}"]
+
+[[check]]
+name = "installed"
+kind = "installed"
+claims = ["SafeForeign", "SharedQuota", "SafeStagedExit", "TrustedExit"]
+command = ["{cli}", "test", "--artifact", "{run}/build/rangeswap.manifest.json", "--scenario", "test/recovery.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]

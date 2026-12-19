@@ -1,0 +1,112 @@
+version = 1
+inputs = ["proof", "order", "reader.mjs", "reader.test.mjs", "wire.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "Guarded"
+property = "The checked reader only publishes after traversing physical pages and checking the complete ordered result against a final read for the same owner."
+assumptions = ["Three keys and one physical key per page represent a bounded directory. The observer may switch account. The final result may differ from earlier pages. Query replies are observations, with no atomic snapshot or ownership claim."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Reader.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverEmpty", "--witness", "NeverNone", "--witness", "NeverStale", "--witness", "NeverOwner", "--witness", "NeverSwitch"]
+
+[[check]]
+name = "stop"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Reader.tla", "--config", "proof/Stop.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "owner"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Reader.tla", "--config", "proof/Owner.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "skip"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Reader.tla", "--config", "proof/Skip.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Reader.tla", "--config", "proof/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "switch"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Reader.tla", "--config", "proof/Switch.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SingleRead"
+property = "The quick reader makes one full listing query for the selected owner. It discards unordered or stale-session replies and infers neither physical counts nor ownership."
+assumptions = ["Three keys represent a list of at most 128. A changed owner, catalog or cancellation is observable before publishing. The query transport authenticates the intended deployment. The result is a display hint at observation time."]
+
+[[check]]
+name = "listing-good"
+kind = "model"
+claims = ["SingleRead"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Listing.tla", "--config", "proof/ListingGood.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverFull", "--witness", "NeverHidden", "--witness", "NeverInvalid", "--witness", "NeverChanged", "--witness", "NeverCancelled"]
+
+[[check]]
+name = "listing-repeat"
+kind = "control"
+claims = ["SingleRead"]
+violation = "SingleRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Listing.tla", "--config", "proof/ListingRepeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "listing-malformed"
+kind = "control"
+claims = ["SingleRead"]
+violation = "SingleRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Listing.tla", "--config", "proof/ListingMalformed.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "listing-scope"
+kind = "control"
+claims = ["SingleRead"]
+violation = "SingleRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Listing.tla", "--config", "proof/ListingScope.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "listing-counts"
+kind = "control"
+claims = ["SingleRead"]
+violation = "SingleRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Listing.tla", "--config", "proof/ListingCounts.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "listing-authority"
+kind = "control"
+claims = ["SingleRead"]
+violation = "SingleRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Listing.tla", "--config", "proof/ListingAuthority.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["Guarded","SingleRead"]
+command = ["sha256sum","--check","proof/dependencies.sha256"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["Guarded","SingleRead"]
+command = ["node","--test","reader.test.mjs","wire.test.mjs"]
+
+[[check]]
+name = "managed"
+kind = "custom"
+claims = ["Guarded","SingleRead"]
+command = ["{cli}","upgrade","rehearse","--baseline","../../../target/index/catalog-growth-v1/build/catalog.manifest.json","--candidate","../../../target/index/catalog-growth-v2/build/catalog.manifest.json","--scenario","scenario.mjs","--output","{out}.json"]

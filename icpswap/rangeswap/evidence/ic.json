@@ -1,0 +1,756 @@
+[
+  {
+    "module": "ApiDesk",
+    "invariants": [
+      "Geometry",
+      "Cleanup",
+      "Payments",
+      "Unresolved",
+      "Transform"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "ApiDesk",
+      "FiniteSets",
+      "ICSystemAPI",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ApiDesk.cfg",
+    "states": 2433
+  },
+  {
+    "module": "BuilderDesk",
+    "invariants": [
+      "Budget",
+      "OnlyCommitted",
+      "ExactFrame",
+      "NoGhost",
+      "ReturnCode"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "BuilderDesk",
+      "FiniteSets",
+      "ICCallBuilder",
+      "ICContext",
+      "ICCycles",
+      "ICRules",
+      "ICSystemAPI",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/BuilderDesk.cfg",
+    "states": 190
+  },
+  {
+    "module": "CertifiedDesk",
+    "invariants": [
+      "Evidence",
+      "Uncertain",
+      "Once"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "CertifiedDesk",
+      "FiniteSets",
+      "ICCertification",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/CertifiedDesk.cfg",
+    "states": 374
+  },
+  {
+    "module": "ChunkDesk",
+    "invariants": [
+      "Storage",
+      "Authority",
+      "OrderedBytes",
+      "Timing",
+      "Rollback",
+      "InstalledCode"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "ChunkDesk",
+      "FiniteSets",
+      "ICChunks",
+      "ICInstall",
+      "ICManagement",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ChunkDesk.cfg",
+    "states": 120
+  },
+  {
+    "module": "ClockDesk",
+    "invariants": [
+      "Once",
+      "Held",
+      "Deadline",
+      "Finality"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "ClockDesk",
+      "FiniteSets",
+      "ICClock",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ClockDesk.cfg",
+    "states": 1072
+  },
+  {
+    "module": "ContextDesk",
+    "invariants": [
+      "Callbacks",
+      "Answer",
+      "Writes",
+      "Settlement"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "ContextDesk",
+      "FiniteSets",
+      "ICContext",
+      "ICCycles",
+      "ICRules",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ContextDesk.cfg",
+    "states": 372
+  },
+  {
+    "module": "CycleCall",
+    "invariants": [
+      "Acceptance",
+      "ResponseCredit",
+      "Application",
+      "Conservation"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "CycleCall",
+      "FiniteSets",
+      "ICCycles",
+      "ICRules",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/CycleCall.cfg",
+    "states": 17602
+  },
+  {
+    "module": "DrawDesk",
+    "invariants": [
+      "ServiceContract",
+      "Callback",
+      "Eligibility",
+      "Prize"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "DrawDesk",
+      "FiniteSets",
+      "ICManagement",
+      "ICRandom",
+      "ICRules",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/DrawDesk.cfg",
+    "states": 490
+  },
+  {
+    "module": "EnvelopeDesk",
+    "invariants": [
+      "Validation",
+      "Publication",
+      "PeerIsolation",
+      "Limits"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "EnvelopeDesk",
+      "FiniteSets",
+      "ICEnvelope",
+      "ICIngress",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/EnvelopeDesk.cfg",
+    "states": 94
+  },
+  {
+    "module": "FleetDesk",
+    "invariants": [
+      "Access",
+      "Route",
+      "Lag",
+      "Refund",
+      "Samples",
+      "Roster",
+      "Lease"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "FleetDesk",
+      "ICManagement",
+      "ICObservations",
+      "Integers",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/FleetDesk.cfg",
+    "states": 79
+  },
+  {
+    "module": "FlexibleDesk",
+    "invariants": [
+      "Errors",
+      "Admission",
+      "Evidence",
+      "Sampling",
+      "Spend",
+      "Accounting",
+      "Settlement",
+      "DecodeSafety"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "FlexibleDesk",
+      "ICFlexibleHttp",
+      "ICHttpOutcall",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/FlexibleDesk.cfg",
+    "states": 126
+  },
+  {
+    "module": "GatewayDesk",
+    "invariants": [
+      "UpgradeShape",
+      "Authorization",
+      "Once",
+      "Admission",
+      "Confirmation",
+      "BoundContent"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "GatewayDesk",
+      "ICHttpGateway",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/GatewayDesk.cfg",
+    "states": 1127
+  },
+  {
+    "module": "ImageDesk",
+    "invariants": [
+      "Replacement",
+      "Validation",
+      "Schedule",
+      "Frozen",
+      "Rights",
+      "Ranges",
+      "Once",
+      "Review"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICChunks",
+      "ICImageTransfer",
+      "ICInstall",
+      "ICManagement",
+      "ICRules",
+      "ICSnapshot",
+      "ICStable",
+      "ICSystemTasks",
+      "ImageDesk",
+      "Integers",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ImageDesk.cfg",
+    "states": 46
+  },
+  {
+    "module": "IngressDesk",
+    "invariants": [
+      "Filter",
+      "Authority",
+      "Window",
+      "Retention",
+      "Knowledge"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICCertification",
+      "ICIngress",
+      "IngressDesk",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/IngressDesk.cfg",
+    "states": 8882
+  },
+  {
+    "module": "KeyDesk",
+    "invariants": [
+      "Eligible",
+      "Fees",
+      "Profile",
+      "Authority",
+      "ExactResult",
+      "CurrentGrant",
+      "Uncertainty"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICChainKey",
+      "KeyDesk",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/KeyDesk.cfg",
+    "states": 258
+  },
+  {
+    "module": "ManagementDesk",
+    "invariants": [
+      "Drained",
+      "Authority",
+      "Resolution",
+      "Settlement"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICManagement",
+      "ManagementDesk",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ManagementDesk.cfg",
+    "states": 1364
+  },
+  {
+    "module": "Market",
+    "invariants": [
+      "AtMostOnce",
+      "NoBlindRetry",
+      "CallbackAccounting",
+      "TrapPreservesFrame",
+      "AckRequiresReceipt",
+      "OutcomeRequiresEffect",
+      "OwnerIsolation",
+      "PaidBeforeSale",
+      "Confirmed",
+      "Conservation",
+      "Replay"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "AsyncDelivery",
+      "FiniteSets",
+      "ICCall",
+      "Market",
+      "MarketReducers",
+      "Naturals",
+      "ReactorFrame",
+      "Rechain",
+      "Sequences",
+      "TLC",
+      "TaktRemote"
+    ],
+    "config": "targets/ic/examples/Market.cfg",
+    "states": 766
+  },
+  {
+    "module": "OutcallDesk",
+    "invariants": [
+      "Admission",
+      "Quorum",
+      "Once",
+      "Evidence",
+      "Credit",
+      "TimeoutEligible"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICHttpOutcall",
+      "ICRules",
+      "Naturals",
+      "OutcallDesk",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/OutcallDesk.cfg",
+    "states": 1422
+  },
+  {
+    "module": "ProvisionDesk",
+    "invariants": [
+      "Dispatch",
+      "Created",
+      "OneChild",
+      "Recorded",
+      "Settings",
+      "Revoked",
+      "Deletion"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICInstall",
+      "ICManagement",
+      "ICProvision",
+      "ICRules",
+      "Naturals",
+      "ProvisionDesk",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ProvisionDesk.cfg",
+    "states": 236
+  },
+  {
+    "module": "QueryDesk",
+    "invariants": [
+      "Admission",
+      "ChargeRules",
+      "Isolation",
+      "Traversal",
+      "CurrentPrice"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICCycles",
+      "ICQuery",
+      "ICRules",
+      "Naturals",
+      "QueryDesk",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/QueryDesk.cfg",
+    "states": 42
+  },
+  {
+    "module": "RecoveryDesk",
+    "invariants": [
+      "AtMostOnce",
+      "Capacity",
+      "NoExpiredEffect",
+      "NoFalseRefund",
+      "BoundEvidence",
+      "TrustedSource",
+      "RefundRequiresFence",
+      "PaidRequiresEffect",
+      "Conservation"
+    ],
+    "properties": [
+      "EventuallyClassified"
+    ],
+    "loadedModules": [
+      "ICRules",
+      "Naturals",
+      "Recovery",
+      "RecoveryDesk"
+    ],
+    "config": "targets/ic/examples/RecoveryDesk.cfg",
+    "states": 2895
+  },
+  {
+    "module": "ResourceDesk",
+    "invariants": [
+      "Accounting",
+      "Authority",
+      "Growth",
+      "Response",
+      "Integrity",
+      "Once",
+      "Admission"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICManagement",
+      "ICResources",
+      "ICSystemAPI",
+      "Naturals",
+      "ResourceDesk",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/ResourceDesk.cfg",
+    "states": 486
+  },
+  {
+    "module": "SnapshotDesk",
+    "invariants": [
+      "Once",
+      "LocalOnly",
+      "SafeRetry",
+      "CurrentAuthority",
+      "NoLostBackup"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICManagement",
+      "ICSnapshot",
+      "Naturals",
+      "Sequences",
+      "SnapshotDesk",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/SnapshotDesk.cfg",
+    "states": 22
+  },
+  {
+    "module": "StableDesk",
+    "invariants": [
+      "Growth",
+      "RoundTrip",
+      "Bounds",
+      "Publication",
+      "Durable"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICRules",
+      "ICStable",
+      "Integers",
+      "Naturals",
+      "Sequences",
+      "StableDesk",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/StableDesk.cfg",
+    "states": 180
+  },
+  {
+    "module": "StopDuringHttp",
+    "invariants": [
+      "Drains",
+      "Resolved",
+      "CallbackWrite"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICHttpOutcall",
+      "ICManagement",
+      "ICRules",
+      "Naturals",
+      "Sequences",
+      "StopDuringHttp",
+      "TLC"
+    ],
+    "config": "targets/ic/examples/StopDuringHttp.cfg",
+    "states": 20
+  },
+  {
+    "module": "UpgradeDesk",
+    "invariants": [
+      "Fresh",
+      "Decision",
+      "Outstanding",
+      "Atomic",
+      "NewVersion",
+      "Handover",
+      "Timer",
+      "Root"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICInstall",
+      "ICManagement",
+      "Naturals",
+      "Sequences",
+      "TLC",
+      "UpgradeDesk"
+    ],
+    "config": "targets/ic/examples/UpgradeDesk.cfg",
+    "states": 152
+  },
+  {
+    "module": "VisibilityDesk",
+    "invariants": [
+      "Status",
+      "Information",
+      "Viewers",
+      "Metadata",
+      "Commit",
+      "Persistence",
+      "Paging",
+      "Privacy",
+      "Revocation"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICManagement",
+      "ICVisibility",
+      "Naturals",
+      "Sequences",
+      "TLC",
+      "VisibilityDesk"
+    ],
+    "config": "targets/ic/examples/VisibilityDesk.cfg",
+    "states": 202
+  },
+  {
+    "module": "WakeDesk",
+    "invariants": [
+      "Active",
+      "Once",
+      "Authorized",
+      "Atomic",
+      "Consumed",
+      "Queued",
+      "Rearm",
+      "Edge",
+      "NoHandler"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICRules",
+      "ICSystemTasks",
+      "Naturals",
+      "Sequences",
+      "TLC",
+      "WakeDesk"
+    ],
+    "config": "targets/ic/examples/WakeDesk.cfg",
+    "states": 344
+  },
+  {
+    "module": "Checkout",
+    "invariants": [
+      "Ordered",
+      "Once",
+      "PaidHasReceipt",
+      "NoDoublePayout",
+      "Balances"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "Checkout",
+      "FiniteSets",
+      "ICRCLedger",
+      "ICRules",
+      "Integers",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "standards/icrc/examples/Checkout.cfg",
+    "states": 1143
+  },
+  {
+    "module": "HistoryReader",
+    "invariants": [
+      "LogPreserved",
+      "Pinned",
+      "Joined",
+      "Checked",
+      "Atomic",
+      "ExactPrefix"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "HistoryReader",
+      "ICRCHistory",
+      "Naturals",
+      "Sequences"
+    ],
+    "config": "standards/icrc/examples/HistoryReader.cfg",
+    "states": 744
+  },
+  {
+    "module": "LedgerDesk",
+    "invariants": [
+      "RefusalFrame",
+      "Dedup",
+      "Clock",
+      "Authority",
+      "Receipt",
+      "Balances",
+      "Allowances",
+      "Supply",
+      "Justified"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICRCLedger",
+      "Integers",
+      "LedgerDesk",
+      "Naturals",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "standards/icrc/examples/LedgerDesk.cfg",
+    "states": 264
+  },
+  {
+    "module": "PairedOrders",
+    "invariants": [
+      "Authenticated",
+      "UniqueReceipt",
+      "SinglePost",
+      "FinalRelease",
+      "ExactReceipt",
+      "Balances"
+    ],
+    "properties": [],
+    "loadedModules": [
+      "FiniteSets",
+      "ICRCLedger",
+      "Integers",
+      "Naturals",
+      "PairedOrders",
+      "Recovery",
+      "Sequences",
+      "TLC"
+    ],
+    "config": "standards/icrc/examples/PairedOrders.cfg",
+    "states": 685
+  }
+]

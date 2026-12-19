@@ -1,0 +1,32 @@
+{
+  "sha": "cf8baa81889e660623b1651377f444a0ec940cfc54a0eea71224fce17762c771",
+  "rejected": [
+    "swapped image",
+    "missing reviewer",
+    "contradictory time",
+    "changed balance",
+    "wrong evidence hash",
+    "wrong plan",
+    "missing locator",
+    "duplicate criterion",
+    "misreported weight",
+    "wrong median",
+    "release cleared",
+    "gate failure with stale summary",
+    "duplicate <!-- RSX-COMPARE:BEGIN -->",
+    "missing <!-- RSX-COMPARE:BEGIN -->",
+    "duplicate <!-- RSX-COMPARE:END -->",
+    "missing <!-- RSX-COMPARE:END -->",
+    "duplicate <a href=\"#comparison\">Compare</a>",
+    "missing <a href=\"#comparison\">Compare</a>",
+    "reversed markers",
+    "duplicate JSON key"
+  ],
+  "syntheticCoverage": 60.0,
+  "syntheticIndices": [
+    60.0,
+    80.0
+  ],
+  "idempotent": true,
+  "status": "PASS"
+}

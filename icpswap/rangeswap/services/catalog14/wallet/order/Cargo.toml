@@ -1,0 +1,10 @@
+[package]
+name = "catalog-principal-order"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+ic_principal = { version = "=0.1.5", default-features = false }

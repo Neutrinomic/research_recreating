@@ -1,0 +1,96 @@
+P01 the complete reverse walk is equivalent to exactly fifteen enumerated histories
+unsat
+P02 each build 14 target has exactly one build 13 predecessor
+unsat
+P03 a fourth prior upgrade requires the candidate9 origin and three exact middle hops
+unsat
+P04 no prior upgrade can precede candidate13 on its new terminal edge
+unsat
+P05 the maximum depth per terminal is its branch length minus one
+unsat
+P06 pre-admission origin cannot equal an intermediate or terminal deployment
+unsat
+P07 there is no alternate crossed, reversed or repeated inner hop on the full path
+unsat
+P08 the fifth inverse lookup on the deepest branch is unavailable
+unsat
+P09 a predecessor cannot be a shortcut around its immediately reviewed successor
+unsat
+P10 at most three durable middle fields, four prior upgrades, six deployment records
+unsat
+P11 at full depth no more than fourteen pre-admission setup changes fit
+unsat
+P12 distinct u64 timestamps place all prior upgrades strictly after admission
+unsat
+P13 a fourth prior upgrade forces strict clock order throughout
+unsat
+P14 a fourth prior upgrade forces strict version order throughout
+unsat
+P15 linked evidence requires one version per prior upgrade and one terminal increment
+unsat
+P16 checked version-plus-one cannot wrap or accept intervening turns
+unsat
+P17 a successful revision cannot replay with the same versioned request
+unsat
+P18 authorization cannot commit for another or absent active creation
+unsat
+P19 the admission timestamp needs five units of headroom on the longest history
+unsat
+P20 an exhausted edit budget and a fourth middle field are each impossible
+unsat
+W01 reachable from label 20 to 21 with depth 0
+sat
+W02 reachable from label 16 to 22 with depth 0
+sat
+W03 reachable from label 15 to 22 with depth 1
+sat
+W04 reachable from label 17 to 23 with depth 0
+sat
+W05 reachable from label 12 to 23 with depth 1
+sat
+W06 reachable from label 9 to 23 with depth 2
+sat
+W07 reachable from label 18 to 24 with depth 0
+sat
+W08 reachable from label 13 to 24 with depth 1
+sat
+W09 reachable from label 7 to 24 with depth 2
+sat
+W10 reachable from label 6 to 24 with depth 3
+sat
+W11 reachable from label 19 to 25 with depth 0
+sat
+W12 reachable from label 14 to 25 with depth 1
+sat
+W13 reachable from label 8 to 25 with depth 2
+sat
+W14 reachable from label 5 to 25 with depth 3
+sat
+W15 reachable from label 3 to 25 with depth 4
+sat
+W16 full twenty change path with latest timestamp, creation and after-version at u64 maximum
+sat
+C01 authorizing a supported target alone accepts a crossed predecessor
+sat
+C02 retaining the old middle length bound denies a valid longest history
+sat
+C03 omitting the oldest anchor check admits an unreviewed deployment
+sat
+C04 ignoring order of inner hops admits a swap
+sat
+C05 a target-only terminal record cannot reject a repeated inner deployment
+sat
+C06 using a greater-or-equal timestamp comparison admits an ambiguous fourth prior instant
+sat
+C07 using a greater-or-equal version comparison admits a repeated version
+sat
+C08 wrapping before-plus-one can accept after-version zero
+sat
+C09 monotonic versions alone fail to reject an intervening turn
+sat
+C10 allowing a missing initial image treats a post-admission deployment as the anchor
+sat
+C11 fifteen setup changes exceed the management response window at full depth
+sat
+C12 carrying a stale request across one edit can authorize an outdated pin
+sat

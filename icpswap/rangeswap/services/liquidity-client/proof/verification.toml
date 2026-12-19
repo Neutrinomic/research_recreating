@@ -1,0 +1,104 @@
+version = 1
+inputs = ["proof", "client.mjs", "routing.mjs", "replacement-scenario.mjs", "funding.mjs", "positions.mjs", "client.test.mjs", "scenario.mjs", "positions-scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeMint"
+property = "Each admission credits once. A lost reply never authorizes another debit, new consent cannot be inferred and a refused second leg preserves the first."
+assumptions = ["Two sequential funding legs with at most two signatures apiece, one owner, one existing atom, ordinary execution without background account changes. A wallet change can block further actions. One receipt per paid leg. Replay protection in the matching pool. No eventual receipt assumed."]
+
+[[check]]
+name = "mint"
+kind = "model"
+claims = ["SafeMint"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WalletMint.tla", "--tlc-jar", "{tlc}", "--witness", "NeverPaidOnce", "--witness", "NeverRetained", "--witness", "NeverHeld", "--witness", "NeverMissingEvidence", "--witness", "NeverRetried", "--witness", "NeverExhausted", "--out-dir", "{out}"]
+
+[[check]]
+name = "repeat"
+kind = "control"
+claims = ["SafeMint"]
+violation = "SafeMint"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WalletMint.tla", "--config", "proof/Repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "changed"
+kind = "control"
+claims = ["SafeMint"]
+violation = "SafeMint"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WalletMint.tla", "--config", "proof/Changed.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeExit"
+property = "The owner commits once above the signed floor. A held output returns to available only with definitive refusal and an explicit choice."
+assumptions = ["One position, one gross output, strict or one-unit tolerance, an owner change before submission, an idempotent pool, a trusted refusal and no forced eventual delivery."]
+
+[[check]]
+name = "positionexit"
+kind = "model"
+claims = ["SafeExit"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PositionExit.tla", "--tlc-jar", "{tlc}", "--witness", "NeverTolerated", "--witness", "NeverReturned", "--witness", "NeverBlocked", "--out-dir", "{out}"]
+
+[[check]]
+name = "breakbound"
+kind = "control"
+claims = ["SafeExit"]
+violation = "SafeExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PositionExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/BreakBound.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "releaseunknown"
+kind = "control"
+claims = ["SafeExit"]
+violation = "SafeExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PositionExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReleaseUnknown.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "repeatcommit"
+kind = "control"
+claims = ["SafeExit"]
+violation = "SafeExit"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PositionExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/RepeatCommit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "journal"
+kind = "custom"
+claims = ["SafeMint", "SafeExit", "Pinned"]
+command = ["node", "--test", "client.test.mjs"]
+
+[[claim]]
+id = "Pinned"
+property = "Saved requests remain with their original creation. The client stops entry on retirement and rejects worker collisions. Only exact receipt evidence settles an unknown transfer."
+assumptions = ["Two sequential creations for one pair, one signed wallet, a registry that retains immutable entries, authenticated pool identity, one free request slot, and only the ledger determines if a hint matches. No guaranteed settlement."]
+
+[[check]]
+name = "pinnedexit"
+kind = "model"
+claims = ["Pinned"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PinnedExit.tla", "--tlc-jar", "{tlc}", "--witness", "NeverExited", "--witness", "NeverRetiring", "--witness", "NeverCollision", "--witness", "NeverRefusedHint", "--out-dir", "{out}"]
+
+[[check]]
+name = "redirect"
+kind = "control"
+claims = ["Pinned"]
+violation = "Pinned"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PinnedExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/Redirect.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "acceptcollision"
+kind = "control"
+claims = ["Pinned"]
+violation = "Pinned"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PinnedExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/AcceptCollision.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "trusthint"
+kind = "control"
+claims = ["Pinned"]
+violation = "Pinned"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PinnedExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/TrustHint.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "lateentry"
+kind = "control"
+claims = ["Pinned"]
+violation = "Pinned"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PinnedExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/LateEntry.cfg", "--out-dir", "{out}"]

@@ -1,0 +1,32 @@
+{
+  "controls": 12,
+  "inputs": {
+    "exchange/src/maker/memory/v1.rs": "0b5720b6d5d83d58a406f6eeb8c99b2354488a2e3cdbb0c1cf8597c575992d86",
+    "exchange/src/maker/mod.rs": "7be2f7024f317f7e6ded4571021f040ebad8443644d60036221518a5cd331fe9",
+    "exchange/src/spot.rs": "f7009e02b57fe52a3d4530b44debb0cae1c4c8f545c3db3f03924b24f6353d1d",
+    "exchange/src/spot/query/deadlines.rs": "360b28f4ae616b2da70339c6aaed2ad6e6d3fbbe20248a1fc8f302dd7c002da4",
+    "exchange/src/venue/mod.rs": "d0af4a048fb339275700faa41b8f40bfe39f29a073ae4cf6eeeb8654ade9cbda",
+    "exchange/src/venue/release.rs": "34d259c7ef535b5522bb1b7a2c4c471b9a0dc88b00e1f9e29bab865c1108ca84",
+    "exchange/src/venue/replacement.rs": "e9e071944681b520b49d5cbc967c66a9c8aaaacf36f6514abd16680223fef1d0",
+    "exchange/src/venue/timer.rs": "f0669d42827395b54b8a7d876d53402bce20eaf43ff0a8e96e304c48fecf65f2",
+    "verification/disconnect/Disconnect.tla": "295948ebc6d1556934e9f2ae4981c5652f119a56b3737ae627128956ebb63e4b",
+    "verification/replacementic/Replacement.tla": "c31b1c1277296ca9ae2da44e48cddc5849a052a6a7d6c707eecb56733413e8d5",
+    "verification/replacementwake/check.py": "c07c6d29d255a01a8f7c092f1cc63230dcb5df5f7cb6b91c14ec5c47098cd440"
+  },
+  "obligations": {
+    "cutoff": "235a30ef06de6e3c221b306751d6ac9cf953c24fbf84e0a3ea586101971bbc84",
+    "disarmed": "d1ca2cff8355dc698f6f0cce27c297d249903af8dcb60629d0428e551e19dc3e",
+    "early": "dd0ca787c0b85c05c71814fb160d5a2b74da65818c3fd576a07a5a8948064ed0",
+    "other_due": "c39771235581129e41a2bad747dc73fd2cc73950f6f30ab946a38366aa564139",
+    "overflow": "228ccb4bd0b2464f82475384184b1f0b0d769086ad3ce39d5c39cb8b54ffcaf2",
+    "price_24": "b5c8b4d987df8cc4339be155277a2fecb008dece1ef9efe6f1bf9a1240b0c81a",
+    "price_25": "72a5649df50a05c904012bccdfe3df1780671820a1fd67abe9cd193f5f2404ed",
+    "price_26": "df06f973c69a402c7605fc0183e54de236e0c365c2829b6bb9cea3ad0c73b959",
+    "refusal": "baf82dbf6043bbc18986548cfb05cbaa628868b7f5aac59ced7d8116687ccfb5",
+    "rollback": "42a18beea9eecdd24510fa3f348a3459ca67e6f2a4020fe26365cf056430d4c7",
+    "timed": "75232cbccb1cc9bbee652795981428b9900616227b2bb5e391328be50ad6a48a",
+    "untimed": "54f0a86888f55f32fb8167d6a80121a7c4acebb951d772566a0de3f326585590"
+  },
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "witnesses": 12
+}

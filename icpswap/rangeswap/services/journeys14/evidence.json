@@ -1,0 +1,446 @@
+{
+  "scope": "Local exercises only. Cumulative method labels include earlier builds.",
+  "upstream": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+  "images": {
+    "pool": {
+      "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+      "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369"
+    },
+    "registry": {
+      "manifest": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+      "wasm": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf"
+    },
+    "catalog": {
+      "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+    },
+    "fees": {
+      "manifest": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d",
+      "wasm": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89"
+    }
+  },
+  "cumulativeMethods": {
+    "Local": 112,
+    "Partial": 128,
+    "Source": 0,
+    "Changed": 19,
+    "Open": 4
+  },
+  "openMethods": [
+    "batchSetPoolIcrc28TrustedOrigins",
+    "batchAddPoolControllers",
+    "batchRemovePoolControllers",
+    "batchAddInstallerControllers"
+  ],
+  "journeys": {
+    "J1": {
+      "name": "Discover",
+      "exercises": [
+        "trader",
+        "catalog",
+        "managed"
+      ],
+      "cumulativeMethods": {
+        "Local": 3,
+        "Partial": 1,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J2": {
+      "name": "Authorize",
+      "exercises": [
+        "authority",
+        "wallet",
+        "trader"
+      ],
+      "cumulativeMethods": {
+        "Local": 7,
+        "Partial": 2,
+        "Source": 0,
+        "Changed": 6,
+        "Open": 0
+      }
+    },
+    "J3": {
+      "name": "Fund",
+      "exercises": [
+        "trader",
+        "ledgers",
+        "regression"
+      ],
+      "cumulativeMethods": {
+        "Local": 5,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J4": {
+      "name": "Withdraw",
+      "exercises": [
+        "trader",
+        "regression",
+        "ledgers"
+      ],
+      "cumulativeMethods": {
+        "Local": 2,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J5": {
+      "name": "Recover a wrong token",
+      "exercises": [
+        "returns"
+      ],
+      "cumulativeMethods": {
+        "Local": 2,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J6": {
+      "name": "Preview",
+      "exercises": [
+        "trader",
+        "wallet"
+      ],
+      "cumulativeMethods": {
+        "Local": 6,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J7": {
+      "name": "Spend unused funds",
+      "exercises": [
+        "trader"
+      ],
+      "cumulativeMethods": {
+        "Local": 1,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J8": {
+      "name": "Pay from the wallet",
+      "exercises": [
+        "ledgers",
+        "wallet",
+        "threshold"
+      ],
+      "cumulativeMethods": {
+        "Local": 2,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J9": {
+      "name": "Open or add to a position",
+      "exercises": [
+        "wallet",
+        "trader"
+      ],
+      "cumulativeMethods": {
+        "Local": 4,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 1,
+        "Open": 0
+      }
+    },
+    "J10": {
+      "name": "Check income and claim",
+      "exercises": [
+        "wallet",
+        "regression"
+      ],
+      "cumulativeMethods": {
+        "Local": 3,
+        "Partial": 2,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J11": {
+      "name": "Reduce or close",
+      "exercises": [
+        "wallet",
+        "managed"
+      ],
+      "cumulativeMethods": {
+        "Local": 1,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J12": {
+      "name": "Find or transfer a position",
+      "exercises": [
+        "managed",
+        "catalog",
+        "wallet"
+      ],
+      "cumulativeMethods": {
+        "Local": 13,
+        "Partial": 6,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J13": {
+      "name": "Place and monitor",
+      "exercises": [
+        "wallet",
+        "regression",
+        "upgrades"
+      ],
+      "cumulativeMethods": {
+        "Local": 6,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J14": {
+      "name": "Cancel and close",
+      "exercises": [
+        "wallet",
+        "regression"
+      ],
+      "cumulativeMethods": {
+        "Local": 1,
+        "Partial": 1,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J15": {
+      "name": "Create",
+      "exercises": [
+        "creator",
+        "wallet",
+        "installed"
+      ],
+      "cumulativeMethods": {
+        "Local": 12,
+        "Partial": 4,
+        "Source": 0,
+        "Changed": 1,
+        "Open": 0
+      }
+    },
+    "J16": {
+      "name": "Return an unused passcode",
+      "exercises": [
+        "creator",
+        "registry"
+      ],
+      "cumulativeMethods": {
+        "Local": 4,
+        "Partial": 0,
+        "Source": 0,
+        "Changed": 1,
+        "Open": 0
+      }
+    },
+    "J17": {
+      "name": "Resume from activity",
+      "exercises": [
+        "trader",
+        "threshold",
+        "owner",
+        "archive",
+        "regression"
+      ],
+      "cumulativeMethods": {
+        "Local": 0,
+        "Partial": 2,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J18": {
+      "name": "Investigate",
+      "exercises": [
+        "owner",
+        "ledgers",
+        "returns"
+      ],
+      "cumulativeMethods": {
+        "Local": 3,
+        "Partial": 6,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J19": {
+      "name": "Collect protocol revenue",
+      "exercises": [
+        "fees",
+        "market"
+      ],
+      "cumulativeMethods": {
+        "Local": 19,
+        "Partial": 16,
+        "Source": 0,
+        "Changed": 2,
+        "Open": 0
+      }
+    },
+    "J20": {
+      "name": "Export activity",
+      "exercises": [
+        "market",
+        "catalog",
+        "managed",
+        "owner",
+        "upgrades"
+      ],
+      "cumulativeMethods": {
+        "Local": 1,
+        "Partial": 2,
+        "Source": 0,
+        "Changed": 0,
+        "Open": 0
+      }
+    },
+    "J21": {
+      "name": "Govern and upgrade",
+      "exercises": [
+        "authority",
+        "installed",
+        "registry",
+        "upgrades",
+        "reconnect",
+        "rebuild",
+        "relocated"
+      ],
+      "cumulativeMethods": {
+        "Local": 15,
+        "Partial": 79,
+        "Source": 0,
+        "Changed": 3,
+        "Open": 4
+      }
+    },
+    "J22": {
+      "name": "Retire",
+      "exercises": [
+        "returns",
+        "managed",
+        "wallet"
+      ],
+      "cumulativeMethods": {
+        "Local": 2,
+        "Partial": 7,
+        "Source": 0,
+        "Changed": 5,
+        "Open": 0
+      }
+    }
+  },
+  "groups": {
+    "trader": {
+      "path": "services/journeys14/trader/evidence.json",
+      "sha256": "fb626b03f341c71e4f81800a183f355d1b06866d03dddbd4e29e3a9348f28a24"
+    },
+    "returns": {
+      "path": "services/journeys14/returns/evidence.json",
+      "sha256": "5f592e20ce77166c44a2a85b274c4cc44c141f5ab40601cdd30c48abbb3abd27"
+    },
+    "creator": {
+      "path": "services/journeys14/creator/evidence.json",
+      "sha256": "4c7f188a0cf338f9525d8273758a98ffecbe3e8d0f55265de8c10157b7fa6d83"
+    },
+    "fees": {
+      "path": "services/journeys14/fees/evidence.json",
+      "sha256": "aa3192185f47cb4df13e38740f59a042c27e53e41f8fc59928719f63f0e87b36"
+    },
+    "wallet": {
+      "path": "services/journeys14/wallet/evidence.json",
+      "sha256": "9beac4f3132835fb2b937e354ffe982874a0ed90356513b81538448acc52e3ff"
+    },
+    "market": {
+      "path": "services/journeys14/market/evidence.json",
+      "sha256": "52dad09e80b7f9b0fbc6dbcbfc957b4ac480d8bb69b3b1906151f1da680bd875"
+    },
+    "threshold": {
+      "path": "services/journeys14/trader/threshold.json",
+      "sha256": "03a5d06f5fc1ebf11485bf0a8d1cd48ae1c3fb3cc09c98094236a22928281f52"
+    },
+    "archive": {
+      "path": "services/owner-activity/archive.json",
+      "sha256": "6a48ccd1823b08792e7436de154f9d49e9547ac523f4af3ab1a612b8aed1e12a"
+    },
+    "regression": {
+      "path": "services/owner-activity/regression/evidence.json",
+      "sha256": "c7fc1e24ee71275c211c32baca43fd6eb0857b2dbda1f09819ae8c5bac97ecdf"
+    },
+    "registry": {
+      "path": "services/registry14/regression.json",
+      "sha256": "162e1dbbef04eb19eff96372179468cbcd90f0adc6b7172d37f330326adb4943"
+    },
+    "ledgers": {
+      "path": "services/registry14/ledgers/evidence.json",
+      "sha256": "1af6711e833817fb76d888af4a795508c26a603ff8bf2f31af263bfbd6cdb481"
+    },
+    "owner": {
+      "path": "services/registry14/owner/evidence.json",
+      "sha256": "d661289edc2e0563ded8a08b203dcdb027193d0198cd1f842580c3b3e6384363"
+    },
+    "authority": {
+      "path": "services/registry14/authority/evidence.json",
+      "sha256": "fa8e6d4ee8fbb6d1f3adbc38f48ce1582076a8f8b9038d11c65feaf3f558fa50"
+    },
+    "reconnect": {
+      "path": "services/registry14/reconnect/evidence.json",
+      "sha256": "77e768f9903bb22c4877a856b74d2cbd1e1477f7c65836914ca8afa3db3516f2"
+    },
+    "installed": {
+      "path": "services/registry14/installed/evidence.json",
+      "sha256": "1abebd9156dcf1ba42f59cce000ff7c84604954701867a353d96872a5906a146"
+    },
+    "upgrades": {
+      "path": "services/registry14/pool/rehearsal/evidence.json",
+      "sha256": "ba557f54a2b2fc5a7c43930b4c5299c9246e5ca9aaf7bbe08e5120957adb8473"
+    },
+    "catalog": {
+      "path": "services/catalog14/evidence.json",
+      "sha256": "d4aaab276f4c5a137a4bbf16f17da0cae969ecddbd8f906235a0180a66a6ec15"
+    },
+    "managed": {
+      "path": "services/catalog14/managed/result.json",
+      "sha256": "039c44e73150a86ed6c50f89a305eed6ba977c30372bfe7b30176a67b48101d4"
+    },
+    "rebuild": {
+      "path": "services/journeys14/exact/evidence.json",
+      "sha256": "e570bd71cace68dfc3d05cfd5f8ed3908d9b2f86f62f200c9f5d62d64e0a4f4e"
+    },
+    "relocated": {
+      "path": "services/journeys14/rebuild/evidence.json",
+      "sha256": "4885975fc5e1fdd0190c3b822d489d975853e371f2d88789b7bc987d6e8ac9a9"
+    }
+  }
+}

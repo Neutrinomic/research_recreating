@@ -1,0 +1,20 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeRetirement"
+property = "Retirement cannot be reversed. Only a pinned registry can activate, and funded input can be returned after retirement."
+assumptions = ["Two candidate registries, one creation, a single pull and up to five policy transitions. Receipt identity and retirement authority are trusted."]
+
+[[check]]
+name = "retire"
+kind = "model"
+claims = ["SafeRetirement"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PoolPolicy.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverRefused", "--witness", "NeverFilled", "--witness", "NeverReserved", "--witness", "NeverDrained", "--out-dir", "{out}"]
+
+[[check]]
+name = "reopen"
+kind = "control"
+claims = ["SafeRetirement"]
+violation = "SafeRetirement"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/PoolPolicy.tla", "--config", "proof/Fault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

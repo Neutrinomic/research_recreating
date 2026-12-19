@@ -1,0 +1,53 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "PriceAdmissionSafety"
+property = "The original guard checks the submitted limit against the mark and the best open opposing quote. The proposed local preflight protects a parent when no usable publication exists or the signed price, deadline, best opposite price, publication, policy, conversion or market no longer match. A refused placement after cancellation stays flat. An exact replay preserves its decision."
+assumptions = [
+  "One market and same-side wallet parent, one-lot successor and one key. Small positive E8 tick inputs. A finite set supplies the open book, market publication, epoch and clock at each action.",
+  "Upstream branch checked as a price predicate only. Local additions require a same-epoch publication observed within 180 seconds, exclude expired quotes and assume no AMM entries. Cancellation is eligible and other gates have passed.",
+  "No market execution, subsequent expiry service, concurrent input mutation during a turn, ledger transfers, source refinement or deployment qualification."
+]
+
+[[check]]
+name = "price-admission"
+kind = "model"
+claims = ["PriceAdmissionSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PriceAdmission.tla",
+           "--witness", "NeverWideBuy",
+           "--witness", "NeverWideSell",
+           "--witness", "NeverBid",
+           "--witness", "NeverAsk",
+           "--witness", "NeverTouchBuy",
+           "--witness", "NeverTouchSell",
+           "--witness", "NeverTick",
+           "--witness", "NeverBest",
+           "--witness", "NeverUnswept",
+           "--witness", "NeverMissing",
+           "--witness", "NeverZero",
+           "--witness", "NeverClock",
+           "--witness", "NeverAhead",
+           "--witness", "NeverRotation",
+           "--witness", "NeverPolicy",
+           "--witness", "NeverMarket",
+           "--witness", "NeverConversion",
+           "--witness", "NeverRound",
+           "--witness", "NeverMark",
+           "--witness", "NeverTouch",
+           "--witness", "NeverDeadline",
+           "--witness", "NeverFunds",
+           "--witness", "NeverPrint",
+           "--witness", "NeverFlat",
+           "--witness", "NeverPark",
+           "--witness", "NeverChanged",
+           "--witness", "NeverTrap",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "price-admission-trap"
+kind = "control"
+claims = ["PriceAdmissionSafety"]
+violation = "PriceAdmissionSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PriceAdmission.tla",
+           "--config", "proof/Trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

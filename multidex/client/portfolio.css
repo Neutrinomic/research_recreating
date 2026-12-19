@@ -1,0 +1,76 @@
+a {color: var(--accent); text-underline-offset: 3px}
+a:focus-visible {outline: 2px solid var(--accent); outline-offset: 3px}
+.brand, .selector a, #sections a {text-decoration: none; color: inherit}
+.selector a {color: var(--muted); font-weight: 550; font-size: 13px; border-radius: 7px; padding: 7px 16px}
+.selector a[aria-current] {background: #262d37; color: var(--accent)}
+.account-banner {display: flex; gap: 20px; align-items: center; padding: 25px; flex-wrap: wrap}
+.account-id {flex: 1 1 220px}
+.account-banner .stats {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); flex: 3 1 580px; gap: 10px; margin-left: 0}
+#sections {display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 15px 0}
+#sections a {font-weight: 550; font-size: 13px; color: var(--muted); padding: 10px 15px; border-radius: 7px}
+#sections [aria-current] {background: #1b3831; color: var(--accent)}
+#sections a:hover, .selector a:hover {color: var(--title)}
+#content {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; outline: 0}
+#content .panel {padding: 20px; display: flex; flex-direction: column; gap: 14px; align-items: stretch}
+#content .span {grid-column: 1 / -1}
+#content .intro {color: #c4cfda; font-size: 13px; max-width: 72ch}
+#content form, #modal-content form {display: grid; gap: 12px; align-items: end; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr))}
+#content form + form, #modal-content form + form {border-top: 1px solid var(--line); padding-top: 15px}
+#content .rule {border-top: 1px solid var(--line); padding-top: 12px}
+form > label {display: grid; font-size: 12px; color: #bfcbda; gap: 5px}
+form > label input, form > label select {
+  border-radius: 7px; border: 1px solid #36404b; background: var(--well);
+  color: var(--title); width: 100%; font-size: 14px; height: 42px; padding: 8px 11px;
+}
+form > label input {font-family: var(--digits)}
+.consent {display: flex; gap: 10px; align-items: center; grid-column: 1 / -1; color: #fbce89; font-size: 13px}
+.consent input {width: 18px; height: 18px; flex-shrink: 0}
+form button, .row-actions button {min-height: 42px}
+#content .totals {margin: 0; gap: 7px}
+#content .totals > div {align-items: baseline; gap: 12px}
+#content .totals dt {flex-shrink: 1; min-width: 0}
+.totals dd {min-width: 0; text-align: right; font-size: 13px}
+.row-actions {display: flex; align-items: center; gap: 12px; flex-wrap: wrap}
+.row-actions a {font-weight: 550; font-size: 13px}
+.history {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 10px}
+.history > article {min-width: 0; overflow-wrap: anywhere; display: grid; gap: 12px; align-content: start; border: 1px solid var(--line); background: var(--well); border-radius: 9px; padding: 15px}
+.history .positive, .history .negative {font-size: 13px}
+#content .notice, .caution {color: #ffd18b; font-size: 13px}
+#content .hint {overflow-wrap: anywhere}
+#notice {position: sticky; top: 8px; z-index: 1; border: 1px solid #255040; outline: 0}
+#notice.error {border-color: #583f22}
+#pending .totals {max-width: 540px}
+#pending .totals dt {color: inherit; max-width: 50%; flex-shrink: 1}
+#modal-content form > button {margin: 0}
+#modal-content form {margin-top: 14px}
+#modal-content .totals {gap: 7px}
+#modal-content .totals dt {overflow-wrap: anywhere}
+#modal-content .consent {margin-top: 15px}
+#modal-content .primary {width: 100%; margin-top: 16px}
+#modal-content form .primary {margin-top: 0}
+dialog {width: min(493px, 94vw)}
+.dialog-context {display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap}
+@media (max-width: 930px) {
+  .account-banner .stats {padding: 0; border: 0}
+  .account-banner {gap: 13px; padding: 18px}
+  #content {grid-template-columns: minmax(0, 1fr); gap: 12px}
+}
+@media (max-width: 700px) {
+  .selector a {flex: 1; text-align: center}
+  .strip .right-tools {gap: 8px}
+  .strip h1 {font-size: 20px}
+  .strip h1 span {font-size: 16px}
+  #sections {gap: 4px; margin: 11px 0}
+  #sections a {padding: 10px 11px}
+  #content .panel {padding: 16px}
+  .account-banner .stats {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@media (max-width: 420px) {
+  #content .panel {padding: 13px}
+  #content form {grid-template-columns: minmax(0, 1fr)}
+  .history > article {padding: 12px}
+  .strip {gap: 8px}
+  .strip .right-tools {gap: 2px}
+  .strip button {font-size: 12px; padding: 9px 5px}
+  #sections a {padding: 9px; font-size: 12px}
+}

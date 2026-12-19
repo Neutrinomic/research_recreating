@@ -1,0 +1,4 @@
+CATALOG_PEERS {"registry":"c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"}
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+Activation, competing callers, registry, authority, and retirement verified. b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys13/catalog/reports/registry.json

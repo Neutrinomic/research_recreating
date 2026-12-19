@@ -1,0 +1,86 @@
+proof budgets
+unsat
+proof exact-capacity
+unsat
+proof room-for-q-positive-rows
+unsat
+proof height-saturation
+unsat
+proof next-step-fits
+unsat
+proof mode-monotone
+unsat
+proof floor-crossing
+unsat
+proof normalization
+unsat
+proof mode-delta-needed
+unsat
+proof personal-gate
+unsat
+proof owner-exhaustion
+unsat
+proof saturated-next
+unsat
+proof expanded-id-reserve
+unsat
+proof terminal-id-reserve
+unsat
+proof terminal-max-only-on-last-right
+unsat
+proof key-boundaries
+unsat
+proof injective-three-lanes
+unsat
+proof isolated-owner-scan
+unsat
+proof physical-transaction-and-cursor
+unsat
+proof renewal-next-independent-of-high
+unsat
+witness prefix-crossing
+sat
+witness stable-floor
+sat
+witness last-row-of-slack
+sat
+witness admission-count-stop
+sat
+witness single-row-count-limit
+sat
+witness last-expanded-id
+sat
+witness final-terminal
+sat
+witness renewal-after-id-saturation
+sat
+witness new-owner-full
+sat
+witness known-owner-full
+sat
+witness physical-log-only
+sat
+control compare-raw-rooms
+sat
+control ignore-extra-append
+sat
+control use-normalized-room-for-admission
+sat
+control wrong-record-budget
+sat
+control ignore-other-owner-pending
+sat
+control ignore-owner-rights
+sat
+control allow-high-at-threshold
+sat
+control naive-next-request
+sat
+control infer-high-from-next
+sat
+control drop-lane
+sat
+control drop-owner
+sat
+control truncate-slot
+sat

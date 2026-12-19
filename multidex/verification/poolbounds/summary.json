@@ -1,0 +1,30 @@
+{
+  "scope": "Conditional debt-free pool design, no deployed correspondence",
+  "parameters": {
+    "seats": 16,
+    "pools": 1024,
+    "journal": 65536,
+    "legacy": 1024,
+    "depositRows": 48,
+    "ceiling": "480000000000000000000000000",
+    "wallet": "10000000000000000000000000000"
+  },
+  "inputs": {
+    "verification/poolbounds/check.py": "cb78e8feb201c6fbd4fd9bebff0c738d122132de8663ed93d1c29f4e8001ba2b",
+    "exchange/src/state.rs": "332acc867ec4c46736668c0540941385c6624496013859497ede2ecba08cf0e3",
+    "exchange/src/history.rs": "ddc44c0386b658156a936b19871dba2b12ae963942a45a6bc3d250a87b30bd38",
+    "exchange/src/engine.rs": "4126eb0e03f587cb5930c48c11a7ec0d35145341ef77af6c0c9e817ae5e3ee87",
+    "exchange/src/spot/units.rs": "ca4572456b8438e23fd3f048b9127b13ae9cca2824ffc8fd02fe9c464e6a5985"
+  },
+  "obligations": {
+    "last_return": "a958c69e6f0b0b05c1de2b39d66c3c3cc2512eab0916d929ad86a239b03a70eb",
+    "first_funding": "fb472563d462ceffd785aae7f297ff391eb7fe47790855967a9b8f734b9565bd",
+    "ordinary": "c11ff10dc74d8a59d43a6de8472fdcb897dfd9f8030f662b87466fdff519474f",
+    "protected_write": "5a95e8592c3d61be53c7ada2a807f9b8c6c63ade90f6d9b580de5283d7b75438",
+    "all_returns": "e7c7a9228cc2406b762978342f71045d179a864cb9a2935a0a400adbe9434ae0",
+    "floor": "8f4647ab3cc42a3334906a96efd3035cc63acab0cb54b1fbf55f8cf057c54d8e",
+    "fund": "ed02c1bc0deb70759d60ad29b31edae6169e89270c4ef9bd0e58e967bad7588c",
+    "return": "28428e08d81fed04dfc837ef13fa60a70a0769ce1b6ea65caa6c1efd325df3ec",
+    "deposit_ceiling": "f2cbf85a5bdbd77bfacc0f3eb770f0eb6bbcbc72ebd37315ff19f61e7e3f8f1b"
+  }
+}

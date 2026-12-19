@@ -1,0 +1,120 @@
+{
+  "scope": "Creator recovery client for owner-only full withdrawals after ordinary refusal. Local PocketIC fixture only.",
+  "tools": {
+    "node": "24.22.3",
+    "rsxCli": "0.1.5",
+    "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "tlcJarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+  },
+  "proof": {
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "qualified": false,
+    "checks": [
+      {
+        "name": "good",
+        "status": "bounded",
+        "operator": "SafeCreatorExit",
+        "distinctStates": 34,
+        "witnesses": [
+          "NeverPending",
+          "NeverBlocked",
+          "NeverPaid",
+          "NeverRetried"
+        ]
+      },
+      {
+        "name": "claims",
+        "status": "fault-detected",
+        "operator": "SafeCreatorExit"
+      },
+      {
+        "name": "approval",
+        "status": "fault-detected",
+        "operator": "SafeCreatorExit"
+      },
+      {
+        "name": "stale",
+        "status": "fault-detected",
+        "operator": "SafeCreatorExit"
+      },
+      {
+        "name": "partial",
+        "status": "fault-detected",
+        "operator": "SafeCreatorExit"
+      },
+      {
+        "name": "ordinary",
+        "status": "fault-detected",
+        "operator": "SafeCreatorExit"
+      },
+      {
+        "name": "resend",
+        "status": "fault-detected",
+        "operator": "SafeCreatorExit"
+      },
+      {
+        "name": "evidence",
+        "status": "fault-detected",
+        "operator": "SafeCreatorExit"
+      },
+      {
+        "name": "pins",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "client",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "wire-final",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "installed-final",
+        "status": "app-command-passed"
+      }
+    ]
+  },
+  "focusedPassed": 8,
+  "installed": {
+    "final": {
+      "status": "PASS",
+      "manifestSha256": "d289598c75a2256960970f8fcfee65602f24e4dcca771abd41ab85ec1b4d3669",
+      "installedWasmSha256": "617404e844daf55cb0680e7aecd259a916514f9556aa3805268fdef8e23065fb",
+      "ticks": {
+        "submitted": 135,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "wireSha256": "1baed589c7880f5d7dbbeb108229a088a7326ad943de20c58a09b8008390c55e",
+      "priorWireSha256": "24210481bd4d47c9f7c95b77ce5d04b9f20b834d54f597dde6dd8e2cc39a5ff4",
+      "preserved": 55,
+      "additions": [
+        "exit_receipt",
+        "exit_status",
+        "reconcile_exit",
+        "withdraw_exit"
+      ],
+      "controls": 4
+    }
+  },
+  "inputs": {
+    "client.mjs": "8d3e8859fe7d519424aec132e41506330bcb4a57737085d3f36c0b0e2338f7ab",
+    "client.test.mjs": "9cb56051ea187b174b4d2fa14cc080c9549de0caa80d7bfeb3b638b92f98cdf6",
+    "proof/CreatorExit.tla": "4f8c8e7326960f9b92dbed5916f0258429fae19222b8e8d628647c179b3696d3",
+    "proof/approval.cfg": "180337ad04369ad976b948ffde0058a601bc7eee348d056772407f09c5fbe3e5",
+    "proof/check_wire.py": "bd186b0f5a5c3b6cdb58eee71dc23d5d88d44e884a639f43315eb88ad9089c60",
+    "proof/claims.cfg": "042cd99f71abbd996687c9fc0264ee98c50457ca5e6bca758e022b227b22d31b",
+    "proof/evidence.cfg": "e20e137f07351bdd038745ae8008958a3a18a5661261829bc9f7ebef73d511a0",
+    "proof/good.cfg": "91b54cd1d52c034dd3058c3d4664e44c7fc9ff0536be50a7e0623760a61f07ff",
+    "proof/ordinary.cfg": "179af39da3b09a94e1678d6373fc0c0cf53c2f1decfe2c370ee10cf516b8c71a",
+    "proof/partial.cfg": "4b8da3df3f86f59805b06ff92bf08cef12f0d1dd662bef4c9053d28ca9ed60f8",
+    "proof/pins.mjs": "1db7212c550ac6120d8750a1abc5269d7bbf36ec04f5ea2803875466b3c827f4",
+    "proof/resend.cfg": "ba451b42f1620ac8a2656bb1dd05bd0333b809e3e6981247c4a6db850f260e75",
+    "proof/stale.cfg": "64bdab9204b48683ed888866f8cabf7473bf3925cc1e523ecb78e920d0ae4a69",
+    "proof/verification.toml": "620807fb3ff0b45aafff4d7d0cfe67d6f89260b0372162857ab60c5711fef53b",
+    "scenario.mjs": "1178ae057e968294581687012580764d2b96017bb10f76e6385378c4f63e5679"
+  }
+}

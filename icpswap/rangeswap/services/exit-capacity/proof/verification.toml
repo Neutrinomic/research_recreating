@@ -1,0 +1,54 @@
+version = 1
+inputs = ["proof", "fixture.py", "client.mjs", "client.test.mjs", "scenario.mjs", "debts.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "Guarded"
+property = "The owner signs one selected asset using available credit. A protected withdrawal takes all available, preserves earlier holds, and leaves the final attempt unused until that asset has no reservations and the owner has no pending funding or positions."
+assumptions = ["One authenticated pool, one owner, one selected asset, an unavailable peer, two credit atoms, one earlier hold, zero to two remaining attempts, an observable pre-dispatch change. Ingress rechecks authority and amounts atomically. No eventual payment assumed."]
+
+[[check]]
+name = "normal"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ProtectedExit.tla", "--config", "proof/Normal.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverAlongside", "--witness", "NeverFinal", "--witness", "NeverOrdinary", "--witness", "NeverFunding", "--witness", "NeverPosition", "--witness", "NeverProtected", "--witness", "NeverExhausted", "--out-dir", "{out}"]
+
+[[check]]
+name = "spendhold"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ProtectedExit.tla", "--config", "proof/SpendHold.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "partial"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ProtectedExit.tla", "--config", "proof/Partial.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "ignoredebt"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ProtectedExit.tla", "--config", "proof/IgnoreDebt.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "peer"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ProtectedExit.tla", "--config", "proof/Peer.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ProtectedExit.tla", "--config", "proof/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "--test", "client.test.mjs"]

@@ -1,0 +1,80 @@
+version = 1
+inputs = ["proof", "client.mjs", "client.test.mjs", "journal.mjs", "consent.mjs", "interop.mjs", "scenario.mjs", "snapshot.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "Guarded"
+property = "Each fresh renewal is submitted once, under fresh consent on the original asset and journaled before signing. Timeouts cannot authorize another debit. A new attempt after release obeys the cooldown and leaves ordinary request numbering unchanged."
+assumptions = ["One owner, one selected asset, two renewal IDs, one observable terms change, one ordinary high-water mark, a durable local journal and authenticated pool replies. Final settlement depends on ledger evidence. Eventual delivery is excluded."]
+
+[[check]]
+name = "normal"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/Normal.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverRestart", "--witness", "NeverRetry", "--witness", "NeverFirst", "--witness", "NeverCooldown", "--witness", "NeverStale", "--witness", "NeverForeign", "--witness", "NeverDust", "--witness", "NeverBadReceipt", "--out-dir", "{out}"]
+
+[[check]]
+name = "wrongpool"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/WrongPool.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "skipconsent"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/SkipConsent.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "staleterms"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/StaleTerms.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "spenddust"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/SpendDust.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "skipcooldown"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/SkipCooldown.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "retrylost"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/RetryLost.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "falsereceipt"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RenewalWallet.tla", "--config", "proof/FalseReceipt.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["Guarded"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "snapshots"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "snapshot.mjs"]
+
+[[check]]
+name = "wallet"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "--test", "client.test.mjs"]

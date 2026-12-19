@@ -1,0 +1,87 @@
+{
+  "altered": 18,
+  "checked": "6b3b5f2fe60e5911a82ad0252ba787728d18497c8537c003373c132b814ae8d3",
+  "design": "d144d3bb70b9d81262f879f9d23c156de29c6d2a35a104ec8cc365ee61a9fbfb",
+  "inputs": {
+    "inputs.sha256": "2f680fd6762333261613f6b8f50b54afff14626d34b4d110016bfa934af9fce6",
+    "proof/Lag.cfg": "0b39957fc170d99bda7bb595d3b1ee769c1270dc0bb33322c246ae760d18e092",
+    "proof/Lag.smt2": "6da1b950267da33015cea846dcff19f0bf34b5ed7c55b752f5e28f6f4f57235f",
+    "proof/Lag.tla": "2ef6fce7bf0d22c3ef7a02fbb570271eebe847b72f803790e94de6beaea2ffa5",
+    "proof/LagSkipFirst.cfg": "dcfc6c9a1ba4aa69efe496c6bed6e1d9cea3ef2f335626dd18ffd0fb566db523",
+    "proof/LagSkipSecond.cfg": "aa45c22fcf3e9d841b5f583b77b592732ab42a732b5ecd312cfcc95a387b8567",
+    "proof/expected.txt": "9a7401ba888ae44e17b2930c46591bb274bf2ccbd3fad5f4a4ed5d2e8fc09262",
+    "proof/verification.toml": "10af7f757577725b9ba247797a543af98878a90e52c6c82e12fe5c3c0ad26662",
+    "scenario.mjs": "b773e67ae27a76682d5bf79cdd68bb9daae4e104937c05139d8a70804935e244",
+    "solver.py": "ac6fae33e1621a4e5c0d59933294f8f44ab047c8f699b9d777442cf38eb2bd5e"
+  },
+  "records": {
+    "deposited.json": "b963827534665c2c7c0f564b4936602cccaccc98eea8b2a1add908ac6d5592a5",
+    "deposited.log": "e481cb66edea1b5d3121fb524295c4b4b401a389e961bac3a4bdcfe70e629142",
+    "expired.json": "4c78f776db3d4ca41b3c4fb832346f95ab7400a8d3d3e786e906e3822cb1a90a",
+    "expired.log": "e67655c618552fb551acb7bd2e75c1916d43fe50acfe24070a4146358614bbd5",
+    "fresh.json": "dd82d89feb21c8fa4924d9f1377ba98782e437ea7685307b2525e8e6b150d7c2",
+    "fresh.log": "f12d8b3a5b49f6c53ddb08644ea439df4601da9d5a8b4733797973d2905b703a"
+  },
+  "tests": {
+    "deposited": {
+      "blocks": [
+        "3",
+        "0"
+      ],
+      "code": 3,
+      "custody": [
+        "92",
+        "2",
+        "0",
+        "2"
+      ],
+      "deposited": "94",
+      "endMs": 86451500,
+      "hash": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "mode": "deposited",
+      "paid": "0",
+      "quote": "94",
+      "startMs": 86270750
+    },
+    "expired": {
+      "blocks": [
+        "0",
+        "0"
+      ],
+      "code": 3,
+      "custody": [
+        "100",
+        "0",
+        "0",
+        "2"
+      ],
+      "deposited": "0",
+      "endMs": 86401000,
+      "hash": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "mode": "expired",
+      "paid": "0",
+      "quote": "94",
+      "startMs": 86401000
+    },
+    "fresh": {
+      "blocks": [
+        "2",
+        "1"
+      ],
+      "code": 0,
+      "custody": [
+        "0",
+        "2",
+        "0",
+        "2"
+      ],
+      "deposited": "94",
+      "endMs": 2361500,
+      "hash": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "mode": "fresh",
+      "paid": "89",
+      "quote": "94",
+      "startMs": 2000000
+    }
+  }
+}

@@ -1,0 +1,225 @@
+version = 1
+inputs = ["proof", "fixture.json", "scenario.mjs", "guard.mjs", "guard.test.mjs", "evidence.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "Guarded"
+property = "Only the reviewed unused fixture can release exactly the approved store once. An uncertain reply never authorizes reuse, a retry or activation."
+assumptions = ["One private local driver, two known chunks, one change before dispatch, one incompatible upload competing during the call. The driver excludes every writer until completion, or discards the whole instance on uncertainty. One creator debit follows confirmation. No progress assumption or shared service support."]
+
+[[check]]
+name = "Window"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/Window.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverActive", "--witness", "NeverBlocked", "--witness", "NeverDisputed", "--witness", "NeverNotSent", "--witness", "NeverModified", "--witness", "NeverExtra", "--witness", "NeverNoLock", "--witness", "NeverPaused", "--witness", "NeverAllocated", "--witness", "NeverStale", "--witness", "NeverUnknown", "--out-dir", "{out}"]
+
+[[check]]
+name = "paused"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/paused.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "unknown"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/unknown.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "allocated"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/allocated.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "approval"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/approval.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "identity"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/identity.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "version"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/version.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "authority"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/authority.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "unguarded"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/unguarded.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "count"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/count.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "subset"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/subset.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "concurrent"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/concurrent.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "retry"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/retry.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "optimistic"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Window.tla", "--config", "proof/optimistic.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fixture"
+kind = "custom"
+claims = ["Guarded"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "--test", "guard.test.mjs"]
+
+[[check]]
+name = "retain-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=retain", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "retain-2"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=retain", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "retain-3"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=retain", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "release-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=release", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "release-2"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=release", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "release-3"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=release", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "extra-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=extra", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "stale-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=stale", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "allocated-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=allocated", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "poolPaused-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=poolPaused", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "registryPaused-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=registryPaused", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "changed-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=changed", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "unknown-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=unknown", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "overlap-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=overlap", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "dropped-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=dropped", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "missing-1"
+kind = "custom"
+claims = ["Guarded"]
+command = ["env", "RSX_DISPOSABLE_CHUNKS=missing", "{cli}", "test", "--artifact", "../../target/reg13-strict/final/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "evidence"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "evidence.mjs", "{run}"]

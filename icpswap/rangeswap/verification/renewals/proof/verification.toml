@@ -1,0 +1,83 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Solvent"
+property = "After exhausted regular exits, only a new owner-approved renewal reserves full spendable gross. No retry spends the previous promise or the last protected slot of a different owner."
+assumptions = ["One owner, one prior exhausted asset, one other asset with a disjoint right, 3 atoms and fees 1 or 2, one guaranteed and one shared renewal. Sent is a unique logical transfer. Evidence authoritatively matches. Unknown ordinary outcome blocks renewal. Fresh wallet consent, caller identity, epoch, cooldown and replay are abstract guards. No liveness guarantee or physical memory claim."]
+
+[[check]]
+name = "ok"
+kind = "model"
+claims = ["Solvent"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/ok.cfg","--tlc-jar","{tlc}","--witness","NeverPaid","--witness","NeverRecovered","--witness","NeverProtected","--witness","NeverShared","--witness","NeverRepriced","--witness","NeverHeld","--witness","NeverDrained","--out-dir","{out}"]
+
+[[check]]
+name = "quota"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/quota.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "dust"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/dust.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "caller"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/caller.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "policy"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/policy.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "fee"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/fee.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "early"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/early.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "double"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/double.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "id"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/id.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "timeout"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/timeout.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "memo"
+kind = "control"
+claims = ["Solvent"]
+violation = "Solvent"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Renewals.tla","--config","proof/memo.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

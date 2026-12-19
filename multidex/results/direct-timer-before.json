@@ -1,0 +1,161 @@
+{
+  "scope": "Preliminary local D-21 build. An eager timer wake followed each committed direct decision. Retained for one cost comparison only.",
+  "receipt": {
+    "status": "PASS",
+    "scenario": {
+      "bytes": 7435,
+      "path": "/srv/shared/exptemp_multidex/exchange/target/direct-cost.CbPeG1DX/verification/direct-cost.mjs",
+      "sha256": "55a19bb71cd9c106cf9fe6ac584c31d93c48013e08a712fc668130ab0fda5606"
+    },
+    "pocketIc": {
+      "bytes": 147501120,
+      "path": "/home/devbox/.local/bin/pocket-ic",
+      "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "artifact": {
+      "bytes": 526714,
+      "path": "/srv/shared/exptemp_multidex/exchange/target/direct-probe/exchange.manifest.json",
+      "sha256": "2d77c868144da9d71cde0c90651fb85bf280cfaa6c1a3b28d3a52f89f4986f35"
+    },
+    "assertionsPassed": true,
+    "ticks": {
+      "submitted": 70,
+      "asynchronous": 0,
+      "completed": 0
+    },
+    "installedWasmSha256": "9b07d2858a2cfcb5ef3a484fe28b9651ee3e8d91e4d42ca44179632ecb29b5d4"
+  },
+  "probe": "// Profile isolated D-21 reads and writes on one disposable local installation.\n// Settle all ICRC funding and drain bootstrap timers before measuring a trade.\nimport assert from 'node:assert/strict';\nimport {alice, bo, checkReceipt, installLedgers, nowNs} from '../exchange/test/ledgers.mjs';\n\nexport const args = () => [null];\n\nexport async function seed(ctx) {\n  const {baseline, canisterId, pic} = ctx;\n  const {client} = pic;\n  const target = {canister_id: Buffer.from(canisterId.toUint8Array()).toString('base64')};\n  const directCalls = {}, instructions = {};\n  const call = (who,...input) => ctx.callAs(who,baseline,...input);\n  const admin = (...input) => ctx.call(baseline,...input);\n  async function measure(label,method,...input) {\n    await client.post('/update/start_instruction_profiling',{...target,max_executions:8});\n    let result;\n    try {\n      result = await call(alice,method,...input);\n      // Include a global timer, self dispatch and callback if the update\n      // scheduled them. Reading only the first row would miss that work.\n      await pic.tick(3);\n    } finally {\n      await client.post('/update/stop_memory_access_tracing',target);\n    }\n    const trace = await client.post('/read/get_memory_access_trace',target);\n    assert.deepEqual([trace.truncated,Number(trace.dropped_executions),\n      Number(trace.dropped_instructions),trace.dropped_instructions_incomplete],[false,0,0,false]);\n    assert.ok(trace.executions.length && trace.executions.length < 8);\n    const rows = trace.executions.map(x => {\n      const p = x.instruction_profile;\n      assert.equal(x.module_hash,baseline.wasmSha256);\n      assert.equal(x.attempt.status,'completed');\n      assert.ok(p.ledger.reconciled && !x.detail_truncated && !p.page_details_truncated);\n      assert.equal(p.ledger.unexplained_instructions,'0');\n      assert.equal(p.ledger.reported_instructions,x.instructions);\n      const n = Number(x.instructions);\n      assert.ok(Number.isSafeInteger(n) && n > 0);\n      const calls = api => Number(p.api_calls.find(c => c.api===api)?.calls ?? '0');\n      const sent = calls('call_perform');\n      assert.equal(calls('call_new'),sent);\n      return {entry:x.function,instructions:n,sent,outcome:x.outcome};\n    });\n    const kind = method==='direct_swap' ? 'update' : 'query';\n    const expected = [['canister_'+kind+' '+method,0,'reply']];\n    if (['buy','sale','killed'].includes(label)) {\n      assert.match(rows[3].entry,/^callback /);\n      expected.push(['canister_global_timer',1,'no_response'],\n        ['canister_update <cdk-rsx internal> timer_executor',0,'reply'],[rows[3].entry,0,'no_response']);\n    }\n    assert.deepEqual(rows.map(r => [r.entry,r.sent,r.outcome]),expected);\n    await client.post('/update/clear_memory_access_trace',{\n      ...target,expected_server_generation:trace.server_generation,\n      expected_trace_generation:trace.trace_generation,\n      expected_last_sequence_number:trace.executions.at(-1).sequence_number,\n      expected_last_runtime_cost_sequence_number:trace.last_runtime_cost_sequence_number,\n    });\n    directCalls[label] = rows;\n    instructions[label] = rows.reduce((total,row) => total+row.instructions,0);\n    return result;\n  }\n\n  const [usd,,,icp] = await installLedgers(ctx);\n  const peers = [usd,icp], P = 100_000_000n, half = icp.unit/2n;\n  const histories = () => Promise.all(peers.map(p => p.blocks()));\n  for (const p of peers) {\n    assert.equal(await admin('configure',p.asset,p.canisterId.toUint8Array()),0);\n    const amount = p===usd ? 100n*usd.unit : half;\n    const key = 900n+BigInt(p.asset);\n    for (const from of p===usd ? [alice,bo] : [bo]) {\n      const block = await p.push(from,amount,key);\n      await checkReceipt(p,block,{from,to:canisterId,amount,key,pull:false});\n      assert.equal(await call(from,'claim_push',p.asset,amount,key,block),0);\n    }\n  }\n  const blocks = await histories();\n  // Worse ask first. With only 0.5 ICP available, part of the 60 ckUSDC\n  // budget remains. Bo has also reserved quote for the reverse trade.\n  const maker = (key,side,n,price) => call(bo,'order',icp.asset,key,side,n,price*P,0,0n);\n  assert.equal(await maker(1n,1,half/2n,102n),0);\n  assert.equal(await maker(2n,1,half/2n,100n),0);\n  assert.equal(await maker(3n,0,half,99n),0);\n  await pic.tick(8);\n  const end = await nowNs(pic)+60_000_000_000n;\n  const buy = [icp.asset,0,false,60_000_000n,102n*P,half,end];\n  const sale = [icp.asset,1,true,half,99n*P,49_450_500n,end];\n  const killed = [...sale];\n  killed[5] += 1n; // The last quote atom exceeds the net proceeds.\n  const swap = (label,key,[asset,side,exact,...terms]) =>\n    measure(label,'direct_swap',asset,side,exact,key,...terms);\n  const head = async () => (await call(alice,'account_snapshot')).revision;\n  const balance = async who => {\n    const {assets} = await call(who,'wallet');\n    return peers.flatMap(p => {\n      const a = assets[p.asset];\n      return [a.free,a.held,a.locked];\n    });\n  };\n  function check(row,key,terms,expected) {\n    assert.deepEqual([row.code,row.key,row.asset,row.side,row.exact,row.input,row.limit,row.minimum,row.deadline_ns],\n      [0,key,...terms]);\n    assert.deepEqual([row.status,row.reason,row.base,row.gross,row.fee,row.spent,row.received,row.remaining,\n      row.first_fill,row.last_fill],expected);\n  }\n  const revision = await head();\n  const purchase = [2,0,half,50_500_000n,50_500n,50_550_500n,half,9_449_500n];\n  check(await measure('quote','direct_quote',...buy),0n,buy,[...purchase,0n,0n]);\n  assert.equal(await head(),revision);\n  assert.equal(await swap('buy',11n,buy),0);\n  const bought = await measure('status','direct_status',11n);\n  check(bought,11n,buy,[...purchase,1n,2n]);\n  const afterBuy = async () => {\n    assert.deepEqual(await balance(alice),[49_449_500n,0n,0n,half,0n,0n]);\n    assert.deepEqual(await balance(bo),[100_925_250n,49_549_500n,0n,0n,0n,0n]);\n  };\n  await afterBuy();\n  assert.equal(await swap('killed',12n,killed),0);\n  await afterBuy();\n  assert.equal(await swap('sale',13n,sale),0);\n  assert.equal(await head(),revision+3n);\n  assert.equal(await swap('replay',11n,buy),0);\n  const page = await measure('page','direct_page',0n,64);\n  assert.deepEqual([page.revision,page.more,page.items.length],[revision+3n,false,3]);\n  assert.deepEqual(page.items[0],bought);\n  check(page.items[1],12n,killed,[5,2,0n,0n,0n,0n,0n,half,0n,0n]);\n  check(page.items[2],13n,sale,[2,0,half,49_500_000n,49_500n,half,49_450_500n,0n,3n,3n]);\n  assert.deepEqual(await balance(alice),[98_900_000n,0n,0n,0n,0n,0n]);\n  assert.deepEqual(await balance(bo),[100_950_000n,0n,0n,half,0n,0n]);\n  const {fills} = await call(bo,'book',icp.asset);\n  assert.deepEqual(fills.map(f => [f.id,f.key,f.maker,f.price,f.fee]),[\n    [1n,2n,true,100n*P,12_500n],[2n,1n,true,102n*P,12_750n],[3n,3n,true,99n*P,24_750n]]);\n  // The controller calls below read ledger balances outside the profiles.\n  for (const p of peers) {\n    const audit = await admin('reserves',p.asset);\n    const expected = p===usd ? 200_000_000n : half;\n    assert.deepEqual([audit.valid,audit.exact,audit.actual,audit.liabilities,audit.fees],\n      [true,true,expected,expected,p===usd ? 150_000n : 0n]);\n    assert.equal(await p.reserve(),expected);\n  }\n  assert.deepEqual(await histories(),blocks);\n  const result = {directCalls,instructions,fills:fills.length,feeAtoms:'150000',unchangedLedgers:peers.length};\n  console.log(JSON.stringify(result));\n  return result;\n}\n",
+  "venueSource": {
+    "bytes": 8498,
+    "path": "/srv/shared/exptemp_multidex/exchange/src/venue/mod.rs",
+    "sha256": "a3493e9362917bc8011bdd46259499990d25be083ffcbd4f5b86024c3dc06cf1"
+  },
+  "venue": "//! Private multi-owner dispatch. Only the authenticated action is recorded.\n//! No effects are visible if a later reducer or journal admission refuses.\npub mod memory;\nmod retired;\npub(crate) mod timer;\n\nuse crate::{\n    Action, engine,\n    history::VenueLog,\n    maker, reserve,\n    state::{Data, Transfer},\n};\nuse cdk_rsx::Principal;\nuse cdk_rsx_reactor::{Result, WorkPriority, scheduler::Lease};\nuse cdk_rsx_rechain::{DispatchError, reducer::recorded};\nuse cdk_rsx_store::{\n    Access, Scope,\n    reducer::{Commit, pure},\n};\nuse memory::current as Mem;\nuse std::{\n    cell::{OnceCell, RefCell},\n    rc::Rc,\n};\n\n#[cdk_rsx::service(memory = Mem, view = View)]\npub(crate) struct Venue {\n    retired: RefCell<retired::Index>,\n    maker: maker::Maker,\n    reserve: Rc<reserve::Reserve>,\n    profiles: Rc<crate::profile::Profiles>,\n    order_wake: OnceCell<Lease<WorkPriority>>,\n}\n\nimpl Venue {\n    pub(crate) fn replayed_freezes(&self) -> [bool; crate::state::ASSETS] {\n        self.retired.borrow().frozen\n    }\n}\n\nimpl<A: Access> View<'_, A> {\n    pub(crate) fn inspect_direct<T>(\n        &self,\n        f: impl FnOnce(&Data, &cdk_rsx_collections::nyxus::Map<(u8, u64), Mem::Direct>) -> T,\n    ) -> Result<T> {\n        let v = self.memory.read()?;\n        Ok(f(&v.economy, &v.direct))\n    }\n\n    pub(crate) fn inspect_archive<T>(\n        &self,\n        f: impl FnOnce(&Data, &Mem::Archive) -> T,\n    ) -> Result<T> {\n        let v = self.memory.read()?;\n        Ok(f(&v.economy, &v.archive))\n    }\n\n    pub(crate) fn inspect<T>(&self, f: impl FnOnce(&Data) -> T) -> Result<T> {\n        Ok(f(&self.memory.read()?.economy))\n    }\n\n    pub(crate) fn retired(&self, who: Principal, key: u64) -> Option<Transfer> {\n        self.service.retired.borrow().get(who, key)\n    }\n\n    pub(crate) fn page(&self, who: Principal, after: u64, limit: u8) -> (Vec<Transfer>, bool) {\n        self.service.retired.borrow().page(who, after, limit)\n    }\n\n    pub(crate) fn frozen(&self) -> [bool; crate::state::ASSETS] {\n        self.service\n            .reserve\n            .view(self.access())\n            .frozen()\n            .expect(\"reserve owner\")\n    }\n\n    pub(crate) fn movement(&self, k: usize) -> u64 {\n        self.service\n            .reserve\n            .view(self.access())\n            .movement(k)\n            .expect(\"configured asset\")\n    }\n\n    pub(crate) fn previous_replacement(&self, a: &Action) -> Result<std::result::Result<bool, u8>> {\n        let d = self.memory.read()?;\n        if let Some(t) = d.archive.closed(&d.economy, a.who, a.key) {\n            return Ok(if a.index == 0 || t.parent != a.index {\n                Ok(false)\n            } else if (t.amount, t.price, t.deadline_ns) == (a.amount, a.price, a.extra) {\n                Ok(true)\n            } else {\n                Err(10)\n            });\n        }\n        Ok(d.economy.previous_replacement(a, &d.replaced_key))\n    }\n\n    pub(crate) fn control(&self, who: Principal) -> Result<maker::Control> {\n        Ok(self.service.maker.view(self.access()).control(who)?)\n    }\n\n    pub(crate) fn due(&self, now: u64) -> Result<u64> {\n        Ok(self.service.maker.view(self.access()).due(now)?)\n    }\n\n    fn deadline(&self) -> Result<Option<u64>> {\n        let hard = self.memory.read()?.hard_deadline;\n        let lease = self.service.maker.view(self.access()).deadline()?;\n        Ok(lease.into_iter().chain((hard != 0).then_some(hard)).min())\n    }\n\n    pub(crate) fn retired_check(\n        &self,\n        data: &Data,\n        action: &Action,\n    ) -> std::result::Result<(), u8> {\n        self.service\n            .retired\n            .borrow()\n            .check_with(data, action, self.frozen())\n    }\n\n    pub(crate) fn rebuild(\n        &self,\n        history: cdk_rsx_rechain::View<'_, A>,\n        source: Principal,\n    ) -> Result<()> {\n        let data = self.memory.read()?;\n        if data.hard_deadline != data.economy.books.hard_deadline() {\n            return Err(cdk_rsx_reactor::Error::Corrupt(\n                \"invalid order deadline index\",\n            ));\n        }\n        if !data.archive.check_shape(&data.economy) {\n            return Err(cdk_rsx_reactor::Error::Corrupt(\"invalid book archive\"));\n        }\n        let rebuilt = retired::rebuild(&data.economy, history, source)?;\n        *self.service.retired.borrow_mut() = rebuilt;\n        Ok(())\n    }\n}\n\nmod reducer;\nimpl View<'_, Scope<'_>> {\n    fn reducer(&self) -> impl Commit<Action, Error = u8> {\n        pure(self.memory, reducer::decide, reducer::apply)\n    }\n\n    pub(crate) fn sweep(\n        &self,\n        history: cdk_rsx_rechain::View<'_, Scope<'_>>,\n        now: u64,\n    ) -> Result<u8> {\n        if self.deadline()?.is_none_or(|t| t > now) {\n            return Ok(0);\n        }\n        let a = Action {\n            when: now,\n            index: self.due(now)?,\n            ..Action::new(Principal::management_canister(), 24, 0)\n        };\n        self.dispatch(history, a, now)\n    }\n\n    pub(crate) fn execute(\n        &self,\n        history: cdk_rsx_rechain::View<'_, Scope<'_>>,\n        action: &Action,\n        now: u64,\n    ) -> Result<u8> {\n        // Expiry is independent of the next customer's success. A stale\n        // renewal must never revive an order when delivery of a timer is late.\n        if matches!(action.op, 4 | 10..=14 | 18 | 23 | 26 | 27) {\n            let code = self.sweep(history, now)?;\n            if code != 0 {\n                return Ok(code);\n            }\n        }\n        if action.op == 24 {\n            return Ok(1);\n        }\n        self.dispatch(history, *action, now)\n    }\n\n    fn dispatch(\n        &self,\n        history: cdk_rsx_rechain::View<'_, Scope<'_>>,\n        mut a: Action,\n        now: u64,\n    ) -> Result<u8> {\n        let (displaced, credit) = {\n            let owner = self.memory.read()?;\n            let d = &owner.economy;\n            let stats = retired::complete(d, &history)?;\n            // Direct and prepared push claims credit on success. A Takt\n            // posting (6) may also be an outgoing payment, so look up the\n            // trusted ticket in the same image used by the decision.\n            let mut credit = matches!(a.op, 9 | 17);\n            // Only the private thunk assigns customer slots and binds ledger\n            // metadata for the reserve reducer. Clients supply neither.\n            if a.op == 23 {\n                a.asset = d.seat(a.who).unwrap_or(0);\n            }\n            if matches!(a.op, 5..=8 | 15 | 21) {\n                if let Some(i) = d.transfer(a.who, a.key) {\n                    let t = d.transfers[i];\n                    a.asset = t.asset;\n                    if a.op == 5 {\n                        a.price = if t.kind == 2 { 2 } else { 0 };\n                    } else if a.op == 6 {\n                        credit = t.kind == 1;\n                    }\n                }\n            }\n            if let Err(code) = self.retired_check(d, &a) {\n                return Ok(code);\n            }\n            let armed = self.service.maker.view(self.access()).armed()?;\n            if !crate::history::admit(stats.local_records, d, &a, armed) {\n                return Ok(reducer::decide(&owner, &a).err().unwrap_or(7));\n            }\n            (retired::candidate(d, &a), credit)\n        };\n        let maker = self.service.maker.view(self.access()).reducer();\n        let reserve = self.service.reserve.view(self.access()).reducer();\n        let tree = recorded::<VenueLog, _>((self.reducer(), (reserve, maker)));\n        let result = history.dispatch::<VenueLog, _>(&a, &tree, now, |accepted, _| {\n            if let Some(old) = displaced {\n                self.service.retired.borrow_mut().insert(old)?;\n            }\n            // Only a committed credit can retain a live draft. Propagate\n            // Store errors to Rechain so the whole IC turn rolls back.\n            if credit {\n                self.service\n                    .profiles\n                    .view(self.access())\n                    .promote(accepted.who, now)?;\n            }\n            Ok(())\n        })?;\n        Ok(match result {\n            Ok(_) => {\n                if matches!(a.op, 4 | 10..=14 | 18 | 23 | 24 | 26 | 27)\n                    && let Some(wake) = self.service.order_wake.get()\n                {\n                    wake.changed();\n                }\n                0\n            }\n            Err(DispatchError::App(code)) => code,\n            Err(DispatchError::Rechain(_)) => 251,\n        })\n    }\n}\n\n#[cfg(test)]\nmod tests;\n",
+  "measurement": {
+    "directCalls": {
+      "quote": [
+        {
+          "entry": "canister_query direct_quote",
+          "instructions": 721051,
+          "sent": 0,
+          "outcome": "reply"
+        }
+      ],
+      "buy": [
+        {
+          "entry": "canister_update direct_swap",
+          "instructions": 1914410,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576840,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 1138892,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1025)",
+          "instructions": 563630,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "status": [
+        {
+          "entry": "canister_query direct_status",
+          "instructions": 337334,
+          "sent": 0,
+          "outcome": "reply"
+        }
+      ],
+      "killed": [
+        {
+          "entry": "canister_update direct_swap",
+          "instructions": 1904617,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576840,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 1138892,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1025)",
+          "instructions": 563630,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "sale": [
+        {
+          "entry": "canister_update direct_swap",
+          "instructions": 1909030,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "canister_global_timer",
+          "instructions": 576840,
+          "sent": 1,
+          "outcome": "no_response"
+        },
+        {
+          "entry": "canister_update <cdk-rsx internal> timer_executor",
+          "instructions": 1138892,
+          "sent": 0,
+          "outcome": "reply"
+        },
+        {
+          "entry": "callback (table index 1025)",
+          "instructions": 563630,
+          "sent": 0,
+          "outcome": "no_response"
+        }
+      ],
+      "replay": [
+        {
+          "entry": "canister_update direct_swap",
+          "instructions": 817855,
+          "sent": 0,
+          "outcome": "reply"
+        }
+      ],
+      "page": [
+        {
+          "entry": "canister_query direct_page",
+          "instructions": 548377,
+          "sent": 0,
+          "outcome": "reply"
+        }
+      ]
+    },
+    "instructions": {
+      "quote": 721051,
+      "buy": 4193772,
+      "status": 337334,
+      "killed": 4183979,
+      "sale": 4188392,
+      "replay": 817855,
+      "page": 548377
+    },
+    "fills": 3,
+    "feeAtoms": "150000",
+    "unchangedLedgers": 2
+  }
+}

@@ -1,0 +1,1498 @@
+{
+  "sdk": "0.1.5",
+  "scope": "Finite IC application design. Independent searches, no implementation verification.",
+  "status": "design-checked",
+  "implementation": "unresolved",
+  "planSha256": "8947e85278306d5f9b6d713bfcdda52a8999c202432c660c556e20e957594d5e",
+  "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "tlcSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "models": {
+    "Funding": {
+      "module": "Funding",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "Funding",
+        "ICRCLedger",
+        "ICRules",
+        "Integers",
+        "Naturals",
+        "Sequences",
+        "TLC"
+      ],
+      "invariants": [
+        "SafeFunding"
+      ],
+      "properties": [],
+      "configSha256": "90f3f2c9e140673d05a26d68d7f801a966bab67201639cb5950cf6b7a9e8edd8",
+      "sourceSha256": "f9c9ba7083ab1cb2167b1f8c3ac74097aaf5c81ed9e9303f8748096fab2d6164",
+      "states": 82,
+      "witnesses": {
+        "NeverFunded": [
+          "Submit",
+          "Peer",
+          "Reply"
+        ],
+        "NeverRecovered": [
+          "Submit",
+          "Peer",
+          "Reply",
+          "Observe"
+        ],
+        "NeverRevoked": [
+          "Submit",
+          "Revoke",
+          "Peer",
+          "Reply"
+        ],
+        "NeverReplay": [
+          "Submit",
+          "Resume",
+          "Peer",
+          "Reply",
+          "Observe",
+          "Observe"
+        ],
+        "NeverConflict": [
+          "Submit",
+          "Resume",
+          "Peer",
+          "Reply"
+        ]
+      },
+      "controls": {
+        "funding-fault": {
+          "configSha256": "75f8b12caaaa52cafa5a5a90ce7079799a337b5d3710fd41df7e59e75fbc6bd8",
+          "invariant": "SafeFunding",
+          "initial": false,
+          "actions": [
+            "Submit",
+            "Peer",
+            "Reply",
+            "Observe"
+          ]
+        }
+      }
+    },
+    "Trade": {
+      "module": "Trade",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "ICRules",
+        "Naturals",
+        "Trade"
+      ],
+      "invariants": [
+        "SafeTrade"
+      ],
+      "properties": [],
+      "configSha256": "169a2ac5fdb0d36ffa48cd34fe2074985d7ae8db353dc30356b2b9986d4d24aa",
+      "sourceSha256": "400dbf002212ed82904b7fe8a52c94ada1f4c157ada0bf891b7969ebe2f7c84b",
+      "states": 264,
+      "witnesses": {
+        "NeverPartial": [
+          "Fund",
+          "Decide",
+          "Fund",
+          "Decide"
+        ],
+        "NeverDust": [
+          "Fund",
+          "Fund",
+          "Decide",
+          "Decide"
+        ],
+        "NeverFullRefusal": [
+          "Fund",
+          "Decide",
+          "Fund",
+          "Decide"
+        ],
+        "NeverSlippage": [
+          "Fund",
+          "Decide",
+          "Fund",
+          "Decide"
+        ],
+        "NeverExpiredRefund": [
+          "Fund",
+          "CloseGate",
+          "Decide"
+        ]
+      },
+      "controls": {
+        "trade-fault": {
+          "configSha256": "921952b981b6ed0101833e2f46cf59a5f8aa56fb42c41053b2beb42394253d6e",
+          "invariant": "SafeTrade",
+          "initial": false,
+          "actions": [
+            "Fund",
+            "Decide",
+            "Fund",
+            "Decide"
+          ]
+        }
+      }
+    },
+    "Settlement": {
+      "module": "Settlement",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "ICRules",
+        "Naturals",
+        "Settlement"
+      ],
+      "invariants": [
+        "SafeSettlement"
+      ],
+      "properties": [],
+      "configSha256": "fae2dc94a73c8d39b7ab4f1960e342d3a11f9f9f29856dafbfbc8d29dbc8ed0b",
+      "sourceSha256": "d076ab4e9438386b8a15ef2883d6e964c91184edbba1b3efbcf5a3faed342377",
+      "states": 538,
+      "witnesses": {
+        "NeverHeld": [
+          "Dispatch",
+          "ChangeHold",
+          "Peer",
+          "Reply"
+        ],
+        "NeverUncertain": [
+          "Dispatch",
+          "Restart",
+          "Peer",
+          "Dispatch",
+          "Peer",
+          "Reply"
+        ],
+        "NeverBothPaid": [
+          "Dispatch",
+          "Peer",
+          "Reply",
+          "Dispatch",
+          "Peer",
+          "Reply"
+        ],
+        "NeverReleasedSpend": [
+          "Dispatch",
+          "Peer",
+          "Reply",
+          "Dispatch",
+          "Peer",
+          "Reply",
+          "Spend"
+        ],
+        "NeverRecovered": [
+          "Dispatch",
+          "Restart",
+          "Peer",
+          "Reconcile",
+          "Dispatch",
+          "Peer",
+          "Reply"
+        ],
+        "NeverRestarted": [
+          "Dispatch",
+          "Restart",
+          "Peer"
+        ]
+      },
+      "controls": {
+        "settlement-fault": {
+          "configSha256": "0c35cddb65188288c4f392670e76547a1c1015c283213e8b36252f79bbca1302",
+          "invariant": "SafeSettlement",
+          "initial": false,
+          "actions": [
+            "Dispatch",
+            "Timeout"
+          ]
+        }
+      }
+    },
+    "History": {
+      "module": "History",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "History",
+        "ICRCHistory",
+        "Naturals",
+        "Sequences"
+      ],
+      "invariants": [
+        "SafeEvidence"
+      ],
+      "properties": [],
+      "configSha256": "7497d8130bff3c0e289c73cecd91a676799f96479d597d60d17232f8069176c1",
+      "sourceSha256": "4c71e2583638c466e28fbace17e581a232187be9db5207634d11a5abf7f0a1e2",
+      "states": 54,
+      "witnesses": {
+        "NeverArchivedZero": [
+          "Offer",
+          "Read",
+          "Read",
+          "Finish"
+        ],
+        "NeverWrongReceipt": [
+          "Offer",
+          "Read",
+          "Read",
+          "Finish"
+        ],
+        "NeverBadTip": [
+          "Offer"
+        ],
+        "NeverPartial": [
+          "Offer",
+          "Read",
+          "Finish"
+        ],
+        "NeverRecovered": [
+          "Offer",
+          "Read",
+          "Finish",
+          "Offer",
+          "Read",
+          "Finish"
+        ]
+      },
+      "controls": {
+        "history-fault": {
+          "configSha256": "a942c7a382e46fbdca7a1a9c85d115cd593c940363d83c3b6e652ca0f86ca395",
+          "invariant": "SafeEvidence",
+          "initial": false,
+          "actions": [
+            "Offer",
+            "Read",
+            "Finish"
+          ]
+        }
+      }
+    },
+    "Liquidity": {
+      "module": "Liquidity",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "ICRules",
+        "Integers",
+        "Liquidity",
+        "Naturals"
+      ],
+      "invariants": [
+        "SafeLiquidity"
+      ],
+      "properties": [],
+      "configSha256": "6352ebeb898a74546cea73bd1c45f6aaaf6be5bac04213ae0438b0003caafb86",
+      "sourceSha256": "3b77424380b965f7199f5ebddef4502b76f18ab59f51a268e24fbd9922892644",
+      "states": 366,
+      "witnesses": {
+        "NeverBalancedCross": [
+          "Mint",
+          "Mint",
+          "Cross"
+        ],
+        "NeverPartialPair": [
+          "Mint",
+          "Burn",
+          "Mint",
+          "Burn",
+          "Mint"
+        ],
+        "NeverClosedLeft": [
+          "Mint",
+          "Cross",
+          "Burn",
+          "Mint",
+          "Cross"
+        ],
+        "NeverDeniedBurn": [
+          "Mint",
+          "Burn"
+        ]
+      },
+      "controls": {
+        "liquidity-fault": {
+          "configSha256": "4bd85b675be42162422305b7207ebd3de398d9d17524eb33f10139a50a60c1e1",
+          "invariant": "SafeLiquidity",
+          "initial": false,
+          "actions": [
+            "Mint",
+            "Mint"
+          ]
+        }
+      }
+    },
+    "RangeOrders": {
+      "module": "RangeOrders",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "ICRules",
+        "Naturals",
+        "RangeOrders"
+      ],
+      "invariants": [
+        "SafeOrderExit"
+      ],
+      "properties": [],
+      "configSha256": "9a63a6a7b51c4a32e615044e467b4e84a0671901fb2919bbf46005cf75d4768d",
+      "sourceSha256": "e7bf2fb7785e135ca559d14b41b5ec7e63fc91835493554c25d3df9bc98b3502",
+      "states": 523,
+      "witnesses": {
+        "NeverInterior": [
+          "Place",
+          "Move"
+        ],
+        "NeverLowerFill": [
+          "Move",
+          "Place",
+          "Move",
+          "Select",
+          "Worker"
+        ],
+        "NeverRecoveredFill": [
+          "Place",
+          "Move",
+          "Select",
+          "Worker",
+          "Worker"
+        ],
+        "NeverBouncedCancel": [
+          "Place",
+          "Move",
+          "Select",
+          "Move",
+          "Worker",
+          "Cancel",
+          "LateWorker"
+        ],
+        "NeverRefused": [
+          "Place",
+          "Cancel"
+        ]
+      },
+      "controls": {
+        "rangeorders-fault": {
+          "configSha256": "fcd2c7f6755549d8f7a1da0337bc50ba4aef582a474632980d2cc822c659d2ca",
+          "invariant": "SafeOrderExit",
+          "initial": false,
+          "actions": [
+            "Place",
+            "Move",
+            "Select",
+            "Move",
+            "Worker"
+          ]
+        }
+      }
+    },
+    "Creation": {
+      "module": "Creation",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "Creation",
+        "ICRules",
+        "Naturals",
+        "Sequences"
+      ],
+      "invariants": [
+        "SafeCreation"
+      ],
+      "properties": [],
+      "configSha256": "1f1cc1c9bd15cf19fa7d2e7fe605b05eb1aba8c555fc60dced90296ca5af4b63",
+      "sourceSha256": "40d8c628964dd44385d2edd3522f5c348728b4fa87322e518f04d02922e6bf9f",
+      "states": 380,
+      "witnesses": {
+        "NeverLatePublication": [
+          "BeginInstall",
+          "Timeout",
+          "Install",
+          "Recover"
+        ],
+        "NeverRecoveredTrap": [
+          "BeginInstall",
+          "Install",
+          "Response",
+          "Recover"
+        ],
+        "NeverRefusalThenSuccess": [
+          "BeginInstall",
+          "Install",
+          "Response",
+          "BeginInstall",
+          "Install",
+          "Response"
+        ],
+        "NeverUnusedRefund": [
+          "BeginInstall",
+          "Install",
+          "Response",
+          "Recover",
+          "ReturnCode"
+        ]
+      },
+      "controls": {
+        "creation-fault": {
+          "configSha256": "2cb560073c8c8e40fd6f2b74418ac1f3f8096df370d4dae08f34449024835a42",
+          "invariant": "SafeCreation",
+          "initial": false,
+          "actions": [
+            "BeginInstall",
+            "Timeout",
+            "Install",
+            "BeginInstall",
+            "Recover",
+            "Install",
+            "Response"
+          ]
+        }
+      }
+    },
+    "PriceStep": {
+      "module": "PriceStep",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "ICRules",
+        "Integers",
+        "Naturals",
+        "PriceStep"
+      ],
+      "invariants": [
+        "SafePriceStep"
+      ],
+      "properties": [],
+      "configSha256": "cc1c36ad0f3fa6ff254b6fd6eea927e36166a5b8d2ff00f70716e89a554f3759",
+      "sourceSha256": "f7f7dac087997032746a0255649d74cc77be3171d5e7c01e9b9b8f7f36684c5f",
+      "states": 1080,
+      "witnesses": {
+        "NeverToken0Partial": [
+          "Execute"
+        ],
+        "NeverToken1Partial": [
+          "Execute"
+        ],
+        "NeverCrossed": [
+          "Execute"
+        ],
+        "NeverZeroRefusal": [
+          "Execute"
+        ],
+        "NeverSlippageRefusal": [
+          "Execute"
+        ]
+      },
+      "controls": {
+        "pricestep-fault": {
+          "configSha256": "cc5f3441b7a1149a5678b08df6d1daf0a0522bdc34f150e8d9bde2f72a70695e",
+          "invariant": "SafePriceStep",
+          "initial": false,
+          "actions": [
+            "Execute"
+          ]
+        }
+      }
+    },
+    "RecordDelivery": {
+      "module": "RecordDelivery",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "ICCall",
+        "ICRCLedger",
+        "ICRules",
+        "Integers",
+        "Naturals",
+        "ReactorFrame",
+        "Rechain",
+        "RecordDelivery",
+        "Sequences",
+        "TLC",
+        "TaktRemote"
+      ],
+      "invariants": [
+        "SafeRecord"
+      ],
+      "properties": [],
+      "configSha256": "92a1ea147031957ac20345a88feb59454797cf83aa6c55c5280d429a4bd7dab9",
+      "sourceSha256": "18c8050fba965bc073da36be6f461a7f83a5e8fb0516979360292c7862ea57b0",
+      "states": 67,
+      "witnesses": {
+        "NeverDelayedRecord": [
+          "LedgerTurn",
+          "Record",
+          "Record"
+        ],
+        "NeverAckBeforeIndex": [
+          "LedgerTurn",
+          "Record",
+          "Send",
+          "Receive",
+          "Ack"
+        ],
+        "NeverReconciled": [
+          "LedgerTurn",
+          "Record",
+          "Send",
+          "Receive",
+          "IndexTurn",
+          "Result",
+          "Resolve"
+        ],
+        "NeverTimeout": [
+          "LedgerTurn",
+          "Record",
+          "Send",
+          "Receive",
+          "Deadline"
+        ],
+        "NeverDelivered": [
+          "LedgerTurn",
+          "Record",
+          "Send",
+          "Receive",
+          "Ack",
+          "IndexTurn",
+          "Result"
+        ]
+      },
+      "controls": {
+        "recorddelivery-fault": {
+          "configSha256": "8599bd7816accc01877e317176db7a199f634aabd360821062bae541a395a81d",
+          "invariant": "SafeRecord",
+          "initial": false,
+          "actions": [
+            "LedgerTurn",
+            "Record",
+            "Send",
+            "Receive",
+            "Ack"
+          ]
+        }
+      }
+    },
+    "WalletSwap": {
+      "module": "WalletSwap",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "ICRCLedger",
+        "ICRules",
+        "Integers",
+        "Naturals",
+        "Rechain",
+        "Sequences",
+        "TLC",
+        "TaktRemote",
+        "WalletSwap"
+      ],
+      "invariants": [
+        "SafeWalletSwap"
+      ],
+      "properties": [],
+      "configSha256": "cb3a47eb1ebd1a2d1e3bb2be77281bf8fb3cf2f76e300f24939964ebd4fbfe61",
+      "sourceSha256": "ae5e3d83d47d47413134e1958d7a87c48631b54fafa60d1cb1639d83a6b12301",
+      "states": 49,
+      "witnesses": {
+        "NeverRefundFirst": [
+          "Debit",
+          "Lock",
+          "Decide",
+          "Dispatch",
+          "Pay",
+          "Confirm"
+        ],
+        "NeverOutputFirst": [
+          "Debit",
+          "Lock",
+          "Decide",
+          "Dispatch",
+          "Pay",
+          "Confirm"
+        ],
+        "NeverBoth": [
+          "Debit",
+          "Lock",
+          "Decide",
+          "Dispatch",
+          "Pay",
+          "Confirm",
+          "Dispatch",
+          "Pay",
+          "Confirm"
+        ],
+        "NeverFullRefund": [
+          "Debit",
+          "Lock",
+          "Decide",
+          "Dispatch",
+          "Pay",
+          "Confirm"
+        ],
+        "NeverLost": [
+          "Debit",
+          "Lock",
+          "Decide",
+          "Dispatch",
+          "Pay",
+          "Timeout"
+        ]
+      },
+      "controls": {
+        "walletswap-fault": {
+          "configSha256": "a9a4b4d7f0742d8a0d21498401d3515b8fbd20b7fafec1728f33ed62af17a07e",
+          "invariant": "SafeWalletSwap",
+          "initial": false,
+          "actions": [
+            "Debit",
+            "Lock",
+            "Decide",
+            "Dispatch",
+            "Pay",
+            "Confirm"
+          ]
+        }
+      }
+    },
+    "Admission": {
+      "module": "Admission",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "Admission",
+        "FiniteSets",
+        "ICRules",
+        "Naturals",
+        "Sequences"
+      ],
+      "invariants": [
+        "SafeAdmission"
+      ],
+      "properties": [],
+      "configSha256": "d97417ac74365b8c1c883a01b27036496f2d22bb432d0a6fd0b808921e74b328",
+      "sourceSha256": "82b6207c782830486d4d9e12488c84f9d0b3ffa789fe35c8084d589653d7e087",
+      "states": 10705,
+      "witnesses": {
+        "NeverSharedNumber": [
+          "Submit",
+          "Submit"
+        ],
+        "NeverRetryFull": [
+          "Submit",
+          "Advance",
+          "Restart",
+          "Submit",
+          "Submit"
+        ],
+        "NeverConflict": [
+          "Submit",
+          "Submit",
+          "Submit"
+        ],
+        "NeverBusy": [
+          "Submit",
+          "Submit",
+          "Submit"
+        ],
+        "NeverFinishFull": [
+          "Submit",
+          "Finish",
+          "Submit",
+          "Finish"
+        ],
+        "NeverRenewed": [
+          "Submit",
+          "Advance",
+          "Finish",
+          "Compact",
+          "Restart",
+          "Submit"
+        ],
+        "NeverNextNumber": [
+          "Submit",
+          "Advance",
+          "Finish",
+          "Compact",
+          "Restart",
+          "Submit",
+          "Submit"
+        ]
+      },
+      "controls": {
+        "admission-fault": {
+          "configSha256": "03fd16cc70dcf4906656b58174aa27daa100fe2f4aa67c6992497977c6c8d562",
+          "invariant": "SafeAdmission",
+          "initial": false,
+          "actions": [
+            "Submit",
+            "Advance",
+            "Finish",
+            "Compact",
+            "Submit"
+          ]
+        }
+      }
+    },
+    "Staged": {
+      "module": "Staged",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "ICRCLedger",
+        "Integers",
+        "Naturals",
+        "Sequences",
+        "Staged",
+        "TLC"
+      ],
+      "invariants": [
+        "SafeStaged"
+      ],
+      "properties": [],
+      "configSha256": "209c909397387b79a8e58ce1e4ba32929c1c1ca07f97e6471dbb032b1570f566",
+      "sourceSha256": "ce7d8e05de01a50c45c78b868fb3700e0328166a52d3616e805feccc0bb96cf2",
+      "states": 1296,
+      "witnesses": {
+        "NeverStagingOnly": [
+          "FundStage",
+          "Submit",
+          "Observe"
+        ],
+        "NeverDeposit": [
+          "FundStage",
+          "Submit",
+          "Peer",
+          "Reply",
+          "Submit",
+          "Peer"
+        ],
+        "NeverSwap": [
+          "FundStage",
+          "Submit",
+          "Submit",
+          "Peer",
+          "Peer",
+          "Reply"
+        ],
+        "NeverRecovered": [
+          "FundStage",
+          "Submit",
+          "Peer",
+          "Reply",
+          "Observe"
+        ],
+        "NeverWrongReceipt": [
+          "FundStage",
+          "Submit",
+          "Submit",
+          "Peer",
+          "Peer",
+          "Reply",
+          "Observe",
+          "Reply"
+        ],
+        "NeverFeeRefusal": [
+          "FundStage",
+          "Submit",
+          "Peer",
+          "Reply"
+        ],
+        "NeverReplay": [
+          "FundStage",
+          "Submit",
+          "Peer",
+          "Reply",
+          "Observe"
+        ],
+        "NeverDenied": [
+          "FundStage",
+          "Submit",
+          "Submit"
+        ]
+      },
+      "controls": {
+        "staged-fault": {
+          "configSha256": "b00bf52f0816567ff8c7c7df6650e5aec6a9273900da7d6f72f1963f66cc76b3",
+          "invariant": "SafeStaged",
+          "initial": false,
+          "actions": [
+            "FundStage",
+            "Submit",
+            "Peer",
+            "Submit",
+            "Observe"
+          ]
+        }
+      }
+    },
+    "Receipts": {
+      "module": "Receipts",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "ICRCHistory",
+        "ICRCLedger",
+        "ICRules",
+        "Integers",
+        "Naturals",
+        "Receipts",
+        "Sequences",
+        "TLC"
+      ],
+      "invariants": [
+        "SafeReceipts"
+      ],
+      "properties": [],
+      "configSha256": "7c1920a02c76eeb599ed0e52232e93f88ac179272045ae73646d3c24b9a10d4c",
+      "sourceSha256": "a3c43e021385e8304f64eb1f87ebfb0cdef10c8f633b8888c96e8f67fe070708",
+      "states": 1123,
+      "witnesses": {
+        "NeverInFlightZero": [
+          "Peer",
+          "Scan"
+        ],
+        "NeverWrongLeg": [
+          "Peer",
+          "Callback"
+        ],
+        "NeverLookalike": [
+          "Callback"
+        ],
+        "NeverForeign": [
+          "Callback"
+        ],
+        "NeverRecovered": [
+          "Peer",
+          "Scan",
+          "Scan"
+        ],
+        "NeverReplay": [
+          "Peer",
+          "Scan",
+          "Peer",
+          "Scan",
+          "Callback"
+        ],
+        "NeverBoth": [
+          "Peer",
+          "Scan",
+          "Peer",
+          "Scan"
+        ]
+      },
+      "controls": {
+        "receipts-fault": {
+          "configSha256": "bc4cec56357c800a80ec9b50b0ae9e9fbe188020f04f9d19ed946656244d6770",
+          "invariant": "SafeReceipts",
+          "initial": false,
+          "actions": [
+            "Peer",
+            "Scan"
+          ]
+        }
+      }
+    },
+    "Vault": {
+      "module": "Vault",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "ICRCLedger",
+        "Integers",
+        "Naturals",
+        "Sequences",
+        "TLC",
+        "Vault"
+      ],
+      "invariants": [
+        "SafeVault"
+      ],
+      "properties": [],
+      "configSha256": "314b5f97e2bf8036eada7b214af20b0cb19c3829976e1d0338b976959cd6bfd4",
+      "sourceSha256": "52cd752a21e34bc0fbdcebc6091c5ad0b73e1db2a6cb7c39f2cb0e7fc5006085",
+      "states": 110,
+      "witnesses": {
+        "NeverLockedSpend": [
+          "Withdraw",
+          "Spend"
+        ],
+        "NeverDustSpend": [
+          "Decide",
+          "Spend"
+        ],
+        "NeverReserved": [
+          "Decide",
+          "Spend"
+        ],
+        "NeverPaidPending": [
+          "Decide",
+          "Withdraw",
+          "Peer",
+          "Peer",
+          "Resolve"
+        ],
+        "NeverReleasedSpend": [
+          "Decide",
+          "Peer",
+          "Resolve",
+          "Spend"
+        ],
+        "NeverOtherPaid": [
+          "Decide",
+          "Withdraw",
+          "Peer",
+          "Peer",
+          "Resolve"
+        ]
+      },
+      "controls": {
+        "vault-fault": {
+          "configSha256": "7a374e8de36bde9ffe86ea38582fce400d69b806ceb8d8545d8a84712dedf18e",
+          "invariant": "SafeVault",
+          "initial": false,
+          "actions": [
+            "Decide",
+            "Spend"
+          ]
+        }
+      }
+    },
+    "Dispatch": {
+      "module": "Dispatch",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "Dispatch",
+        "ICRules",
+        "Naturals",
+        "TaktRemote"
+      ],
+      "invariants": [
+        "SafeDispatch"
+      ],
+      "properties": [],
+      "configSha256": "fc56b4a0f49f8caa00c165d0d43282540b3970d34b2233a4452465a3c0a860cf",
+      "sourceSha256": "b85f541d226c8f3b2a9f8c8c49c09d52b3a33b05f44b6b61e536fee114efeffb",
+      "states": 568,
+      "witnesses": {
+        "NeverHold": [
+          "Prepare",
+          "Change"
+        ],
+        "NeverFeeChange": [
+          "Prepare",
+          "Change"
+        ],
+        "NeverReprepared": [
+          "Prepare",
+          "Change",
+          "Change",
+          "Prepare",
+          "Send"
+        ],
+        "NeverUncertain": [
+          "Prepare",
+          "Send",
+          "Deadline",
+          "Ledger"
+        ],
+        "NeverLate": [
+          "Prepare",
+          "Send",
+          "Change",
+          "Deadline",
+          "Ledger",
+          "Publish",
+          "Finalize"
+        ],
+        "NeverRefused": [
+          "Prepare",
+          "Send",
+          "Ledger",
+          "Publish",
+          "HandlerReply",
+          "Finalize",
+          "ResolveTask"
+        ]
+      },
+      "controls": {
+        "dispatch-fault": {
+          "configSha256": "fa75e1eaf84b64e558c1cf19319b50f2dc0f239fd02140e3d6e10459a640060c",
+          "invariant": "SafeDispatch",
+          "initial": false,
+          "actions": [
+            "Prepare",
+            "Change",
+            "Send"
+          ]
+        }
+      }
+    },
+    "Entitlement": {
+      "module": "Entitlement",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "Entitlement",
+        "ICRules",
+        "Naturals",
+        "Sequences"
+      ],
+      "invariants": [
+        "SafeEntitlement"
+      ],
+      "properties": [],
+      "configSha256": "a1b74aa0165d9c73d0f4f1549eca54a946edde9db64e35ce1b49df5650b9f7ee",
+      "sourceSha256": "a8fef3450bcc3e1b29f6c3cc897946a289a92890a1976106432ffbc24dc4142e",
+      "states": 250,
+      "witnesses": {
+        "NeverIssueRecovered": [
+          "Begin",
+          "Decide",
+          "Response",
+          "Observe"
+        ],
+        "NeverRefusalRecovered": [
+          "Disable",
+          "Begin",
+          "Decide",
+          "Response",
+          "Observe"
+        ],
+        "NeverReturnPending": [
+          "Begin",
+          "Decide",
+          "Response",
+          "Begin",
+          "Decide",
+          "Response"
+        ],
+        "NeverOriginalRefund": [
+          "Begin",
+          "Decide",
+          "Disable",
+          "Response",
+          "Reprice",
+          "Begin",
+          "Decide",
+          "Response",
+          "Observe",
+          "Observe"
+        ],
+        "NeverSpent": [
+          "Begin",
+          "Decide",
+          "Consume",
+          "Response",
+          "Begin",
+          "Decide",
+          "Response",
+          "Observe"
+        ]
+      },
+      "controls": {
+        "entitlement-fault": {
+          "configSha256": "aafb58ec0ce6fc1cc1f8471db758696caeb09ad81e6f638217f3f54e97c5d344",
+          "invariant": "SafeEntitlement",
+          "initial": false,
+          "actions": [
+            "Begin",
+            "Decide",
+            "Response",
+            "Reprice",
+            "Begin",
+            "Decide",
+            "Response"
+          ]
+        }
+      }
+    },
+    "Upgrade": {
+      "module": "Upgrade",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "ICInstall",
+        "ICManagement",
+        "Naturals",
+        "ReactorFrame",
+        "Sequences",
+        "TLC",
+        "TaktRemote",
+        "Upgrade"
+      ],
+      "invariants": [
+        "SafeUpgrade"
+      ],
+      "properties": [],
+      "configSha256": "54245350102261ed39a0f3c980b3fff3c365ff3302c1c616581da046c52379ef",
+      "sourceSha256": "b948a721c0ba17e8d33b10ebb1b421f9a05b871a33a89a819ee539762deca70e",
+      "states": 580,
+      "witnesses": {
+        "NeverPhysical": [
+          "Fence",
+          "Deadline",
+          "Resolve",
+          "Settle",
+          "Ack",
+          "Ingress",
+          "Consume",
+          "Pause",
+          "Attempt"
+        ],
+        "NeverUncertain": [
+          "Fence",
+          "Retire",
+          "Ack",
+          "Ingress",
+          "Consume",
+          "Pause",
+          "Attempt"
+        ],
+        "NeverLateAck": [
+          "Fence",
+          "Pause",
+          "Ack",
+          "Ingress"
+        ],
+        "NeverRevoked": [
+          "Fence",
+          "Pause",
+          "ChangePolicy",
+          "Attempt"
+        ],
+        "NeverRetargeted": [
+          "Fence",
+          "Pause",
+          "ChangePolicy",
+          "Attempt"
+        ],
+        "NeverRollback": [
+          "Fence",
+          "Retire",
+          "Settle",
+          "Ack",
+          "Ingress",
+          "Consume",
+          "Pause",
+          "Attempt"
+        ],
+        "NeverRestored": [
+          "Fence",
+          "Retire",
+          "Settle",
+          "Ack",
+          "Ingress",
+          "Consume",
+          "Pause",
+          "Attempt"
+        ],
+        "NeverResumed": [
+          "Fence",
+          "Retire",
+          "Resolve",
+          "Settle",
+          "Ack",
+          "Ingress",
+          "Consume",
+          "Pause",
+          "Attempt",
+          "Verify",
+          "Replay",
+          "Send"
+        ]
+      },
+      "controls": {
+        "upgrade-fault": {
+          "configSha256": "a7cec18ac9fdddf68d33e6dad06afcdf2390d01ab55558c433b77b9aa00a640a",
+          "invariant": "SafeUpgrade",
+          "initial": false,
+          "actions": [
+            "Fence",
+            "Deadline",
+            "Resolve",
+            "Settle",
+            "Ack",
+            "Ingress",
+            "Consume",
+            "Pause",
+            "Attempt"
+          ]
+        }
+      }
+    }
+  },
+  "temporal": {
+    "Progress": {
+      "module": "Dispatch",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "Dispatch",
+        "ICRules",
+        "Naturals",
+        "TaktRemote"
+      ],
+      "invariants": [
+        "SafeDispatch"
+      ],
+      "properties": [
+        "Progress"
+      ],
+      "configSha256": "c0fcef3e4ca4679afe9f917915eda9c1199be3ec098e6bb9481ca9981b6f2505",
+      "sourceSha256": "b85f541d226c8f3b2a9f8c8c49c09d52b3a33b05f44b6b61e536fee114efeffb",
+      "states": 568,
+      "witnesses": {
+        "NeverLate": [
+          "Prepare",
+          "Send",
+          "Change",
+          "Deadline",
+          "Ledger",
+          "Publish",
+          "Finalize"
+        ],
+        "NeverRefused": [
+          "Prepare",
+          "Send",
+          "Ledger",
+          "Publish",
+          "HandlerReply",
+          "Finalize",
+          "ResolveTask"
+        ]
+      },
+      "controls": {
+        "progress-starvesender": {
+          "configSha256": "8d77cb9e0f66570a8178240ae8c2ae735b18806ac35056de21fe692e684485ce",
+          "properties": [
+            "Progress"
+          ],
+          "actions": [
+            "Change",
+            "Prepare",
+            "Change",
+            "Prepare"
+          ],
+          "cycleStart": 5,
+          "stutter": true
+        },
+        "progress-starverecorder": {
+          "configSha256": "c49bb0247cc522825f2b660c144932281e9357263826b7c50ba265afa2e1856b",
+          "properties": [
+            "Progress"
+          ],
+          "actions": [
+            "Change",
+            "Change",
+            "Prepare",
+            "Send",
+            "Ledger",
+            "Publish",
+            "HandlerReply"
+          ],
+          "cycleStart": 8,
+          "stutter": true
+        },
+        "progress-starvedeadline": {
+          "configSha256": "192aa5a357d2248dd305ee7af0860b7789c16111f71d421bb5589fa80731df5c",
+          "properties": [
+            "Progress"
+          ],
+          "actions": [
+            "Change",
+            "Change",
+            "Prepare",
+            "Send",
+            "Ledger",
+            "Publish",
+            "Finalize"
+          ],
+          "cycleStart": 8,
+          "stutter": true
+        }
+      }
+    },
+    "ClosureAfterSend": {
+      "module": "Dispatch",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "Dispatch",
+        "ICRules",
+        "Naturals",
+        "TaktRemote"
+      ],
+      "invariants": [
+        "SafeDispatch"
+      ],
+      "properties": [
+        "ClosureAfterSend"
+      ],
+      "configSha256": "d2b29dd0d4d0d710c9ef104d6742cdbacbdee335b1ab94fce63d7a6ee7b317ea",
+      "sourceSha256": "b85f541d226c8f3b2a9f8c8c49c09d52b3a33b05f44b6b61e536fee114efeffb",
+      "states": 568,
+      "witnesses": {
+        "NeverUncertain": [
+          "Prepare",
+          "Send",
+          "Deadline",
+          "Ledger"
+        ],
+        "NeverLate": [
+          "Prepare",
+          "Send",
+          "Change",
+          "Deadline",
+          "Ledger",
+          "Publish",
+          "Finalize"
+        ]
+      },
+      "controls": {
+        "closureaftersend-noevidence": {
+          "configSha256": "23bda2c2b57a39d6a2aed0fff3c71e7fdefc31c954be20079ccaea43e31a88c3",
+          "properties": [
+            "ClosureAfterSend"
+          ],
+          "actions": [
+            "Change",
+            "Change",
+            "Prepare",
+            "Send",
+            "HandlerReply",
+            "Ledger"
+          ],
+          "cycleStart": 7,
+          "stutter": true
+        }
+      }
+    },
+    "IndexCompletion": {
+      "module": "RecordDelivery",
+      "target": "ic",
+      "standards": [
+        "icrc"
+      ],
+      "loadedModules": [
+        "FiniteSets",
+        "ICCall",
+        "ICRCLedger",
+        "ICRules",
+        "Integers",
+        "Naturals",
+        "ReactorFrame",
+        "Rechain",
+        "RecordDelivery",
+        "Sequences",
+        "TLC",
+        "TaktRemote"
+      ],
+      "invariants": [
+        "SafeRecord"
+      ],
+      "properties": [
+        "IndexCompletion"
+      ],
+      "configSha256": "84f4c0668cb7c512e794b17b34681dd3a3a7778d5f7f04870ba1e57e53e44028",
+      "sourceSha256": "18c8050fba965bc073da36be6f461a7f83a5e8fb0516979360292c7862ea57b0",
+      "states": 67,
+      "witnesses": {
+        "NeverAckBeforeIndex": [
+          "LedgerTurn",
+          "Record",
+          "Send",
+          "Receive",
+          "Ack"
+        ],
+        "NeverDelivered": [
+          "LedgerTurn",
+          "Record",
+          "Send",
+          "Receive",
+          "Ack",
+          "IndexTurn",
+          "Result"
+        ]
+      },
+      "controls": {
+        "indexcompletion-weakack": {
+          "configSha256": "acaf84b2f7dec81ac7bb891868576fd13ab6b7da141ff120992fe4a6cb367629",
+          "properties": [
+            "IndexCompletion"
+          ],
+          "actions": [
+            "LedgerTurn",
+            "Record",
+            "Send",
+            "Receive",
+            "LostAck",
+            "IndexTurn",
+            "Send",
+            "Result",
+            "Resolve",
+            "Receive",
+            "LostAck"
+          ],
+          "cycleStart": 10,
+          "stutter": false
+        }
+      }
+    }
+  },
+  "counts": {
+    "safetyModels": 17,
+    "summedSafetyStates": 18035,
+    "safetyWitnesses": 96,
+    "temporalClaims": 3,
+    "controls": 22
+  }
+}

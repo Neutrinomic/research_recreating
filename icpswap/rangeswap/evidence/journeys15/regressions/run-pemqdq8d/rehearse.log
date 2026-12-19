@@ -1,0 +1,3 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+FEE_RECEIVER_PEERS {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","registry":"041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b","localFixtures":false}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/protocol-claims/regressions/run-pemqdq8d/rehearse.json

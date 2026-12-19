@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+  "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+  "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "node": "v24.22.3",
+  "cli": "cdk-rsx-cli 0.1.5",
+  "pocketIC": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "driver": "cb530c112f7cd05f647fcca30cd83e09431ccbac84c15db93c55a8410fab36cb",
+  "inputs": "c51ef38e9a1e7de07604a64f9b01f731baac7f66a653864534fb72a40415dd6e",
+  "unit": {
+    "liquidity-client": 14,
+    "creator": 8,
+    "creator/growth": 7,
+    "creator/exit12": 8
+  },
+  "installed": {
+    "handoff": "200326180874bce1080e2c44869382af2853c5efe4c06020683e8abd4d7c606f",
+    "funding": "a9a063a64d52179a6dbb9cea1aac782e73548a2c1b6062192609f932b2bec528",
+    "positions": "806322092c949e2f145221dab4d33e7d25a959dbdc8fe1d7621dd8633f3d3fe6",
+    "replacement": "c6c5fdd80bc36b4972c5ec7872b805b0d326f8459f20c380d8924d1f8f3db8fb",
+    "creator": "c0bbac34dc44b2eaeccccd4cbe2122cd73324cd816ca95a8a7277c7ef582779d",
+    "authorization": "f509c17f728d2325d49763865b6f1355136fc739cbe913a14948e0736b1ced16",
+    "indexed": "41c0ba5be4063c1accecec259862ed70504f79d22911453bc97a0c03aaf9076c",
+    "recovery": "dd8c44e95632abf3300a8402ecf18896fdb5924a3e3606dea163d701e05572a8",
+    "consent": "448b3e18e6dffcf48a637d27043bc9c117771c5854b902631ad469a70dbc8443"
+  },
+  "handoff": {
+    "pool": "xgyck-y3777-77777-aaabq-cai",
+    "creator": "cjdob-vqund-2xlcs-veent-cn5cy-tlh5n-r26h6-ycjqx-dpxfn-o2mti-gae",
+    "creation": "14",
+    "mode": 1,
+    "position": "1",
+    "liquidity": "973636",
+    "debit": [
+      "2825",
+      "12000"
+    ]
+  },
+  "funding": {
+    "pool": "xgyck-y3777-77777-aaabq-cai",
+    "creation": "10",
+    "owner": "6k4m3-id2wn-n6fr2-oz5br-pabq2-y7ceo-r3mph-pbudf-wsca3-4lxtv-xae",
+    "position": "1",
+    "liquidity": "1001550"
+  },
+  "positions": {
+    "quote": "667700",
+    "floor": "661023",
+    "actual": "666201",
+    "feeReturned": "3451",
+    "partialBurn": "767630",
+    "order": "1",
+    "rejectedMinimum": "1183",
+    "freshMinimum": "1149"
+  },
+  "replacement": {
+    "old": "xgyck-y3777-77777-aaabq-cai",
+    "fresh": "xt7th-zt777-77777-aaaca-cai",
+    "creation": "10",
+    "replacement": "15",
+    "automaticId": "4",
+    "fundingBlock": "11",
+    "payoutBlock": "12",
+    "exit": "9"
+  }
+}

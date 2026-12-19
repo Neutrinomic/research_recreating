@@ -1,0 +1,170 @@
+version = 1
+inputs = ["proof", "client.mjs", "client.test.mjs", "receipt.mjs", "verify_archive.py", "archive.json", "build_local.py", "test/collision.mjs", "test/coverage.mjs", "test/installed.mjs", "test/mixed.mjs", "test/upgrade.mjs", "test/wallet.mjs", "test/width.mjs"]
+
+[[claim]]
+id = "SafeFeed"
+property = "A caller reads ordinary and both withdrawal renewal sequences newest first. An empty filtered page still advances. Late appends cannot join a prior continuation. A client rejects changed settlement revisions."
+assumptions = ["Two owners, one visitor, seven physical slots with three colliding request 1 values, one new lane, one settlement transition and one examined row per turn. The client treats a changed Rechain count as a restart. No progress guarantee during writes. Actual disjoint key ranges and page widths checked separately."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["SafeFeed"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/OwnerFeed.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverOverlap", "--witness", "NeverEmpty", "--witness", "NeverNew", "--witness", "NeverFilter", "--witness", "NeverOther", "--witness", "NeverCancel"]
+
+[[check]]
+name = "leak"
+kind = "control"
+claims = ["SafeFeed"]
+violation = "SafeFeed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/leak.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reverse"
+kind = "control"
+claims = ["SafeFeed"]
+violation = "SafeFeed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/reverse.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "empty"
+kind = "control"
+claims = ["SafeFeed"]
+violation = "SafeFeed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/empty.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "repeat"
+kind = "control"
+claims = ["SafeFeed"]
+violation = "SafeFeed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "alias"
+kind = "control"
+claims = ["SafeFeed"]
+violation = "SafeFeed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/alias.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "untouched"
+kind = "control"
+claims = ["SafeFeed"]
+violation = "SafeFeed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/untouched.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["SafeFeed"]
+violation = "SafeFeed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerFeed.tla", "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "QueueSound"
+property = "Each unpaid outgoing gross stays reserved independently through uncertainty, policy changes, fee holds and disputes. Dust and pending funding contribute no outbound reservation."
+assumptions = ["Two outgoing tokens in the same wallet, one independent incoming obligation, fixed gross 10 and 7 or one unit of dust. Only definitive payment or refusal releases held amounts. No liveness or external ledger claim."]
+
+[[check]]
+name = "queue"
+kind = "model"
+claims = ["QueueSound"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/OwnerQueue.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverHeld", "--witness", "NeverSplit", "--witness", "NeverDust", "--witness", "NeverDispute", "--witness", "NeverPaid", "--witness", "NeverReturned"]
+
+[[check]]
+name = "timeout"
+kind = "control"
+claims = ["QueueSound"]
+violation = "QueueSound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/timeout.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "policy"
+kind = "control"
+claims = ["QueueSound"]
+violation = "QueueSound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/policy.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "hold"
+kind = "control"
+claims = ["QueueSound"]
+violation = "QueueSound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/hold.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dispute"
+kind = "control"
+claims = ["QueueSound"]
+violation = "QueueSound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/dispute.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dust"
+kind = "control"
+claims = ["QueueSound"]
+violation = "QueueSound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/dust.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "input"
+kind = "control"
+claims = ["QueueSound"]
+violation = "QueueSound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/input.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "linked"
+kind = "control"
+claims = ["QueueSound"]
+violation = "QueueSound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/OwnerQueue.tla", "--config", "proof/linked.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["sha256sum", "-c", "proof/pins.sha256"]
+
+[[check]]
+name = "archive"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["python3", "-I", "-B", "verify_archive.py", "--logs", "target/build-a663kpx2"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["cargo", "test", "--offline", "--locked", "--lib", "--manifest-path", "../../Cargo.toml"]
+
+[[check]]
+name = "width"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["node", "test/width.mjs"]
+
+[[check]]
+name = "wallet"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["node", "--test", "client.test.mjs"]
+
+[[check]]
+name = "fresh"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["{cli}", "test", "--artifact", "../../target/candidate14/rangeswap.manifest.json", "--scenario", "test/installed.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "matrix"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["{cli}", "test", "--artifact", "../../target/candidate14/rangeswap.manifest.json", "--scenario", "test/coverage.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "keep"
+kind = "custom"
+claims = ["SafeFeed","QueueSound"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../../target/candidate13/rangeswap.manifest.json", "--candidate", "../../target/upgrade1314/rangeswap.manifest.json", "--scenario", "test/upgrade.mjs", "--output", "{out}.json"]

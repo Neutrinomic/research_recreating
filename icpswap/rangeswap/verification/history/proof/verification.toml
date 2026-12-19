@@ -1,0 +1,27 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeIndex"
+property = "The running reserved amount equals the owner's unsettled debt. Each indexed ledger block pays exactly one leg."
+assumptions = ["Two owners, two ledgers, two block numbers per ledger, two request IDs each, three slots and one payment per slot. The ledger identity and replies are trusted."]
+
+[[check]]
+name="balances"
+kind="model"
+claims=["SafeIndex"]
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/IndexedBook.tla","--config","proof/Good.cfg","--tlc-jar","{tlc}","--witness","NeverIndependent","--witness","NeverHeld","--witness","NeverDrained","--out-dir","{out}"]
+
+[[check]]
+name="fault-Early"
+kind="control"
+claims=["SafeIndex"]
+violation="SafeIndex"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/IndexedBook.tla","--config","proof/Early.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="fault-Reuse"
+kind="control"
+claims=["SafeIndex"]
+violation="SafeIndex"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/IndexedBook.tla","--config","proof/Reuse.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

@@ -1,0 +1,108 @@
+version = 1
+inputs = ["proof", "DESIGN.md", "batch.mjs", "batch.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "ApprovedOnly"
+property = "Each target receives only the confirmed installer change, once per revision. Only a matching receipt can complete a step after a partial update or restart."
+assumptions = ["Two services, one ordered approved batch, one changed precondition, immutable authenticated per-service receipts. Actor, deadline, lost replies and interruptions modeled explicitly. Assume no source rollback. No fairness assumption."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["ApprovedOnly"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverDone", "--witness", "NeverPartial", "--witness", "NeverRetried", "--witness", "NeverRestarted", "--witness", "NeverRevoked", "--witness", "NeverConflict", "--witness", "NeverSuperseded", "--witness", "NeverStale", "--witness", "NeverExpired", "--witness", "NeverTampered", "--witness", "NeverDelayed", "--out-dir", "{out}"]
+
+[[check]]
+name = "tamper"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/tamper.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "preflight"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/preflight.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "other"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/other.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "cross"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/cross.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "identity"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/identity.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiry"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/expiry.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "repeat"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "blind"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/blind.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "skip"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/skip.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "late"
+kind = "control"
+claims = ["ApprovedOnly"]
+violation = "ApprovedOnly"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallerBatch.tla", "--config", "proof/late.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["ApprovedOnly"]
+command = ["sha256sum", "--check", "--strict", "proof/dependencies.sha256"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["ApprovedOnly"]
+command = ["node", "--test", "batch.test.mjs"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["ApprovedOnly"]
+command = ["{cli}", "test", "--artifact", "../../target/installer13-roster/exact/checked/build/releases.manifest.json", "--scenario", "scenario.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]

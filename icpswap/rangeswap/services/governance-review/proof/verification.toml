@@ -1,0 +1,120 @@
+version = 1
+inputs = ["proof", "review.mts", "review.test.mjs", "scenario.mjs", "package.json", "package-lock.json", "tsconfig.json"]
+
+[[claim]]
+id = "SafeReview"
+property = "Only authorized observers receive a completed review for the whole checked batch. Observed drift invalidates it. No result invites a custody change or creates an executable instruction."
+assumptions = ["Two targets, six proposal kinds, fixed approved controller pair. Single end-of-read drift and trusted, separately scoped status and inventory sources. Neither atomic observations nor execution are modeled."]
+
+[[check]]
+name = "review"
+kind = "model"
+claims = ["SafeReview"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverSatisfied",
+           "--witness", "NeverRetired",
+           "--witness", "NeverRejected",
+           "--witness", "NeverGovernance",
+           "--witness", "NeverRegistry",
+           "--witness", "NeverAdd",
+           "--witness", "NeverRemove",
+           "--witness", "NeverInstall",
+           "--witness", "NeverStaff",
+           "--witness", "NeverDenied",
+           "--witness", "NeverStale",
+           "--witness", "NeverExpired", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Bypass"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/Bypass.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-FirstOnly"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/FirstOnly.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Anonymous"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/Anonymous.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-SkipHash"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/SkipHash.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Extra"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/Extra.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-NoList"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/NoList.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Retired"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/Retired.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-IgnoreDrift"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/IgnoreDrift.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Allow"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/Allow.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Execute"
+kind = "control"
+claims = ["SafeReview"]
+violation = "SafeReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GovernanceReview.tla", "--config", "proof/Execute.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafeReview"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "types"
+kind = "custom"
+claims = ["SafeReview"]
+command = ["node", "node_modules/typescript/bin/tsc"]
+
+[[check]]
+name = "unit"
+kind = "custom"
+claims = ["SafeReview"]
+command = ["node", "--test", "review.test.mjs"]
+
+# This is a read-only host application. The local scenario installs the
+# already inspected registry and exact pool artifact, without rebuilding.
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafeReview"]
+command = ["{cli}", "test", "--artifact", "../../target/registry/guarded9-main/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

@@ -1,0 +1,80 @@
+version = 1
+inputs = ["proof", "same-number.mjs", "same-number.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "Guarded"
+property = "After a lost renewal, an owner can freshly authorize the same slot. A declined or missing response cannot erase uncertainty. At most one version can settle."
+assumptions = ["One owner, one asset and two versions of the same pool renewal. Expiry observation may lag an earlier admission. The canister checks uniqueness atomically. The local journal and authenticated replies are trusted. No eventual receipt is assumed."]
+
+[[check]]
+name = "normal"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/Normal.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverOriginal", "--witness", "NeverReplacement", "--witness", "NeverRefusal", "--witness", "NeverTimeout", "--witness", "NeverCancel", "--out-dir", "{out}"]
+
+[[check]]
+name = "early"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/Early.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "blind"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/Blind.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "renumber"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/Renumber.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "forget"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/Forget.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dropold"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/DropOld.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "wrongowner"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/WrongOwner.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "falseevidence"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/SameNumber.tla", "--config", "proof/FalseEvidence.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["Guarded"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "snapshots"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "../renewals/snapshot.mjs"]
+
+[[check]]
+name = "wallet"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "--test", "same-number.test.mjs"]

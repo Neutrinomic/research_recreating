@@ -1,0 +1,185 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "LendingCashSafety",
+  "runner": "df09055d50b89a18c74a0cd15d1ee263796a04a24d643e497f4f24ae7c71b095",
+  "model": {
+    "config": "dbf6cebf4db4d7f59b0a7e03a8c8a68751af2b7b21c9b18fec6f4da63affc26e",
+    "distinctStates": 269,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverMinimum",
+      "NeverSmall",
+      "NeverSpendAll",
+      "NeverDust",
+      "NeverZero",
+      "NeverProtected",
+      "NeverOwnership",
+      "NeverFresh",
+      "NeverExpired",
+      "NeverCancel",
+      "NeverPause",
+      "NeverCapacity",
+      "NeverReserved",
+      "NeverSplit",
+      "NeverLost",
+      "NeverStageRollback",
+      "NeverMintRollback",
+      "NeverExitRollback",
+      "NeverContended",
+      "NeverOrdered",
+      "NeverDepart",
+      "NeverCollision",
+      "NeverMintQuote",
+      "NeverCashQuote",
+      "NeverBurnQuote",
+      "NeverRace",
+      "NeverConcurrent",
+      "NeverReversed"
+    ],
+    "modules": {
+      "LendingCash": "cac7fa4cd326016ad0eebbeea5f44a6ffe76b098d912632da56bd1cfd42a91f2",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "basket": {
+      "config": "632403464647bc645c0673d16dd99cf76662e3d6038dc884ac44054f4b15ea97",
+      "refuted": "LendingCashSafety",
+      "at": "Redeem"
+    },
+    "burnQuote": {
+      "config": "44f590e8c4d84d10422734fc35b50f5a5ab204e6ddc2813ce527a95f00caea95",
+      "refuted": "LendingCashSafety",
+      "at": "Redeem"
+    },
+    "capacity": {
+      "config": "834950f77d4ed3485a6ddc186f9ebd9f4dd7bc20905b0200309cb8a4df90b012",
+      "refuted": "LendingCashSafety",
+      "at": "Reserve"
+    },
+    "cashQuote": {
+      "config": "6b022f34d56642ae538c3de5355fa14f105316614ef778095042914868221629",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "conflict": {
+      "config": "33ad82726f349632be36818d43b4abe642c53eaf87e7c42b10943219a2124f78",
+      "refuted": "LendingCashSafety",
+      "at": "Reserve"
+    },
+    "dilution": {
+      "config": "0ea9d48a972252fc001dd962d9c2729e278b33aae5dc18b749f3d255a6426c1b",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "discount": {
+      "config": "4a1252d41269a3636477f6f8e0c4d1b977f8778b9cb70cbaa062635c8dd890f5",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "dispatch": {
+      "config": "9e84c9f800b07d8a7ebbf8497bde9a55bd05741b6d538e8b76b7cb18ce5e4588",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "dust": {
+      "config": "8d5f9384aa8cdab55edcbeb325d308d5c7c125ee51ff51bc96b42d547471823a",
+      "refuted": "LendingCashSafety",
+      "at": "Redeem"
+    },
+    "early": {
+      "config": "049dcb890f4ca94e608aaad4def4ed6e6dd39e32a4717fa3614e32f7d606c876",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "exit": {
+      "config": "2cea005274ac85a38f1ffea0314aef07ca23749e801d6b2b5326f0455a450ecb",
+      "refuted": "LendingCashSafety",
+      "at": "StopRace"
+    },
+    "expiry": {
+      "config": "00c480adf78704b6c8d5e411298cce2d29aa1d8633a3017c7d04925087959584",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "fee": {
+      "config": "8b178ba2ace2d0bd9aa56e2941b6f4985a6890826b6ef5d885797c910aa9438e",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "first": {
+      "config": "ed2f99a413aeba90fb4356c600759248f02845b1de0bc6bd86b7542ff45d6686",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "jump": {
+      "config": "d1b8fd54b4fc378d30f295db77ca3e3cbd78913d98a7c7eec00365273a997fd8",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "late": {
+      "config": "4f846c0ce1f0cc82c24cb4f89196a55d66dbe7a291b8cc3f15cc04cf832a6156",
+      "refuted": "LendingCashSafety",
+      "at": "Resolve"
+    },
+    "locked": {
+      "config": "997843299c4e436e06d9a2f6ec5f859efec96ba22061f43e18d15ee7b9c6f91e",
+      "refuted": "LendingCashSafety",
+      "at": "Reserve"
+    },
+    "minimum": {
+      "config": "e2671e2dd9a17c0ab9d624661c16e009a48959a8cdd0af46415eb2cae73cd34a",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "mintQuote": {
+      "config": "5fababc94c2b432597f0352ae2d2da050798486353e983f7265779e43db69397",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "ownership": {
+      "config": "b55d790d9f91010dc5c95ece9a39122dbaac43f4f31d661efafe3b59ef180a95",
+      "refuted": "LendingCashSafety",
+      "at": "Redeem"
+    },
+    "paused": {
+      "config": "fff2ff8101311855c4b30ce05cda18f0b53b8f1efc06f3f546c16334e0ca130b",
+      "refuted": "LendingCashSafety",
+      "at": "Reserve"
+    },
+    "peer": {
+      "config": "ec9084c8ad0a044281f75e4bab2823b1aefa199ae4717fef897b04803c8f2cd4",
+      "refuted": "LendingCashSafety",
+      "at": "Reserve"
+    },
+    "pending": {
+      "config": "1fa2365b1e99f40b764b2521a0e25acbda4f7172e439ee75fca216792a3c9681",
+      "refuted": "LendingCashSafety",
+      "at": "Redeem"
+    },
+    "replay": {
+      "config": "d39d5aaf7dace887d66d7146fc0295050902a7368a164d839fa511a3fd2d0c1e",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "residual": {
+      "config": "fc459598db3533990fecfacd44af980293d032fce485c12a5ad82f4b98d63715",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "tiny": {
+      "config": "764ce563811a01d28f4eca5aece05cdca8559f3aa729376d304f6eb6e771e5a8",
+      "refuted": "LendingCashSafety",
+      "at": "DecidePending"
+    },
+    "trap": {
+      "config": "44846e5aac8eec5b497db5f91ba43cdca47677d91d9cde9335935ab81c419a87",
+      "refuted": "LendingCashSafety",
+      "at": "Reserve"
+    }
+  }
+}

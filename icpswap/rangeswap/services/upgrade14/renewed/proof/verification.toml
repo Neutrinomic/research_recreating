@@ -1,0 +1,90 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "RenewedSnapshot"
+property = "Account for every owner transaction once in its own request lane. Preserve the C13 inventory through registered C14 KEEP. Check both owner projections in physical order at one revision and retain the independent fee hold."
+assumptions = ["A V6 registry and one local pool. Two active owners and one empty account. Nine representative slots, three request sequences per owner, an abstract maximum request ID and two ledgers. Stable authority, a drained worker and trusted observations except one modeled discrepancy. The surrounding protocol supplies the deployment checks. No guarantee of progress or universal correspondence to code."]
+
+[[check]]
+name = "renewals"
+kind = "model"
+claims = ["RenewedSnapshot"]
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverMerged","--witness","NeverBlank","--witness","NeverMax","--witness","NeverGap","--witness","NeverReceipt","--witness","NeverDirection","--witness","NeverStale","--witness","NeverUnknown","--witness","NeverChanged"]
+
+[[check]]
+name = "renewals-Alias"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Alias.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Coverage"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Coverage.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Join"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Join.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Proof"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Proof.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Settled"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Settled.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Overflow"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Overflow.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Preserve"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Preserve.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Scope"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Scope.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Page"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Page.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Pending"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Pending.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "renewals-Cursor"
+kind = "control"
+claims = ["RenewedSnapshot"]
+violation = "RenewedSnapshot"
+command = ["{cli}","model","check","--target","ic","--model","proof/RenewedInventory.tla","--config","proof/Renewals-Cursor.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

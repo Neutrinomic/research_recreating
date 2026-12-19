@@ -1,0 +1,34 @@
+{
+  "scope": "Pinned local PocketIC evidence. No universal implementation proof.",
+  "baseline": "d548799dc97509842aa85bf2e94c68fbb004f809f746d20cc9028de6c481c84b",
+  "candidate": "c0ae66293b410e7fef5e42d80973e7408d7177dc152d1c11b076e71da4d0954d",
+  "manifest": "c3cba18d2606ab957a84e8406ea46f881527cf04ad67c16aae8701d56ddc47ff",
+  "previous": "5416b8e189a9acead5f764bbf904d670a92bb197c8b26b2506b0dae67439854c",
+  "report": "468bf769649372da57f3ae27f240450c5c904ee8059b22e2a70fb44ec5c4d2cd",
+  "checks": 42,
+  "retainedMethods": 11,
+  "added": [
+    "installer_roster",
+    "installer_rotation",
+    "read_installer_roster",
+    "read_installer_rotation",
+    "set_installer_admins"
+  ],
+  "currentInputs": 63,
+  "archivedInputs": 454,
+  "models": {
+    "images": [
+      81,
+      9
+    ],
+    "roster": [
+      2216,
+      13
+    ]
+  },
+  "scalarChecks": 54,
+  "controls": 31,
+  "installerUpgrade": "527f2722c3177cd570b91c2a5a66e7539ef8b0ae879f47a6ab0e0c61ed4cda1c",
+  "downgradeRejection": "e57b29dea21830775cd3b04b86a55e4636e52ab0e812f1a77220a535fa57e787",
+  "simulator": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+}

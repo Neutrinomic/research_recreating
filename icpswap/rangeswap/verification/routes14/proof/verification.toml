@@ -1,0 +1,66 @@
+version = 1
+inputs = ["proof", "Routes.smt2", "results.txt", "check.py", "frames.mjs"]
+
+[[claim]]
+id = "ValidWalk"
+property = "For 128 fixed routes the scanner distinguishes offset 255 from 256. A complete automatic walk retains all 385 manual or 384 registry commands and preserves the predecessor history floor."
+assumptions = ["Constructive full table of 127 manually assigned or 126 registry-visible distinct eligible X/ICP pools and one ICS/ICP pool with both optional phases. A command settles in one abstract step. Phase 2 may wait. No cancellation, mutation, counter exhaustion or claim of progress. Physical ring relocation and general bounds are checked separately."]
+
+[[check]]
+name = "walk"
+kind = "model"
+claims = ["ValidWalk"]
+command = ["{cli}","model","check","--target","ic","--model","proof/Walk.tla","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverLastSide","--witness","NeverEnd","--witness","NeverWait","--witness","NeverFinalPay","--witness","NeverFull","--witness","NeverRegistry","--witness","NeverRetained"]
+
+[[check]]
+name = "bad-Narrow"
+kind = "control"
+claims = ["ValidWalk"]
+violation = "ValidWalk"
+command = ["{cli}","model","check","--target","ic","--model","proof/Walk.tla","--config","proof/Narrow.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-DropEnd"
+kind = "control"
+claims = ["ValidWalk"]
+violation = "ValidWalk"
+command = ["{cli}","model","check","--target","ic","--model","proof/Walk.tla","--config","proof/DropEnd.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-ExposeWrap"
+kind = "control"
+claims = ["ValidWalk"]
+violation = "ValidWalk"
+command = ["{cli}","model","check","--target","ic","--model","proof/Walk.tla","--config","proof/ExposeWrap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-OldWindow"
+kind = "control"
+claims = ["ValidWalk"]
+violation = "ValidWalk"
+command = ["{cli}","model","check","--target","ic","--model","proof/Walk.tla","--config","proof/OldWindow.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Resurrect"
+kind = "control"
+claims = ["ValidWalk"]
+violation = "ValidWalk"
+command = ["{cli}","model","check","--target","ic","--model","proof/Walk.tla","--config","proof/Resurrect.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["ValidWalk"]
+command = ["sha256sum","--check","proof/sources.sha256"]
+
+[[check]]
+name = "arithmetic"
+kind = "custom"
+claims = ["ValidWalk"]
+command = ["python3","-I","-B","check.py"]
+
+[[check]]
+name = "frames"
+kind = "custom"
+claims = ["ValidWalk"]
+command = ["node","frames.mjs"]

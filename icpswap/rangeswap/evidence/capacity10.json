@@ -1,0 +1,115 @@
+{
+  "scope": "Frozen local pool evidence only",
+  "images": {
+    "candidate9": {
+      "wasm": "b4104e864987658adf6e81c0fc3d064ceb98a5aad47c6dfc1b52448d0241dd9b",
+      "manifest": "7ba3462efbcc6736a67d466938c75e592017e71d5a57757a5487ebe35d7255db",
+      "archive": "138bda503ed24a0eb62f6545f659cb658f7e2d595a5d02be826f546decb58e9f",
+      "inputs": 1109,
+      "outputs": 19,
+      "applicationFiles": 58
+    },
+    "candidate10": {
+      "wasm": "562c6c26d8b8078307ddc8eca834abe6393da25e9e5f45edd99f402e8a924ba1",
+      "manifest": "2657eb511364ade768bc4e0343fe721c449a17633e588a0069ef39eb58a4f9f5",
+      "archive": "268e141aefbd45b98b045e2834dc6087f62111ea2d5f11a0b06cef29c7e49557",
+      "inputs": 1168,
+      "outputs": 19,
+      "applicationFiles": 61
+    },
+    "upgrade910": {
+      "wasm": "c1f80824e010afd59be5aa6bb09d9923df6014df43bce37c3fd006c65ad15588",
+      "manifest": "f7eca4c5348897efb1b2f2127c9f9d8726300df65bcedb54c1a8aceae146c524",
+      "archive": "f6b049420730a6c43d7100dd5f9588f87d4be8b10fc76a1a1f28fecfeba6dbc4",
+      "inputs": 1189,
+      "outputs": 19,
+      "applicationFiles": 61
+    }
+  },
+  "wire": {
+    "retained": 83,
+    "added": [
+      "admission_capacity",
+      "cycle_info",
+      "debug_log",
+      "force_restart_jobs",
+      "is_canister_trusted",
+      "trusted_ledgers"
+    ]
+  },
+  "models": {
+    "capacity": {
+      "sha256": "e918f4e2391ebe35f46a9e0fefac90812a7095b78728869edf95a3c7b703629a",
+      "states": 2100,
+      "witnesses": 5,
+      "controls": 5,
+      "skipped": []
+    },
+    "diagnostics": {
+      "sha256": "d231e5a27eb640f72b231da262d864aa6fce47a77c7f4e2d208869bcf789981d",
+      "states": 9,
+      "witnesses": 3,
+      "controls": 3,
+      "skipped": [
+        "bounded-windows"
+      ]
+    },
+    "trusted": {
+      "sha256": "880b2133fe0222c18650aa1bb9075b83a3ae6c40573b8b825856e64df8adc4f4",
+      "states": 96,
+      "witnesses": 5,
+      "controls": 4,
+      "skipped": []
+    },
+    "restart": {
+      "sha256": "4c2766943b196c0f3f4021ffb82c531e73f3a9e911fb0b83684bf0adc5c01586",
+      "states": 5536,
+      "witnesses": 8,
+      "controls": 6,
+      "skipped": []
+    }
+  },
+  "receipts": {
+    "continued-full2": "c042ae94bfccd4ae398f08eeb3da5b731fc5b2e7c05f5762f1e554893686dc2c",
+    "c10-trusted": "b473e55bfd0d58150135f6e334866ca33d4745d282af6622e5d0af356f40d4e2",
+    "c10-diagnostics": "0acea649fd0deb979cad1db7674b08f03a5254b2d3cdd2175e5a9571cae1caee",
+    "c10-restart-jobs": "d09bceed6944a5a688a037e00cb97224aef730ff8cf3207e651340d745908503",
+    "c10-automation": "76c461d8c4f78ea52b6c217b120fcc9433b375b59f18d96bf20b4f12c681d694",
+    "c10-budget": "a4f6c89769b6a9190731af61a899015343d5bf62d5ec09584a2279a51dc8e191",
+    "c10-continuity": "e03fae83bad0e684492239d935fb03b8930c89772ef0279d9df2beaba05404ec",
+    "c10-history": "e68d2edc2641485547e6f18a085830f35f4563fdd66725dc30588a69e05e7a31",
+    "c10-income": "1939c756792af4f379de956042fac4f2890db50b484dad1bc1cf70e009fcc831",
+    "c10-order-refresh": "26cab2185124a9496a63f89ea0bc6ea42e45d3ece44b3f4c3bab08dfa57f7610",
+    "c10-payout-pressure": "ca57fc17c05aa343a002174fe10abd162c7501b7ae03bc5f575253af28931795",
+    "c10-payouts": "b40317e90cdad1d25adfbd609e2c18daf4e9a697ad31d28ba439ac53cadfe2ab",
+    "c10-protection": "b88c53c0d08e050709385ed1053559f51f9e9c850d0bdaade2fa8001146440dc",
+    "c10-refunds": "f1b0a0360f6eb2e01efc938eb3fc1b87cc3cbd3d21f36eb3efefe0d28fb07efd",
+    "c10-retirement": "6444318759855e8b14e528af7130b056fbe636ec05273aa7279ca5649ff9ee5b",
+    "c10-single-exit": "1b15b96b99a92470c8f46342804fd15880dbd3af0329c8f297bfc586a8533429",
+    "c10-wallet-recovery": "2197fb54a5aea7c2c193901090678832de71e6dff6f3f946164e3af799ddaefb",
+    "c10-wallet": "aa3db7fa157e20fb66bc09ecd368c710105a791d98150974f130f4bcb5e6d90e",
+    "release910-trusted": "6ccbf9597429bde49a55a0f3cf9fab56ec723cce94c79cb72f1cfee8f6cfba0c",
+    "release910-diagnostics": "7c864a70dc7938ea78cd7c24fda2071f85deba6fd662758f0d9ad3ac8f194020",
+    "release910-restart-jobs": "bc394e6a675803494fbad8e238edf841148acf1deea543a0e4fa5bf5243c4240",
+    "release910-automation": "9dec3c076427be3e1e13c56c4aba681781b8d0dab58e5b07105b1458b83f11d8",
+    "release910-budget": "e0ea40b03cce9a651d2abc16952e22b56d490f03391afd4a15ecc037baccbfa8",
+    "release910-continuity": "a0bb53a36a13050433325b30c1740a61aac17d96b0773401c70976c84956e64b",
+    "release910-history": "a8390c1e3d8efaed4ffe67e46e2a76eafcdba99fec4881b5cc0ebf2755e09b21",
+    "release910-income": "db1f51048ae37dbbcc39a4fdb8b309e2b40f3efd018b54c547e2a229a172bc82",
+    "release910-order-refresh": "e94c8738e105f5331ee1006d0dd4968fd8a1b36a29e099906541a5b4ef3c0001",
+    "release910-payout-pressure": "054a1b82e1186ae2088d7a1292e0d3ac9fbdf1d1bf950303656958866f864879",
+    "release910-payouts": "ac57739855e8b93aa89a1f4df37b5457e9835d5dca3c302da00b30a8ce57a425",
+    "release910-protection": "b40413420b7759b51015079781eaf21179fa1c2576d5d7ba14e356fae9038281",
+    "release910-refunds": "4e26911b2f4f0602e48d57121f649b57824b1b012111c86984e86bcac291b52a",
+    "release910-retirement": "afb9cca285d0b0336031414bbdf9462844a30d1b4ca0fd45aebde89b11e80f89",
+    "release910-single-exit": "d489156624e3b66b1de27fa1103df70581af6ba0a77f94367613c6c025eaa483",
+    "release910-wallet-recovery": "ab95f36ec307b2b6abb4404a706b43c72fb9a3260b3f0c557d093cbafbb430a8",
+    "release910-wallet": "d2002ce74e53de89aa886fe09827366382c7d2a36046121b986336b02a59c76e",
+    "continued-keep10": "e80356dd3d7d1e67bdf827739bfd57767f8f7a07b3cdfd99d54999e4466415c0",
+    "trusted-keep10": "2344e975160705b534956ec6b55d774cf1afdc0697d082b61c60d2c247e506e3",
+    "diagnostics-keep10": "5a4cad84e0eca80ef8c2cf8a38936166956cb556a3b498c6fe3ae60557873853",
+    "rollback-expected910": "4e76ae56c507ce4a7bf3270d93839465fab15a7c9161d90014f877c92f108cfa",
+    "release910": "671a552732a2ddb21f488a8117563f915b2b7acaf4a2a95134f5d4433281ecdb"
+  },
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+}

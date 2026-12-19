@@ -1,0 +1,874 @@
+version = 1
+inputs = ["proof","src","Cargo.toml","Cargo.lock","test/package.json","test/package-lock.json","test/rehearse.mjs","test/wallet.mjs","test/keep.mjs","test/provision.mjs","test/controls.mjs","test/continuity.mjs","test/consent.mjs","test/consent-keep.mjs","test/rotation.mjs","test/rotation-drift.mjs","test/controller-race.mjs","test/rotation10.mjs","test/rotation10-local.mjs","test/rotation10-drift.mjs","test/fresh10.mjs","test/rotation11.mjs","test/rotation11-linked.mjs","test/rotation11-direct.mjs","test/rotation11-local-single.mjs","test/rotation11-local-linked.mjs","test/rotation11-fresh.mjs","test/rotation11-drift.mjs","test/rotation12-direct.mjs","test/rotation12-drift.mjs","test/rotation12-fresh.mjs","test/rotation12-linked.mjs","test/rotation12-local-direct.mjs","test/rotation12-local-linked.mjs","test/rotation12-local-single.mjs","test/rotation12-single.mjs","test/rotation12.mjs","test/rotation13-direct.mjs","test/rotation13-drift.mjs","test/rotation13-fresh.mjs","test/rotation13-linked.mjs","test/rotation13-local-direct.mjs","test/rotation13-local-linked.mjs","test/rotation13-local-series.mjs","test/rotation13-local-single.mjs","test/rotation13-series.mjs","test/rotation13-single.mjs","test/rotation13.mjs","test/growth.mjs","test/growth-keep.mjs","test/growth-scale.mjs","test/exit.mjs","test/exit-keep.mjs","test/exit-race.mjs","test/exit-quota.mjs","test/exit-scale.mjs"]
+
+[[claim]]
+id = "SafeCreation"
+property = "Competing creators publish one pool at most and never spend a returned or unbacked entitlement."
+assumptions = ["One canonical key, two prepaid creators with one attempt each. Honest installer retaining results by generation. Returning an unused right credits the manager wallet atomically. No physical deployment guarantee."]
+
+[[claim]]
+id = "SafeEntitlement"
+property = "Issuance and return apply once. A returned entitlement restores the original price even after repricing or lost replies."
+assumptions = ["One creator, one prepaid manager wallet, one pair and tier, price 3 or 5, distinct command receipts and atomic consumption. No external wallet withdrawal."]
+
+[[check]]
+name = "creation"
+kind = "model"
+claims = ["SafeCreation"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Creation.tla", "--tlc-jar", "{tlc}", "--witness", "NeverLatePublication", "--witness", "NeverRecoveredTrap", "--witness", "NeverRefusalThenSuccess", "--witness", "NeverUnusedRefund", "--out-dir", "{out}"]
+
+[[check]]
+name = "creation-fault"
+kind = "control"
+claims = ["SafeCreation"]
+violation = "SafeCreation"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Creation.tla", "--tlc-jar", "{tlc}", "--config", "proof/CreationFault.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "entitlement"
+kind = "model"
+claims = ["SafeEntitlement"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Entitlement.tla", "--tlc-jar", "{tlc}", "--witness", "NeverIssueRecovered", "--witness", "NeverRefusalRecovered", "--witness", "NeverReturnPending", "--witness", "NeverOriginalRefund", "--witness", "NeverSpent", "--out-dir", "{out}"]
+
+[[check]]
+name = "entitlement-fault"
+kind = "control"
+claims = ["SafeEntitlement"]
+violation = "SafeEntitlement"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Entitlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/EntitlementFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeInstallGate"
+property = "Each admission uses the checked pool, approved module digest and exact controller pair even if the queue or local policy changed during the status call."
+assumptions = ["Two candidate identities and digests, one request, truthful management reply. Governance retains the checked controllers and code between the status observation and the peer call."]
+
+[[check]]
+name = "gate"
+kind = "model"
+claims = ["SafeInstallGate"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallGate.tla", "--tlc-jar", "{tlc}", "--witness", "NeverAdmitted", "--witness", "NeverRevoked", "--witness", "NeverStale", "--witness", "NeverWrongControllers", "--witness", "NeverWrongHash", "--out-dir", "{out}"]
+
+[[check]]
+name = "gate-fault"
+kind = "control"
+claims = ["SafeInstallGate"]
+violation = "SafeInstallGate"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/InstallGate.tla", "--tlc-jar", "{tlc}", "--config", "proof/InstallGateFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeProvision"
+property = "A provision request can debit cycles and install once only, and the registry offers a candidate only after authenticated, approved code and controller checks."
+assumptions = ["One request, one release with two ordered chunks, one target, truthful management responses, no governance modification between each successful observation and local commit. Missing evidence can prevent progress."]
+
+[[check]]
+name = "provision"
+kind = "model"
+claims = ["SafeProvision"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Provision.tla", "--tlc-jar", "{tlc}", "--witness", "NeverUncertainCreation", "--witness", "NeverUncertainInstall", "--witness", "NeverRevoked", "--witness", "NeverQueued", "--out-dir", "{out}"]
+
+[[check]]
+name = "provision-fault"
+kind = "control"
+claims = ["SafeProvision"]
+violation = "SafeProvision"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Provision.tla", "--tlc-jar", "{tlc}", "--config", "proof/ProvisionFault.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "provision-install-fault"
+kind = "control"
+claims = ["SafeProvision"]
+violation = "SafeProvision"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Provision.tla", "--tlc-jar", "{tlc}", "--config", "proof/ProvisionInstallFault.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "GuardedBatch"
+property = "Every dispatched pool mutation has current authority, an active creation, the exact controller pair, a pinned digest and the proposed IC version. A partial batch never resends an ambiguous step."
+assumptions = ["Two distinct pools. The management response is truthful. Controllers keep the observed settings and code stable until delivery. A previously authorized call can finish after revocation."]
+
+[[check]]
+name = "governance"
+kind = "model"
+claims = ["GuardedBatch"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Governance.tla", "--tlc-jar", "{tlc}", "--witness", "NeverCompleted", "--witness", "NeverRevoked", "--witness", "NeverVersionDrift", "--witness", "NeverUnknown", "--out-dir", "{out}"]
+
+[[check]]
+name = "governance-authority-fault"
+kind = "control"
+claims = ["GuardedBatch"]
+violation = "GuardedBatch"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Governance.tla", "--tlc-jar", "{tlc}", "--config", "proof/GovernanceAuthority.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "governance-version-fault"
+kind = "control"
+claims = ["GuardedBatch"]
+violation = "GuardedBatch"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Governance.tla", "--tlc-jar", "{tlc}", "--config", "proof/GovernanceVersion.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RestrictedMode"
+property = "Only governance or a controller can submit and dispatch a new registry mode command. Historical delegated actions remain replayable without issuing a call."
+assumptions = ["One caller with five possible authority classes and one recheck after asynchronous validation. Mode changes and orders are separate commands. Only registry dispatch is modeled. Pool-local permissions are independent."]
+
+[[check]]
+name = "mode-boundary"
+kind = "model"
+claims = ["RestrictedMode"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ModeBoundary.tla", "--tlc-jar", "{tlc}", "--witness", "NeverGovernance", "--witness", "NeverController", "--witness", "NeverDropped", "--witness", "NeverAdminRejected", "--witness", "NeverAdminOrders", "--witness", "NeverOldMode", "--out-dir", "{out}"]
+
+[[check]]
+name = "mode-boundary-admission"
+kind = "control"
+claims = ["RestrictedMode"]
+violation = "RestrictedMode"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ModeBoundary.tla", "--tlc-jar", "{tlc}", "--config", "proof/ModeBoundaryAdmission.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mode-boundary-dispatch"
+kind = "control"
+claims = ["RestrictedMode"]
+violation = "RestrictedMode"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ModeBoundary.tla", "--tlc-jar", "{tlc}", "--config", "proof/ModeBoundaryDispatch.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "Backed"
+property = "Treasury spending preserves backing for every spendable wallet and every refundable or held passcode, even with ambiguous payment evidence."
+assumptions = ["One initial committed purchase and one refundable purchase. A trusted ledger reports physical funds. Pending wallet or treasury transfers block spending. One treasury command with a completed physical debit."]
+
+[[check]]
+name = "treasury"
+kind = "model"
+claims = ["Backed"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Treasury.tla", "--tlc-jar", "{tlc}", "--witness", "NeverReturned", "--witness", "NeverStale", "--witness", "NeverUnknown", "--out-dir", "{out}"]
+
+[[check]]
+name = "treasury-omitrights-fault"
+kind = "control"
+claims = ["Backed"]
+violation = "Backed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Treasury.tla", "--tlc-jar", "{tlc}", "--config", "proof/TreasuryOmitrights.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "treasury-retry-fault"
+kind = "control"
+claims = ["Backed"]
+violation = "Backed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Treasury.tla", "--tlc-jar", "{tlc}", "--config", "proof/TreasuryRetry.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "UniqueLive"
+property = "Only a confirmed retirement frees a key. The current pool wins discovery and the old creation remains addressable."
+assumptions = ["One canonical key, an old generation and one replacement. Honest authenticated retirement evidence."]
+
+[[check]]
+name = "replacement"
+kind = "model"
+claims = ["UniqueLive"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Replacement.tla", "--tlc-jar", "{tlc}", "--witness", "NeverReused", "--witness", "NeverWaiting", "--out-dir", "{out}"]
+
+[[check]]
+name = "replacement-early-fault"
+kind = "control"
+claims = ["UniqueLive"]
+violation = "UniqueLive"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Replacement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReplacementEarly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "replacement-shadow-fault"
+kind = "control"
+claims = ["UniqueLive"]
+violation = "UniqueLive"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Replacement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ReplacementShadow.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "StableAdmission"
+property = "Failed funding preflight uses no admission. A definite first refusal releases the owner slot while retaining the original receipt and fee."
+assumptions = ["One prospective owner, pinned ledger with truthful observed balance and allowance, one refresh and one request. A later race can cause a definitive refusal."]
+
+[[check]]
+name = "admission"
+kind = "model"
+claims = ["StableAdmission"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Admission.tla", "--tlc-jar", "{tlc}", "--witness", "NeverFree", "--witness", "NeverOld", "--witness", "NeverStale", "--out-dir", "{out}"]
+
+[[check]]
+name = "admission-skip-fault"
+kind = "control"
+claims = ["StableAdmission"]
+violation = "StableAdmission"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Admission.tla", "--tlc-jar", "{tlc}", "--config", "proof/AdmissionSkip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "admission-rewrite-fault"
+kind = "control"
+claims = ["StableAdmission"]
+violation = "StableAdmission"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Admission.tla", "--tlc-jar", "{tlc}", "--config", "proof/AdmissionRewrite.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ExactObservation"
+property = "Only matching registry-originated actions on the exact reviewed image after the authenticated cursor can resolve an uncertain control, without dispatching again or changing a later mode."
+assumptions = ["Four approved digests and one unrelated image. Single held command on one target. No other registry dispatch to that target while held. The pinned pool records the exact caller and accepted command in immutable Rechain history."]
+
+[[check]]
+name = "observation"
+kind = "model"
+claims = ["ExactObservation"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Observation.tla", "--tlc-jar", "{tlc}", "--witness", "NeverLater", "--witness", "NeverOld", "--witness", "NeverRevoked", "--witness", "NeverOriginal", "--witness", "NeverCandidate", "--witness", "NeverCandidate9", "--witness", "NeverSuccessor", "--witness", "NeverMismatch", "--out-dir", "{out}"]
+
+[[check]]
+name = "observation-old-fault"
+kind = "control"
+claims = ["ExactObservation"]
+violation = "ExactObservation"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Observation.tla", "--tlc-jar", "{tlc}", "--config", "proof/ObservationOld.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "observation-resend-fault"
+kind = "control"
+claims = ["ExactObservation"]
+violation = "ExactObservation"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Observation.tla", "--tlc-jar", "{tlc}", "--config", "proof/ObservationResend.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "observation-swap-fault"
+kind = "control"
+claims = ["ExactObservation"]
+violation = "ExactObservation"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Observation.tla", "--tlc-jar", "{tlc}", "--config", "proof/ObservationSwap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "observation-unknown-fault"
+kind = "control"
+claims = ["ExactObservation"]
+violation = "ExactObservation"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Observation.tla", "--tlc-jar", "{tlc}", "--config", "proof/ObservationUnknown.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "BoundConsent"
+property = "A preview cannot authorize or move funds. Display only exact supported arguments, keep ticket prices and pending fees immutable, and reveal private terms only to their owner."
+assumptions = ["One local preview reads either price 3 or price 5. The signed price or fee and the retained ticket or pending fee are 3. Exact decoding, authentic message caller, no remote access. No guarantee of later execution."]
+
+[[check]]
+name = "consent"
+kind = "model"
+claims = ["BoundConsent"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--tlc-jar", "{tlc}", "--witness", "NeverCold", "--witness", "NeverIssue", "--witness", "NeverCreate", "--witness", "NeverReturn", "--witness", "NeverRecover", "--witness", "NeverPrivateRefusal", "--witness", "NeverExpiredPrice", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-projection-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "proof/ConsentProjection.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-leak-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "proof/ConsentLeak.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-rewrite-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "proof/ConsentRewrite.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-dispatch-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "proof/ConsentDispatch.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "GuardedDigest"
+property = "Only one authorized rotation of the current unlocked active creation to an approved supported digest can commit after matching controller, deployment and activation checks."
+assumptions = ["One creation, twenty source classes, seventeen target classes and one rotation with up to three previously authorized intermediate deployments. A competing transition may invalidate the request at any await. The IC is truthful and controllers preserve observed evidence through commit. The deployer qualifies the actual KEEP pair separately."]
+
+[[check]]
+name = "digest"
+kind = "model"
+claims = ["GuardedDigest"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--witness", "NeverRecorded", "--witness", "NeverCandidate9", "--witness", "NeverSuccessor", "--witness", "NeverWrongSource", "--witness", "NeverFreshTwelveToThirteen", "--witness", "NeverElevenToThirteen", "--witness", "NeverTenToThirteen", "--witness", "NeverNineToThirteen", "--witness", "NeverShorterSeries", "--witness", "NeverWrongTargetThirteen", "--witness", "NeverFreshThirteen", "--witness", "NeverShortened", "--witness", "NeverSwapped", "--witness", "NeverRepeated", "--witness", "NeverInnerDrift", "--witness", "NeverFreshElevenToTwelve", "--witness", "NeverTenToTwelve", "--witness", "NeverNineToTwelve", "--witness", "NeverShortNine", "--witness", "NeverCrossTwelve", "--witness", "NeverMissingFirst", "--witness", "NeverGap",  "--witness", "NeverFreshToIndexed", "--witness", "NeverSuccessorToIndexed", "--witness", "NeverChained", "--witness", "NeverWrongMiddle", "--witness", "NeverMissingBase", "--witness", "NeverCrossedImage", "--witness", "NeverFreshEleven", "--witness", "NeverOpaque",  "--witness", "NeverNineTen", "--witness", "NeverWrongNine", "--witness", "NeverFresh", "--witness", "NeverReverse", "--witness", "NeverLocked", "--witness", "NeverRevoked", "--witness", "NeverWrongVersion", "--witness", "NeverReinstall", "--witness", "NeverMissingActivation", "--witness", "NeverUnknownCodec", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-stale"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationStale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-lineage"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationLineage.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-source"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationSource.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-wrongnine"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationWrongNine.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-fresh"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationFresh.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-reverse"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationReverse.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-crossten"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationCrossTen.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-fresheleven"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationFreshEleven.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-opaque"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationOpaque.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-skipstep"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationSkipStep.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-wrongissuer"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationWrongIssuer.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-reverseclock"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationReverseClock.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-crosstwelve"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationCrossTwelve.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-freshtwelve"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationFreshTwelve.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-missingfirst"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationMissingFirst.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-wrongoldest"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationWrongOldest.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-crossedfirst"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationCrossedFirst.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-controllergap"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationControllerGap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-reversedorder"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationReversedOrder.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-crossthirteen"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationCrossThirteen.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-freshthirteen"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationFreshThirteen.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-missinginner"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationMissingInner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-skippedinner"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationSkippedInner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-interposedcontroller"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationInterposedController.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-repeatedinner"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationRepeatedInner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-swapped"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationSwapped.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-wrongissuerfirst"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationWrongIssuerFirst.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "digest-wronganchorfirst"
+kind = "control"
+claims = ["GuardedDigest"]
+violation = "GuardedDigest"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/DigestRotation.tla", "--tlc-jar", "{tlc}", "--config", "proof/DigestRotationWrongAnchorFirst.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "GrowthSafe"
+property = "Retained owners, receipts, pending reservations and controller evidence survive growth with protected exits."
+assumptions = ["A V1 right and an unresolved creation, two users and two exit attempts per user, first user cash shown, bounded unrelated admissions, no unobserved refunds. Two refusals may exhaust this model's attempt allowance."]
+
+[[check]]
+name = "growth-none"
+claims = ["GrowthSafe"]
+kind = "model"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrowthNone.cfg", "--witness", "NeverMigrated", "--witness", "NeverEnlarged", "--witness", "NeverReturned", "--witness", "NeverSettled", "--witness", "NeverRetry", "--witness", "NeverExhausted", "--out-dir", "{out}"]
+
+[[check]]
+name = "growth-replay"
+claims = ["GrowthSafe"]
+kind = "control"
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrowthReplay.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "growth-credit"
+claims = ["GrowthSafe"]
+kind = "control"
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrowthCredit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "growth-batch"
+claims = ["GrowthSafe"]
+kind = "control"
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrowthBatch.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "growth-hash"
+claims = ["GrowthSafe"]
+kind = "control"
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrowthHash.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "growth-slots"
+claims = ["GrowthSafe"]
+kind = "control"
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrowthSlots.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "growth-guard"
+claims = ["GrowthSafe"]
+kind = "control"
+violation = "GrowthSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RegistryGrowth.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrowthGuard.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "IndexedReview"
+property = "Each authenticated review describes the selected caller's current indexed state and revision."
+assumptions = ["Two valid callers, one canonical pair, no calls between snapshot fields, three state versions. A view can become stale as soon as the query returns."]
+
+[[check]]
+name = "index-none"
+claims = ["IndexedReview"]
+kind = "model"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WalletIndex.tla", "--tlc-jar", "{tlc}", "--config", "proof/IndexNone.cfg", "--witness", "NeverOtherOwner", "--witness", "NeverInvalidated", "--witness", "NeverRefreshed", "--out-dir", "{out}"]
+
+[[check]]
+name = "index-owner"
+claims = ["IndexedReview"]
+kind = "control"
+violation = "IndexedReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WalletIndex.tla", "--tlc-jar", "{tlc}", "--config", "proof/IndexOwner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "index-stale"
+claims = ["IndexedReview"]
+kind = "control"
+violation = "IndexedReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WalletIndex.tla", "--tlc-jar", "{tlc}", "--config", "proof/IndexStale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "index-pin"
+claims = ["IndexedReview"]
+kind = "control"
+violation = "IndexedReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/WalletIndex.tla", "--tlc-jar", "{tlc}", "--config", "proof/IndexPin.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "LinkedIssuance"
+property = "Each non-ready V1 passcode has exactly one matching disposition. Refused creation attempts and reports of an existing pool do not consume it."
+assumptions = ["One issuance, two later references after validation of ticket and owner, with all four pass states. The check covers final link counts only. Ledger cash, slot identity, history ordering and execution costs require independent checks."]
+
+[[check]]
+name = "issuance-links"
+claims = ["LinkedIssuance"]
+kind = "model"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IssuanceLinks.tla", "--tlc-jar", "{tlc}", "--config", "proof/IssuanceLinksNone.cfg", "--witness", "NeverReady", "--witness", "NeverHeld", "--witness", "NeverSpent", "--witness", "NeverReturned", "--witness", "NeverOrphan", "--witness", "NeverDuplicate", "--out-dir", "{out}"]
+
+[[check]]
+name = "issuance-missing"
+claims = ["LinkedIssuance"]
+kind = "control"
+violation = "LinkedIssuance"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IssuanceLinks.tla", "--tlc-jar", "{tlc}", "--config", "proof/IssuanceLinksMissing.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "issuance-duplicate"
+claims = ["LinkedIssuance"]
+kind = "control"
+violation = "LinkedIssuance"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/IssuanceLinks.tla", "--tlc-jar", "{tlc}", "--config", "proof/IssuanceLinksDuplicate.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "TerminalExitSafe"
+property = "After final refusals only the owner can reserve their entire available wallet under fresh terms. No reserve is reused after an uncertain payment. Individual attempts remain available when shared capacity is spent."
+assumptions = ["Two funded owners, one protected and one shared attempt, one unit gross, exact terminal IDs, honest single-dispatch ledger. The model abstracts the fee, deadline, prior refusal anchor, policy and consent as one matching fresh authorization. Pending rights or transfers block eligibility until resolved. Clock progress and verified evidence are external. No liveness guarantee."]
+
+[[check]]
+name = "exit-none"
+claims = ["TerminalExitSafe"]
+kind = "model"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitNone.cfg", "--witness", "NeverShared", "--witness", "NeverProtected", "--witness", "NeverLost", "--witness", "NeverPaid", "--witness", "NeverSpent", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-blocked"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitBlocked.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-owner"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitOwner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-terms"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitTerms.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-cooldown"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitCooldown.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-quota"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitQuota.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-memo"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitMemo.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-ordinary"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitOrdinary.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-unknown"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitUnknown.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-evidence"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitEvidence.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-retry"
+claims = ["TerminalExitSafe"]
+kind = "control"
+violation = "TerminalExitSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/TerminalExit.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExitRetry.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["TerminalExitSafe","LinkedIssuance","GrowthSafe","IndexedReview","SafeCreation","SafeEntitlement","SafeInstallGate","SafeProvision","GuardedBatch","RestrictedMode","Backed","UniqueLive","StableAdmission","ExactObservation","BoundConsent","GuardedDigest"]
+command = ["cargo","test","--locked","--offline","--lib"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["TerminalExitSafe","LinkedIssuance","GrowthSafe","IndexedReview","SafeCreation","SafeEntitlement","SafeInstallGate","SafeProvision","GuardedBatch","RestrictedMode","Backed","UniqueLive","StableAdmission","ExactObservation","BoundConsent","GuardedDigest"]
+command = ["{cli}","build","--name","registry","--locked","--offline","--archive-sources","--source-file","../../src/ledger.rs","--source-file","../../test/chunked.mjs","--source-file","../../peers/ledger/idl.mjs","--source-file","../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm","--out-dir","{out}"]
+
+[[check]]
+name = "installed"
+kind = "installed"
+claims = ["SafeCreation","SafeEntitlement","SafeInstallGate"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rehearse.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "retention"
+kind = "installed"
+claims = ["SafeEntitlement","SafeProvision"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/registry.manifest.json","--candidate","{run}/build/registry.manifest.json","--scenario","test/keep.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "installer"
+kind = "installed"
+claims = ["SafeProvision", "SafeInstallGate", "SafeCreation"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/provision.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "administration"
+kind = "installed"
+claims = ["SafeCreation","SafeEntitlement","GuardedBatch","RestrictedMode","Backed","ExactObservation"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/controls.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "continuity"
+kind = "installed"
+claims = ["UniqueLive","StableAdmission","SafeCreation","SafeEntitlement"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/continuity.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "creator-consent"
+kind = "installed"
+claims = ["BoundConsent"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/consent.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "creator-retention"
+kind = "installed"
+claims = ["BoundConsent","StableAdmission","SafeEntitlement"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/registry.manifest.json","--candidate","{run}/build/registry.manifest.json","--scenario","test/consent-keep.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "controller-race"
+kind = "installed"
+claims = ["RestrictedMode","GuardedBatch"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/controller-race.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "fresh10"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/fresh10.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation10-local"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation10-local.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation10-drift"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation10-drift.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation11-local-single"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation11-local-single.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation11-local-linked"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation11-local-linked.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation11-fresh"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation11-fresh.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation11-drift"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation11-drift.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation12-local-direct"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation12-local-direct.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation12-local-single"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation12-local-single.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation12-local-linked"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation12-local-linked.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation12-fresh"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation12-fresh.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation12-drift"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation12-drift.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation13-local-direct"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation13-local-direct.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation13-local-single"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation13-local-single.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation13-local-linked"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation13-local-linked.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation13-local-series"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation13-local-series.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation13-fresh"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation13-fresh.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "rotation13-drift"
+kind = "installed"
+claims = ["ExactObservation","GuardedBatch","GuardedDigest"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/rotation13-drift.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "growth"
+kind = "installed"
+claims = ["GrowthSafe","IndexedReview","SafeEntitlement","Backed"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/growth.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "exit"
+kind = "installed"
+claims = ["TerminalExitSafe","GrowthSafe","IndexedReview","Backed","BoundConsent"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/exit.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "exit-race"
+kind = "installed"
+claims = ["TerminalExitSafe","GrowthSafe","IndexedReview","Backed","BoundConsent"]
+command = ["{cli}","test","--artifact","{run}/build/registry.manifest.json","--scenario","test/exit-race.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "exit-keep"
+kind = "installed"
+claims = ["TerminalExitSafe","GrowthSafe","IndexedReview","Backed","BoundConsent"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/registry.manifest.json","--candidate","{run}/build/registry.manifest.json","--scenario","test/exit-keep.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]

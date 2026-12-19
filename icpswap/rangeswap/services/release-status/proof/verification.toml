@@ -1,0 +1,54 @@
+version = 1
+inputs = ["proof", "inspection.mjs", "inspection.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeInspection"
+property = "Only the authorized installer or validator can see the pinned report. Only the installer may receive independently checked local bytes after the final upload or a confirmed installation. An uncertain job never proves activation."
+assumptions = ["Four role classes, five progress classes and six evidence classes. Trusted clocks, authorized adapters and reviewed artifact pins. No mutation or byte execution."]
+
+[[check]]
+name = "inspection"
+kind = "model"
+claims = ["SafeInspection"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Inspection.tla", "--tlc-jar","{tlc}", "--witness","NeverStaged", "--witness","NeverPending", "--witness","NeverValidator", "--witness","NeverDenied", "--witness","NeverActive", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipRole"
+kind = "control"
+claims = ["SafeInspection"]
+violation = "SafeInspection"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Inspection.tla", "--config","proof/SkipRole.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-UseStale"
+kind = "control"
+claims = ["SafeInspection"]
+violation = "SafeInspection"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Inspection.tla", "--config","proof/UseStale.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-IgnoreOrder"
+kind = "control"
+claims = ["SafeInspection"]
+violation = "SafeInspection"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Inspection.tla", "--config","proof/IgnoreOrder.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-TrustPending"
+kind = "control"
+claims = ["SafeInspection"]
+violation = "SafeInspection"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Inspection.tla", "--config","proof/TrustPending.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-LeakBytes"
+kind = "control"
+claims = ["SafeInspection"]
+violation = "SafeInspection"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Inspection.tla", "--config","proof/LeakBytes.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "reports"
+kind = "custom"
+claims = ["SafeInspection"]
+command = ["node", "--test", "inspection.test.mjs"]

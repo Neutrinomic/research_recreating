@@ -1,0 +1,127 @@
+{
+  "scope": "Offline local owner client and bounded safety checks. No full-size exhaustion, load measurement, live deployment or delivery guarantee.",
+  "tools": {
+    "node": "24.22.3",
+    "cdk-rsx": "0.1.5",
+    "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "proof": {
+    "report": "target/checked/report.json",
+    "sha256": "ab11150c544dce1ee3bf697c3bb55a975cbe41a8732939f399e8f699db777f1c",
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "claim": "The owner signs one selected asset using available credit. A protected withdrawal takes all available, preserves earlier holds, and leaves the final attempt unused until that asset has no reservations and the owner has no pending funding or positions.",
+    "assumptions": [
+      "One authenticated pool, one owner, one selected asset, an unavailable peer, two credit atoms, one earlier hold, zero to two remaining attempts, an observable pre-dispatch change. Ingress rechecks authority and amounts atomically. No eventual payment assumed."
+    ],
+    "distinctStates": 206,
+    "witnesses": [
+      "NeverAlongside",
+      "NeverFinal",
+      "NeverOrdinary",
+      "NeverFunding",
+      "NeverPosition",
+      "NeverProtected",
+      "NeverExhausted"
+    ],
+    "checks": {
+      "normal": "bounded",
+      "spendhold": "fault-detected",
+      "partial": "fault-detected",
+      "ignoredebt": "fault-detected",
+      "peer": "fault-detected",
+      "stale": "fault-detected",
+      "client": "app-command-passed"
+    }
+  },
+  "nodeTests": {
+    "passed": 8,
+    "protectedTable": {
+      "signed": 114,
+      "blocked": 462
+    }
+  },
+  "reducedFixture": {
+    "base": "candidate10",
+    "GENERAL": 4,
+    "MAX_ORDINARY": 5,
+    "EXIT_TRIES": 8,
+    "sourceChanges": {
+      "src/book/capacity.rs": {
+        "candidate10": "dda276a7a7b66871f062bc0355ebf9a0ef20f23c0dc20b28691620859e3ba8f3",
+        "fixture": "6bb8b372f423065d95ebe936c1a6e023b6575de10b0a8853f530eb3c2a20bd2b"
+      },
+      "src/book/memory/v1.rs": {
+        "candidate10": "8b789f63dcb28697740b37c92533a2c9a107fadfd3bd76ce22d5d1b1c70485c2",
+        "fixture": "a5579aef7c7b6c502ea24f59c816f477ccb35b28bad8e4fc3f904643b1f0a065"
+      }
+    }
+  },
+  "installed": {
+    "candidate9": {
+      "scope": "legacy",
+      "report": "target/candidate9.json",
+      "reportSha256": "d4488be816196095fd3579e948fb873be4fc2e01b52c91d783863c948ebe97f4",
+      "scenario": "scenario.mjs",
+      "artifactSha256": "7ba3462efbcc6736a67d466938c75e592017e71d5a57757a5487ebe35d7255db",
+      "installedWasmSha256": "b4104e864987658adf6e81c0fc3d064ceb98a5aad47c6dfc1b52448d0241dd9b",
+      "status": "PASS",
+      "outcome": "Exit check passed legacy old fee 3n new fee 4n alice 990n bob 993n pool 0n"
+    },
+    "candidate10": {
+      "scope": "capacity, ordinary",
+      "report": "target/candidate10.json",
+      "reportSha256": "9188922f25c21cdbae316a878ba04f8066c6190a3a678c891d54d49e1348d0f1",
+      "scenario": "scenario.mjs",
+      "artifactSha256": "2657eb511364ade768bc4e0343fe721c449a17633e588a0069ef39eb58a4f9f5",
+      "installedWasmSha256": "562c6c26d8b8078307ddc8eca834abe6393da25e9e5f45edd99f402e8a924ba1",
+      "status": "PASS",
+      "outcome": "Exit check passed capacity old fee 3n new fee 4n alice 990n bob 993n pool 0n"
+    },
+    "fixture2": {
+      "scope": "reduced limits, terminal hold guard",
+      "report": "target/fixture2.json",
+      "reportSha256": "19ec97348a9519e931b8295c13341fee62c072e6e21e3953fa1dd20bfb6d2eb6",
+      "scenario": "scenario.mjs",
+      "artifactSha256": "47be17b0c00ef35843a62b43fa82b3ea47ed6e55d5994889184fecc5f777d241",
+      "installedWasmSha256": "ea3b31f2d0f52222fb5c7a70b4c611f0c41cee424d12ae893c9669c2251a2cdd",
+      "status": "PASS",
+      "outcome": "Exit check passed protected old fee 3n new fee 4n alice 990n bob 993n pool 0n"
+    },
+    "debt2": {
+      "scope": "reduced limits, pending deposit and active position guards",
+      "report": "target/debt2.json",
+      "reportSha256": "4818747f590077caf9a7741d3862dd5599fee598baf541eb76301f1834344eb4",
+      "scenario": "debts.mjs",
+      "artifactSha256": "47be17b0c00ef35843a62b43fa82b3ea47ed6e55d5994889184fecc5f777d241",
+      "installedWasmSha256": "ea3b31f2d0f52222fb5c7a70b4c611f0c41cee424d12ae893c9669c2251a2cdd",
+      "status": "PASS",
+      "outcome": "Final attempt blocked on unresolved funding and open position, paid after both cleared"
+    }
+  },
+  "sha256": {
+    "client.mjs": "dd0bbf7e6a2bed4bf8e4819b37688b330e8ff9bf321b2cbebca0234f0972a54f",
+    "client.test.mjs": "4c711f7b205b177366003e5bb343efac546a9d2347c71def8c471d4e3ed050d8",
+    "debts.mjs": "f4631c7290ac24ff926342ccb797cde04623ef521be986b8a2024ab3e39c9549",
+    "fixture.py": "45443a185ed1c102cbf2a8696dfa3452b5c85e36520ae5bd37899a67c9445f6c",
+    "package-lock.json": "77b1b4fc206da83b8b69cf2aa2a43ce8223f03b07aff1e5d8df8c164115c7c9d",
+    "package.json": "d5b16ae45ce9fd13417ce0c21540dca483de6907e6dcbeb5f76ea6c90162f1ce",
+    "proof/IgnoreDebt.cfg": "6ca62861e441a2fa503227dad31bc83810f32c16880bead5cdfacf22ca4342ac",
+    "proof/Normal.cfg": "4c61f0fa4840c0d2033cd387c0e5b9751f24f379040dd46ae58ab6cb0fb0a7c3",
+    "proof/Partial.cfg": "07319ba27c22741d1c1e1f507e08d3facd8a8074895fbdffc2c08b9fb170d42c",
+    "proof/Peer.cfg": "3f450ca482926a17d3daa90b4df350080e7f1cdd8b975a31e608327cfe9d6a2b",
+    "proof/ProtectedExit.tla": "5730e8555935dab5bc6e3ba5a4c70e3054ee15a5630492cc5a470b601fa3f1d9",
+    "proof/SpendHold.cfg": "79ea5f270e61426843e6648c9437d3fc4a28a4ea2491f5822e3a7fa2abc1a279",
+    "proof/Stale.cfg": "024dbcb56b142574b6ee7aa6bc5db2af7745e5bf0a52a2f6cf6763c50fe99125",
+    "proof/verification.toml": "ad1ce1345fadfcc2daa599daaa869feaa39e8914dce818dc49c1c3b537336bf9",
+    "scenario.mjs": "4a44ce0df82f9e431daea27188066b013403598c52dfdf9ed9a2f04586a8aff0",
+    "../../test/wallet/single-exit.mjs": "b84a6f92e5ef4ae3c813ba4bb7c6ddcc2dc8e568957e8aec262ba0d550d3efc7",
+    "../../test/wallet/accounting.mjs": "68587bff8117a1fb71e36ff956e2cdb0f8852c6271a591f7737a2d045e28728f",
+    "../../test/wallet/history.mjs": "76c156257cba5028154fa6c7724ed1d6c0271918a42a3baf78e0118a5518fb3f",
+    "../../test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "../../test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "../../peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "FormatVersion": 1,
+  "Workflow": {"Id": "civic.upgrade", "Version": 1},
+  "Modules": {"M": "./memory/v1", "O": "./Operations", "R": "./Rules"},
+  "Types": {"Memory": "M.Memory", "Data": "M.Progress", "Error": "M.Error", "Operations": "O.Operations"},
+  "Progress": ["Mandate", "Inspected", "Checked", "Paused", "Ready", "Sent", "Decision", "Rejected", "Resumed", "Result"],
+  "Defaults": {"OnExhausted": "Pause", "TimeoutMillis": 120000},
+  "StartAt": "Inspect",
+  "States": {
+    "Inspect": {
+      "Type": "Remote", "Handler": "ops.inspect", "Contract": "R.STATUS",
+      "Input": "Mandate", "Output": "Inspected", "Next": "Check"
+    },
+    "Check": {
+      "Type": "Local", "Handler": "ops.check", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Inspected", "Output": "Checked", "Next": "PauseApp"
+    },
+    "PauseApp": {
+      "Type": "Remote", "Handler": "ops.pause_app", "Contract": "R.PAUSE",
+      "Input": "Checked", "Output": "Paused", "Next": "Recheck"
+    },
+    "Recheck": {
+      "Type": "Remote", "Handler": "ops.recheck", "Contract": "R.STATUS",
+      "Input": "Paused", "Output": "Ready", "Next": "Authorize"
+    },
+    "Authorize": {
+      "Type": "Local", "Handler": "ops.authorize", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Ready", "Output": "Decision", "Next": "Route"
+    },
+    "Route": {
+      "Type": "Choice", "Input": "Decision",
+      "Routes": [{"Select": "R.permitted", "Next": "Install"}, {"Select": "R.denied", "Next": "Resume"}]
+    },
+    "Install": {
+      "Type": "Remote", "Handler": "ops.install", "Contract": "R.INSTALL",
+      "Input": "Sent", "Output": "Decision", "Next": "Outcome"
+    },
+    "Outcome": {
+      "Type": "Choice", "Input": "Decision",
+      "Routes": [{"Select": "R.applied", "Next": "Confirm"}, {"Select": "R.denied", "Next": "Resume"}]
+    },
+    "Confirm": {
+      "Type": "Local", "Handler": "ops.confirm", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Result", "Output": "Result", "Next": "Done"
+    },
+    "Resume": {
+      "Type": "Remote", "Handler": "ops.resume", "Contract": "R.PAUSE",
+      "Input": "Rejected", "Output": "Resumed", "Next": "Release"
+    },
+    "Release": {
+      "Type": "Local", "Handler": "ops.release", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Resumed", "Output": "Result", "Next": "Done"
+    },
+    "Done": {"Type": "Succeed", "Input": "Result"}
+  }
+}

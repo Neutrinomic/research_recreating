@@ -1,0 +1,19 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+FEE_RECEIVER_PEERS {"pool":"ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369","registry":"be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b","localFixtures":false}
+J19_SYNC {"limit":32,"used":32,"listed":32,"pages":[32,0],"tokens":33,"receiverBefore":"99912411141452","receiverAfter":"99912370299466","receiverDelta":"40841986"}
+J19_V3 {"saved":32,"refused":33,"code":7,"stagedCredit":98,"paused":true,"receiverCycles":"99912166726024"}
+J19_KEEP {"baseline":"41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7","candidate":"c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f","originalMethods":27,"methods":28,"before":"99912166726024","after":"99904425714980","receiverDelta":"7741011044"}
+J19_SYNC {"limit":128,"used":33,"listed":33,"pages":[32,1],"tokens":34,"receiverBefore":"99904342579454","receiverAfter":"99904276595618","receiverDelta":"65983836"}
+J19_SYNC {"limit":128,"used":64,"listed":64,"pages":[32,32,0],"tokens":65,"receiverBefore":"99904261894816","receiverAfter":"99904181423676","receiverDelta":"80471140"}
+J19_SYNC {"limit":128,"used":65,"listed":65,"pages":[32,32,1],"tokens":66,"receiverBefore":"99904166722474","receiverAfter":"99904085189908","receiverDelta":"81532566"}
+J19_SYNC {"limit":128,"used":96,"listed":96,"pages":[32,32,32,0],"tokens":97,"receiverBefore":"99904070488658","receiverAfter":"99903974594036","receiverDelta":"95894622"}
+J19_SYNC {"limit":128,"used":97,"listed":97,"pages":[32,32,32,1],"tokens":98,"receiverBefore":"99903959892386","receiverAfter":"99903863405998","receiverDelta":"96486388"}
+J19_SYNC {"limit":128,"used":127,"listed":127,"pages":[32,32,32,31],"tokens":128,"receiverBefore":"99903848704300","receiverAfter":"99903743470068","receiverDelta":"105234232"}
+J19_SYNC {"limit":128,"used":128,"listed":128,"pages":[32,32,32,32,0],"tokens":128,"receiverBefore":"99903728767842","receiverAfter":"99903616790562","receiverDelta":"111977280"}
+J19_CURSOR {"examined":255,"legacy":255}
+J19_CURSOR {"examined":256,"legacy":255}
+J19_WORK {"claims":256,"emptyClaims":255,"paid":96,"emptyConversions":126,"claimReceiverBefore":"99903609933592","claimReceiverAfter":"99896154488168","claimReceiverDelta":"7455445424","conversionReceiverBefore":"99896105074414","conversionReceiverAfter":"99890778949956","conversionReceiverDelta":"5326124458"}
+J19_SYNC {"limit":128,"used":128,"listed":126,"pages":[32,32,32,30],"tokens":127,"receiverBefore":"99890631813344","receiverAfter":"99890526875600","receiverDelta":"104937744"}
+J19_EXIT {"route":127,"listed":126,"used":128,"paid":96,"wallet":192,"commands":385}
+J19_LARGE {"routes":128,"tokens":128,"claims":256,"conversions":126,"commands":385,"retired":[0,127],"wallet":192,"receiverCycles":"99890387039334"}
+Local KEEP rehearsal passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/target/market-uxs0ylwp/large.json

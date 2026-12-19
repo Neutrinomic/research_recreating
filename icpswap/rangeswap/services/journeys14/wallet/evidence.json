@@ -1,0 +1,88 @@
+{
+  "status": "PASS",
+  "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+  "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+  "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "node": "v24.22.3",
+  "cli": "cdk-rsx-cli 0.1.5",
+  "pocketIC": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "driver": "0534f2237ed6ab61964d8d5c72987bf4ec685b4db1135b250356df9d3ec22b7c",
+  "inputs": "92081d74235011fd2a66d3fe518b71a178da398132728c8594ac6c9fc79b7304",
+  "unit": {
+    "liquidity-client": 14,
+    "creator": 8,
+    "creator/growth": 7,
+    "creator/exit12": 8
+  },
+  "installed": {
+    "handoff": "200326180874bce1080e2c44869382af2853c5efe4c06020683e8abd4d7c606f",
+    "funding": "a9a063a64d52179a6dbb9cea1aac782e73548a2c1b6062192609f932b2bec528",
+    "positions": "806322092c949e2f145221dab4d33e7d25a959dbdc8fe1d7621dd8633f3d3fe6",
+    "replacement": "c6c5fdd80bc36b4972c5ec7872b805b0d326f8459f20c380d8924d1f8f3db8fb",
+    "creator": "1830c4a48ebf14af37c1b197d953759a6ae73a472c27b6460b21092f2a5696c5",
+    "authorization": "eb689cf2290c733e70fb60bc98efd889d95ccf5ec1f39663a9eafb9183964d03",
+    "indexed": "7593c75f5a02dff379e102c9a0a7789c98daf104172c57b0123ab783847236a1",
+    "recovery": "b5b845501e0e97d5ce204fcd02970c1f05316d3d2c463c5a7e8607f667c952f5",
+    "consent": "448b3e18e6dffcf48a637d27043bc9c117771c5854b902631ad469a70dbc8443"
+  },
+  "handoff": {
+    "pool": "xgyck-y3777-77777-aaabq-cai",
+    "creator": "cjdob-vqund-2xlcs-veent-cn5cy-tlh5n-r26h6-ycjqx-dpxfn-o2mti-gae",
+    "creation": "14",
+    "mode": 1,
+    "position": "1",
+    "liquidity": "973636",
+    "debit": [
+      "2825",
+      "12000"
+    ]
+  },
+  "funding": {
+    "pool": "xgyck-y3777-77777-aaabq-cai",
+    "creation": "10",
+    "owner": "6k4m3-id2wn-n6fr2-oz5br-pabq2-y7ceo-r3mph-pbudf-wsca3-4lxtv-xae",
+    "position": "1",
+    "liquidity": "1001550"
+  },
+  "positions": {
+    "quote": "667700",
+    "floor": "661023",
+    "actual": "666201",
+    "feeReturned": "3451",
+    "partialBurn": "767630",
+    "order": "1",
+    "rejectedMinimum": "1183",
+    "freshMinimum": "1149"
+  },
+  "replacement": {
+    "old": "xgyck-y3777-77777-aaabq-cai",
+    "fresh": "xt7th-zt777-77777-aaaca-cai",
+    "creation": "10",
+    "replacement": "15",
+    "automaticId": "4",
+    "fundingBlock": "11",
+    "payoutBlock": "12",
+    "exit": "9"
+  },
+  "manifests": {
+    "pool": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+    "registry": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1"
+  },
+  "equivalence": {
+    "prior": "a50c2d8d3ec5433067183c9093454c371ec3e5076fde2a064827e944d15aeb1e",
+    "poolArchive": "6a48ccd1823b08792e7436de154f9d49e9547ac523f4af3ab1a612b8aed1e12a",
+    "registryCompiler": {
+      "scope": "compiler/wasm64-unknown-unknown",
+      "identity": "3719e18494b6967cd5c64ea6a668e63c9f2ebeadb3afe8c0235fb6f5df7b2932",
+      "raw": "3719e18494b6967cd5c64ea6a668e63c9f2ebeadb3afe8c0235fb6f5df7b2932"
+    },
+    "unchangedInputs": 50,
+    "imageInputs": 12,
+    "unchangedScenarios": 5,
+    "versionedScenarios": 4,
+    "runs": 2,
+    "unitPerRun": 37,
+    "installedPerRun": 9,
+    "summary": "e559ca11ac5800c00162ca0f82b3c831d079f5e6ed420f249831f2363d4b56d3"
+  }
+}

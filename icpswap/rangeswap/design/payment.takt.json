@@ -1,0 +1,24 @@
+{
+  "FormatVersion": 1,
+  "Workflow": {"Id": "rangeswap.payment", "Version": 1},
+  "Modules": {"M": "./memory/v1", "O": "./Operations", "R": "./Rules"},
+  "Types": {"Memory": "M.Memory", "Data": "M.Progress", "Error": "M.Error", "Operations": "O.Operations"},
+  "Progress": ["Leg", "Evidence", "Disposition"],
+  "Defaults": {"OnExhausted": "Pause", "TimeoutMillis": 60000},
+  "StartAt": "CheckReservation",
+  "States": {
+    "CheckReservation": {
+      "Type": "Local", "Handler": "ops.prepare", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Leg", "Output": "Leg", "Next": "Transfer"
+    },
+    "Transfer": {
+      "Type": "Remote", "Handler": "ops.transfer", "Contract": "R.PAYOUT",
+      "Input": "Leg", "Output": "Evidence", "Next": "Resolve"
+    },
+    "Resolve": {
+      "Type": "Local", "Handler": "ops.resolve", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Evidence", "Output": "Disposition", "Next": "Updated"
+    },
+    "Updated": {"Type": "Succeed", "Input": "Disposition"}
+  }
+}

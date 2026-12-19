@@ -1,0 +1,4 @@
+sole 8144 distinct states 20 witnesses
+members 8144 distinct states 3 witnesses
+authorities 8144 distinct states 2 witnesses
+25 witnesses, 15 safety faults, 4 temporal counterexamples

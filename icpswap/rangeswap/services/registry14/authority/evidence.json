@@ -1,0 +1,14 @@
+{
+  "reports": {
+    "fresh": "f46db44ecc76eec847f040ecf695084b8614301e42cf7ae68b9c7cfcdc481241",
+    "keep": "82c2297cc2be5db77d335a635d7a6cb2048db51a8b05c534796684c8b9b38249"
+  },
+  "logs": {
+    "fresh": "76e3beacbb22b3b4ad04d228ff18b1a90bc1dca23f01e007f44b8876027e0f52",
+    "keep": "8e06e94b3411064aed193992019175d46c7ae851761966b7781c7e10c29b2641"
+  },
+  "unsupportedMethods": 4,
+  "controllerOrOriginChanges": 0,
+  "netPerFixture": 97,
+  "confirmation": "refusal and exit only"
+}

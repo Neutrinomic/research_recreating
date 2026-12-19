@@ -1,0 +1,9 @@
+# Read-only controller history
+
+After an acknowledgement reply is lost, the pool may report zero pending even though the receiver has a saved page and no confirmed cursor. Previously an operator needed to compare raw counters and decode the payment codes. The view should show “Reconcile acknowledgement”, distinguish already settled payments from missing archive receipts and direct the operator to retry the verified receiver. A second consumer must still copy retained history. Successful acknowledgement of a batch is followed by a fresh poll before displaying “Caught up at last read”.
+
+Work only from the existing verified receiver's local status, pages, lookup and a host-provided result of its last sync on this stream. No network, journal mutations, credential handling, publication or raw error logging. Use sanitized messages, a redacted default representation for private views and bounded local filters. Filter by actor or position without treating a delegate as the prior owner.
+
+Display original settlement and transaction ordinals, owner request namespace, decisions, per-token outcomes, actual fees and receipt blocks including zero. Distinguish a refused input from released payouts and dust. An unsettled fee hold is absent from completed export. A legacy row cannot supply missing price, size, owner or fee breakdown. Mark these unknown. A stored row is evidence of a past decision, not a current position or available wallet balance.
+
+The finite model covers progress categories, terminal leg classifications, legacy disclosures and read-only behavior. Deliberate mistakes include treating empty pending as complete, confusing pre-acknowledgement state with fresh state, hiding block zero, reporting unpaid value as paid, assigning the actor as owner, publishing raw values and changing the journal. Native and local installed scenarios will check the concrete renderer independently.

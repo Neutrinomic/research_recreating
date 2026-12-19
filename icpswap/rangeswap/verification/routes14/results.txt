@@ -1,0 +1,156 @@
+S01 route count, listed count and room fit u8
+unsat
+S02 append into a vacant slot increments once, including 127 to 128
+unsat
+S03 previous 32-row walk fits without an end marker
+unsat
+S04 logical offsets round trip, including 256 at table capacity
+unsat
+S05 two different logical cursors cannot have the same complete representation
+unsat
+S06 decode an arbitrary visited offset and decrease remaining work
+unsat
+S07 every valid side maps to exactly its in-range offset
+unsat
+S08 a skip to phase end cannot offer another slot, including at 256
+unsat
+C01 multiplying a full count in u8 would wrap the end to zero
+sat
+C02 public cursor alone aliases the last unvisited side and the end
+sat
+S09 four full or short pages, no 129th entry accepted
+unsat
+S10 every requested row belongs to exactly one complete prefix page
+unsat
+S11 bracketed pagination with initial compatibility read costs at most eight calls
+unsat
+S12 two equal nonwrapping heights exclude intervening recorded changes
+unsat
+S13 prefix checks use a strictly increasing u64 key without adding one
+unsat
+S14 lifetime union grows by fresh identities alone
+unsat
+S15 full overflow never needs a scratch slot 128 or a wrapped count
+unsat
+W01 KEEP with 32 retained keys can import 96 new and all 32 old identities
+sat
+C03 one registry page silently truncates a stable 33-row listing
+sat
+C04 omitting the probe makes an oversized prefix appear complete
+sat
+C05 an offered-count-only capacity check admits a 129th lifetime identity
+sat
+C06 a narrow lifetime-union sum can wrap to zero
+sat
+C07 forgetting a bracket lets a changed listing through
+sat
+S16 first-match filter is inductive for an arbitrary input token
+unsat
+S17 an eligible route cannot offer both input sides
+unsat
+S18 one token visit increases the distinct cardinality by at most one
+unsat
+S19 route and token slots bound claims and all commands
+unsat
+S20 a single V4 registry restricts all commands to 384
+unsat
+S21 385 commands require all 128 routes and at least 129 ledger identities
+unsat
+S22 up to four walks involve at most 1024 visited side slots
+unsat
+W02 constructive manual table, 127 X/ICP pools then ICS/ICP
+sat
+W03 V4 registry, 126 X/ICP pools plus another tier and ICS/ICP
+sat
+W04 disjoint manual pairs permit 256 unique tokens with neither base token
+sat
+C08 weakening first-match suppression selects a duplicate conversion
+sat
+C09 allowing both conversion phases to count the bridge independently
+sat
+C10 treating manual source as registry-only loses a legal command
+sat
+S23 KEEP retains precisely the V3 suffix even at u64 maximum
+unsat
+S24 old and new ring indices are in range and injective on the V3 suffix
+unsat
+S25 V4 never aliases two distinct retained command IDs
+unsat
+S26 appending one completion either fills a vacancy or evicts the oldest entry
+unsat
+S27 no pre-migration eviction can reappear through widening
+unsat
+S28 V4 keeps every command of one uninterrupted cycle
+unsat
+S29 V3 cycle bound on a 32-route desk fits the 128-command ring
+unsat
+S30 the command history selector produces a bounded strictly increasing suffix
+unsat
+S31 at most 16 populated pages at limit 32 under a stable retained history
+unsat
+S32 no ID exhaustion for a full cycle with sufficient headroom
+unsat
+W05 a full 385-command cycle after a full V3 ring evicts exactly one old row
+sat
+W06 a 384-command cycle can retain all 128 predecessor rows
+sat
+C11 copying the raw array to the low 128 cells loses wrapped IDs
+sat
+C12 a floor derived only from V4 capacity exposes a missing V3 ID
+sat
+C13 keeping the old cap evicts commands inside the same walk
+sat
+C14 one less completion ID than required stops the final command
+sat
+S33 each principal fits a one-byte count and at most 29 bytes
+unsat
+S34 full route list at 999999 ppm fits the generated response budget
+unsat
+S35 token list bound handles 256 distinct manual tokens and 128 registry tokens
+unsat
+S36 unfiltered and filtered 32-command replies use at most 9250 bytes
+unsat
+S37 32 registry entries fit peer bytes, traversal and conservative nodes
+unsat
+S38 one initial page, four bracketed pages, empty probe and two capacity replies
+unsat
+C15 using the registry 16 KiB byte cap for the 128-route API can fail
+sat
+C16 using the old 128 KiB allowance refuses a full compliant page
+sat
+C17 one unpaged 128-row registry response can exceed both peer budgets
+sat
+C18 storing the distinct token count as u8 fails at the disjoint boundary
+sat
+S39 40 seconds nominal slack at eight 25-second reply timeouts
+unsat
+S40 checked generation arithmetic given explicit worker-take headroom
+unsat
+S41 public earliest log cannot wrap at u64 maximum
+unsat
+S42 a registry-visible tier and spacing need at most two varint bytes each
+unsat
+S43 all allowed route fees need at most three varint bytes
+unsat
+S44 advancing the log overwrites an old visible slot exactly at eviction
+unsat
+S45 migrating a full 128-slot window does not alter absolute receipt offsets
+unsat
+S46 a logical cursor in the endpoint domain fits two unsigned varint bytes
+unsat
+S47 full ideal manual run admits at most 1409 active-command worker turns
+unsat
+S48 full ideal registry run admits at most 1402 active-command worker turns
+unsat
+S49 at most five extra one-minute polls still fit the conditional age check
+unsat
+S50 active fee receiver route sequences never require a 32-bit count
+unsat
+W07 a bridge sampled first can reach swap submission with 300 seconds left
+sat
+W08 six extra one-minute polls can make the bridge sample stale
+sat
+C19 eight default 30-second waits leave no positive lease overhead
+sat
+C20 a V3 key can be wrongly eligible for retry if the new ring alone sets the floor
+sat

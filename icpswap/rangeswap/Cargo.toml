@@ -1,0 +1,33 @@
+[package]
+name = "rangeswap"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Disposable simulations only. Production builds start with zero inventory.
+local-fixtures = []
+
+[dependencies]
+cdk-rsx = "=0.1.5"
+cdk-rsx-engine-nyxus = "=0.1.5"
+cdk-rsx-memory-abi = "=0.1.5"
+cdk-rsx-store = "=0.1.5"
+cdk-rsx-collections = "=0.1.5"
+cdk-rsx-reactor = "=0.1.5"
+cdk-rsx-rechain = "=0.1.5"
+cdk-rsx-takt = "=0.1.5"
+
+ic-wire = "=0.34.10"
+serde = { version = "1", features = ["derive"] }
+candid = { version = "=0.10.42", default-features = false, features = ["bignum"] }
+num-bigint = "=0.4.8"
+num-traits = "0.2"
+
+[build-dependencies]
+cdk-rsx-takt-generator = "=0.1.5"

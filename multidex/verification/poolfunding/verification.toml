@@ -1,0 +1,28 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "PoolSafety"
+property = "Each funded pool can return its cash without taking any other claim. Missing replies leave the original funded pool recoverable. A competing writer cannot take a reserved journal record."
+assumptions = [
+  "Two existing authenticated users. Two creations, one funded pool each, no debts, six ordinary journal records beyond the existing protected 1024.",
+  "Trusted complete owner reads, one fixed installation and five unchanged test ledgers. Purely local transfer.",
+  "The bounded model describes a proposal. No implementation evidence or eventual progress is claimed."
+]
+
+[[check]]
+name = "pool-funding"
+kind = "model"
+claims = ["PoolSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PoolFunding.tla",
+           "--witness", "NeverDust", "--witness", "NeverAliceFirst", "--witness", "NeverBoFirst",
+           "--witness", "NeverStale", "--witness", "NeverTrap",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pool-trap"
+kind = "control"
+claims = ["PoolSafety"]
+violation = "PoolSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/PoolFunding.tla",
+           "--config", "proof/Trap.cfg","--tlc-jar", "{tlc}", "--out-dir", "{out}"]

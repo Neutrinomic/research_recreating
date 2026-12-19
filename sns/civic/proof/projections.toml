@@ -1,0 +1,3365 @@
+# Additional bounded designs. Run through test/check-projections.py.
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "StakeReadSafe"
+property = "A low preview cannot use history. Only a current, independently verified read can credit stake or reserve a withdrawal."
+assumptions = ["One initial balance of zero to three units, minimum stake three, fee one, a claim and two surplus requests. Nonces are unique and never reused. Replacement abstracts the read timeout. No competing deposits or transfers by other services. A refund represents a confirmed ledger payment."]
+
+[[check]]
+name = "stakeread"
+kind = "model"
+claims = ["StakeReadSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/StakeRead.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverLow",
+           "--witness", "NeverClaim",
+           "--witness", "NeverPaid",
+           "--witness", "NeverBusy",
+           "--witness", "NeverStale",
+           "--witness", "NeverReread",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stakereademptywrites"
+kind = "control"
+claims = ["StakeReadSafe"]
+violation = "StakeReadSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/StakeRead.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/StakeReadEmptyWrites.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stakereadtrustpreview"
+kind = "control"
+claims = ["StakeReadSafe"]
+violation = "StakeReadSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/StakeRead.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/StakeReadTrustPreview.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "stakereadwrongnonce"
+kind = "control"
+claims = ["StakeReadSafe"]
+violation = "StakeReadSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/StakeRead.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/StakeReadWrongNonce.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "ActivationSafe"
+property = "Governance can go live only after all payable rounding residue settles. Retries agree on the exact buyer count and proceeds and cannot repeat activation."
+assumptions = ["Three equal settled bids after the deadline, 10,000 fee units each. CIV pool of 30 to 32 units, fee one. Exact receipts, trusted roles, up to two concurrent calls."]
+
+[[check]]
+name = "activation"
+kind = "model"
+claims = ["ActivationSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/Activation.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverExact",
+           "--witness", "NeverDust",
+           "--witness", "NeverHeld",
+           "--witness", "NeverUnavailable",
+           "--witness", "NeverSplit",
+           "--witness", "NeverRecovered",
+           "--witness", "NeverConcurrent",
+           "--witness", "NeverConflict",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "activationskipresidue"
+kind = "control"
+claims = ["ActivationSafe"]
+violation = "ActivationSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/Activation.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/ActivationSkipResidue.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "activationrepeatwrite"
+kind = "control"
+claims = ["ActivationSafe"]
+violation = "ActivationSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/Activation.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/ActivationRepeatWrite.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "activationconflict"
+kind = "control"
+claims = ["ActivationSafe"]
+violation = "ActivationSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/Activation.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/ActivationConflict.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "RecoverySafe"
+property = "Concurrent retries and exact receipt lookups settle one exit at most once. A missing block cannot release either hold."
+assumptions = ["One blocked exit with the original debit present or absent, one prior memo, one retry, two block lookups and one wrong index. Sampled timestamps before and at expiry and a trusted ICRC ledger."]
+
+[[check]]
+name = "recoveryorder"
+kind = "model"
+claims = ["RecoverySafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", 
+           "--model", "proof/RecoveryOrder.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverHistoryFirst",
+           "--witness", "NeverRetryFirst",
+           "--witness", "NeverLateReply",
+           "--witness", "NeverExpiredHeld",
+           "--witness", "NeverLateCredit",
+           "--witness", "NeverExpiredRecovery",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "recoveryorderfinishagain"
+kind = "control"
+claims = ["RecoverySafe"]
+violation = "RecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", 
+           "--model", "proof/RecoveryOrder.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RecoveryOrderFinishAgain.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "recoveryorderreleasemissing"
+kind = "control"
+claims = ["RecoverySafe"]
+violation = "RecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", 
+           "--model", "proof/RecoveryOrder.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RecoveryOrderReleaseMissing.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "CutoffSafe"
+property = "Only a complete roll before the 24-hour boundary publishes. Cancellation releases the fee and outstanding slots. Stale calls cannot affect the replacement."
+assumptions = ["129 eligible equal seats and no followers. One proposer and two pages of 128 and one seat. At most two successive motions. Sampled ages 0, DAY minus one, DAY and DAY plus one. Atomic timer or public scans with rollback. Ends at publication."]
+
+[[check]]
+name = "rolldeadline"
+kind = "model"
+claims = ["CutoffSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/RollDeadline.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverExactCancel",
+           "--witness", "NeverLastSecond",
+           "--witness", "NeverPriorBuilder",
+           "--witness", "NeverStaleCursor",
+           "--witness", "NeverLateTrap",
+           "--witness", "NeverHiddenVote",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "rolldeadlinelate"
+kind = "control"
+claims = ["CutoffSafe"]
+violation = "CutoffSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/RollDeadline.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RollDeadlineLate.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "rolldeadlinefee"
+kind = "control"
+claims = ["CutoffSafe"]
+violation = "CutoffSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/RollDeadline.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RollDeadlineFee.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "UpgradeGateSafe"
+property = "Shared control forbids pause. A fresh install dispatch requires authority at the instant of dispatch. Later completion preserves the target lock until resolved."
+assumptions = ["One approved KEEP on the correct predecessor. Stable controller set during one attempt. Root clock sampled on days seven and eight. Authenticated management and pause status. No outside writes."]
+
+[[check]]
+name = "upgradegate"
+kind = "model"
+claims = ["UpgradeGateSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/UpgradeGate.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverSharedDenial",
+           "--witness", "NeverBusyResume",
+           "--witness", "NeverPausedExpiry",
+           "--witness", "NeverPermitExpiry",
+           "--witness", "NeverLateInstall",
+           "--witness", "NeverUncertainHold",
+           "--witness", "NeverSuccess",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "upgradegateexpiry"
+kind = "control"
+claims = ["UpgradeGateSafe"]
+violation = "UpgradeGateSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/UpgradeGate.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/UpgradeGateExpiry.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "upgradegateshared"
+kind = "control"
+claims = ["UpgradeGateSafe"]
+violation = "UpgradeGateSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/UpgradeGate.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/UpgradeGateShared.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "PairedSafe"
+property = "One owner cannot take a second payment slot from another. A paired first debit leaves room for the rest of the agreed sequence."
+assumptions = ["Two owners of one role with paired fees and withdrawals or paired funding and sweeps, one other payment. Seven or eight free slots, exact first receipts. A fee decline is conclusive. Retries and workflow scheduling are separate."]
+
+[[check]]
+name = "paired"
+kind = "model"
+claims = ["PairedSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/Paired.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverThreeLeft",
+           "--witness", "NeverContended",
+           "--witness", "NeverWrongOwner",
+           "--witness", "NeverReleased",
+           "--witness", "NeverDeclined",
+           "--witness", "NeverPaidOut",
+           "--witness", "NeverSwept",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "pairedshort"
+kind = "control"
+claims = ["PairedSafe"]
+violation = "PairedSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/Paired.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/PairedShort.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "pairedcross"
+kind = "control"
+claims = ["PairedSafe"]
+violation = "PairedSafe"
+command = ["{cli}", "model", "check", "--target", "ic", 
+           "--model", "proof/Paired.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/PairedCross.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "LaunchVoteSafe"
+property = "Each buyer's net CIV stake determines that owner's frozen grant ballot despite a different registration order. Only an adopted vote allows a grant charged against confirmed net ICP proceeds."
+assumptions = ["Three fixed confirmations of 6, 3, 2 ICP, clipped to 5, 3, 1. CIV pool of 1,800,000 fee units. Trusted unique receipts. Zero-age one-year locks and optional post-submission extension by buyer three. One roll page, direct votes, one grant of 5% and no unrelated charges. Deadlines, individual transfer retries and liveness are separate."]
+
+[[check]]
+name = "launchvote"
+kind = "model"
+claims = ["LaunchVoteSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/LaunchVote.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverClipped", "--witness", "NeverReordered",
+           "--witness", "NeverRejected", "--witness", "NeverSingle",
+           "--witness", "NeverHeld", "--witness", "NeverPaid",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "launchvotegross"
+kind = "control"
+claims = ["LaunchVoteSafe"]
+violation = "LaunchVoteSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/LaunchVote.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/LaunchVoteGross.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "launchvoterank"
+kind = "control"
+claims = ["LaunchVoteSafe"]
+violation = "LaunchVoteSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/LaunchVote.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/LaunchVoteRank.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "launchvotecurrent"
+kind = "control"
+claims = ["LaunchVoteSafe"]
+violation = "LaunchVoteSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/LaunchVote.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/LaunchVoteCurrent.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "CompactSafe"
+property = "Each ballot page retains the submission weights and following edges, including zero-power preimages. Later proposals and membership edits preserve earlier votes."
+assumptions = ["Two successive motions, four permanent seat identities and two cells per page. One gain in eligibility, one removal of a cross-page following edge, one direct voter after publication. The proposer and voter have fixed power. Scans are atomic. Cancellation and tally rules are checked separately."]
+
+[[check]]
+name = "compact"
+kind = "model"
+claims = ["CompactSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Compact.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverZero", "--witness", "NeverAbsent",
+           "--witness", "NeverFrozen", "--witness", "NeverHistorical",
+           "--witness", "NeverTrap", "--witness", "NeverDuplicate",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "compactalias"
+kind = "control"
+claims = ["CompactSafe"]
+violation = "CompactSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Compact.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CompactAlias.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "compactzero"
+kind = "control"
+claims = ["CompactSafe"]
+violation = "CompactSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Compact.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CompactZero.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "compactlive"
+kind = "control"
+claims = ["CompactSafe"]
+violation = "CompactSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Compact.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CompactLive.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "KeepSafe"
+property = "A Civic KEEP refuses an unfinished payment without losing its hold. A drained same-image restore preserves the open poll and permits a fresh decision."
+assumptions = ["Simulated controller, one paused canister, one blocked exit with the debit absent, one exact recovery and an independent three-seat motion. No callback in flight. Atomic IC commit on refused upgrade. No cross-version conversion or liveness claim."]
+
+[[check]]
+name = "civickeep"
+kind = "model"
+claims = ["KeepSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/CivicKeep.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverRejected", "--witness", "NeverResume",
+           "--witness", "NeverRestore", "--witness", "NeverWrite", "--out-dir", "{out}"]
+
+[[check]]
+name = "civickeepskipdrain"
+kind = "control"
+claims = ["KeepSafe"]
+violation = "KeepSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/CivicKeep.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CivicKeepSkipDrain.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "civickeeplosehold"
+kind = "control"
+claims = ["KeepSafe"]
+violation = "KeepSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/CivicKeep.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CivicKeepLoseHold.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "civickeepreset"
+kind = "control"
+claims = ["KeepSafe"]
+violation = "KeepSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/CivicKeep.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/CivicKeepReset.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "BatchSafe"
+property = "Bounded timer admissions and direct buyer calls preserve every committed obligation, including across a full queue and a rolled-back turn."
+assumptions = ["Four fixed buyers, two admissions per tick and three pending slots. One hold models one admitted Takt flow. No failure after its conclusive terminal receipt. Timing, progress and effects within settlement are separate."]
+
+[[check]]
+name = "settlebatch"
+kind = "model"
+claims = ["BatchSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/SettleBatch.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverBatch", "--witness", "NeverMixed",
+           "--witness", "NeverRefused", "--witness", "NeverRecovered",
+           "--witness", "NeverDone", "--witness", "NeverTrap", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlebatchoverbook"
+kind = "control"
+claims = ["BatchSafe"]
+violation = "BatchSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/SettleBatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/SettleBatchOverbook.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlebatchskip"
+kind = "control"
+claims = ["BatchSafe"]
+violation = "BatchSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/SettleBatch.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/SettleBatchSkip.cfg", "--out-dir", "{out}"]
+
+# Approved local behavior. Installed scenarios in verification.toml exercise
+# these changes separately from the finite projections.
+[[claim]]
+id = "AutoSaleSafe"
+property = "Timer and manual workers use the same terminal sale decision. An accepted buyer cannot be automatically refunded after commitment, charged twice on abort, or skipped at activation."
+assumptions = ["Two confirmed buyers, one balance read per worker at a time, first refunds only. A tick abstracts one batch member. Due means cap or deadline. Settlement abstracts the confirmed funding, registration and sweep path. ActivationSafe separately requires rounding reconciliation. Availability and fair scheduling are not assumed."]
+
+[[check]]
+name = "autosale"
+kind = "model"
+claims = ["AutoSaleSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/AutoSale.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverActivated", "--witness", "NeverTimer",
+           "--witness", "NeverManual", "--witness", "NeverStale",
+           "--witness", "NeverBusy", "--witness", "NeverHeld",
+           "--witness", "NeverReturned", "--out-dir", "{out}"]
+
+[[check]]
+name = "autosaleearly"
+kind = "control"
+claims = ["AutoSaleSafe"]
+violation = "AutoSaleSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/AutoSale.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/AutoSaleEarly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "autosalepartial"
+kind = "control"
+claims = ["AutoSaleSafe"]
+violation = "AutoSaleSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/AutoSale.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/AutoSalePartial.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "autosaleboth"
+kind = "control"
+claims = ["AutoSaleSafe"]
+violation = "AutoSaleSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/AutoSale.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/AutoSaleBoth.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "autosalestale"
+kind = "control"
+claims = ["AutoSaleSafe"]
+violation = "AutoSaleSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/AutoSale.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/AutoSaleStale.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "TopUpSafe"
+property = "Only the requested, ledger-backed increment can enter a locked active neuron. A competing callback cannot double-credit stake. Capped age is diluted, and prior ballots and follow links survive."
+assumptions = ["One live owner and an outsider. Two concurrent requests for one or two units against three staked units. Trusted balance three to six, age zero or seven capped at four, fixed time. One intervening change of terms or fee or exit, one older ballot. Other ledger transfers, arithmetic limits and progress are separate checks."]
+
+[[check]]
+name = "topup"
+kind = "model"
+claims = ["TopUpSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/TopUp.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverPartial",
+           "--witness", "NeverFresh",
+           "--witness", "NeverRace",
+           "--witness", "NeverFee",
+           "--witness", "NeverHold",
+           "--witness", "NeverExtend",
+           "--witness", "NeverRelock",
+           "--witness", "NeverExit",
+           "--witness", "NeverLow",
+           "--witness", "NeverTrap",
+           "--witness", "NeverUnavailable",
+           "--witness", "NeverLost",
+           "--witness", "NeverRetry",
+           "--witness", "NeverOutsider",
+           "--witness", "NeverZero",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "topupstale"
+kind = "control"
+claims = ["TopUpSafe"]
+violation = "TopUpSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/TopUp.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TopUpStale.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "topuprelock"
+kind = "control"
+claims = ["TopUpSafe"]
+violation = "TopUpSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/TopUp.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TopUpRelock.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "topupsweep"
+kind = "control"
+claims = ["TopUpSafe"]
+violation = "TopUpSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/TopUp.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TopUpSweep.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "topupinherit"
+kind = "control"
+claims = ["TopUpSafe"]
+violation = "TopUpSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/TopUp.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TopUpInherit.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "topuprewrite"
+kind = "control"
+claims = ["TopUpSafe"]
+violation = "TopUpSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/TopUp.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/TopUpRewrite.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "MotionKeySafe"
+property = "Only the current motion key can use its owner's uncast motion ballot. Key changes require the owner and current revision. A key cannot authorize owner-only updates or use pre-exit authority or ballots after a successful exit."
+assumptions = ["One principal acting for one eligible neuron, one of two optional signing keys, one election plus a post-restake motion, two follower edges, up to revision three plus final revocation, one successful exit. Only current revision, zero and one sampled. Owner-only effects are permission probes. No fee, tally, balance, or deadline arithmetic. Old rolls can outlive a withdrawal in this abstraction. A reserved revocation is counted but history ceilings are separate."]
+
+[[check]]
+name = "motionkey"
+kind = "model"
+claims = ["MotionKeySafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/MotionKey.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverKeyVote",
+           "--witness", "NeverPriorVote",
+           "--witness", "NeverOwnerFirst",
+           "--witness", "NeverSecond",
+           "--witness", "NeverChanged",
+           "--witness", "NeverHeldRevoke",
+           "--witness", "NeverStaleKey",
+           "--witness", "NeverStale",
+           "--witness", "NeverRevoked",
+           "--witness", "NeverCritical",
+           "--witness", "NeverManager",
+           "--witness", "NeverOwnerOnly",
+           "--witness", "NeverExit",
+           "--witness", "NeverOld",
+           "--witness", "NeverRenewed",
+           "--witness", "NeverTrapped",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "motionkeystale"
+kind = "control"
+claims = ["MotionKeySafe"]
+violation = "MotionKeySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/MotionKey.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/MotionKeyStale.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "motionkeycritical"
+kind = "control"
+claims = ["MotionKeySafe"]
+violation = "MotionKeySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/MotionKey.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/MotionKeyCritical.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "motionkeyoverwrite"
+kind = "control"
+claims = ["MotionKeySafe"]
+violation = "MotionKeySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/MotionKey.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/MotionKeyOverwrite.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "motionkeyinherit"
+kind = "control"
+claims = ["MotionKeySafe"]
+violation = "MotionKeySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/MotionKey.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/MotionKeyInherit.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "motionkeyoldroll"
+kind = "control"
+claims = ["MotionKeySafe"]
+violation = "MotionKeySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/MotionKey.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/MotionKeyOldRoll.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "motionkeywiden"
+kind = "control"
+claims = ["MotionKeySafe"]
+violation = "MotionKeySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/MotionKey.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/MotionKeyWiden.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "RunwaySafe"
+property = "A critical proposal can still execute once after adoption alongside protected exits. Retained ballot admission and protected exit slots constrain new Council work. Committed history, quotas and business writes agree across logical refusal and physical rollback."
+assumptions = ["Six sampled retained prefixes. One 10,000-seat proposal, one unrelated edit and one five-record exit with exact Takt receipts. Consecutive pages and direct votes are grouped. A prefix is assumed consistent. No archive or compaction. Physical space availability, certifier, allocator and actual heap bytes are outside the model."]
+
+[[check]]
+name = "runway"
+kind = "model"
+claims = ["RunwaySafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Runway.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverBeyondOld", "--witness", "NeverFinalExit",
+           "--witness", "NeverFullPoll", "--witness", "NeverLogRefusal",
+           "--witness", "NeverSeatRefusal", "--witness", "NeverCancelled",
+           "--witness", "NeverQuiet", "--witness", "NeverTrap",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "runwaytorn"
+kind = "control"
+claims = ["RunwaySafe"]
+violation = "RunwaySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Runway.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RunwayTorn.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "runwayspendexit"
+kind = "control"
+claims = ["RunwaySafe"]
+violation = "RunwaySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Runway.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RunwaySpendExit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "runwayignoreseats"
+kind = "control"
+claims = ["RunwaySafe"]
+violation = "RunwaySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Runway.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/RunwayIgnoreSeats.cfg", "--out-dir", "{out}"]
+
+
+[[claim]]
+id = "MandateRoomSafe"
+property = "Capacity for a new critical proposal covers the decision and the first execution attempt, even if a member exits first."
+assumptions = ["One full 10,000-seat decision at the ordinary history ceiling, a competing edit and one five-record priority exit. Grouped pages and ballots. A timelock, recorded expiry or confirmed receipt as selected in the model. Otherwise valid mandate, funded payments and adequate workflow and other history capacity. No second grant attempt or rollover."]
+
+[[check]]
+name = "mandateroom"
+kind = "model"
+claims = ["MandateRoomSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/MandateRoom.tla", "--witness", "NeverFee",
+           "--witness", "NeverExternal", "--witness", "NeverExpire", "--witness", "NeverRefuse",
+           "--witness", "NeverRejected", "--out-dir", "{out}"]
+
+[[check]]
+name = "mandateunprotected"
+kind = "control"
+claims = ["MandateRoomSafe"]
+violation = "MandateRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/MandateRoom.tla", "--config", "proof/MandateRoomUnprotected.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "StakeCanResume"
+property = "From every bounded prefix the owner can finish the selected refund or claim, credit one unit, exit, reuse the residual deposit on the same seat and credit again. While inactive with no live read or payment, the owner can instead refund without staking."
+assumptions = ["One owner, 9 to 21 CIV before payout or refund, minimum 10, two claims and one confirmed stake payout. After interference ceases the owner supplies the remaining deposits, retries, relocks before maturity if needed, holds resolve without debt and ledger reads and settlement succeed. Stalled reads can be replaced after 300 seconds. Bounds are 16 recovery steps to a topped-up second stake or 4 to a refund. Space and funding suffice. No unconditional eventual completion or implementation correspondence."]
+
+[[check]]
+name = "journeystake"
+kind = "model"
+claims = ["StakeCanResume"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyStake.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverLow", "--witness", "NeverReplaced",
+           "--witness", "NeverHeld", "--witness", "NeverStale",
+           "--witness", "NeverRejoined", "--witness", "NeverRefunded",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "journeystakenoreplacement"
+kind = "control"
+claims = ["StakeCanResume"]
+violation = "StakeCanResume"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyStake.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyStakeNoReplacement.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "PollAvailable"
+property = "Each unused frozen vote remains available on either side while the published poll is open, including after live eligibility loss or repeated deadline extensions. Finalization becomes available exactly at the current deadline."
+assumptions = [
+  "One published motion or fee proposal, six equal seats, proposer Yes, four other direct voters and one abstainer. Seat two loses live eligibility after one second. No follow edges or motion keys.",
+  "Authenticated owners, sufficient reserved history, atomic turns. The clock samples opening, the live eligibility change, the last second, each deadline and its predecessor. Checks action availability and reachable decisions without assuming users vote or timers run.",
+]
+
+[[check]]
+name = "journeypolls"
+kind = "model"
+claims = ["PollAvailable"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyPolls.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverMotion", "--witness", "NeverCritical",
+           "--witness", "NeverFrozen", "--witness", "NeverEarly",
+           "--witness", "NeverAbstain", "--out-dir", "{out}"]
+
+[[check]]
+name = "journeypollsoriginal"
+kind = "control"
+claims = ["PollAvailable"]
+violation = "PollAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyPolls.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyPollsOriginal.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "journeypollsliveonly"
+kind = "control"
+claims = ["PollAvailable"]
+violation = "PollAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyPolls.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyPollsLiveOnly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "journeypollsonlyonce"
+kind = "control"
+claims = ["PollAvailable"]
+violation = "PollAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyPolls.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyPollsOnlyOnce.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ExecutionAvailable"
+property = "Each eligible grant and fee revision can proceed. A blocked grant leaves other assets available, and eligible retries can proceed when their hold or rolling cap clears."
+assumptions = [
+  "Three CIV grants and one ICP grant at 5% each, two fee revisions, seven sampled times. Adopted mandates and successful balance reads are inputs. Funds, execution slots and history are available.",
+  "One blocked send at the first unlock with a five-minute backoff. Atomic receipt accounting, authenticated receipts and caller retries. Checks individual step availability and a reachable completion, with no fairness or eventual delivery guarantee.",
+]
+
+[[check]]
+name = "journeyexecute"
+kind = "model"
+claims = ["ExecutionAvailable"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyExecute.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverIndependent", "--witness", "NeverReopened",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "journeyexecuteglobal"
+kind = "control"
+claims = ["ExecutionAvailable"]
+violation = "ExecutionAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyExecute.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyExecuteGlobal.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "journeyexecutesticky"
+kind = "control"
+claims = ["ExecutionAvailable"]
+violation = "ExecutionAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyExecute.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyExecuteSticky.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "journeyexecutefreeze"
+kind = "control"
+claims = ["ExecutionAvailable"]
+violation = "ExecutionAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyExecute.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyExecuteFreeze.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "UpgradeAvailable"
+property = "Each eligible managed app can upgrade independently. After a busy target resumes and unlocks, the approved request can be retried before the prior governance receipt is collected."
+assumptions = [
+  "Two compatible apps under sole root control, three adopted proposals. The first job is paused and its readiness reply arrives at expiry. Both later mandates stay in their approval windows. Valid pins, adequate capacity, successful drain and KEEP, authenticated receipts.",
+  "A busy refusal reserves one governance completion. Callers may retry and collect receipts. This checks step availability and reachable completion without assuming fair scheduling or proving eventual delivery.",
+]
+
+[[check]]
+name = "journeyupgrade"
+kind = "model"
+claims = ["UpgradeAvailable"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyUpgrade.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverIndependent", "--witness", "NeverRetry",
+           "--witness", "NeverCompleted", "--out-dir", "{out}"]
+
+[[check]]
+name = "journeyupgradeglobal"
+kind = "control"
+claims = ["UpgradeAvailable"]
+violation = "UpgradeAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyUpgrade.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyUpgradeGlobal.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "journeyupgradeduplicate"
+kind = "control"
+claims = ["UpgradeAvailable"]
+violation = "UpgradeAvailable"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/JourneyUpgrade.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/JourneyUpgradeDuplicate.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "wakedetached"
+kind = "control"
+claims = ["KeepSafe"]
+violation = "KeepSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}",
+           "--model", "proof/CivicKeep.tla", "--config", "proof/CivicKeepDetached.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "BeneficiarySafe"
+property = "Fresh grant proposals, unexecuted retained approvals and new payment holds never route to a protected principal. A previously dispatched hold remains booked until exact evidence."
+assumptions = ["Two pinned ledgers, five protected service principals and one member. One action at a time. Voting approval and balances are abstracted. The locked path represents a previous ambiguous transfer. Authentication and receipt checks are summarized in the evidence input. No replacement transfer. No progress guarantee."]
+
+[[check]]
+name = "beneficiary"
+kind = "model"
+claims = ["BeneficiarySafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Beneficiary.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverCIV",
+           "--witness", "NeverICP",
+           "--witness", "NeverSubmitRefused",
+           "--witness", "NeverRetainedRefused",
+           "--witness", "NeverHoldRefused",
+           "--witness", "NeverRecovered",
+           "--witness", "NeverApproved",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "beneficiaryadmit"
+kind = "control"
+claims = ["BeneficiarySafe"]
+violation = "BeneficiarySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Beneficiary.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/BeneficiaryAdmit.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "beneficiaryexecute"
+kind = "control"
+claims = ["BeneficiarySafe"]
+violation = "BeneficiarySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Beneficiary.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/BeneficiaryExecute.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "beneficiaryhold"
+kind = "control"
+claims = ["BeneficiarySafe"]
+violation = "BeneficiarySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Beneficiary.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/BeneficiaryHold.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "beneficiaryrelease"
+kind = "control"
+claims = ["BeneficiarySafe"]
+violation = "BeneficiarySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Beneficiary.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/BeneficiaryRelease.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "beneficiaryunverified"
+kind = "control"
+claims = ["BeneficiarySafe"]
+violation = "BeneficiarySafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/Beneficiary.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/BeneficiaryUnverified.cfg",
+           "--out-dir", "{out}"]
+
+[[claim]]
+id = "BuyerRefreshSafe"
+property = "A fresh escrow balance can add to a bid once. Late replies cannot change either closing outcome. The total and distinct buyer count stay within current bounds."
+assumptions = ["Each unit is a tenth of an ICP. Four direct buyer profiles, three accepted at most before five pending balance reads. Arrival order is arbitrary. No debits while open. Two different caps, one timer step. Quotes are authentic and lifecycle is immutable after close."]
+
+[[check]]
+name = "buyerrefresh"
+kind = "model"
+claims = ["BuyerRefreshSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--witness", "NeverExample", "--witness", "NeverAbort", "--witness", "NeverAtCap", "--witness", "NeverTooFew", "--witness", "NeverOld", "--witness", "NeverRepeat", "--witness", "NeverClipped", "--witness", "NeverFull", "--witness", "NeverRefused", "--witness", "NeverShort", "--witness", "NeverLate", "--witness", "NeverNew", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshfirst"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshFirst.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshtwice"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshTwice.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshquote"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshQuote.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshnolimit"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshNoLimit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshrecount"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshRecount.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshlate"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshLate.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshdust"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshDust.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "buyerrefreshcount"
+kind = "control"
+claims = ["BuyerRefreshSafe"]
+violation = "BuyerRefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/BuyerRefresh.tla", "--tlc-jar", "{tlc}", "--config", "proof/BuyerRefreshCount.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "DissolveSafe"
+property = "An absolute dissolve target cannot shorten a funded lock. Active countdowns stay active, dissolved seats release maturity and become fixed locks again. A previous ballot retains its weight."
+assumptions = ["One authorized or refused edit, six starting states, normalized seconds, symbolic u32 boundary classes for the increase and cap of eight units. An unencumbered funded seat is assumed unless the busy gate is selected. Excludes concurrent operations, clock drift and actual timestamp conversions."]
+
+[[check]]
+name = "dissolvetarget"
+kind = "model"
+claims = ["DissolveSafe"]
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverRelative",
+           "--witness", "NeverRunning",
+           "--witness", "NeverCapped",
+           "--witness", "NeverAtMaximum",
+           "--witness", "NeverExpired",
+           "--witness", "NeverBoundary",
+           "--witness", "NeverNoLock",
+           "--witness", "NeverVesting",
+           "--witness", "NeverSigner",
+           "--witness", "NeverBlocked",
+           "--witness", "NeverPast",
+           "--witness", "NeverWide",
+           "--witness", "NeverSooner",
+           "--witness", "NeverEqual",
+           "--witness", "NeverTrap",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetsigner"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetSigner.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetvesting"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetVesting.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetbusy"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetBusy.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetpast"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetPast.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetsooner"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetSooner.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetequal"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetEqual.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetwide"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetWide.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetnocap"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetNoCap.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetrestart"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetRestart.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetdropclock"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetDropClock.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetbackdate"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetBackdate.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetlosematurity"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetLoseMaturity.cfg",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "dissolvetargetrewrite"
+kind = "control"
+claims = ["DissolveSafe"]
+violation = "DissolveSafe"
+command = ["{cli}", "model", "check", "--target", "ic",
+           "--model", "proof/DissolveTarget.tla", "--tlc-jar", "{tlc}",
+           "--config", "proof/DissolveTargetRewrite.cfg",
+           "--out-dir", "{out}"]
+
+
+[[claim]]
+id = "FairSafe"
+property = "Bounded admissions preserve capacity for other members, fee debts, available follow edges, the spending ceiling and critical response time."
+assumptions = ["Eight finite examples. One owner and fourteen others, three consecutive early decisions, seventeen remaining seats, ten stake units, one fee, 63 or 64 followers, grant units of five percent and a thousand total power. No ledger failure or cross-principal collusion."]
+
+[[check]]
+name = "fairaccess"
+kind = "model"
+claims = ["FairSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--witness", "NeverOther", "--witness", "NeverClaim", "--witness", "NeverRecover", "--witness", "NeverDirect", "--witness", "NeverInherit", "--witness", "NeverTwoAssets", "--witness", "NeverEarly", "--witness", "NeverEligible", "--witness", "NeverDust", "--witness", "NeverFloor", "--witness", "NeverQuorum", "--witness", "NeverSteady", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessflood"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessFlood.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessconsume"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessConsume.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessbar"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessBar.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessforgive"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessForgive.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccesscliff"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessCliff.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessoverflow"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessOverflow.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessblock"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessBlock.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessoverbook"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessOverbook.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessrush"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessRush.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessearly"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessEarly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccesscensor"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessCensor.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccessdust"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessDust.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fairaccesssilent"
+kind = "control"
+claims = ["FairSafe"]
+violation = "FairSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FairAccess.tla", "--tlc-jar", "{tlc}", "--config", "proof/FairAccessSilent.cfg", "--out-dir", "{out}"]
+
+
+[[claim]]
+id = "GrantOrderSafe"
+property = "Spending cannot take a scarce slot from a prior eligible first attempt. Independent alternatives remain available."
+assumptions = ["Two 5% authorizations, one possible previous charge and two days around expiry. Each successful debit settles immediately. Progress requires willing callers and a working ledger."]
+
+[[check]]
+name = "grantorder"
+kind = "model"
+claims = ["GrantOrderSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--witness", "NeverBoth", "--witness", "NeverTurn", "--witness", "NeverFree", "--witness", "NeverOther", "--witness", "NeverOpen", "--witness", "NeverProtected", "--witness", "NeverStale", "--witness", "NeverTie", "--witness", "NeverCash", "--witness", "NeverReceipts", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantorderrace"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderRace.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantordertie"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderTie.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantordercash"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderCash.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantorderreceipts"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderReceipts.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantorderfree"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderFree.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantorderother"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderOther.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantorderopen"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderOpen.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantorderprotected"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderProtected.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "grantorderstale"
+kind = "control"
+claims = ["GrantOrderSafe"]
+violation = "GrantOrderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GrantOrder.tla", "--tlc-jar", "{tlc}", "--config", "proof/GrantOrderStale.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RetryRoomSafe"
+property = "Retries respect the reserve of the original route. A receipt uses its own reserved record."
+assumptions = ["One unresolved transfer and at most one retry sampled around both history limits. Other admissions and balances are fixed."]
+
+[[check]]
+name = "recoveryroom"
+kind = "model"
+claims = ["RetryRoomSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryRoom.tla", "--tlc-jar", "{tlc}", "--witness", "NeverResend", "--witness", "NeverReserved", "--witness", "NeverSwap", "--witness", "NeverSwapRoom", "--witness", "NeverFinal", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoveryroomuniform"
+kind = "control"
+claims = ["RetryRoomSafe"]
+violation = "RetryRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryRoom.tla", "--tlc-jar", "{tlc}", "--config", "proof/RecoveryRoomUniform.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoveryroomleak"
+kind = "control"
+claims = ["RetryRoomSafe"]
+violation = "RetryRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryRoom.tla", "--tlc-jar", "{tlc}", "--config", "proof/RecoveryRoomLeak.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoveryroomboundary"
+kind = "control"
+claims = ["RetryRoomSafe"]
+violation = "RetryRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryRoom.tla", "--tlc-jar", "{tlc}", "--config", "proof/RecoveryRoomBoundary.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoveryroomdouble"
+kind = "control"
+claims = ["RetryRoomSafe"]
+violation = "RetryRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RecoveryRoom.tla", "--tlc-jar", "{tlc}", "--config", "proof/RecoveryRoomDouble.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "AppRecoverySafe"
+property = "A missing pause result cannot authorize installation. A denied upgrade can release after confirmed restoration. An unresolved install stays locked."
+assumptions = ["One prior request, two attempts, ordered synchronous dispatch setters on a trusted RSX app, a stale reply and another job. No claim of recovery during permanent outage."]
+
+[[check]]
+name = "apprecovery"
+kind = "model"
+claims = ["AppRecoverySafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/AppRecovery.tla", "--tlc-jar", "{tlc}", "--witness", "NeverNoPause", "--witness", "NeverPaused", "--witness", "NeverLost", "--witness", "NeverRetry", "--witness", "NeverNext", "--witness", "NeverInstall", "--out-dir", "{out}"]
+
+[[check]]
+name = "apprecoveryassumedrained"
+kind = "control"
+claims = ["AppRecoverySafe"]
+violation = "AppRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/AppRecovery.tla", "--tlc-jar", "{tlc}", "--config", "proof/AppRecoveryAssumeDrained.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "apprecoveryguess"
+kind = "control"
+claims = ["AppRecoverySafe"]
+violation = "AppRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/AppRecovery.tla", "--tlc-jar", "{tlc}", "--config", "proof/AppRecoveryGuess.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "apprecoveryunlock"
+kind = "control"
+claims = ["AppRecoverySafe"]
+violation = "AppRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/AppRecovery.tla", "--tlc-jar", "{tlc}", "--config", "proof/AppRecoveryUnlock.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "apprecoverystale"
+kind = "control"
+claims = ["AppRecoverySafe"]
+violation = "AppRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/AppRecovery.tla", "--tlc-jar", "{tlc}", "--config", "proof/AppRecoveryStale.cfg", "--out-dir", "{out}"]
+
+
+[[claim]]
+id = "RescueSafe"
+property = "A helper can only continue an existing blocked settlement after a fresh review. A receipt can advance without a resend. A payment must remain inside its retry window."
+assumptions = ["One execution, authenticated helper, ledger receipt in the original journal, a second reader possibly changing the reviewed operation, minutes since creation, the second send at minute five and trusted local call bindings. Replica arrival races remain governed by the canister."]
+
+[[check]]
+name = "settlementhelp"
+kind = "model"
+claims = ["RescueSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SettlementHelp.tla", "--tlc-jar", "{tlc}", "--witness", "NeverFund", "--witness", "NeverCollect", "--witness", "NeverEarly", "--witness", "NeverLate", "--witness", "NeverReceipt", "--witness", "NeverRegister", "--witness", "NeverStale", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlementhelpexpiry"
+kind = "control"
+claims = ["RescueSafe"]
+violation = "RescueSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SettlementHelp.tla", "--tlc-jar", "{tlc}", "--config", "proof/SettlementHelpExpiry.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlementhelpbackoff"
+kind = "control"
+claims = ["RescueSafe"]
+violation = "RescueSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SettlementHelp.tla", "--tlc-jar", "{tlc}", "--config", "proof/SettlementHelpBackoff.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlementhelppending"
+kind = "control"
+claims = ["RescueSafe"]
+violation = "RescueSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SettlementHelp.tla", "--tlc-jar", "{tlc}", "--config", "proof/SettlementHelpPending.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlementhelpstale"
+kind = "control"
+claims = ["RescueSafe"]
+violation = "RescueSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SettlementHelp.tla", "--tlc-jar", "{tlc}", "--config", "proof/SettlementHelpStale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "settlementhelpfresh"
+kind = "control"
+claims = ["RescueSafe"]
+violation = "RescueSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SettlementHelp.tla", "--tlc-jar", "{tlc}", "--config", "proof/SettlementHelpFresh.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ExpiredSafe"
+property = "After the retry window, accept an exact receipt or renew the same settlement obligation once after excluding every eligible ledger block."
+assumptions = ["One blocked funding or sweep operation, one earlier possible receipt in three blocks, one lookalike, one conflicting proof or renewal. Same-sender IC ordering and pinned ledgers that commit in the first turn before any await. The replicated tip is complete and immutable. Trusted archive routing, stable ledger schema, timestamps in nondecreasing order with at most sixty seconds of future drift, finite history capacity, ordinary ledger deduplication for a renewed request. The model covers one renewal and one failed page read."]
+
+[[check]]
+name = "expired"
+kind = "model"
+claims = ["ExpiredSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--witness", "NeverFund", "--witness", "NeverCollect", "--witness", "NeverArchived", "--witness", "NeverBoundary", "--witness", "NeverTip", "--witness", "NeverStale", "--witness", "NeverConcurrent", "--witness", "NeverRetry", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredearly"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementEarly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredtip"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementTip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredcutoff"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementCutoff.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredarchive"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementArchive.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredgap"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementGap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredsender"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementSender.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredterms"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementTerms.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredstale"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementStale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "expiredreplay"
+kind = "control"
+claims = ["ExpiredSafe"]
+violation = "ExpiredSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ExpiredSettlement.tla", "--tlc-jar", "{tlc}", "--config", "proof/ExpiredSettlementReplay.cfg", "--out-dir", "{out}"]
+
+# Immediate maturity merge
+[[claim]]
+id = "Safe"
+property = "A reviewed owner can merge once to the same staking account with no fee, preserving other awards, the prior ballot and full age dilution. An uncertain transfer stays held."
+assumptions = ["One member with a positive stake of 10, free earned maturity of 13, fee of 2, at most one intervening free award of 3, 3 lock states, and selected integer percentages including boundaries. An exclusive guard represents all conflicting stake operations. Storage, ledger implementation, timers, role validation, exact stable layouts and authorization bindings need separate implementation tests.", "A positive result denotes a verified exact mint. Only definitive first attempt failure can restore free maturity. Retry represents deduplication within the permitted window. This design makes no claim that an unresolved hold will eventually clear."]
+
+[[check]]
+name = "merge"
+kind = "model"
+claims = ["Safe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatemerge.cfg", "--witness", "NeverSplit", "--witness", "NeverAll", "--witness", "NeverEdge", "--witness", "NeverClock", "--witness", "NeverProof", "--witness", "NeverReturn", "--witness", "NeverAdded", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultpercent"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultpercent.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultminimum"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultminimum.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultfixed"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultfixed.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultcaller"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultcaller.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultreplay"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultreplay.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultbusy"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultbusy.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultcapacity"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultcapacity.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultround"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultround.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultroute"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultroute.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultunlocked"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultunlocked.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultforged"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultforged.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultrepeat"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultrepeat.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultambiguous"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultambiguous.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultfrozen"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultfrozen.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultcap"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultcap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergefaultreplace"
+kind = "control"
+claims = ["Safe"]
+violation = "Safe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Merge.tla", "--config", "proof/Immediatefaultreplace.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "MergeVaultSafe"
+property = "Each account is credited once or the hold is restored. Earlier queued mints and frozen votes survive KEEP and a second mint. Exited vaults can withdraw a confirmed new balance."
+assumptions = ["One exited or dissolved position, two distinct valid seat IDs, one queued payout, one possible award and one immediate merge. A settlement result denotes an authenticated reply. Busy denotes a competing read or withdrawal. The tag is outside legal seat IDs. Time, memory layout, callback failures and ledger routing are tested separately."]
+
+[[check]]
+name = "mergevault"
+kind = "model"
+claims = ["MergeVaultSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevault.cfg", "--witness", "NeverBoth", "--witness", "NeverOld", "--witness", "NeverChild", "--witness", "NeverNo", "--witness", "NeverInFlight", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultdrop"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultdrop.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultbusy"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultbusy.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultqueuekey"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultqueuekey.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultreserve"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultreserve.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultqueuehold"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultqueuehold.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultearly"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultearly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultsweep"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultsweep.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultclaim"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultclaim.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaulttopup"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaulttopup.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultexit"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultexit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultsnap"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultsnap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "mergevaultrewind"
+kind = "control"
+claims = ["MergeVaultSafe"]
+violation = "MergeVaultSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeVault.tla", "--config", "proof/mergevaultrewind.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "MergeRecoverySafe"
+property = "After the merge retry window an owner can recover a posted mint or restore free maturity upon complete exclusion. An incomplete read or stale result cannot release a second amount."
+assumptions = ["One blocked immediate merge, three possible receipt positions, exact ledger identity, no post-tip commit for a prior call on the configured synchronous ledger. A single extra award and competing receipt. Compress authenticated receipt recording and accounting into one abstract confirmation. Bounded witnesses do not establish eventual recovery."]
+
+[[check]]
+name = "recovermerge"
+kind = "model"
+claims = ["MergeRecoverySafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermerge.cfg", "--witness", "NeverRestored", "--witness", "NeverArchive", "--witness", "NeverReceipt", "--witness", "NeverConcurrent", "--witness", "NeverBlocked", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergeowner"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergeowner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergetime"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergetime.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergetip"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergetip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergearchive"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergearchive.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergecutoff"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergecutoff.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergeissuer"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergeissuer.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergegap"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergegap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergeretry"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergeretry.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergestale"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergestale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergereward"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergereward.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergereserve"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergereserve.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergeresend"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergeresend.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovermergedouble"
+kind = "control"
+claims = ["MergeRecoverySafe"]
+violation = "MergeRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/MergeRecovery.tla", "--config", "proof/recovermergedouble.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ExitRecoverySafe"
+property = "After expiry, only an owner can close an unresolved withdrawal on a contiguous absence proof. A posted payment accounts once. A failed fee debit preserves debt and releases both paired slots."
+assumptions = ["One blocked primary or child transfer and one or two original attempts. Three ordered ledger positions including an archive and inclusive clock boundary. The pinned CIV ledger orders prior dispatch before the replicated read. No guarantee of available history space, ledger availability, caller progress or compatibility with unrelated ledgers."]
+
+[[check]]
+name = "recoverexit"
+kind = "model"
+claims = ["ExitRecoverySafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexit.cfg", "--witness", "NeverPartial", "--witness", "NeverFull", "--witness", "NeverPrimary", "--witness", "NeverFee", "--witness", "NeverDebt", "--witness", "NeverSurplus", "--witness", "NeverStale", "--witness", "NeverAmbiguous", "--witness", "NeverChild", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitearly"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitearly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitforeign"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitforeign.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitroute"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitroute.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitchanged"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitchanged.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitbusy"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitbusy.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexittip"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexittip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitarchive"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitarchive.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitcutoff"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitcutoff.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitothermemo"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitothermemo.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitambiguous"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitambiguous.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitgap"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitgap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitretry"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitretry.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitrace"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitrace.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexithalf"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexithalf.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitpair"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitpair.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitprincipal"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitprincipal.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitdebt"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitdebt.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitresend"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitresend.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitreplay"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitreplay.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "recoverexitballot"
+kind = "control"
+claims = ["ExitRecoverySafe"]
+violation = "ExitRecoverySafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ExitRecovery.tla", "--config", "proof/recoverexitballot.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "HeldUntilProof"
+property = "Each withdrawal or merge stays held until its receipt or complete absence is verified. Progress alone never spends protected reservations."
+assumptions = ["One blocked withdrawal and one blocked maturity merge, complete pinned ledgers, a fixed immutable intent per operation, and one available reserved outcome each. Three reads or two remaining after a trusted prior cursor. Zero ordinary Funds records. Receipt or absence only, no ambiguous blocks.", "One discard of volatile progress, one append and one late callback. Revalidation of ownership and payment by the existing recovery path. Correct issuer becomes available. One cache slot per live hold. Fair repeated review, successful ledger reads and settlement. The model covers release of a hold or original receipt, not any subsequent new transfer."]
+
+
+[[check]]
+name = "rescansafe"
+kind = "model"
+claims = ["HeldUntilProof"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescansafe.cfg", "--witness", "NeverBoth", "--witness", "NeverAfterLoss", "--witness", "NeverRace", "--witness", "NeverMixed", "--witness", "NeverResume", "--witness", "NeverFull", "--witness", "NeverMint", "--witness", "NeverRestore", "--out-dir", "{out}"]
+
+[[check]]
+name = "rescanskip"
+kind = "control"
+claims = ["HeldUntilProof"]
+violation = "HeldUntilProof"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescanskip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rescanspend"
+kind = "control"
+claims = ["HeldUntilProof"]
+violation = "HeldUntilProof"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescanspend.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rescanunbacked"
+kind = "control"
+claims = ["HeldUntilProof"]
+violation = "HeldUntilProof"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescanunbacked.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rescanmovetip"
+kind = "control"
+claims = ["HeldUntilProof"]
+violation = "HeldUntilProof"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescanmovetip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rescanreplay"
+kind = "control"
+claims = ["HeldUntilProof"]
+violation = "HeldUntilProof"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescanreplay.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rescannoissuer"
+kind = "control"
+claims = ["HeldUntilProof"]
+violation = "HeldUntilProof"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescannoissuer.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rescanwrongrestore"
+kind = "control"
+claims = ["HeldUntilProof"]
+violation = "HeldUntilProof"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/ReservedScan.tla", "--config", "proof/rescanwrongrestore.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RelativeSafe"
+property = "An owner can add reviewed seconds, preserving a running countdown or explicitly restarting a fixed lock after expiry. Earlier votes, release of staked maturity and stake are preserved."
+assumptions = ["One fixed, running, boundary or expired lock, a normalized cap of eight and two execution times. One saved review, one retry after a change. Mismatching lock terms and busy states are inputs. Numeric width is checked in the Rust and installed tests."]
+
+[[check]]
+name = "relativedelay"
+kind = "model"
+claims = ["RelativeSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelay.cfg", "--witness", "NeverExtend", "--witness", "NeverRunning", "--witness", "NeverRelock", "--witness", "NeverBoundary", "--witness", "NeverClamped", "--witness", "NeverSaturated", "--witness", "NeverRefused", "--witness", "NeverStale", "--witness", "NeverRepeat", "--witness", "NeverZero", "--witness", "NeverTrap", "--witness", "NeverSigner", "--witness", "NeverBusy", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelayabsolute"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayAbsolute.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaynocap"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayNoCap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaydrop"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayDrop.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelayrestart"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayRestart.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaylose"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayLose.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaybackdate"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayBackdate.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelayrewrite"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayRewrite.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelayzero"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayZero.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaysigner"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelaySigner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaystale"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayStale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaywrongmode"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayWrongMode.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaybusy"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayBusy.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelayrepeat"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayRepeat.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelaytrap"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayTrap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "relativedelayelapsed"
+kind = "control"
+claims = ["RelativeSafe"]
+violation = "RelativeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RelativeDelay.tla", "--config", "proof/RelativeDelayElapsed.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RefreshSafe"
+property = "Owner credit uses elapsed age before dilution. Concurrent calls cannot capture an additional credit or change prior ballots."
+assumptions = ["Fixed observation time, two competing increments, age zero or seven and three staked units. One intervention, ledger observation and immutable older ballot. Voting bonus caps are tested separately."]
+
+[[check]]
+name = "refreshage"
+kind = "model"
+claims = ["RefreshSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefreshAge.tla", "--config", "proof/RefreshAge.cfg", "--witness", "NeverPartial", "--witness", "NeverFresh", "--witness", "NeverRace", "--witness", "NeverFee", "--witness", "NeverHold", "--witness", "NeverExtend", "--witness", "NeverRelock", "--witness", "NeverExit", "--witness", "NeverLow", "--witness", "NeverTrap", "--witness", "NeverUnavailable", "--witness", "NeverLost", "--witness", "NeverRetry", "--witness", "NeverOutsider", "--witness", "NeverZero", "--out-dir", "{out}"]
+
+[[check]]
+name = "refreshageearlycap"
+kind = "control"
+claims = ["RefreshSafe"]
+violation = "RefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefreshAge.tla", "--config", "proof/RefreshAgeEarlyCap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refreshageinherit"
+kind = "control"
+claims = ["RefreshSafe"]
+violation = "RefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefreshAge.tla", "--config", "proof/RefreshAgeInherit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refreshagestale"
+kind = "control"
+claims = ["RefreshSafe"]
+violation = "RefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefreshAge.tla", "--config", "proof/RefreshAgeStale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refreshagesweep"
+kind = "control"
+claims = ["RefreshSafe"]
+violation = "RefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefreshAge.tla", "--config", "proof/RefreshAgeSweep.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refreshagerelock"
+kind = "control"
+claims = ["RefreshSafe"]
+violation = "RefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefreshAge.tla", "--config", "proof/RefreshAgeRelock.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refreshagerewrite"
+kind = "control"
+claims = ["RefreshSafe"]
+violation = "RefreshSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefreshAge.tla", "--config", "proof/RefreshAgeRewrite.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RemainderSafe"
+property = "New motions use relocked residual stake while preserving critical, older and already frozen ballots and the fee reserve."
+assumptions = ["One position, one qualifying time comparison, one edit and one snapshot. Normalized fee of one, rejection cost of two and minimum of ten. Weight is before age and delay bonuses, with no staked maturity. Successful captures use IC message atomicity."]
+
+[[check]]
+name = "remaindervote"
+kind = "model"
+claims = ["RemainderSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVote.cfg", "--witness", "NeverVoice", "--witness", "NeverDust", "--witness", "NeverFull", "--witness", "NeverOld", "--witness", "NeverProtected", "--witness", "NeverFee", "--witness", "NeverExit", "--witness", "NeverTopUp", "--witness", "NeverRestart", "--witness", "NeverShort", "--witness", "NeverBusy", "--witness", "NeverOrdinary", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotecritical"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteCritical.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotecurrent"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteCurrent.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotemissing"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteMissing.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervoteshort"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteShort.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotebusy"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteBusy.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotefees"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteFees.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotepreimage"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVotePreimage.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervoterewrite"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteRewrite.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotetrap"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteTrap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotezero"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteZero.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "remaindervotedust"
+kind = "control"
+claims = ["RemainderSafe"]
+violation = "RemainderSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RemainderVote.tla", "--config", "proof/RemainderVoteDust.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "MetadataSafe"
+property = "Only a valid reviewed and adopted patch is applied, once and atomically. Unchanged fields survive. Stale overlapping edits cannot overwrite newer values. Distinct edits remain executable."
+assumptions = ["Two patches at revision zero over three abstract fields, one with multiple edits. Input checks, voter authorization, frozen critical tally, field versions, history space and execution window are abstract inputs. One future slot per proposal after the vote. An expired authority is modeled as a consumed slot. No eventual timer or network guarantee."]
+
+[[check]]
+name = "metadata"
+kind = "model"
+claims = ["MetadataSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadata.cfg", "--witness", "NeverBoth", "--witness", "NeverReverse", "--witness", "NeverPartial", "--witness", "NeverContest", "--witness", "NeverStale", "--witness", "NeverReject", "--witness", "NeverHeld", "--witness", "NeverTrap", "--witness", "NeverExpired", "--witness", "NeverReplay", "--witness", "NeverOwner", "--witness", "NeverBlind", "--witness", "NeverBudget", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataowner"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataowner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataempty"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataempty.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatamalformed"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatamalformed.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatabudget"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatabudget.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatastale"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatastale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatarejected"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatarejected.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataoneowner"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataoneowner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatasigner"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatasigner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatablind"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatablind.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataleak"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataleak.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatareplay"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatareplay.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatalate"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatalate.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataconflict"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataconflict.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataearly"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataearly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatamismatch"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatamismatch.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatatrap"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatatrap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatablock"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatablock.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataextra"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataextra.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadatadrop"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadatadrop.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "metadataomit"
+kind = "control"
+claims = ["MetadataSafe"]
+violation = "MetadataSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/Metadata.tla", "--config", "proof/metadataomit.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "TicketRaceSafe"
+property = "Only a current authenticated request creates an optional ticket. An old deletion cannot cancel a replacement. A balance must cover the current ticket increment before clipping. Late, trapped and underfunded reads preserve balances and tickets."
+assumptions = ["One initial or returning buyer with 0 or 2 deposited units credited, two tickets, two possible remaining capacities, one successful credit, one pending ledger response and explicit closure. Authorization includes the source subaccount length check. The observed balance is authentic."]
+
+[[check]]
+name = "ticketrace"
+kind = "model"
+claims = ["TicketRaceSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketrace.cfg", "--witness", "NeverNew", "--witness", "NeverDeny", "--witness", "NeverClip", "--witness", "NeverOwner", "--witness", "NeverWrong", "--witness", "NeverOld", "--witness", "NeverStale", "--witness", "NeverChanged", "--witness", "NeverShort", "--witness", "NeverRace", "--witness", "NeverTrap", "--witness", "NeverLate", "--witness", "NeverFirst", "--witness", "NeverAbove", "--witness", "NeverFree", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketracereplace"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketracereplace.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketracelimits"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketracelimits.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceauth"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceauth.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketracerequest"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketracerequest.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceforeign"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceforeign.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketracecancel"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketracecancel.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceold"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceold.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketracetotal"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketracetotal.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceclipped"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceclipped.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceclosed"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceclosed.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketracepin"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketracepin.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceminimum"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceminimum.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceexcess"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceexcess.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketracetrap"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketracetrap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketraceremove"
+kind = "control"
+claims = ["TicketRaceSafe"]
+violation = "TicketRaceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRace.tla", "--config", "proof/ticketraceremove.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "TicketRoomSafe"
+property = "A ticket reserves enough history for its own outcome. No admission spends the budget for direct participation, close, payment or refund. Cleanup never changes accepted funds."
+assumptions = ["Two seats and two active tickets, eight extra history slots and one extra refresh protected at each issuance. Aged entries are modeled as a homogeneous batch. Closing and payments draw on their independent allowance, and delivery is not guaranteed."]
+
+[[check]]
+name = "ticketroom"
+kind = "model"
+claims = ["TicketRoomSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroom.cfg", "--witness", "NeverPressure", "--witness", "NeverYoung", "--witness", "NeverOld", "--witness", "NeverAfter", "--witness", "NeverRefund", "--witness", "NeverPaid", "--witness", "NeverRefresh", "--witness", "NeverOrdinary", "--witness", "NeverCancel", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomover"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomover.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomlimit"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomlimit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomnohold"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomnohold.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomdebit"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomdebit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomearly"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomearly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomleak"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomleak.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomlose"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomlose.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketroomblock"
+kind = "control"
+claims = ["TicketRoomSafe"]
+violation = "TicketRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRoom.tla", "--config", "proof/ticketroomblock.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "TicketRefundSafe"
+property = "Even after cancellation or ticket removal, an unaccepted depositor keeps room for a first refund to the original buyer after commit or abort. An in-flight payment cannot be issued again."
+assumptions = ["One ticket-only principal who deposits above the ledger fee. One unit represents two journal slots. Existing obligations for all other buyers, activation and the treasury are already deducted. Checked capacity and one successful ledger response, no eventual service assumption."]
+
+[[check]]
+name = "ticketrefund"
+kind = "model"
+claims = ["TicketRefundSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefund.cfg", "--witness", "NeverDirect", "--witness", "NeverCancel", "--witness", "NeverAbort", "--witness", "NeverCommit", "--witness", "NeverPressure", "--witness", "NeverDeferred", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundomit"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundomit.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundforget"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundforget.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundswap"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundswap.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundfunds"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundfunds.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundrefresh"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundrefresh.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundretry"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundretry.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundleak"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundleak.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundredirect"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundredirect.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "ticketrefundtwice"
+kind = "control"
+claims = ["TicketRefundSafe"]
+violation = "TicketRefundSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/TicketRefund.tla", "--config", "proof/ticketrefundtwice.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RefundRoomSafe"
+property = "After activation or abort, another depositor can use genuinely free capacity without displacing accepted buyers or unaccepted ticket holders. Committed settlement keeps its original allowance."
+assumptions = ["One or two buyers, zero to two ticket-only depositors and up to two ordinary refund requests. Each unit is an admission and completion pair above existing holds. The existing committed-state path above the original watermark is abstracted away. The model measures additional access below that watermark, excluding fee dust, ledger delays and queue pressure."]
+
+[[check]]
+name = "refundroom"
+kind = "model"
+claims = ["RefundRoomSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefundRoom.tla", "--config", "proof/refundroom.cfg", "--witness", "NeverLive", "--witness", "NeverAbort", "--witness", "NeverHeld", "--witness", "NeverSwap", "--witness", "NeverFunds", "--witness", "NeverBoth", "--out-dir", "{out}"]
+
+[[check]]
+name = "refundroommissing"
+kind = "control"
+claims = ["RefundRoomSafe"]
+violation = "RefundRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefundRoom.tla", "--config", "proof/refundroommissing.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refundroomtaken"
+kind = "control"
+claims = ["RefundRoomSafe"]
+violation = "RefundRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefundRoom.tla", "--config", "proof/refundroomtaken.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refundroomearly"
+kind = "control"
+claims = ["RefundRoomSafe"]
+violation = "RefundRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefundRoom.tla", "--config", "proof/refundroomearly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refundroomfunds"
+kind = "control"
+claims = ["RefundRoomSafe"]
+violation = "RefundRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefundRoom.tla", "--config", "proof/refundroomfunds.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "refundroomold"
+kind = "control"
+claims = ["RefundRoomSafe"]
+violation = "RefundRoomSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RefundRoom.tla", "--config", "proof/refundroomold.cfg", "--out-dir", "{out}"]
+
+
+
+[[claim]]
+id = "RightsEditSafe"
+property = "Permission edits are atomic, revision checked and preserve a permanent owner. Voting managers can change only three voting rights. Membership reflects every nonempty assignment."
+assumptions = ["One target, a full or spare directory and one command. Ten singleton grants and three multi-right requests. Principal and role authentication are trusted."]
+
+[[check]]
+name = "rightsedit"
+kind = "model"
+claims = ["RightsEditSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightsedit.cfg", "--witness", "NeverOwner", "--witness", "NeverManage", "--witness", "NeverVote", "--witness", "NeverRefuse", "--witness", "NeverExisting", "--witness", "NeverRemove", "--witness", "NeverRevoke", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditowner"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditowner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditmanager"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditmanager.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditvoting"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditvoting.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditmixed"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditmixed.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditstale"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditstale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditoverfull"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditoverfull.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditindex"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditindex.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditpartial"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditpartial.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditunion"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditunion.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightseditbusy"
+kind = "control"
+claims = ["RightsEditSafe"]
+violation = "RightsEditSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsEdit.tla", "--config", "proof/rightseditbusy.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RightsUseSafe"
+property = "Each delegated operation needs its specific current right on this seat. Prior signatures cannot be replayed after replacement. Admitted effects retain their source and destination and complete at most once."
+assumptions = ["One seat with one right, one principal, one authorization followed by a possible removal and re-grant. Three scheduling phases. Ledger recovery and fees are tested separately."]
+
+[[check]]
+name = "rightsuse"
+kind = "model"
+claims = ["RightsUseSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsuse.cfg", "--witness", "NeverDeny", "--witness", "NeverFresh", "--witness", "NeverHold", "--witness", "NeverRevoked", "--witness", "NeverNew", "--witness", "NeverSubmit", "--witness", "NeverVote", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsusewrong"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsusewrong.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsuseseat"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsuseseat.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsuseold"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsuseold.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsuseepoch"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsuseepoch.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsuseowner"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsuseowner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsuseredirect"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsuseredirect.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsusedrop"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsusedrop.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsusereplay"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsusereplay.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsusecutoff"
+kind = "control"
+claims = ["RightsUseSafe"]
+violation = "RightsUseSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsUse.tla", "--config", "proof/rightsusecutoff.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RightsLifeSafe"
+property = "Every independently revocable right keeps space until removed or released. Split settlement can inherit only surviving rights. Partial or declined payouts preserve grants. A full payout invalidates old instructions."
+assumptions = ["Two rights, one source and one split, one terminal outcome. Only removals while pending. Ten free records including holds. Unrelated records can use free capacity."]
+
+[[check]]
+name = "rightslife"
+kind = "model"
+claims = ["RightsLifeSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslife.cfg", "--witness", "NeverChild", "--witness", "NeverSubset", "--witness", "NeverFailed", "--witness", "NeverPartial", "--witness", "NeverFee", "--witness", "NeverRestake", "--witness", "NeverDeclined", "--witness", "NeverRevoke", "--witness", "NeverLimit", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightslifenohold"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslifenohold.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightslifeskip"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslifeskip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsliferelease"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightsliferelease.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightslifecopy"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslifecopy.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightslifeearly"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslifeearly.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightslifeleak"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslifeleak.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightslifepartial"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslifepartial.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsliferestake"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightsliferestake.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightslifeblock"
+kind = "control"
+claims = ["RightsLifeSafe"]
+violation = "RightsLifeSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsLife.tla", "--config", "proof/rightslifeblock.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "RightsVoiceSafe"
+property = "Critical support needs two distinct owners and two distinct actual signing principals, counting the original submitter at publication even after grant changes."
+assumptions = ["Two owners each with two seats, three possible signers. Prior votes were signed by owners. Only direct Yes ballots change support. Identity uniqueness is not proof of distinct humans."]
+
+[[check]]
+name = "rightsvoice"
+kind = "model"
+claims = ["RightsVoiceSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsVoice.tla", "--config", "proof/rightsvoice.cfg", "--witness", "NeverSingle", "--witness", "NeverSiblings", "--witness", "NeverCross", "--witness", "NeverLate", "--witness", "NeverLegacy", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsvoiceauto"
+kind = "control"
+claims = ["RightsVoiceSafe"]
+violation = "RightsVoiceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsVoice.tla", "--config", "proof/rightsvoiceauto.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsvoiceowner"
+kind = "control"
+claims = ["RightsVoiceSafe"]
+violation = "RightsVoiceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsVoice.tla", "--config", "proof/rightsvoiceowner.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsvoiceactor"
+kind = "control"
+claims = ["RightsVoiceSafe"]
+violation = "RightsVoiceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsVoice.tla", "--config", "proof/rightsvoiceactor.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsvoicelegacy"
+kind = "control"
+claims = ["RightsVoiceSafe"]
+violation = "RightsVoiceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsVoice.tla", "--config", "proof/rightsvoicelegacy.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsvoicecross"
+kind = "control"
+claims = ["RightsVoiceSafe"]
+violation = "RightsVoiceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsVoice.tla", "--config", "proof/rightsvoicecross.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rightsvoicereset"
+kind = "control"
+claims = ["RightsVoiceSafe"]
+violation = "RightsVoiceSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/RightsVoice.tla", "--config", "proof/rightsvoicereset.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "IndexBindSafe"
+property = "Only fresh installations bind a distinct index. Pending sales require matching roles and both directions of the ledger binding. KEEP preserves old and new identity."
+assumptions = ["Distinctness abstracts identifier type, five service IDs, registered apps and origin controllers. One preflight per state with authenticated replies. Unindexed V11 roles stay unindexed. Controllers still need external verification."]
+
+[[check]]
+name = "indexbind"
+kind = "model"
+claims = ["IndexBindSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbind.cfg", "--witness", "NeverReject", "--witness", "NeverKeep", "--witness", "NeverLegacy", "--witness", "NeverOpen", "--witness", "NeverPeers", "--witness", "NeverChanged", "--witness", "NeverOffline", "--witness", "NeverExpire", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindcollision"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindcollision.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindmissing"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindmissing.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindretro"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindretro.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindreplace"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindreplace.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindpeer"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindpeer.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindroot"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindroot.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindforward"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindforward.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindbackward"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindbackward.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbindoutage"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbindoutage.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexbinddeadline"
+kind = "control"
+claims = ["IndexBindSafe"]
+violation = "IndexBindSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexBind.tla", "--config", "proof/indexbinddeadline.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "IndexSpendSafe"
+property = "Reject new protected grants, direct payouts and maturity requests for owners or delegates, including subaccounts. A lagging index cannot stop or authorize a payment or rewrite a retained receipt."
+assumptions = ["One previously permitted operation or new instruction. Existing service checks and payment-specific guards are assumed. An index alone cannot establish ledger execution."]
+
+[[check]]
+name = "indexspend"
+kind = "model"
+claims = ["IndexSpendSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspend.cfg", "--witness", "NeverBlock", "--witness", "NeverLegacy", "--witness", "NeverDown", "--witness", "NeverDelegated", "--witness", "NeverLag", "--witness", "NeverHold", "--witness", "NeverNormal", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendgrant"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendgrant.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendstake"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendstake.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendmaturity"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendmaturity.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendsub"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendsub.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspenddelegate"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspenddelegate.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendfunds"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendfunds.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendretry"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendretry.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendlost"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendlost.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexspendlegacy"
+kind = "control"
+claims = ["IndexSpendSafe"]
+violation = "IndexSpendSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexSpend.tla", "--config", "proof/indexspendlegacy.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "IndexPageSafe"
+property = "Newest first transaction pages advance strictly below the prior final ID. Page concatenation covers each matching record including ID zero exactly once despite a new ledger append. Subaccount pagination excludes the prior key."
+assumptions = ["Four ledger IDs, one later insertion above the initial high water mark, pages of one or two. Account identity fixed during a walk. Subaccount membership held fixed for ascending pages."]
+
+[[check]]
+name = "indexpage"
+kind = "model"
+claims = ["IndexPageSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpage.cfg", "--witness", "NeverEmpty", "--witness", "NeverZero", "--witness", "NeverGap", "--witness", "NeverAdded", "--witness", "NeverMaximum", "--witness", "NeverMany", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpageinclusive"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpageinclusive.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpageskip"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpageskip.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpagezero"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpagezero.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpagerestart"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpagerestart.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpageinsert"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpageinsert.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpageascending"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpageascending.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpagesub"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpagesub.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexpagecursor"
+kind = "control"
+claims = ["IndexPageSafe"]
+violation = "IndexPageSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexPage.tla", "--config", "proof/indexpagecursor.cfg", "--out-dir", "{out}"]
+
+[[claim]]
+id = "IndexViewSafe"
+property = "Wallet pages distinguish a synchronized observation from missing bindings, outage, lag and a changed ledger tip. Ledger receipts alone drive money decisions."
+assumptions = ["Block counts zero through three, optional append and independent binding checks bracketing the read. A matched count does not authenticate the index contents."]
+
+[[check]]
+name = "indexview"
+kind = "model"
+claims = ["IndexViewSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexview.cfg", "--witness", "NeverNone", "--witness", "NeverDown", "--witness", "NeverRebind", "--witness", "NeverLag", "--witness", "NeverRace", "--witness", "NeverDiverge", "--witness", "NeverEmpty", "--witness", "NeverMatch", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewcount"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewcount.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewahead"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewahead.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewmismatch"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewmismatch.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewbalance"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewbalance.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewchanged"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewchanged.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewoffline"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewoffline.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewsubstitution"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewsubstitution.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "indexviewreceipt"
+kind = "control"
+claims = ["IndexViewSafe"]
+violation = "IndexViewSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--tlc-jar", "{tlc}", "--model", "proof/IndexView.tla", "--config", "proof/indexviewreceipt.cfg", "--out-dir", "{out}"]

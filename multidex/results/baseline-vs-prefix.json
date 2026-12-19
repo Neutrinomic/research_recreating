@@ -1,0 +1,323 @@
+{
+  "identity": {
+    "profilerSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "node": "v24.22.3",
+    "ledgerSha256": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+    "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+  },
+  "workload": {
+    "seats": 12,
+    "burst": 6,
+    "profileBurst": 1,
+    "ordinaryOrder": [
+      "baseline",
+      "prefix",
+      "prefix",
+      "baseline",
+      "baseline",
+      "prefix"
+    ],
+    "scope": "Fresh PocketIC only. Pooled nearest ranks. Excludes funding, withdrawals, contention, capacity and profiling from spot timing.",
+    "profile": "Separate canister windows, replay includes no new send. Payment costs exclude status queries, ledger and approval. Heap page counts sum per-execution counts.",
+    "diagnostics": "No trace execution drops. Stack and module origin details truncated. Heap 481 x 65536 bytes, stable 0 pages in samples.",
+    "perInstall": {
+      "funded": 12,
+      "conflictRefusals": 5,
+      "capacityRefusals": 6,
+      "finalOrders": 128,
+      "finalFills": 78,
+      "finalCancellations": 1,
+      "reconciledLedgers": 5,
+      "confirmedPayouts": 1
+    }
+  },
+  "baseline": {
+    "wasmSha256": "67a7643864a010e6675173a12dd9ff2983a4648a7301b4df8a034e42383407a5",
+    "manifestSha256": "99f8f5773c9e586d3ec655d7e116da99cb11f7b22de271967da8521791dcc4ca",
+    "ordinary": {
+      "completed": 288,
+      "fills": 144,
+      "refusals": 0,
+      "undrained": 0,
+      "timeouts": 0,
+      "maxRounds": 1,
+      "ms": 982.745,
+      "p50Ms": 15.434,
+      "p95Ms": 20.45,
+      "updatesPerSec": 293.057,
+      "fillsPerSec": 146.528,
+      "cyclesPerUpdate": 10383470.167,
+      "runs": [
+        {
+          "cycles": 996813136,
+          "ms": 291.216,
+          "p50Ms": 13.689,
+          "p95Ms": 16.599,
+          "updatesPerSec": 329.652
+        },
+        {
+          "cycles": 996813136,
+          "ms": 342.799,
+          "p50Ms": 15.901,
+          "p95Ms": 22.022,
+          "updatesPerSec": 280.048
+        },
+        {
+          "cycles": 996813136,
+          "ms": 348.73,
+          "p50Ms": 16.295,
+          "p95Ms": 19.88,
+          "updatesPerSec": 275.284
+        }
+      ]
+    },
+    "samples": {
+      "pull": {
+        "instructions": 6867814,
+        "heapPageInstructions": 5840000,
+        "callPerform": 2,
+        "executionCount": 5,
+        "heapTouches": 43,
+        "heapWrites": 30,
+        "polls": 2,
+        "pollInstructions": 664648
+      },
+      "empty-book": {
+        "instructions": 331043,
+        "heapPageInstructions": 320000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 4,
+        "heapWrites": 0
+      },
+      "early-rest": {
+        "instructions": 1773246,
+        "heapPageInstructions": 1520000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 11,
+        "heapWrites": 8
+      },
+      "early-cross": {
+        "instructions": 1782371,
+        "heapPageInstructions": 1520000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 11,
+        "heapWrites": 8
+      },
+      "late-rest": {
+        "instructions": 1939880,
+        "heapPageInstructions": 1680000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 12,
+        "heapWrites": 9
+      },
+      "late-cross": {
+        "instructions": 2109422,
+        "heapPageInstructions": 1840000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 13,
+        "heapWrites": 10
+      },
+      "sweep": {
+        "instructions": 2245353,
+        "heapPageInstructions": 1840000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 13,
+        "heapWrites": 10
+      },
+      "cancel": {
+        "instructions": 2091891,
+        "heapPageInstructions": 1840000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 13,
+        "heapWrites": 10
+      },
+      "full-book": {
+        "instructions": 1016010,
+        "heapPageInstructions": 640000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 8,
+        "heapWrites": 0
+      },
+      "withdraw": {
+        "instructions": 7628745,
+        "heapPageInstructions": 6640000,
+        "callPerform": 2,
+        "executionCount": 5,
+        "heapTouches": 48,
+        "heapWrites": 35,
+        "polls": 2,
+        "pollInstructions": 665590
+      },
+      "replay": {
+        "instructions": 576202,
+        "heapPageInstructions": 560000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 5,
+        "heapWrites": 2
+      }
+    }
+  },
+  "prefix": {
+    "wasmSha256": "da0935e022aefc80d67075f92127e0e6e9e7d4fab7007214613f6d5cbdfc9490",
+    "manifestSha256": "406c1b199e8dff05cf37daa5841e73155e75ef21863573e38909df0e4f6906cb",
+    "ordinary": {
+      "completed": 288,
+      "fills": 144,
+      "refusals": 0,
+      "undrained": 0,
+      "timeouts": 0,
+      "maxRounds": 1,
+      "ms": 899.308,
+      "p50Ms": 13.988,
+      "p95Ms": 19.815,
+      "updatesPerSec": 320.246,
+      "fillsPerSec": 160.123,
+      "cyclesPerUpdate": 10309792.167,
+      "runs": [
+        {
+          "cycles": 989740048,
+          "ms": 263.896,
+          "p50Ms": 12.691,
+          "p95Ms": 14.517,
+          "updatesPerSec": 363.78
+        },
+        {
+          "cycles": 989740048,
+          "ms": 333.667,
+          "p50Ms": 15.434,
+          "p95Ms": 20.351,
+          "updatesPerSec": 287.712
+        },
+        {
+          "cycles": 989740048,
+          "ms": 301.745,
+          "p50Ms": 14.127,
+          "p95Ms": 20.158,
+          "updatesPerSec": 318.15
+        }
+      ]
+    },
+    "samples": {
+      "pull": {
+        "instructions": 6770960,
+        "heapPageInstructions": 5840000,
+        "callPerform": 2,
+        "executionCount": 5,
+        "heapTouches": 43,
+        "heapWrites": 30,
+        "polls": 2,
+        "pollInstructions": 664648
+      },
+      "empty-book": {
+        "instructions": 331043,
+        "heapPageInstructions": 320000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 4,
+        "heapWrites": 0
+      },
+      "early-rest": {
+        "instructions": 1729470,
+        "heapPageInstructions": 1520000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 11,
+        "heapWrites": 8
+      },
+      "early-cross": {
+        "instructions": 1739653,
+        "heapPageInstructions": 1520000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 11,
+        "heapWrites": 8
+      },
+      "late-rest": {
+        "instructions": 1908200,
+        "heapPageInstructions": 1680000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 12,
+        "heapWrites": 9
+      },
+      "late-cross": {
+        "instructions": 2078800,
+        "heapPageInstructions": 1840000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 13,
+        "heapWrites": 10
+      },
+      "sweep": {
+        "instructions": 2222379,
+        "heapPageInstructions": 1840000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 13,
+        "heapWrites": 10
+      },
+      "cancel": {
+        "instructions": 2066403,
+        "heapPageInstructions": 1840000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 13,
+        "heapWrites": 10
+      },
+      "full-book": {
+        "instructions": 1016010,
+        "heapPageInstructions": 640000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 8,
+        "heapWrites": 0
+      },
+      "withdraw": {
+        "instructions": 7578025,
+        "heapPageInstructions": 6640000,
+        "callPerform": 2,
+        "executionCount": 5,
+        "heapTouches": 48,
+        "heapWrites": 35,
+        "polls": 2,
+        "pollInstructions": 665590
+      },
+      "replay": {
+        "instructions": 576202,
+        "heapPageInstructions": 560000,
+        "callPerform": 0,
+        "executionCount": 1,
+        "heapTouches": 5,
+        "heapWrites": 2
+      }
+    }
+  },
+  "deltaPercent": {
+    "updatesPerSec": 9.278,
+    "cyclesPerUpdate": -0.71,
+    "p95Ms": -3.105,
+    "p50Ms": -9.369,
+    "instructions": {
+      "pull": -1.41,
+      "empty-book": 0,
+      "early-rest": -2.469,
+      "early-cross": -2.397,
+      "late-rest": -1.633,
+      "late-cross": -1.452,
+      "sweep": -1.023,
+      "cancel": -1.218,
+      "full-book": 0,
+      "withdraw": -0.665,
+      "replay": 0
+    }
+  }
+}

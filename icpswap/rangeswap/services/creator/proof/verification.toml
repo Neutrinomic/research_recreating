@@ -1,0 +1,46 @@
+version = 1
+inputs = ["proof", "client.mjs", "client.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeCreator"
+property = "Each client update needs fresh confirmation, the pinned session and the required launch conditions. Spending and returning a code are mutually exclusive. Refunds retain the original issuance price."
+assumptions = ["One owner, one right, a single price change and loss of availability, one funding and one withdrawal. Eligibility abstracts canonical price, queue, registry and launch validation at review time. Registry receipts are authoritative. Reconciliation is a separate confirmation. No progress or race-free admission guarantee."]
+
+[[check]]
+name = "creator"
+kind = "model"
+claims = ["SafeCreator"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Creator.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverActivated", "--witness", "NeverRepriced", "--witness", "NeverStale", "--witness", "NeverPending", "--out-dir", "{out}"]
+
+[[check]]
+name = "repricing"
+kind = "control"
+claims = ["SafeCreator"]
+violation = "SafeCreator"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Creator.tla", "--config", "proof/Price.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "noqueue"
+kind = "control"
+claims = ["SafeCreator"]
+violation = "SafeCreator"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Creator.tla", "--config", "proof/Gate.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "noapproval"
+kind = "control"
+claims = ["SafeCreator"]
+violation = "SafeCreator"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Creator.tla", "--config", "proof/Consent.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["SafeCreator"]
+command = ["node", "--test", "client.test.mjs"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafeCreator"]
+command = ["{cli}", "test", "--artifact", "../../target/registry/candidate8-pin/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

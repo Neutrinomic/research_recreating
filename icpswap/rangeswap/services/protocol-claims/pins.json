@@ -1,0 +1,7 @@
+{
+  "preflight": "compiler-policy-match",
+  "wasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+  "fresh": "cd2d682dc9b8b460cdf2507dfe88cee02b3bad608d4d8ea1b095ad81cb2b9864",
+  "keep": "a7a9583b81123f11fd754871b8d1fb73a80373c9e48bfe08e9f929a66416ce61",
+  "artifacts": "/srv/shared/exptemp_icpswap/rangeswap/services/protocol-claims/target/exact"
+}

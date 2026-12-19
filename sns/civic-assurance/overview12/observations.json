@@ -1,0 +1,1262 @@
+{
+  "wasm": "3243f463b42923b02b62d453670ec03694606a76485c017f5e516ea5cae43061",
+  "scope": "Individual observations only. No aggregate V12 qualification.",
+  "planned": 137,
+  "native": {
+    "audit": 9,
+    "council": 90,
+    "funds": 23,
+    "grants": 9,
+    "history": 14,
+    "ledger": 5,
+    "root": 3,
+    "swap": 17,
+    "upgrades": 22,
+    "workflows": 12
+  },
+  "sns": {
+    "governance": {
+      "partial": 13,
+      "local": 1,
+      "missing": 10
+    },
+    "root": {
+      "partial": 3,
+      "missing": 10
+    },
+    "swap": {
+      "partial": 14,
+      "local": 1,
+      "missing": 5
+    },
+    "ledger": {
+      "dependency": 28
+    },
+    "archive": {
+      "dependency": 9
+    },
+    "index": {
+      "local": 7
+    },
+    "deployer": {
+      "dependency": 15
+    },
+    "treasury_manager": {
+      "missing": 4
+    },
+    "command": {
+      "partial": 12,
+      "local": 1
+    },
+    "configure": {
+      "partial": 1,
+      "local": 4
+    },
+    "proposal": {
+      "partial": 5,
+      "missing": 14
+    },
+    "permission": {
+      "partial": 10
+    }
+  },
+  "manifests": {
+    "31bbfb340d281b2f0c8c463c887f9e734c698fa3a60e5f944bf0d76cbcbabb60": "target/index12/pilot/build/civic.manifest.json",
+    "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022": "target/index12/early/build/civic.manifest.json",
+    "9819baf446e1e847438424f01df89d7377954643dff5eded739dce5430a433e5": "target/index12/first-qualification/civic-v12-checks/build/civic.manifest.json",
+    "cdab463a9509195c3f6c8eb611cc9c0e26d9da9b55053e74839a018529ae2ca6": "target/verified12/release/civic.manifest.json",
+    "da6e40e2e6b2d44b92908f3e1ad3a42171936c935e1c03685e74af29eee490a6": "target/index12/first-qualification/verified12/release/civic.manifest.json"
+  },
+  "installed": {
+    "journeys": {
+      "script": "test/rehearse.mjs",
+      "receipt": "target/index12/first-qualification/civic-v12-checks/journeys.json",
+      "manifest": "9819baf446e1e847438424f01df89d7377954643dff5eded739dce5430a433e5",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "archive": {
+      "script": "test/archive.mjs",
+      "receipt": "target/index12/first-qualification/civic-v12-checks/archive.json",
+      "manifest": "9819baf446e1e847438424f01df89d7377954643dff5eded739dce5430a433e5",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "launch": {
+      "script": "test/launch.mjs",
+      "receipt": "target/index12/first-qualification/civic-v12-checks/launch.json",
+      "manifest": "9819baf446e1e847438424f01df89d7377954643dff5eded739dce5430a433e5",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "certified": {
+      "script": "test/certified.mjs",
+      "receipt": "target/index12/first-qualification/civic-v12-checks/certified.json",
+      "manifest": "9819baf446e1e847438424f01df89d7377954643dff5eded739dce5430a433e5",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "refundqueue": {
+      "script": "test/queue.mjs",
+      "receipt": "target/index12/first-qualification/civic-v12-checks/refundqueue.json",
+      "manifest": "9819baf446e1e847438424f01df89d7377954643dff5eded739dce5430a433e5",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "handoff": {
+      "script": "test/handoff.mjs",
+      "receipt": "target/index12/first-qualification/civic-v12-checks/handoff.json",
+      "manifest": "9819baf446e1e847438424f01df89d7377954643dff5eded739dce5430a433e5",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "exitqueue": {
+      "script": "test/queue-exits.mjs",
+      "receipt": "target/index12/early/exitqueue.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "councilgraph": {
+      "script": "test/council-graph.mjs",
+      "receipt": "target/index12/pilot/councilgraph/installed-test.json",
+      "manifest": "31bbfb340d281b2f0c8c463c887f9e734c698fa3a60e5f944bf0d76cbcbabb60",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "stakeread": {
+      "script": "test/stake-read.mjs",
+      "receipt": "target/index12/early/stakeread.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "activation": {
+      "script": "test/activation.mjs",
+      "receipt": "target/index12/early/activation.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "recoveryorder": {
+      "script": "test/recovery-order.mjs",
+      "receipt": "target/index12/early/recoveryorder.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "rolldeadline": {
+      "script": "test/roll-deadline.mjs",
+      "receipt": "target/index12/early/rolldeadline.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "policywindow": {
+      "script": "test/policy-window.mjs",
+      "receipt": "target/index12/early/policywindow.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "upgradegate": {
+      "script": "test/upgrade-gate.mjs",
+      "receipt": "target/index12/early/upgradegate.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journalreplay": {
+      "script": "test/replay-journal.mjs",
+      "receipt": "target/index12/replay-journal-pinned.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "settlementqueue": {
+      "script": "test/queue-settlements.mjs",
+      "receipt": "target/index12/early/settlementqueue.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "launchvote": {
+      "script": "test/launch-vote.mjs",
+      "receipt": "target/index12/early/launchvote.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "timerlaunch": {
+      "script": "test/timer-launch.mjs",
+      "receipt": "target/index12/early/timerlaunch.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "largeabort": {
+      "script": "test/abort-at-scale.mjs",
+      "receipt": "target/index12/early/largeabort.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "civickeep": {
+      "script": "test/civic-keep.mjs",
+      "receipt": "target/index12/early/civickeep.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "autosale": {
+      "script": "test/auto-sale.mjs",
+      "receipt": "target/index12/early/autosale.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "topup": {
+      "script": "test/top-up.mjs",
+      "receipt": "target/index12/early/topup.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "motionkey": {
+      "script": "test/motion-key.mjs",
+      "receipt": "target/index12/early/motionkey.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "stablehistory": {
+      "script": "test/stable-history.mjs",
+      "receipt": "target/index12/early/stablehistory.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeyexit": {
+      "script": "test/journey-exit.mjs",
+      "receipt": "target/index12/early/journeyexit.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeystake": {
+      "script": "test/journey-stake.mjs",
+      "receipt": "target/index12/early/journeystake.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeypolls": {
+      "script": "test/journey-polls.mjs",
+      "receipt": "target/index12/early/journeypolls.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeymany": {
+      "script": "test/journey-many.mjs",
+      "receipt": "target/index12/early/journeymany.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeyexecute": {
+      "script": "test/journey-execute.mjs",
+      "receipt": "target/index12/early/journeyexecute.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeyupgrade": {
+      "script": "test/journey-upgrade.mjs",
+      "receipt": "target/index12/early/journeyupgrade.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeydemo": {
+      "script": "examples/try-civic.mjs",
+      "receipt": "target/index12/example.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "journeygrowth": {
+      "script": "test/growth.mjs",
+      "receipt": "target/index12/early/journeygrowth.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "snsneurons": {
+      "script": "test/sns-neurons.mjs",
+      "receipt": "target/index12/neurons.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "snsrewards": {
+      "script": "test/sns-rewards.mjs",
+      "receipt": "target/index12/early/snsrewards.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "snsmerge": {
+      "script": "test/merge.mjs",
+      "receipt": "target/index12/early/snsmerge.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "mergerecovery": {
+      "script": "test/merge-recovery.mjs",
+      "receipt": "target/index12/early/mergerecovery.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "exitrecovery": {
+      "script": "test/exit-recovery.mjs",
+      "receipt": "target/index12/early/exitrecovery.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "exitagain": {
+      "script": "test/exit-again.mjs",
+      "receipt": "target/index12/early/exitagain.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "snskeep": {
+      "script": "test/sns-keep.mjs",
+      "receipt": "target/index12/early/snskeep.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "appcustody": {
+      "script": "test/app-custody.mjs",
+      "receipt": "target/index12/early/appcustody.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "recipientguard": {
+      "script": "test/recipient-guard.mjs",
+      "receipt": "target/index12/early/recipientguard.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "payoutguard": {
+      "script": "test/payout-guard.mjs",
+      "receipt": "target/index12/early/payoutguard.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "queuelimit": {
+      "script": "test/sns-queue-cap.mjs",
+      "receipt": "target/index12/early/queuelimit.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "neuronrights": {
+      "script": "test/permissions.mjs",
+      "receipt": "target/index12/early/neuronrights.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "delegatedfunds": {
+      "script": "test/permission-payments.mjs",
+      "receipt": "target/index12/delegated.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "walletindex": {
+      "script": "test/index.mjs",
+      "receipt": "target/index12/third.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "saleticket": {
+      "script": "test/tickets.mjs",
+      "receipt": "target/index12/early/saleticket.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "bidrefresh": {
+      "script": "test/refresh-bids.mjs",
+      "receipt": "target/index12/early/bidrefresh.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "dissolvetarget": {
+      "script": "test/timestamp.mjs",
+      "receipt": "target/index12/early/dissolvetarget.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "remaindervote": {
+      "script": "test/remainder.mjs",
+      "receipt": "target/index12/early/remaindervote.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "profilepages": {
+      "script": "test/metadata-pages.mjs",
+      "receipt": "target/index12/early/profilepages.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "profilevote": {
+      "script": "test/metadata.mjs",
+      "receipt": "target/index12/early/profilevote.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "relativedelay": {
+      "script": "test/relative.mjs",
+      "receipt": "target/index12/early/relativedelay.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "relockmaturity": {
+      "script": "test/relative-maturity.mjs",
+      "receipt": "target/index12/early/relockmaturity.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "fairness": {
+      "script": "test/fairness.mjs",
+      "receipt": "target/index12/early/fairness.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "grantorder": {
+      "script": "test/grant-order.mjs",
+      "receipt": "target/index12/early/grantorder.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "settlementhelp": {
+      "script": "test/settlement-help.mjs",
+      "receipt": "target/index12/early/settlementhelp.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "expiredsettlement": {
+      "script": "test/expired-settlement.mjs",
+      "receipt": "target/index12/early/expiredsettlement.json",
+      "manifest": "4494ba4b051b040d64a7a4a8d4cecc13c3199c4cc618b3ab7dfa3571297a6022",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    }
+  },
+  "models": {
+    "main": {
+      "models": 13,
+      "states": 234396,
+      "witnesses": 124,
+      "controls": 20,
+      "directory": "target/civic-v12-checks",
+      "details": [
+        {
+          "name": "swap",
+          "module": "LaunchGate",
+          "states": 682,
+          "witnesses": 8
+        },
+        {
+          "name": "transfer",
+          "module": "Transfer",
+          "states": 1336,
+          "witnesses": 7
+        },
+        {
+          "name": "custody",
+          "module": "Custody",
+          "states": 4665,
+          "witnesses": 9
+        },
+        {
+          "name": "stake",
+          "module": "Stake",
+          "states": 2158,
+          "witnesses": 6
+        },
+        {
+          "name": "roll",
+          "module": "Roll",
+          "states": 583,
+          "witnesses": 4
+        },
+        {
+          "name": "ballot",
+          "module": "Ballot",
+          "states": 175422,
+          "witnesses": 13
+        },
+        {
+          "name": "policy",
+          "module": "Policy",
+          "states": 2984,
+          "witnesses": 13
+        },
+        {
+          "name": "treasury",
+          "module": "Treasury",
+          "states": 6090,
+          "witnesses": 9
+        },
+        {
+          "name": "upgrade",
+          "module": "Upgrade",
+          "states": 18423,
+          "witnesses": 12
+        },
+        {
+          "name": "recorded",
+          "module": "Recorded",
+          "states": 284,
+          "witnesses": 13
+        },
+        {
+          "name": "sweeporder",
+          "module": "SweepOrder",
+          "states": 628,
+          "witnesses": 2
+        },
+        {
+          "name": "voteroom",
+          "module": "VoteRoom",
+          "states": 12997,
+          "witnesses": 8
+        },
+        {
+          "name": "soleopening",
+          "module": "SoleRoot",
+          "states": 8144,
+          "witnesses": 20
+        }
+      ],
+      "controlsByModule": {
+        "LaunchGate": 2,
+        "Transfer": 1,
+        "Custody": 1,
+        "Stake": 1,
+        "Roll": 1,
+        "Ballot": 4,
+        "Policy": 4,
+        "Treasury": 1,
+        "Upgrade": 1,
+        "Recorded": 1,
+        "SweepOrder": 1,
+        "VoteRoom": 1,
+        "SoleRoot": 1
+      }
+    },
+    "projections": {
+      "models": 49,
+      "states": 75743,
+      "witnesses": 391,
+      "controls": 350,
+      "directory": "target/civic-v12-checks/projections/design",
+      "details": [
+        {
+          "name": "stakeread",
+          "module": "StakeRead",
+          "states": 1688,
+          "witnesses": 6
+        },
+        {
+          "name": "activation",
+          "module": "Activation",
+          "states": 191,
+          "witnesses": 8
+        },
+        {
+          "name": "recoveryorder",
+          "module": "RecoveryOrder",
+          "states": 1041,
+          "witnesses": 6
+        },
+        {
+          "name": "rolldeadline",
+          "module": "RollDeadline",
+          "states": 685,
+          "witnesses": 6
+        },
+        {
+          "name": "upgradegate",
+          "module": "UpgradeGate",
+          "states": 59,
+          "witnesses": 7
+        },
+        {
+          "name": "paired",
+          "module": "Paired",
+          "states": 556,
+          "witnesses": 7
+        },
+        {
+          "name": "launchvote",
+          "module": "LaunchVote",
+          "states": 3253,
+          "witnesses": 6
+        },
+        {
+          "name": "compact",
+          "module": "Compact",
+          "states": 161,
+          "witnesses": 6
+        },
+        {
+          "name": "civickeep",
+          "module": "CivicKeep",
+          "states": 24,
+          "witnesses": 4
+        },
+        {
+          "name": "settlebatch",
+          "module": "SettleBatch",
+          "states": 249,
+          "witnesses": 6
+        },
+        {
+          "name": "autosale",
+          "module": "AutoSale",
+          "states": 239,
+          "witnesses": 7
+        },
+        {
+          "name": "topup",
+          "module": "TopUp",
+          "states": 5245,
+          "witnesses": 15
+        },
+        {
+          "name": "motionkey",
+          "module": "MotionKey",
+          "states": 6791,
+          "witnesses": 16
+        },
+        {
+          "name": "runway",
+          "module": "Runway",
+          "states": 1622,
+          "witnesses": 8
+        },
+        {
+          "name": "mandateroom",
+          "module": "MandateRoom",
+          "states": 234,
+          "witnesses": 5
+        },
+        {
+          "name": "journeystake",
+          "module": "JourneyStake",
+          "states": 87,
+          "witnesses": 6
+        },
+        {
+          "name": "journeypolls",
+          "module": "JourneyPolls",
+          "states": 5107,
+          "witnesses": 5
+        },
+        {
+          "name": "journeyexecute",
+          "module": "JourneyExecute",
+          "states": 19986,
+          "witnesses": 2
+        },
+        {
+          "name": "journeyupgrade",
+          "module": "JourneyUpgrade",
+          "states": 288,
+          "witnesses": 3
+        },
+        {
+          "name": "beneficiary",
+          "module": "Beneficiary",
+          "states": 126,
+          "witnesses": 7
+        },
+        {
+          "name": "buyerrefresh",
+          "module": "BuyerRefresh",
+          "states": 1439,
+          "witnesses": 12
+        },
+        {
+          "name": "dissolvetarget",
+          "module": "DissolveTarget",
+          "states": 76,
+          "witnesses": 15
+        },
+        {
+          "name": "fairaccess",
+          "module": "FairAccess",
+          "states": 70,
+          "witnesses": 12
+        },
+        {
+          "name": "grantorder",
+          "module": "GrantOrder",
+          "states": 60,
+          "witnesses": 10
+        },
+        {
+          "name": "recoveryroom",
+          "module": "RecoveryRoom",
+          "states": 43,
+          "witnesses": 5
+        },
+        {
+          "name": "apprecovery",
+          "module": "AppRecovery",
+          "states": 18,
+          "witnesses": 6
+        },
+        {
+          "name": "settlementhelp",
+          "module": "SettlementHelp",
+          "states": 750,
+          "witnesses": 7
+        },
+        {
+          "name": "expired",
+          "module": "ExpiredSettlement",
+          "states": 224,
+          "witnesses": 8
+        },
+        {
+          "name": "merge",
+          "module": "Merge",
+          "states": 210,
+          "witnesses": 7
+        },
+        {
+          "name": "mergevault",
+          "module": "MergeVault",
+          "states": 100,
+          "witnesses": 5
+        },
+        {
+          "name": "recovermerge",
+          "module": "MergeRecovery",
+          "states": 264,
+          "witnesses": 5
+        },
+        {
+          "name": "recoverexit",
+          "module": "ExitRecovery",
+          "states": 1536,
+          "witnesses": 9
+        },
+        {
+          "name": "rescansafe",
+          "module": "ReservedScan",
+          "states": 4572,
+          "witnesses": 8
+        },
+        {
+          "name": "relativedelay",
+          "module": "RelativeDelay",
+          "states": 161,
+          "witnesses": 13
+        },
+        {
+          "name": "refreshage",
+          "module": "RefreshAge",
+          "states": 5245,
+          "witnesses": 15
+        },
+        {
+          "name": "remaindervote",
+          "module": "RemainderVote",
+          "states": 600,
+          "witnesses": 12
+        },
+        {
+          "name": "metadata",
+          "module": "Metadata",
+          "states": 340,
+          "witnesses": 13
+        },
+        {
+          "name": "ticketrace",
+          "module": "TicketRace",
+          "states": 8408,
+          "witnesses": 15
+        },
+        {
+          "name": "ticketroom",
+          "module": "TicketRoom",
+          "states": 1123,
+          "witnesses": 9
+        },
+        {
+          "name": "ticketrefund",
+          "module": "TicketRefund",
+          "states": 164,
+          "witnesses": 6
+        },
+        {
+          "name": "refundroom",
+          "module": "RefundRoom",
+          "states": 1249,
+          "witnesses": 6
+        },
+        {
+          "name": "rightsedit",
+          "module": "RightsEdit",
+          "states": 191,
+          "witnesses": 7
+        },
+        {
+          "name": "rightsuse",
+          "module": "RightsUse",
+          "states": 132,
+          "witnesses": 7
+        },
+        {
+          "name": "rightslife",
+          "module": "RightsLife",
+          "states": 469,
+          "witnesses": 9
+        },
+        {
+          "name": "rightsvoice",
+          "module": "RightsVoice",
+          "states": 162,
+          "witnesses": 5
+        },
+        {
+          "name": "indexbind",
+          "module": "IndexBind",
+          "states": 31,
+          "witnesses": 8
+        },
+        {
+          "name": "indexspend",
+          "module": "IndexSpend",
+          "states": 72,
+          "witnesses": 7
+        },
+        {
+          "name": "indexpage",
+          "module": "IndexPage",
+          "states": 286,
+          "witnesses": 6
+        },
+        {
+          "name": "indexview",
+          "module": "IndexView",
+          "states": 116,
+          "witnesses": 8
+        }
+      ],
+      "controlsByModule": {
+        "StakeRead": 3,
+        "Activation": 3,
+        "RecoveryOrder": 2,
+        "RollDeadline": 2,
+        "UpgradeGate": 2,
+        "Paired": 2,
+        "LaunchVote": 3,
+        "Compact": 3,
+        "CivicKeep": 4,
+        "SettleBatch": 2,
+        "AutoSale": 4,
+        "TopUp": 5,
+        "MotionKey": 6,
+        "Runway": 3,
+        "MandateRoom": 1,
+        "JourneyStake": 1,
+        "JourneyPolls": 3,
+        "JourneyExecute": 3,
+        "JourneyUpgrade": 2,
+        "Beneficiary": 5,
+        "BuyerRefresh": 8,
+        "DissolveTarget": 13,
+        "FairAccess": 13,
+        "GrantOrder": 9,
+        "RecoveryRoom": 4,
+        "AppRecovery": 4,
+        "SettlementHelp": 5,
+        "ExpiredSettlement": 9,
+        "Merge": 16,
+        "MergeVault": 12,
+        "MergeRecovery": 13,
+        "ExitRecovery": 20,
+        "ReservedScan": 7,
+        "RelativeDelay": 15,
+        "RefreshAge": 6,
+        "RemainderVote": 11,
+        "Metadata": 20,
+        "TicketRace": 15,
+        "TicketRoom": 8,
+        "TicketRefund": 9,
+        "RefundRoom": 5,
+        "RightsEdit": 10,
+        "RightsUse": 9,
+        "RightsLife": 9,
+        "RightsVoice": 6,
+        "IndexBind": 10,
+        "IndexSpend": 9,
+        "IndexPage": 8,
+        "IndexView": 8
+      }
+    },
+    "sns": {
+      "models": 11,
+      "states": 34138,
+      "witnesses": 106,
+      "controls": 87,
+      "directory": "target/index12/first-qualification/civic-v12-checks/snsmodels",
+      "details": [
+        {
+          "name": "neuronsplit",
+          "module": "NeuronSplit",
+          "states": 21152,
+          "witnesses": 19
+        },
+        {
+          "name": "votingrewards",
+          "module": "VotingRewards",
+          "states": 462,
+          "witnesses": 5
+        },
+        {
+          "name": "rewardmaturity",
+          "module": "RewardMaturity",
+          "states": 1258,
+          "witnesses": 7
+        },
+        {
+          "name": "portionexit",
+          "module": "PortionExit",
+          "states": 552,
+          "witnesses": 10
+        },
+        {
+          "name": "splitinheritance",
+          "module": "SplitInheritance",
+          "states": 3236,
+          "witnesses": 14
+        },
+        {
+          "name": "rewardschedule",
+          "module": "RewardSchedule",
+          "states": 563,
+          "witnesses": 8
+        },
+        {
+          "name": "rewardballots",
+          "module": "RewardBallots",
+          "states": 3306,
+          "witnesses": 9
+        },
+        {
+          "name": "payoutaccount",
+          "module": "PayoutAccount",
+          "states": 328,
+          "witnesses": 14
+        },
+        {
+          "name": "retaincivic",
+          "module": "RetainCivic",
+          "states": 110,
+          "witnesses": 5
+        },
+        {
+          "name": "earningexit",
+          "module": "EarningExit",
+          "states": 106,
+          "witnesses": 4
+        },
+        {
+          "name": "maturityqueue",
+          "module": "MaturityQueue",
+          "states": 3065,
+          "witnesses": 11
+        }
+      ],
+      "controlsByModule": {
+        "NeuronSplit": 6,
+        "VotingRewards": 7,
+        "RewardMaturity": 7,
+        "PortionExit": 8,
+        "SplitInheritance": 10,
+        "RewardSchedule": 6,
+        "RewardBallots": 9,
+        "PayoutAccount": 10,
+        "RetainCivic": 5,
+        "EarningExit": 5,
+        "MaturityQueue": 14
+      }
+    },
+    "sole": {
+      "models": 3,
+      "states": 24432,
+      "witnesses": 25,
+      "controls": 19,
+      "directory": "target/index12/first-qualification/civic-v12-checks/solemodels",
+      "details": [
+        {
+          "name": "sole",
+          "module": "SoleRoot",
+          "states": 8144,
+          "witnesses": 20
+        },
+        {
+          "name": "members",
+          "module": "SoleRoot",
+          "states": 8144,
+          "witnesses": 3
+        },
+        {
+          "name": "authorities",
+          "module": "SoleRoot",
+          "states": 8144,
+          "witnesses": 2
+        }
+      ],
+      "controlsByModule": {
+        "SoleRoot": 19
+      }
+    }
+  },
+  "workflows": {
+    "settlementpath": {
+      "id": "civic.settlement",
+      "checkpoints": 3,
+      "report": "target/index12/first-qualification/civic-v12-checks/settlementpath/report.json"
+    },
+    "returnpath": {
+      "id": "civic.return_app",
+      "checkpoints": 3,
+      "report": "target/index12/first-qualification/civic-v12-checks/returnpath/report.json"
+    },
+    "installpath": {
+      "id": "civic.upgrade",
+      "checkpoints": 4,
+      "report": "target/index12/first-qualification/civic-v12-checks/installpath/report.json"
+    },
+    "salelive": {
+      "id": "civic.payment",
+      "checkpoints": 2,
+      "report": "target/index12/first-qualification/civic-v12-checks/salelive/report.json"
+    },
+    "saleabort": {
+      "id": "civic.payment",
+      "checkpoints": 2,
+      "report": "target/index12/first-qualification/civic-v12-checks/saleabort/report.json"
+    },
+    "spendpath": {
+      "id": "civic.payment",
+      "checkpoints": 3,
+      "report": "target/index12/first-qualification/civic-v12-checks/spendpath/report.json"
+    },
+    "exitpath": {
+      "id": "civic.payment",
+      "checkpoints": 2,
+      "report": "target/overview12/exitpath/report.json"
+    }
+  },
+  "council": {
+    "states": 29,
+    "native": 348,
+    "installed": 15,
+    "solverChecks": 71
+  },
+  "areas": {
+    "Launch and refunds": [
+      "launch",
+      "refundqueue",
+      "activation",
+      "settlementqueue",
+      "launchvote",
+      "timerlaunch",
+      "largeabort",
+      "autosale",
+      "saleticket",
+      "bidrefresh",
+      "settlementhelp",
+      "expiredsettlement"
+    ],
+    "Neurons and exits": [
+      "exitqueue",
+      "stakeread",
+      "topup",
+      "journeyexit",
+      "journeystake",
+      "snsneurons",
+      "exitrecovery",
+      "exitagain",
+      "dissolvetarget",
+      "remaindervote",
+      "relativedelay"
+    ],
+    "Voting and permissions": [
+      "councilgraph",
+      "rolldeadline",
+      "policywindow",
+      "motionkey",
+      "journeypolls",
+      "journeymany",
+      "neuronrights",
+      "delegatedfunds",
+      "profilevote",
+      "fairness"
+    ],
+    "Rewards and maturity": [
+      "snsrewards",
+      "snsmerge",
+      "mergerecovery",
+      "relockmaturity"
+    ],
+    "Treasury and transfers": [
+      "recoveryorder",
+      "journeyexecute",
+      "recipientguard",
+      "payoutguard",
+      "queuelimit",
+      "grantorder"
+    ],
+    "App control and upgrades": [
+      "handoff",
+      "upgradegate",
+      "journeyupgrade",
+      "appcustody"
+    ],
+    "History and wallet": [
+      "archive",
+      "certified",
+      "journalreplay",
+      "stablehistory",
+      "walletindex",
+      "profilepages"
+    ],
+    "Cross-service journeys": [
+      "journeys",
+      "civickeep",
+      "journeydemo",
+      "journeygrowth",
+      "snskeep"
+    ]
+  },
+  "scale": {
+    "1000": {
+      "members": {
+        "count": 1000,
+        "wasm": "3243f463b42923b02b62d453670ec03694606a76485c017f5e516ea5cae43061",
+        "settled": 1000,
+        "saleReceipts": 2000,
+        "votes": 500,
+        "feeExecuted": true,
+        "issued": "5453885584",
+        "merges": 16,
+        "mintBlocks": 32,
+        "payouts": 16,
+        "exit": true,
+        "finalSupply": "125005443875584"
+      },
+      "index": {
+        "wasm": "3243f463b42923b02b62d453670ec03694606a76485c017f5e516ea5cae43061",
+        "buyers": 1000,
+        "checked": 1001,
+        "pages": 1,
+        "mints": 32,
+        "blocks": 1035,
+        "exit": 1034,
+        "ticks": 6,
+        "ms": 6567
+      },
+      "delegated": {
+        "count": 1000,
+        "pages": 8,
+        "grants": 1000,
+        "cleared": 1000,
+        "votes": 500,
+        "supporters": 2,
+        "grantCost": 3041046,
+        "voteCost": 3384419
+      },
+      "profileOnly": {
+        "simultaneous": 16,
+        "votes": 1026,
+        "payouts": 32
+      }
+    },
+    "10000": {
+      "members": {
+        "count": 10000,
+        "wasm": "3243f463b42923b02b62d453670ec03694606a76485c017f5e516ea5cae43061",
+        "settled": 10000,
+        "saleReceipts": 20000,
+        "votes": 5000,
+        "feeExecuted": true,
+        "issued": "547350768",
+        "merges": 16,
+        "mintBlocks": 32,
+        "payouts": 16,
+        "exit": true,
+        "finalSupply": "125000447340768"
+      },
+      "index": {
+        "wasm": "3243f463b42923b02b62d453670ec03694606a76485c017f5e516ea5cae43061",
+        "buyers": 10000,
+        "checked": 10001,
+        "pages": 6,
+        "mints": 32,
+        "blocks": 10035,
+        "exit": 10034,
+        "ticks": 96,
+        "ms": 67619
+      },
+      "delegated": {
+        "count": 10000,
+        "pages": 79,
+        "grants": 10000,
+        "cleared": 10000,
+        "votes": 5000,
+        "supporters": 2,
+        "grantCost": 3145292,
+        "voteCost": 3651484
+      },
+      "profileOnly": {
+        "simultaneous": 16,
+        "votes": 10026,
+        "payouts": 32
+      }
+    }
+  },
+  "withdrawals": {
+    "locked": true,
+    "foreign": true,
+    "full": true,
+    "partial": true,
+    "chosen": true,
+    "one_above_fee": true,
+    "oversize": false,
+    "leaves_fee": false,
+    "at_fee": false,
+    "below_fee": false,
+    "leaves_fee_plus_one": true,
+    "debt_full": true,
+    "debt_partial": true
+  },
+  "upgradeRehearsals": {
+    "2": {
+      "target/index12/early/v2migration/guard-keep.json": "Eight protected approvals expired unused. Both external grants paid once. Prior receipts and votes survived KEEP.",
+      "target/index12/early/v2migration/issuer-keep.json": "The V2 issuer retained its 5% rate and actual app controller without adding custody records. Both clients voted. One seven-day maturity payout matched its original account and CIV receipt.",
+      "target/index12/early/v2migration/pending-keep.json": "The original escrow persisted. Opening after KEEP enabled increasing bids, with one new record, no new rank and 3.5 ICP collected less three fees.",
+      "target/index12/early/v2migration/sale-keep.json": "An epoch 1 sale retained fixed bids across KEEP. Both clients read the original history. Three unique refunds matched the ICP ledger with zero remaining reservations."
+    },
+    "3": {
+      "target/index12/early/v3migration/v3-keep.json": "V3 stake, completed sale leg, both payments and controller origin survived KEEP. All four buyers settled after a post-upgrade ICP outage. The original client verified eight receipts and the closed history."
+    },
+    "4": {
+      "target/index12/early/v4migration/v4-keep.json": "V4 ballots, issuance terms, custody and queued payout survived KEEP. Both clients verified the merge and the original delayed mint."
+    },
+    "5": {
+      "target/index12/early/v5migration/v5-keep.json": "V5 merge, payout and countdown survived KEEP. A missed partial withdrawal was released on V6. The V5 client completed a fresh full exit."
+    },
+    "6": {
+      "target/index12/early/v6migration/v6-keep.json": "V6 archived scan and payout survived KEEP. Both clients agree. A second release and a full exit paid the original stake less two ledger fees."
+    },
+    "7": {
+      "target/index12/early/v7migration/remainder-keep.json": "V7 builder retained its threshold. The next motion accepted a vote from the old client using frozen power.",
+      "target/index12/early/v7migration/v7-keep.json": "V7 age and ballots retained. V7 client refreshed against elapsed age after KEEP. V8 client explicitly relocked and rejected a repeated instruction."
+    },
+    "8": {
+      "target/index12/early/v8migration/v8-keep.json": "V8 ballot preserved. Both clients read and wrote the mixed history."
+    },
+    "9": {
+      "target/index12/early/v9migration/ticket-keep.json": "V9 sale and mixed client history preserved. Two credits and two refunds completed."
+    },
+    "10": {
+      "target/index12/v10/permission-keep.json": "V10 roll, motion key and prior support survived KEEP without implicit grants."
+    },
+    "11": {
+      "target/index12/v112/index-keep.json": "V11 kept its unindexed directory, stake, history and delegated vote without adopting the supplied pin."
+    }
+  },
+  "blocked": {
+    "v10": "Installed release refused KEEP while held. Owner released the unpaid withdrawal, completed KEEP and exited once.",
+    "v11": "Installed release refused KEEP while held. Owner released the unpaid withdrawal, completed KEEP and exited once.",
+    "v12": "Installed release refused KEEP while held. Owner released the unpaid withdrawal, completed KEEP and exited once.",
+    "v5": "V5 refused V11 with an unpaid expired withdrawal. Intact principal stayed held after seven more days.",
+    "v6": "Installed release refused KEEP while held. Owner released the unpaid withdrawal, completed KEEP and exited once.",
+    "v7": "Installed release refused KEEP while held. Owner released the unpaid withdrawal, completed KEEP and exited once.",
+    "v8": "Installed release refused KEEP while held. Owner released the unpaid withdrawal, completed KEEP and exited once.",
+    "v9": "Installed release refused KEEP while held. Owner released the unpaid withdrawal, completed KEEP and exited once."
+  }
+}

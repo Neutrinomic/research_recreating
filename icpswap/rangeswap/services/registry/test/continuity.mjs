@@ -1,0 +1,105 @@
+// Fresh PocketIC fixture only. No management calls to live installations.
+import assert from 'node:assert/strict';
+import {Principal} from '@icp-sdk/core/principal';
+import {bytes,client,install} from './wallet.mjs';
+import {active,loadPool} from './rehearse.mjs';
+export {args} from './wallet.mjs';
+const actor=name=>Principal.selfAuthenticating(new TextEncoder().encode('continuity/'+name));
+
+export async function seed(ctx) {
+  const {pic,canisterId,baseline}=ctx;
+  const {wire,wasm,arg}=await loadPool();
+  const {govern,creation,gov,id,bank,token,retire}=await active(ctx);
+  const registry=who=>client(pic,canisterId,baseline.wire,who);
+  const member=actor('member'),recipient=actor('recipient');
+  const user=registry(member);
+  const x=bytes(bank.id),y=bytes(token.id);
+  const expires=(BigInt(Math.floor(await pic.getTime()))+600000n)*1000000n;
+  const before=await govern('metadata');
+  const old=await govern('balances');
+  assert.equal(old.length,2);
+  // More unfunded principals than the full account capacity, spanning
+  // both staged deposits and allowance pulls. No row or owner is allocated.
+  for(let i=0;i<36;i++) {
+    const guest=registry(actor('guest'+i));
+    assert.equal((await guest('move_funds',1n,1+(i%2),8n,2n,expires)).code,5);
+    assert.deepEqual(await guest('operations',0n,32),[]);
+  }
+  await bank.mint(member,22n);
+  const first=['move_funds',1n,2,8n,2n,expires];
+  assert.equal((await user(...first)).code,5); // funded, no allowance
+  assert.deepEqual(await govern('balances'),old);
+  assert.equal((await govern('metadata')).admissions,before.admissions);
+  await bank.approve(member,10n);
+  await bank.admin.set_fault(1);
+  const refused=await user(...first);
+  assert.equal(refused.state,3);
+  assert.deepEqual(await govern('balances'),old);
+  assert.equal((await user('wallet')).high,1n);
+  assert.deepEqual(await user(...first),refused);
+  assert.equal((await user('move_funds',1n,2,9n,2n,expires)).code,2);
+  const treasury=[1n,bytes(recipient),3n,2n];
+  assert.equal(await govern('transfer_surplus',...treasury),0);
+  const receipt=(await govern('treasury_status',1n)).some;
+  await bank.admin.set_fault(2);
+  const next=['move_funds',2n,2,8n,2n,expires];
+  const pending=await user(...next);
+  assert.equal(pending.state,1);
+  assert.equal((await user('wallet')).available,0n);
+  assert.equal((await user('move_funds',3n,2,8n,2n,expires)).code,6);
+  assert.equal(await user('refresh_manager_fee'),3);
+  await bank.admin.set_fee(3n);
+  assert.equal(await govern('refresh_manager_fee'),0);
+  assert.equal((await govern('metadata')).fee,3n);
+  assert.equal((await govern('token_fee',x)).some,3n);
+  assert.deepEqual(await user(...next),pending);
+  assert.deepEqual(await user(...first),refused);
+  assert.equal(await govern('transfer_surplus',...treasury),9);
+  assert.deepEqual((await govern('treasury_status',1n)).some,receipt);
+  assert.equal(await user('reconcile',2n),true);
+  assert.equal((await user('operation',2n)).fee,2n);
+  assert.equal((await user('wallet')).available,8n);
+  assert.equal((await user('move_funds',3n,3,8n,2n,expires)).code,1);
+  assert.equal((await user('issue',3n,x,y,3000,3n,expires)).code,7);
+  console.log('Unfunded admissions, first refusal, fee refresh and immutable wallet and treasury replays verified.');
+  assert.equal(await user('reconcile_retirement',creation),false);
+  await retire();
+  const retired=(await govern('pool_by_creation',creation)).some;
+  assert.equal(retired.phase,5);
+  assert.equal((await govern('get_pool',x,y,3000)).some.creation,creation);
+  const other=await install(ctx,wasm,arg);
+  const fresh=client(pic,other,wire,ctx.sender);
+  assert.equal(await fresh('authorize_registry',bytes(canisterId)),true);
+  await pic.updateCanisterSettings({canisterId:other,sender:ctx.sender,controllers:[gov,canisterId]});
+  assert.equal(await govern('queue_pool',bytes(other)),0);
+  const grant=await user('issue',3n,x,y,3000,3n,expires);
+  assert.equal(grant.state,4);
+  const make=['create_pool',4n,grant.ticket,[0n,1n<<32n,0n],expires];
+  const result=await user(...make);
+  assert.equal(result.state,2);
+  assert.ok(result.creation>creation);
+  assert.deepEqual(await user(...make),result);
+  const current=(await govern('get_pool',y,x,3000)).some;
+  assert.deepEqual([...current.id],[...bytes(other)]);
+  assert.equal(current.creation,result.creation);
+  assert.equal(current.phase,3);
+  assert.deepEqual(await govern('pools',3,0n,32),[current]);
+  assert.deepEqual(await govern('pools',5,0n,32),[retired]);
+  assert.deepEqual((await govern('pool_by_creation',creation)).some,retired);
+  assert.equal((await govern('pool_by_creation',result.creation)).some.phase,3);
+  assert.equal(await govern('retire',creation),false);
+  assert.equal(await govern('reconcile_retirement',creation),false);
+  assert.equal((await fresh('pool_terms')).retired,false);
+  const oldPool=client(pic,id,wire,gov);
+  assert.equal((await oldPool('pool_terms')).retired,true);
+  const created=await fresh('metadata');
+  assert.deepEqual([created.fee0,created.fee1],[3n,3n]);
+  assert.equal((await user('move_funds',5n,3,5n,3n,expires)).state,2);
+  assert.equal(await bank.balance(member),12n);
+  assert.equal((await user('wallet')).available,0n);
+  assert.equal(await govern('retire',result.creation),true);
+  assert.equal((await govern('get_pool',x,y,3000)).some.creation,result.creation);
+  assert.equal((await govern('pools',5,0n,32)).length,2);
+  assert.deepEqual((await govern('pool_by_creation',creation)).some,retired);
+  console.log('Recreated the canonical key on a new pool with refreshed fees. Both retirement generations remain discoverable.');
+}

@@ -1,0 +1,115 @@
+// The runner copies this to tests/ in a temporary export of the pinned tree.
+// The markers below receive source snippets from the actor and input literals.
+import Accounts "../src/backend/lib/Accounts";
+import Borrow "../src/backend/lib/BorrowEngine";
+import Fixed "../src/backend/lib/Fixed";
+import Lock "../src/backend/lib/VaultLock";
+import MX "../src/backend/lib/MatchingEngine";
+import OB "../src/backend/lib/OrderBook";
+import Types "../src/backend/lib/Types";
+import Vault "../src/backend/lib/VaultMath";
+import Runtime "mo:core/Runtime";
+import Debug "mo:core/Debug";
+import Nat "mo:core/Nat";
+import Int "mo:core/Int";
+import Principal "mo:core/Principal";
+import Array "mo:core/Array";
+import Text "mo:core/Text";
+
+let mkt = "SOL-ICPUSD";
+let token = "SOL";
+let quote = Types.QUOTE_TOKEN;
+let maker = Principal.fromBlob("\01\01");
+let taker = Principal.fromBlob("\02\01");
+func ammPrincipal() : Principal { Principal.fromBlob("\03\01") };
+func treasuryPrincipal() : Principal { Principal.fromBlob("\04\01") };
+func isInternalPrincipal(p : Principal) : Bool { p == ammPrincipal() or p == treasuryPrincipal() };
+
+func line(key : Text, values : [Text]) {
+  Debug.print(key # "\t" # Text.join(values.vals(), "\t"));
+};
+func spot(
+  key : Text, kind : { #limit; #market; #fok }, side : Types.Side,
+  quantity : Nat, price : Nat, slippage : Nat,
+  mc : Nat, ms : Nat, ml : Nat, tc : Nat, ts : Nat, tl : Nat,
+  book : [(Nat, Nat)],
+) {
+  let store = OB.emptyStore();
+  let accounts = Accounts.emptyState();
+  Accounts.setBalance(accounts, maker, quote, mc);
+  Accounts.setBalance(accounts, maker, token, ms);
+  Accounts.setBalance(accounts, taker, quote, tc);
+  Accounts.setBalance(accounts, taker, token, ts);
+  let opposite : Types.Side = if (side == #buy) #sell else #buy;
+  let ids = Array.tabulate<Nat>(book.size(), func(i) {
+    OB.createOrder(store, mkt, maker, opposite, #limit, book[i].0, book[i].1, i + 1).id
+  });
+  let now : Int = book.size() + 1;
+  var makerFee = 0;
+  var takerFee = 0;
+  var lifetimeTreasuryFees = 0;
+  func levelOf(p : Principal) : Nat { if (p == maker) ml else tl };
+  // INSERT_ACTOR_FEES
+  let ctx : MX.ProtectionCtx = {
+    MX.unprotected(accounts) with
+    quoteFee = quoteFeeFor;
+    creditTreasury;
+    onTradeFees = func(_, buyerFee, sellerFee) {
+      makerFee += (if (side == #buy) sellerFee else buyerFee);
+      takerFee += (if (side == #buy) buyerFee else sellerFee);
+    };
+  };
+  let trades = if (kind == #limit) {
+    MX.executeLimitOrderProtected(store, accounts, mkt, token, taker, side,
+      #limit, price, quantity, now, now, ctx, null).1
+  } else {
+    MX.executeMarketOrderProtected(store, accounts, mkt, token, taker, side,
+      quantity, slippage, kind == #fok, now, ctx, null, ?price).trades
+  };
+  func bal(p : Principal, t : Text) : Text { Nat.toText(Accounts.getBalance(accounts, p, t)) };
+  let residual = Array.map<Nat, Text>(ids, func(id) {
+    switch (OB.getOrder(store, id)) {
+      case (?o) { if (OB.isOpen(o)) Nat.toText(OB.remaining(o)) else "0" };
+      case null { "0" };
+    }
+  });
+  var filled = 0;
+  let prints = Array.map<Types.Trade, Text>(trades, func(t) {
+    filled += t.quantity;
+    Nat.toText(t.quantity) # ":" # Nat.toText(t.price)
+  });
+  assert filled <= quantity;
+  assert lifetimeVaultFees + lifetimeTreasuryFees == makerFee + takerFee;
+  line(key, [bal(maker, quote), bal(maker, token), Nat.toText(makerFee),
+    bal(taker, quote), bal(taker, token), Nat.toText(takerFee),
+    bal(ammPrincipal(), quote), bal(treasuryPrincipal(), quote),
+    Nat.toText(filled), Nat.toText(quantity - filled),
+    Text.join(residual.vals(), ","), Text.join(prints.vals(), ",")]);
+};
+
+func margin(key : Text, asset : Text, side : Types.Side, oracle : Nat, qp : Nat, coll : Nat, debt : Nat) {
+  let ?ltv = Types.marginLTV(asset) else { Runtime.trap("unsupported asset") };
+  let delta = Borrow.fillDeltaPerUnit(true, side, oracle, ltv, qp);
+  let head = Borrow.fillHeadroom(coll, debt);
+  let room = switch (Borrow.fillRoom(head, delta)) {
+    case null { "unbounded" };
+    case (?n) { Nat.toText(n) };
+  };
+  line(key, [Nat.toText(ltv), Int.toText(delta), Int.toText(head), room,
+    Nat.toText(Borrow.healthRoom(coll, debt, ltv, oracle)), Nat.toText(Vault.expectedLoss(debt, coll))]);
+};
+
+func vault(key : Text, balance : Nat, lock : Nat, supply : Nat, locked : Nat, held : Nat, nav : Nat, keep : Nat) {
+  let cap = Lock.capLp(balance, lock, supply, locked, held, nav);
+  let after = Lock.lockAfterExit(balance, lock, cap, supply, locked, held, nav);
+  line(key, [Nat.toText(cap), Nat.toText(Lock.capUsd(balance, lock, supply, locked, held, keep)),
+    Nat.toText(Vault.redeemValue(cap, supply, nav, keep)), Nat.toText(after)]);
+};
+
+func deposit(key : Text, value : Nat, supply : Nat, nav : Nat, weight : Nat, target : Nat) {
+  let multiplier = Vault.feeMultiplier(weight, target);
+  let effective = Fixed.mul(value, multiplier, false);
+  line(key, [Nat.toText(multiplier), Nat.toText(effective), Nat.toText(Vault.mintAmount(effective, supply, nav))]);
+};
+
+// INSERT_CASES

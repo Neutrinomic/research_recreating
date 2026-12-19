@@ -1,0 +1,3 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+UPGRADE14_MEASURE {"variant":"trades","workload":{"mode":0,"admissions":20,"positions":3,"fills":"9","records":"36","held":"100"},"costs":{"review":{"pool":7846000,"registry":42360464,"left":0,"right":0},"admit":{"pool":7846000,"registry":42373392,"left":0,"right":0},"execute":{"pool":21986706425,"registry":291421432,"left":0,"right":0}}}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/upgrade14/measure/trial.G9XidZAV/trades.json

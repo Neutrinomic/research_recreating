@@ -1,0 +1,15 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+PROVISIONED {"registry":"041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c","pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","phase":5,"version":"1","chunks":8,"bytes":3825182}
+REGISTERED_ICRC {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","registry":"041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c","creation":"9","priceLedger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"}
+Activated empty pool {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","initialInventory":[0,0],"initialVaults":[0,0],"lpAmount":2996,"range":[-60,0],"liquidity":1000215,"registry":"xp3jw-ot777-77777-aaaaa-cai"}
+2026-12-19 14:01:22.196000166 UTC: [Canister xbze6-vd777-77777-aaaba-cai] [spawn] create_canister(cycles_for_canister_creation=5000000000000)
+2026-12-19 14:01:22.196000168 UTC: [Canister xbze6-vd777-77777-aaaba-cai] [spawn] create_canister() = Ok(CanisterIdRecord { canister_id: x556p-cd777-77777-aaada-cai })
+2026-12-19 14:01:22.196000168 UTC: [Canister xbze6-vd777-77777-aaaba-cai] [spawn] install_code()
+Official ICRC ledgers {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","releases":[{"tag":"2026-03-09","sums":"4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104","ledger":"354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a"},{"tag":"2026-02-02","sums":"4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01","ledger":"e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"}],"ledgerBlocks":[14,4],"heldAfterForeignReceipt":198}
+2026-12-19 14:01:22.196000286 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] create_canister(cycles_for_canister_creation=5000000000000)
+2026-12-19 14:02:27.196000301 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] create_canister() = Ok(CanisterIdRecord { canister_id: x24y3-p3777-77777-aaadq-cai })
+2026-12-19 14:02:27.196000301 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] install_code()
+Verified February archive cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93
+ICRC_EXPORT {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","sequence":8,"transaction":9,"certifiedLegs":9,"acknowledged":8,"held":198}
+Certified recovery {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","index":5,"credit":100,"replay":false,"controls":22,"archivedA":10}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-8u2evzp4/history/report.json

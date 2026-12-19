@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "run": "current",
+  "runner": "9ad56d5dddd5661c3e7528d1132ea92491c658eeb7091a7fe3aab866a6cec7aa",
+  "tools": {
+    "pocket-ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "cdk-rsx": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c"
+  },
+  "modules": "6df784ec4bcf5d8de588beda5e7c08704915f1d8d3fb234a336abddce8efc460",
+  "files": {
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "test/trusted_keep.mjs": "ecc967e905eeb15f9512cb176a91bc0d39783d72ac83db273c6b07c4c62524b5",
+    "test/automation.mjs": "d8d9cd78bcf84aaf6353553cdd13f4d3cf17480fea2c91b9847116488401ef6b",
+    "test/transactions/populate.mjs": "5b92cc51477207aa634be5b9df2343d7af8f36a21604558b51a3e9675dc50ba0",
+    "test/transactions/pages.mjs": "1691c8f090f4fde8c34c35fe2980d093c7fc5891c53cfd1ae48726e9cc4c1378",
+    "test/transactions/keep.mjs": "808d5c1061c87fa1c2ade6d32b25c147f9b19e16409ed965daf0ac6345b32584",
+    "test/transactions/reopen.mjs": "e028169b0674ccd67eccc24bb16acb20002452d86619050ae7d28eef7f28b68c",
+    "test/package.json": "1d40d4bd032af058c7d945b60cefba4387061a4fba454cc70d690d1b64253959",
+    "test/package-lock.json": "1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "services/registry14/pool/rehearsal/reopen.mjs": "f2a07e44c30eea26ec77e567ba805d3bf97965f7264566995831f5b1df6fbf87",
+    "services/registry14/pool/rehearsal/continuation.mjs": "50ed81170ea09df00da310eda387add1509e12744422fa8df098755abc4526ed"
+  },
+  "pairs": {
+    "candidate13": "upgrade1314",
+    "upgrade1213": "upgrade121314",
+    "upgrade111213": "upgrade11121314",
+    "upgrade10111213": "upgrade1011121314",
+    "upgrade9111213": "upgrade911121314"
+  },
+  "images": {
+    "candidate13": {
+      "manifest": "703069f83c1fe54da78e487a900b8d3fb3de026f1f59b18a3c9a51c4d9cb54e1",
+      "wasm": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+      "compiler": "c18e5f84695fa8b8964f0c3275bf1e9e1487f386638060795eeab97d5ba8fab0",
+      "wire": "7d04121b595e34ed02232b6a7bf31dfe7f5b865fb51e06f448cce5e97cb7df62"
+    },
+    "upgrade1213": {
+      "manifest": "a8d4d1fbd8d87b6651f22ff0086de629a9120dea3251b4d6365b4a37fada3764",
+      "wasm": "f54b247e3f65cc3bc397fde618210c7deca53dd3026a3373a2fe6cdd970cfc8b",
+      "compiler": "7ab0ea5eb86bec7b4094d7cda0aabf4b6c325c8937cb3ed9972118d9c35f5f00",
+      "wire": "7d04121b595e34ed02232b6a7bf31dfe7f5b865fb51e06f448cce5e97cb7df62"
+    },
+    "upgrade111213": {
+      "manifest": "6babb68f3bdff969139389f04e31618297455a286063cc93585e7ff1dc5a32c7",
+      "wasm": "4a1779503cf03930857eee7c171128f6e5e49939ab38a7a0a1c342fb1f02c365",
+      "compiler": "1ae5af20bf24b44a6ae47da843846c665cd9984f0a0c3436f11f0696889867db",
+      "wire": "7d04121b595e34ed02232b6a7bf31dfe7f5b865fb51e06f448cce5e97cb7df62"
+    },
+    "upgrade10111213": {
+      "manifest": "262895931be653b1aae2ef4841be1b40fde93b90fb709127930ce8eae8855f74",
+      "wasm": "7894728e3c8208e535dec74aad1c47c222a78cb550297ce1b199c86aaf6c4393",
+      "compiler": "ce96998d28ac04675b7efd759670858f71d0e919241bc767119c29088e0bfc31",
+      "wire": "7d04121b595e34ed02232b6a7bf31dfe7f5b865fb51e06f448cce5e97cb7df62"
+    },
+    "upgrade9111213": {
+      "manifest": "644bd983e89e59f48ff38624527fca4527478d2d4884ec7db235a5b3c41e45f0",
+      "wasm": "cf9114e39707ad1cce04fc8f1f45169adb13d2a8e9085e6bc02309fbab036414",
+      "compiler": "99bea86abbeba56882f8131a5327be05e1b60b41bd59cb6ed1f2e164fd2f37ea",
+      "wire": "7d04121b595e34ed02232b6a7bf31dfe7f5b865fb51e06f448cce5e97cb7df62"
+    },
+    "upgrade1314": {
+      "manifest": "7ea49e0c2b76cfed2071af6e40f0b7a09bb8a3026b20014fb143466a7ac2d78a",
+      "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "compiler": "c18e5f84695fa8b8964f0c3275bf1e9e1487f386638060795eeab97d5ba8fab0",
+      "wire": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+    },
+    "upgrade121314": {
+      "manifest": "9a076e10814adb1ae0c939adc4e0074d3583281b809d3f1cd6c54412a7e533db",
+      "wasm": "c14d693ccbe87c0797d2c3ad088abbe9eb74c98bfe2cffa672931895c2f92057",
+      "compiler": "7ab0ea5eb86bec7b4094d7cda0aabf4b6c325c8937cb3ed9972118d9c35f5f00",
+      "wire": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+    },
+    "upgrade11121314": {
+      "manifest": "49fc2728d1c4a60ed6099465ca7705466175df204d4e0c9057a99b91731993db",
+      "wasm": "b1c560111f42e7dc969fef937640bdb7aba945a088d5d293cf158a44c468c6c3",
+      "compiler": "1ae5af20bf24b44a6ae47da843846c665cd9984f0a0c3436f11f0696889867db",
+      "wire": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+    },
+    "upgrade1011121314": {
+      "manifest": "858e80c3e5f2034501c0bca4b9d3dd366b0608a3848d49cbb5e552da32210ba9",
+      "wasm": "021d5b73938fcc65ddd3ceb9eeda343c688b5c37231ca521e7fe88835998bb80",
+      "compiler": "ce96998d28ac04675b7efd759670858f71d0e919241bc767119c29088e0bfc31",
+      "wire": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+    },
+    "upgrade911121314": {
+      "manifest": "912503f8a8f5fb741acee8f715f5ee3b7016093b1f5071bd114cb1fe29e63d32",
+      "wasm": "04e93e79e5a9cca701a4c437ef952bad31bed44671625dc69d5ff4e106a4ffdf",
+      "compiler": "99bea86abbeba56882f8131a5327be05e1b60b41bd59cb6ed1f2e164fd2f37ea",
+      "wire": "09fa914c99de8b380be78437b7035ec6001e2d5c090937b486701880c2228c30"
+    }
+  },
+  "scenarios": {
+    "trusted": "test/trusted_keep.mjs",
+    "reopen": "services/registry14/pool/rehearsal/reopen.mjs",
+    "interrupted": "services/registry14/pool/rehearsal/continuation.mjs",
+    "rollback": "services/registry14/pool/rehearsal/continuation.mjs"
+  },
+  "checks": {
+    "trusted": [
+      null
+    ],
+    "reopen": [
+      "C14 retained 101 ACKs and 9 pending. The C13 client paid and acknowledged the hold once."
+    ],
+    "interrupted": [
+      "C14 appended the mint, then the held withdrawal. A second KEEP starts with 109 pending exports.",
+      "Both clients retained 113 distinct ACKs. The selected order closed automatically and paid once."
+    ],
+    "rollback": [
+      "Rejected open market. C13 retained both ACKs, its selected order and one withdrawal paid once."
+    ]
+  },
+  "reports": 20,
+  "successfulStages": 20,
+  "protectedRollbacks": 5,
+  "rejectedSamples": 14,
+  "receipts": {
+    "upgrade1314-trusted": {
+      "report": "9a55a2f7af4b29787a53e9b86a4da002ff6f71b72b81afe5ae183522132f6f8c",
+      "log": "ed4583cc5b32241a01e15c3e54a621b55d7a367c8008e19e505c55471aebcc9a",
+      "submitted": 44
+    },
+    "upgrade1314-reopen": {
+      "report": "fdd24e2967aa1321a8ec40d642a834c8d68df09bd6fe8aae7ec4a9ec90fd1bb0",
+      "log": "2a11db6cc20e7e2c27136986a708ff309755133fb362561b6a5540c33e9a4657",
+      "submitted": 233
+    },
+    "upgrade1314-interrupted": {
+      "report": "8dfd0da1896329b78f49006f72c7964f67c0ed13de0dd50199f7bffecf141612",
+      "log": "accd067a21dd3a1b5b8044c3c5c8e3a6699e1eb707d68a8e02bd15d9df677aab",
+      "submitted": 260
+    },
+    "upgrade1314-rollback": {
+      "report": "08fe304f1f997c557e40ca63acffe5acde89f31d6ba7b0f954318659c34d4ff0",
+      "log": "a620954b9f16093f3770fd0ccd83cf303181d7c6d6d07c8ddab4f245060e0fe5",
+      "submitted": 182
+    },
+    "upgrade121314-trusted": {
+      "report": "8271574d5e42cc00ead76e95e9d91fa99a06e49a2cf86b047e67cb509502dcd9",
+      "log": "8fbe635159200e653d503167abc736c39f15bcc40d58d438efa2fe97cdcdec80",
+      "submitted": 44
+    },
+    "upgrade121314-reopen": {
+      "report": "e1adfc201fce790ccf915ae3a0cb980b615ec0f4242d2e43d63bdd8f0b5c4d90",
+      "log": "659bdbda948d181cc40a77488577b85a28132a5f9e055542dd4fcd487c779b8a",
+      "submitted": 233
+    },
+    "upgrade121314-interrupted": {
+      "report": "742b3f34d471bec5a0b052d7ef278b938ffb8020b03867038fdabc5b937d0ee2",
+      "log": "ec63d7cd84d33b7ad21353d39cce0814c9b51fdc7a3d6d5fc1cb851a813f24ae",
+      "submitted": 260
+    },
+    "upgrade121314-rollback": {
+      "report": "310e93e90af0afdaa9c504066a70a8b6ec7e0ea6ac8b3f070b9ee32debe68958",
+      "log": "43815ffabdf58221e45c02871fcec104fc82924976b74bd33588c05a53491ad7",
+      "submitted": 182
+    },
+    "upgrade11121314-trusted": {
+      "report": "209a3f5af60e7aa14bef44891a91da73dba88c5ed782eced3090caf46a08cbc4",
+      "log": "7b4453cfead97d7f2a122724e4b86b920189bdb0131d2d39601eafaef0238477",
+      "submitted": 44
+    },
+    "upgrade11121314-reopen": {
+      "report": "026d98e5191fc217925c3d5a2bc7764bb286ea98ea4c46e7f9cd43621e51e2da",
+      "log": "62a17020bb5bcbe78cbac78a81232c6024ae0ce8f88577c14d5a1b98695d180b",
+      "submitted": 233
+    },
+    "upgrade11121314-interrupted": {
+      "report": "423a39ea2e94fe1eded0344932b1ccc5d5af16953a4002b03aa1c1bbdfc5c948",
+      "log": "bc7cd3d28a56b566a88c2118b5a3be33b57fd245e52fb7fb059fd48db62d8687",
+      "submitted": 260
+    },
+    "upgrade11121314-rollback": {
+      "report": "a1ec88e418eae430677055bf2e8d043a3aa7a0b06e5441218cafd16f8d6f7f0a",
+      "log": "2a7a8dde57fb60db6bb1d291ad3e1e93592aa27a404f5d42746e0abae99b9925",
+      "submitted": 182
+    },
+    "upgrade1011121314-trusted": {
+      "report": "94a99a5f4bdef1db366112b3b8489d78908b8211dbeaf446124b74052b195cb3",
+      "log": "838a004603e7bbd2bc644efb0f8d99c3bf0d1ca118751c372b7bf6431c8ae29c",
+      "submitted": 44
+    },
+    "upgrade1011121314-reopen": {
+      "report": "d42d0722d2c6b843b1d36313e24e46fc8563f63632027923d2dadd052e629e1e",
+      "log": "7d3eb96d2448d4713a53d95e7fffee24fb265b0f3e8c464fb951cb6ccb6fb79a",
+      "submitted": 233
+    },
+    "upgrade1011121314-interrupted": {
+      "report": "7fb058a65a29505a58832f2e4eccb3b03455b7c2504d4f96b4675d6246bd5bc5",
+      "log": "5ef7a771de992bacdc6947b5b9a878735191afecbbab3391e288307b1bd8d813",
+      "submitted": 260
+    },
+    "upgrade1011121314-rollback": {
+      "report": "b50949b6ecccbd14b9e33eeb48eb9995b00b35b8941709e161dee7b2240867b0",
+      "log": "8df237fdc72016b635b1c41d05b257cd096f5403305cde0e922d5cac793c59b2",
+      "submitted": 182
+    },
+    "upgrade911121314-trusted": {
+      "report": "ae36a77da536921d15380a18bb8cab748910ff32074f851f73ece68f4a229481",
+      "log": "d654497cd0f4b2071aad479b18736cef75f09d3df4feae78576026283f70fd00",
+      "submitted": 44
+    },
+    "upgrade911121314-reopen": {
+      "report": "70f17d457cc1c115cd1f480f70a6312417474eb3d3d979775f6eb3c9e1add01a",
+      "log": "421a08240d466ff69dbc8c9468ec31fd66b76f5804de57fec716242314c12b37",
+      "submitted": 233
+    },
+    "upgrade911121314-interrupted": {
+      "report": "2e51f66911c8a36ef1fd2c8493756d73ac5b6171c32eb7fa89633037db80bd9d",
+      "log": "d132552b3c8e0fec20cf9694257cc1ab80b4ac117089cb5f5eefae67911e966f",
+      "submitted": 260
+    },
+    "upgrade911121314-rollback": {
+      "report": "7505739e375edfb03c85fce199ae4fc2b7be7635683bdd9f57bb3a1055f8c28c",
+      "log": "1b5aa2cc894785275ee0c79e8e1a5d02e5af0814656238c9e0f1b5f230ba8afb",
+      "submitted": 182
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "scope": "per-ledger spot reserve arithmetic",
+  "passed": true,
+  "model_sha256": "b446e2504833463f7720d04143fb695236bb8b78c048a829ecdac00914b825ec",
+  "results": [
+    {
+      "name": "credit_ledger_partition",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "credit_ledger_partition.smt2"
+    },
+    {
+      "name": "cap_after_partial_fill",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "cap_after_partial_fill.smt2"
+    },
+    {
+      "name": "reserve_includes_fee",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "reserve_includes_fee.smt2"
+    },
+    {
+      "name": "exact_protocol_split",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "exact_protocol_split.smt2"
+    },
+    {
+      "name": "stage_cancel",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "stage_cancel.smt2"
+    },
+    {
+      "name": "both_legs_and_holds",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "both_legs_and_holds.smt2"
+    },
+    {
+      "name": "reject_or_trap",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "reject_or_trap.smt2"
+    },
+    {
+      "name": "release_remainder",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "release_remainder.smt2"
+    },
+    {
+      "name": "unavailable_no_send",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "unavailable_no_send.smt2"
+    },
+    {
+      "name": "ambiguous_before_or_after_debit",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "ambiguous_before_or_after_debit.smt2"
+    },
+    {
+      "name": "confirmed_once",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "confirmed_once.smt2"
+    },
+    {
+      "name": "definitive_refusal",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "definitive_refusal.smt2"
+    },
+    {
+      "name": "funded_trade_then_withdraw",
+      "kind": "proof",
+      "expected": "unsat",
+      "actual": "unsat",
+      "passed": true,
+      "query": "funded_trade_then_withdraw.smt2"
+    },
+    {
+      "name": "eight_to_six_partial",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "eight_to_six_partial.smt2"
+    },
+    {
+      "name": "six_to_eight_odd_fee",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "six_to_eight_odd_fee.smt2"
+    },
+    {
+      "name": "subatom_rounding",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "subatom_rounding.smt2"
+    },
+    {
+      "name": "positive_quantity_dust",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "positive_quantity_dust.smt2"
+    },
+    {
+      "name": "credit_with_unmatched_inbound",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "credit_with_unmatched_inbound.smt2"
+    },
+    {
+      "name": "refused_restores_exactly",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "refused_restores_exactly.smt2"
+    },
+    {
+      "name": "sent_with_fee",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "sent_with_fee.smt2"
+    },
+    {
+      "name": "both_unknown_outcomes",
+      "kind": "witness",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "both_unknown_outcomes.smt2"
+    },
+    {
+      "name": "reuse_receipt_against_new_inbound",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "reuse_receipt_against_new_inbound.smt2"
+    },
+    {
+      "name": "pool_ledger_reserves",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "pool_ledger_reserves.smt2"
+    },
+    {
+      "name": "omit_decimal_conversion",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "omit_decimal_conversion.smt2"
+    },
+    {
+      "name": "omit_fee_hold",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "omit_fee_hold.smt2"
+    },
+    {
+      "name": "one_leg_only",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "one_leg_only.smt2"
+    },
+    {
+      "name": "round_vault_up",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "round_vault_up.smt2"
+    },
+    {
+      "name": "ignore_withdrawal_fee",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "ignore_withdrawal_fee.smt2"
+    },
+    {
+      "name": "refund_unresolved_before_debit",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "refund_unresolved_before_debit.smt2"
+    },
+    {
+      "name": "refund_after_lost_success",
+      "kind": "control",
+      "expected": "sat",
+      "actual": "sat",
+      "passed": true,
+      "query": "refund_after_lost_success.smt2"
+    }
+  ]
+}

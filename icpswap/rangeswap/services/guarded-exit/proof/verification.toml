@@ -1,0 +1,61 @@
+version = 1
+inputs = ["proof", "client.mjs", "client.test.mjs", "guarded.mjs", "compatibility.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "Guarded"
+property = "The guarded withdrawal commits once to the owner's default account only under the signed storage mode, attempt budget and prior terms. A conflict or stale precondition cannot consume funds or an attempt."
+assumptions = ["One owner, one asset with two available atoms and zero or one reserved separately, three storage modes and up to two attempts. One pre-dispatch change. Exact replay compares economic terms after admission. Ingress and recording share one actor turn. Settlement and eventual delivery excluded."]
+
+[[check]]
+name = "normal"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitConsent.tla", "--config", "proof/Normal.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverBoundary", "--witness", "NeverAttempts", "--witness", "NeverTerms", "--witness", "NeverFull", "--witness", "NeverPart", "--witness", "NeverReplay", "--witness", "NeverConflict", "--out-dir", "{out}"]
+
+[[check]]
+name = "modefault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitConsent.tla", "--config", "proof/ModeFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "attemptsfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitConsent.tla", "--config", "proof/AttemptsFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "termsfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitConsent.tla", "--config", "proof/TermsFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "replayfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitConsent.tla", "--config", "proof/ReplayFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "conflictfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitConsent.tla", "--config", "proof/ConflictFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "receiverfault"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitConsent.tla", "--config", "proof/ReceiverFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["Guarded"]
+command = ["node", "--test", "client.test.mjs"]

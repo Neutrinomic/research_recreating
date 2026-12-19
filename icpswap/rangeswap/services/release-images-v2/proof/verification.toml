@@ -1,0 +1,295 @@
+version = 1
+inputs = ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "DESIGN.md", "src", "proof", "read.mjs", "test/package.json", "test/package-lock.json", "test/factory.mjs", "test/fixtures.mjs", "test/rehearse.mjs", "test/read.test.mjs", "ROSTER.md", "test/roster.mjs", "test/roster-factory.mjs"]
+
+[[claim]]
+id = "SafeImages"
+property = "Only a complete single-uploader image with the expected digest becomes visible for approval. Clear cancels staging with an exact session check, never touching retained approvals."
+assumptions = ["Two sessions, two chunks, three distinct principals, exact digest predicate, atomic local writes. A peer can miss any committed result. Registry jobs consume immutable approvals only."]
+
+[[claim]]
+id = "SafeRoster"
+property = "Each roster replacement is installer-only, authenticated, tied to the exact prior state, atomic and idempotent. Revoking a staging owner prevents upload, seal, owner clear, activation and resurrection until exact independent cleanup. Prior approvals survive."
+assumptions = ["Two revisions and two two-page sessions, three uploaders, distinct reviewer, accurate controller and digest comparisons, single-turn IC commit or rollback. The model groups values by identity and mismatch field."]
+
+[[check]]
+name = "images"
+kind = "model"
+claims = ["SafeImages"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--witness", "NeverSealed", "--witness", "NeverPartial", "--witness", "NeverRemoved", "--witness", "NeverRecovered", "--witness", "NeverRetained", "--witness", "NeverRestarted", "--witness", "NeverStale", "--witness", "NeverRefused", "--witness", "NeverKept", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Mixed"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--config", "proof/Mixed.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Hash"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--config", "proof/Hash.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Stale"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--config", "proof/Stale.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Cleanup"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--config", "proof/Cleanup.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Erase"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--config", "proof/Erase.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Auth"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--config", "proof/Auth.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "roster"
+kind = "model"
+claims = ["SafeRoster"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--witness", "NeverLost", "--witness", "NeverReplay", "--witness", "NeverABA", "--witness", "NeverCapacity", "--witness", "NeverStale", "--witness", "NeverRevoked", "--witness", "NeverFactory", "--witness", "NeverPartial", "--witness", "NeverSealed", "--witness", "NeverClear", "--witness", "NeverRetained", "--witness", "NeverRestart", "--witness", "NeverKeep", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Target"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateTarget.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Pair"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotatePair.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Staged"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateStaged.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Digest"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateDigest.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Identity"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateIdentity.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Approver"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateApprover.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Controller"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateController.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Paused"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotatePaused.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Factory"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateFactory.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Version"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateVersion.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Revision"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateRevision.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Capacity"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateCapacity.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Restore"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateRestore.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Partial"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotatePartial.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Receipt"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateReceipt.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-History"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateHistory.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Forged"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateForged.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Replay"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateReplay.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Start"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateStart.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Takeover"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateTakeover.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Append"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateAppend.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Seal"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateSeal.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Clear"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateClear.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Approve"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotateApprove.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "rotate-Publish"
+kind = "control"
+claims = ["SafeRoster"]
+violation = "SafeRoster"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Roster.tla", "--tlc-jar", "{tlc}", "--config", "proof/RotatePublish.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "style"
+kind = "custom"
+claims = ["SafeImages", "SafeRoster"]
+command = ["cargo", "fmt", "--all", "--check"]
+
+[[check]]
+name = "clippy"
+kind = "custom"
+claims = ["SafeImages", "SafeRoster"]
+command = ["cargo", "clippy", "--offline", "--locked", "--all-targets", "--", "-D", "warnings"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SafeImages", "SafeRoster"]
+command = ["cargo", "test", "--locked", "--offline", "--lib"]
+
+[[check]]
+name = "reader"
+kind = "custom"
+claims = ["SafeImages"]
+command = ["node", "--test", "test/read.test.mjs"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SafeImages", "SafeRoster"]
+command = ["{cli}", "build", "--name", "releases", "--locked", "--archive-sources", "--source-file", "Cargo.toml", "--source-file", "Cargo.lock", "--source-file", "rust-toolchain.toml", "--source-file", "DESIGN.md", "--source-file", "src/lib.rs", "--source-file", "src/releases/memory/mod.rs", "--source-file", "src/releases/memory/v1.rs", "--source-file", "src/releases/mod.rs", "--source-file", "src/releases/tests.rs", "--source-file", "src/root/memory/mod.rs", "--source-file", "src/root/memory/v1.rs", "--source-file", "src/root/mod.rs", "--source-file", "proof/Auth.cfg", "--source-file", "proof/Cleanup.cfg", "--source-file", "proof/Erase.cfg", "--source-file", "proof/Hash.cfg", "--source-file", "proof/Images.cfg", "--source-file", "proof/Images.tla", "--source-file", "proof/Mixed.cfg", "--source-file", "proof/Stale.cfg", "--source-file", "proof/dependencies.sha256", "--source-file", "proof/verification.toml", "--source-file", "read.mjs", "--source-file", "test/package.json", "--source-file", "test/package-lock.json", "--source-file", "test/factory.mjs", "--source-file", "test/fixtures.mjs", "--source-file", "test/rehearse.mjs", "--source-file", "test/read.test.mjs", "--source-file", "../../services/registry/test/wallet.mjs", "--source-file", "../../services/registry/test/provision.mjs", "--source-file", "../../services/registry/test/rehearse.mjs", "--source-file", "../../services/registry/test/package-lock.json", "--source-file", "../../test/chunked.mjs", "--source-file", "../../test/package-lock.json", "--source-file", "../../peers/ledger/idl.mjs", "--source-file", "../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm", "--source-file", "../../target/registry/guarded9-main/build/registry.manifest.json", "--source-file", "../../target/candidate10/rangeswap.manifest.json", "--upgrade-from", "../release-images/target/reviewed/build/releases.manifest.json", "--source-file", "ROSTER.md", "--source-file", "proof/Roster.cfg", "--source-file", "proof/Roster.tla", "--source-file", "proof/RotateAppend.cfg", "--source-file", "proof/RotateApprove.cfg", "--source-file", "proof/RotateApprover.cfg", "--source-file", "proof/RotateCapacity.cfg", "--source-file", "proof/RotateClear.cfg", "--source-file", "proof/RotateController.cfg", "--source-file", "proof/RotateDigest.cfg", "--source-file", "proof/RotateFactory.cfg", "--source-file", "proof/RotateForged.cfg", "--source-file", "proof/RotateHistory.cfg", "--source-file", "proof/RotateIdentity.cfg", "--source-file", "proof/RotatePair.cfg", "--source-file", "proof/RotatePartial.cfg", "--source-file", "proof/RotatePaused.cfg", "--source-file", "proof/RotatePublish.cfg", "--source-file", "proof/RotateReceipt.cfg", "--source-file", "proof/RotateReplay.cfg", "--source-file", "proof/RotateRestore.cfg", "--source-file", "proof/RotateRevision.cfg", "--source-file", "proof/RotateSeal.cfg", "--source-file", "proof/RotateStaged.cfg", "--source-file", "proof/RotateStart.cfg", "--source-file", "proof/RotateTakeover.cfg", "--source-file", "proof/RotateTarget.cfg", "--source-file", "proof/RotateVersion.cfg", "--source-file", "src/releases/memory/v2.rs", "--source-file", "src/releases/roster.rs", "--source-file", "src/root/memory/v2.rs", "--source-file", "src/roster.rs", "--source-file", "test/roster-factory.mjs", "--source-file", "test/roster.mjs", "--out-dir", "{out}"]
+
+[[check]]
+name = "factory"
+kind = "installed"
+claims = ["SafeImages"]
+command = ["{cli}", "test", "--artifact", "{run}/build/releases.manifest.json", "--scenario", "test/factory.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]
+
+[[check]]
+name = "installer"
+kind = "installed"
+claims = ["SafeImages"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "{run}/build/releases.manifest.json", "--candidate", "{run}/build/releases.manifest.json", "--scenario", "test/rehearse.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]
+
+[[check]]
+name = "no-factory-rotation"
+kind = "installed"
+claims = ["SafeImages", "SafeRoster"]
+command = ["{cli}", "test", "--artifact", "{run}/build/releases.manifest.json", "--scenario", "test/roster-factory.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]
+
+[[check]]
+name = "roster-transition"
+kind = "installed"
+claims = ["SafeImages", "SafeRoster"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../release-images/target/reviewed/build/releases.manifest.json", "--candidate", "{run}/build/releases.manifest.json", "--candidate", "{run}/build/releases.manifest.json", "--scenario", "test/roster.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]

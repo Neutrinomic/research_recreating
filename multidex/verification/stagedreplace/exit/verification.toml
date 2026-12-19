@@ -1,0 +1,35 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "ExitSafety"
+property = "An unresolved replacement remains marked through empty reads and independent withdrawal preparation. Neither action can consume the other's reservation. Only a matching receipt acknowledges its own review."
+assumptions = [
+  "One saved approval, one wallet, one instrument, one pending withdrawal at most. A guard over owner, exchange, keys and amount protects the independent exit. A marker save or acknowledgement is atomic.",
+  "The original replacement can be dropped, delayed, committed or trapped. Before dispatch all business checks except sufficient balance are satisfied. Each update is a local IC message.",
+  "Finite schedules with no ledger execution, competing external actor or software upgrade. This check covers admission and recovery safety only, excluding liveness and correspondence to Rust or browser code."
+]
+
+[[check]]
+name = "exit"
+kind = "model"
+claims = ["ExitSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Exit.tla",
+           "--witness", "NeverBefore",
+           "--witness", "NeverAfter",
+           "--witness", "NeverFirst",
+           "--witness", "NeverSecond",
+           "--witness", "NeverReverse",
+           "--witness", "NeverOwner",
+           "--witness", "NeverTrap",
+           "--witness", "NeverLostExit",
+           "--witness", "NeverLate",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "exit-trap"
+kind = "control"
+claims = ["ExitSafety"]
+violation = "ExitSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Exit.tla",
+           "--config", "proof/Trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

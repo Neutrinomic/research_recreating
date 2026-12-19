@@ -1,0 +1,47 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "PhaseSafety"
+property = "Each approval binds the reviewed phase, owner key, identifier and epoch. Replacement uses the current hold after fills. A replay returns one immutable decision. Only an extended limit may use a bounded older reference before expiry."
+assumptions = [
+  "One instrument and wallet, one parent and a single successor key. Fixed schedules select owner, fills, approval, epoch reset, replay and service. The working book has space. No live flight or competing ready work.",
+  "Time in integer seconds. Positive references represent authenticated data with the recorded epoch, observation age and dispatch time. Only the reserved asset is modeled. A bid for one unit at a price of p costs p quote atoms before fees.",
+  "This finite IC and Rechain design check excludes upgrades, external transfers, fairness, liveness and refinement to Rust."
+]
+
+[[check]]
+name = "phase"
+kind = "model"
+claims = ["PhaseSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Phase.tla",
+           "--witness", "NeverTrap",
+           "--witness", "NeverAlias",
+           "--witness", "NeverSealed",
+           "--witness", "NeverIdentity",
+           "--witness", "NeverLate",
+           "--witness", "NeverClosed",
+           "--witness", "NeverPolicy",
+           "--witness", "NeverFunds",
+           "--witness", "NeverKey",
+           "--witness", "NeverEpoch",
+           "--witness", "NeverReset",
+           "--witness", "NeverSame",
+           "--witness", "NeverAsk",
+           "--witness", "NeverStrict",
+           "--witness", "NeverFresh",
+           "--witness", "NeverEdge",
+           "--witness", "NeverStale",
+           "--witness", "NeverAbsent",
+           "--witness", "NeverShort",
+           "--witness", "NeverDue",
+           "--witness", "NeverRace",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "phase-trap"
+kind = "control"
+claims = ["PhaseSafety"]
+violation = "PhaseSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Phase.tla",
+           "--config", "proof/Trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

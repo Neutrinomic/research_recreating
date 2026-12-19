@@ -1,0 +1,11 @@
+{
+  "../coordinator.mjs": "37df55939f6c1a40d9912f031b31418623acb4b7aa94e5f482669b0d8a15b068",
+  "../pocket.mjs": "1c769a979ce35e6714ba0ee52fbfbd0595cec8da1672eebc9a42f96187b8eba0",
+  "../custody.mjs": "3a4cfd0847a9377d5e8e9856b5f6f982492067221b5046cbddee5431c6397ed3",
+  "../package-lock.json": "03d470659b2b5b6bc9ce4defd608e94ea8df0820563a27c520b763f14bd34f66",
+  "../package.json": "7f04494da8cac862f5fca4e457f8ef1d8ff0c5d68b7b956a6e3519a955a66949",
+  "../../../test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+  "../../../test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+  "../../../peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+  "../../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"
+}

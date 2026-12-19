@@ -1,0 +1,18 @@
+{
+  "reference": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "compiler": "Motoko compiler 1.9.0 (source 35fsjpd1-0hkclmma-09fiq9hf-xb9n8n3s)",
+  "executed": 2006,
+  "differences": {
+    "buy": 4,
+    "sell": 986
+  },
+  "tightCases": 2,
+  "zeroReferenceCases": 2,
+  "branch": "e858ef35129ca70dfca2d80263d4330e243dc2128064a9e8fe7c05a20a97b963",
+  "fixed": "c290c51a4a17a72fc3203f9752d03e97ebf2aca5f51dd390a4620f6975e5ee21",
+  "differenceDigest": "b6743a89f2763b85de788136088a9b5a2f6f3188e1bfa718c9b1351f9e2489bf",
+  "inputs": {
+    "rounding.py": "bf1385428d0f1c45c18f9ff1220b0ff376b74278d91f20d2638b5f212bbb6ed5",
+    "motoko.py": "f9a8d2c1a6af0ac15150b575b3b18be83781299ecfa5829626b576990a057574"
+  }
+}

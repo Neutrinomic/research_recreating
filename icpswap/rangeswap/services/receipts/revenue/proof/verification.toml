@@ -1,0 +1,293 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "RevenueSafe"
+property = "Retain creator credit and refundable rights. Match separate registry surplus and receiver payment evidence to their authenticated scopes, exact terms and distinct block indices. Check a unique verified hint only after fresh approval, confirm only against the original paid row, and never infer supply reduction."
+assumptions = ["One treasury transfer, one subsequent controller transfer and one changed condition at a time. Both commands have ID 1. Gross amounts 60 and 57, fee 3. The operator waits for registry confirmation before initiating a receiver payout. Abstract authenticated reads, certificate checks, exact ledger verification and checkpoint storage. No liveness or general correspondence claim."]
+
+[[check]]
+name = "revenue"
+kind = "model"
+claims = ["RevenueSafe"]
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverDelivered","--witness","NeverZero","--witness","NeverRefused","--witness","NeverUnknown","--witness","NeverTrap","--witness","NeverNoDispatch","--witness","NeverBacking","--witness","NeverEarned","--witness","NeverBusy","--witness","NeverAuthority","--witness","NeverSameId","--witness","NeverAllowance","--witness","NeverDirection","--witness","NeverScope","--witness","NeverGap","--witness","NeverUntrusted","--witness","NeverAbsent","--witness","NeverRetained","--witness","NeverAmbiguous","--witness","NeverDecline","--witness","NeverOverlap","--witness","NeverStale","--witness","NeverLostBefore","--witness","NeverLostAfter","--witness","NeverWrongBlock","--witness","NeverUnreadable","--witness","NeverExpiredLog","--witness","NeverReplay","--witness","NeverTreasuryMiss"]
+
+[[check]]
+name = "revenue-Earned"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Earned.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Backing"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Backing.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Busy"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Busy.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Authority"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Authority.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Stale"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Fee"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Fee.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Unpaid"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Unpaid.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Network"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Network.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Ledger"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Ledger.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Archive"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Archive.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Tip"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Tip.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Memo"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Memo.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Terms"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Terms.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Scope"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Scope.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Destination"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Destination.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-TransferTime"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-TransferTime.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Allowance"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Allowance.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Decline"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Decline.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Role"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Role.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Policy"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Policy.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Conflict"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Conflict.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Hint"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Hint.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Added"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Added.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-NoDispatch"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-NoDispatch.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Rewind"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Rewind.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Retry"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Retry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Release"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Release.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Ambiguous"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Ambiguous.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Absent"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Absent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Retained"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Retained.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Overlap"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Overlap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Replay"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Replay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-TrustReply"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-TrustReply.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Premature"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Premature.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Alias"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Alias.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Rights"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Rights.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Burn"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Burn.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Method"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Method.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Action"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Action.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "revenue-Direction"
+kind = "control"
+claims = ["RevenueSafe"]
+violation = "RevenueSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/Revenue.tla","--config","proof/Revenue-Direction.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

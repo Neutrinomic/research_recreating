@@ -1,0 +1,80 @@
+version = 1
+inputs = ["proof", "bulk.mjs", "fixture-head.mjs", "head.test.mjs", "rehearse.mjs"]
+
+[[claim]]
+id = "SafeBulk"
+property = "Retirement is visible for the entire reviewed set or none of it. Every source retains recoverability, verified replacement and no pending work at publication. Current authorization, generation and audit are mandatory."
+assumptions = ["Two enrolled sources with one redundant item each. Symbolic verified evidence and holds. An exclusive trusted publication boundary, an immutable vault and one interrupted staging attempt. No live filesystem deletion or canister writes by the operator."]
+
+[[check]]
+name = "bulk"
+kind = "model"
+claims = ["SafeBulk"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--tlc-jar", "{tlc}", "--witness","NeverCommit", "--witness","NeverResume", "--witness","NeverRevoked", "--witness","NeverPending", "--witness","NeverStale", "--witness","NeverUntrusted","--witness","NeverPartial","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Partial"
+kind = "control"
+claims = ["SafeBulk"]
+violation = "SafeBulk"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--config", "proof/Partial.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-SkipPin"
+kind = "control"
+claims = ["SafeBulk"]
+violation = "SafeBulk"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--config", "proof/SkipPin.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-IgnoreWork"
+kind = "control"
+claims = ["SafeBulk"]
+violation = "SafeBulk"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--config", "proof/IgnoreWork.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-IgnoreHead"
+kind = "control"
+claims = ["SafeBulk"]
+violation = "SafeBulk"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--config", "proof/IgnoreHead.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-SkipAuth"
+kind = "control"
+claims = ["SafeBulk"]
+violation = "SafeBulk"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--config", "proof/SkipAuth.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-NoAudit"
+kind = "control"
+claims = ["SafeBulk"]
+violation = "SafeBulk"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--config", "proof/NoAudit.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "fault-Delete"
+kind = "control"
+claims = ["SafeBulk"]
+violation = "SafeBulk"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Bulk.tla", "--config", "proof/Delete.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafeBulk"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "head"
+kind = "custom"
+claims = ["SafeBulk"]
+command = ["node", "--test", "head.test.mjs"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafeBulk"]
+command = ["{cli}", "test", "--artifact", "../../../target/expanded9/rangeswap.manifest.json", "--scenario", "rehearse.mjs", "--output", "{out}.json"]

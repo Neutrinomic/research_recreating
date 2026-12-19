@@ -1,0 +1,593 @@
+{
+  "scope": "Local PocketIC only. The eight workloads use a seeded image. The paired runs use unseeded pools.",
+  "host": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "proof": "08fec4ae35e86445e7f350f489f693ab89b07042c25407b0090cc6d8cdb31222",
+  "fixture": "157eb4ede971736189a5d4d4381333b22f067b2149a6d9fd97ca3208e96425ce",
+  "manifest": "f49e27ca45a58ff5c96a8617cb06a3bd4c6b83f767ad83581f7f323f2ad3ab84",
+  "report": "6c952235b61a48aeb400fcbe23a13d2c67d8a74c85dda51bd222513dd2f665e2",
+  "log": "f19cd50f1a4dfe412d5afa1f63a9bfd332ea439aaa532dc5f0a1436ff9a86e2e",
+  "method": {
+    "latency": "Nearest-rank milliseconds. Funding receipt and decision are first observed by status polls every two ticks.",
+    "throughput": "Sum of wave durations from first submission through final settled status. Wall time adds quote, approval and fixture fault controls.",
+    "drain": "Time from final ticket submitted to last settlement observed. Pending counts sampled after each poll pass.",
+    "costs": "Canister status deltas across measured waves, including ledger approvals and fault controls. Activity forwarding disabled.",
+    "delay": "Output ledger self-calls after commit. Recovery also loses the reply and reconciles the saved receipt."
+  },
+  "pairedReport": "7111dd1454ae480b5f3618a8a298aea293e985d03ee6f619ffd37d55412b81ae",
+  "comparison": {
+    "upstream": {
+      "openCycles": 90547928,
+      "directCycles": 227782258.65625,
+      "walletCycles": 343999459.46875,
+      "finalHeapBytes": 10158080,
+      "memoryBytes": 12050759,
+      "reportedIdleCyclesPerDay": 1171873283,
+      "directTimeMs": 48.885,
+      "walletTimeMs": 90.239
+    },
+    "before": {
+      "openCycles": 32907860,
+      "directCycles": 27156337.6875,
+      "walletCycles": 115407722.375,
+      "finalHeapBytes": 31522816,
+      "memoryBytes": 35183168,
+      "reportedIdleCyclesPerDay": 1762861013,
+      "directTimeMs": 9.694,
+      "walletTimeMs": 52.735
+    },
+    "candidate": {
+      "openCycles": 32908240,
+      "directCycles": 27156745.125,
+      "walletCycles": 115409449.5,
+      "finalHeapBytes": 31522816,
+      "memoryBytes": 35290991,
+      "reportedIdleCyclesPerDay": 1765615680,
+      "directTimeMs": 11.08,
+      "walletTimeMs": 55.715
+    }
+  },
+  "totals": {
+    "submitted": 232,
+    "settled": 232,
+    "fills": 212,
+    "refunded": 20,
+    "statusQueries": 696,
+    "initializedTickCrossings": 40,
+    "timeouts": 0,
+    "admissionRefusals": 0,
+    "endBacklog": 0,
+    "recoveries": 32
+  },
+  "runs": {
+    "single": {
+      "width": 1,
+      "history": 4,
+      "waves": 32,
+      "amount": "100",
+      "delay": 0,
+      "submitted": 32,
+      "settled": 32,
+      "fills": 32,
+      "refunded": 0,
+      "statusQueries": 96,
+      "initializedTickCrossings": 0,
+      "peakObservedPending": 1,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 32,
+          "p50": 2.924,
+          "p95": 5.862
+        },
+        "approvalMs": {
+          "n": 32,
+          "p50": 12.993,
+          "p95": 24.343
+        },
+        "admissionMs": {
+          "n": 32,
+          "p50": 15.203,
+          "p95": 27.892
+        },
+        "fundingReceiptMs": {
+          "n": 32,
+          "p50": 44.065,
+          "p95": 73.686
+        },
+        "commitMs": {
+          "n": 32,
+          "p50": 44.065,
+          "p95": 73.686
+        },
+        "settlementMs": {
+          "n": 32,
+          "p50": 60.841,
+          "p95": 95.634
+        },
+        "recoveryMs": {
+          "n": 0
+        }
+      },
+      "waveDrainMs": {
+        "n": 32,
+        "p50": 58.1,
+        "p95": 92.545
+      },
+      "submitToSettlementMs": 2096.489,
+      "wallMs": 2649.618,
+      "settledOperationsPerSecond": 15.264,
+      "filledSwapsPerSecond": 15.264,
+      "offeredPerWallSecond": 12.077,
+      "recoveries": 0,
+      "cyclesDebited": {
+        "pool": 3571703946,
+        "token0": 529966644,
+        "token1": 529786770
+      },
+      "poolCyclesPerSettlementMean": 111615748.3125
+    },
+    "history": {
+      "width": 1,
+      "history": 64,
+      "waves": 32,
+      "amount": "100",
+      "delay": 0,
+      "submitted": 32,
+      "settled": 32,
+      "fills": 32,
+      "refunded": 0,
+      "statusQueries": 96,
+      "initializedTickCrossings": 0,
+      "peakObservedPending": 1,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 32,
+          "p50": 2.342,
+          "p95": 3.458
+        },
+        "approvalMs": {
+          "n": 32,
+          "p50": 10.982,
+          "p95": 13.628
+        },
+        "admissionMs": {
+          "n": 32,
+          "p50": 13.106,
+          "p95": 18.593
+        },
+        "fundingReceiptMs": {
+          "n": 32,
+          "p50": 40.848,
+          "p95": 51.259
+        },
+        "commitMs": {
+          "n": 32,
+          "p50": 40.848,
+          "p95": 51.259
+        },
+        "settlementMs": {
+          "n": 32,
+          "p50": 55.901,
+          "p95": 68.721
+        },
+        "recoveryMs": {
+          "n": 0
+        }
+      },
+      "waveDrainMs": {
+        "n": 32,
+        "p50": 54.447,
+        "p95": 66.473
+      },
+      "submitToSettlementMs": 1832.751,
+      "wallMs": 2264.719,
+      "settledOperationsPerSecond": 17.46,
+      "filledSwapsPerSecond": 17.46,
+      "offeredPerWallSecond": 14.13,
+      "recoveries": 0,
+      "cyclesDebited": {
+        "pool": 3660565724,
+        "token0": 551576737,
+        "token1": 551566158
+      },
+      "poolCyclesPerSettlementMean": 114392678.875
+    },
+    "pair": {
+      "width": 2,
+      "history": 4,
+      "waves": 16,
+      "amount": "100",
+      "delay": 0,
+      "submitted": 32,
+      "settled": 32,
+      "fills": 32,
+      "refunded": 0,
+      "statusQueries": 64,
+      "initializedTickCrossings": 0,
+      "peakObservedPending": 2,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 32,
+          "p50": 3.123,
+          "p95": 4.925
+        },
+        "approvalMs": {
+          "n": 32,
+          "p50": 12.799,
+          "p95": 16.829
+        },
+        "admissionMs": {
+          "n": 32,
+          "p50": 29.574,
+          "p95": 43.25
+        },
+        "fundingReceiptMs": {
+          "n": 32,
+          "p50": 72.374,
+          "p95": 89.029
+        },
+        "commitMs": {
+          "n": 32,
+          "p50": 72.374,
+          "p95": 89.029
+        },
+        "settlementMs": {
+          "n": 32,
+          "p50": 72.374,
+          "p95": 89.029
+        },
+        "recoveryMs": {
+          "n": 0
+        }
+      },
+      "waveDrainMs": {
+        "n": 16,
+        "p50": 71.262,
+        "p95": 88.311
+      },
+      "submitToSettlementMs": 1230.591,
+      "wallMs": 1747.42,
+      "settledOperationsPerSecond": 26.004,
+      "filledSwapsPerSecond": 26.004,
+      "offeredPerWallSecond": 18.313,
+      "recoveries": 0,
+      "cyclesDebited": {
+        "pool": 2529512676,
+        "token0": 529773117,
+        "token1": 529778133
+      },
+      "poolCyclesPerSettlementMean": 79047271.125
+    },
+    "burst": {
+      "width": 8,
+      "history": 4,
+      "waves": 4,
+      "amount": "100",
+      "delay": 0,
+      "submitted": 32,
+      "settled": 32,
+      "fills": 32,
+      "refunded": 0,
+      "statusQueries": 32,
+      "initializedTickCrossings": 0,
+      "peakObservedPending": 0,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 32,
+          "p50": 3.348,
+          "p95": 4.239
+        },
+        "approvalMs": {
+          "n": 32,
+          "p50": 11.092,
+          "p95": 14.691
+        },
+        "admissionMs": {
+          "n": 32,
+          "p50": 126.892,
+          "p95": 178.524
+        },
+        "fundingReceiptMs": {
+          "n": 32,
+          "p50": 158.472,
+          "p95": 213.118
+        },
+        "commitMs": {
+          "n": 32,
+          "p50": 158.472,
+          "p95": 213.118
+        },
+        "settlementMs": {
+          "n": 32,
+          "p50": 158.472,
+          "p95": 213.118
+        },
+        "recoveryMs": {
+          "n": 0
+        }
+      },
+      "waveDrainMs": {
+        "n": 4,
+        "p50": 163.497,
+        "p95": 213.772
+      },
+      "submitToSettlementMs": 727.7,
+      "wallMs": 1207.041,
+      "settledOperationsPerSecond": 43.974,
+      "filledSwapsPerSecond": 43.974,
+      "offeredPerWallSecond": 26.511,
+      "recoveries": 0,
+      "cyclesDebited": {
+        "pool": 1812028744,
+        "token0": 529720388,
+        "token1": 529914626
+      },
+      "poolCyclesPerSettlementMean": 56625898.25
+    },
+    "delayed": {
+      "width": 1,
+      "history": 4,
+      "waves": 32,
+      "amount": "100",
+      "delay": 255,
+      "submitted": 32,
+      "settled": 32,
+      "fills": 32,
+      "refunded": 0,
+      "statusQueries": 128,
+      "initializedTickCrossings": 0,
+      "peakObservedPending": 1,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 32,
+          "p50": 2.52,
+          "p95": 4.66
+        },
+        "approvalMs": {
+          "n": 32,
+          "p50": 11.44,
+          "p95": 16.359
+        },
+        "admissionMs": {
+          "n": 32,
+          "p50": 14.518,
+          "p95": 19.86
+        },
+        "fundingReceiptMs": {
+          "n": 32,
+          "p50": 179.796,
+          "p95": 260.521
+        },
+        "commitMs": {
+          "n": 32,
+          "p50": 179.796,
+          "p95": 260.521
+        },
+        "settlementMs": {
+          "n": 32,
+          "p50": 485.788,
+          "p95": 590.73
+        },
+        "recoveryMs": {
+          "n": 0
+        }
+      },
+      "waveDrainMs": {
+        "n": 32,
+        "p50": 484.374,
+        "p95": 588.329
+      },
+      "submitToSettlementMs": 15996.259,
+      "wallMs": 16729.788,
+      "settledOperationsPerSecond": 2,
+      "filledSwapsPerSecond": 2,
+      "offeredPerWallSecond": 1.913,
+      "recoveries": 0,
+      "cyclesDebited": {
+        "pool": 3571703946,
+        "token0": 46835895233,
+        "token1": 46795268350
+      },
+      "poolCyclesPerSettlementMean": 111615748.3125
+    },
+    "recovery": {
+      "width": 1,
+      "history": 4,
+      "waves": 32,
+      "amount": "100",
+      "delay": 255,
+      "submitted": 32,
+      "settled": 32,
+      "fills": 32,
+      "refunded": 0,
+      "statusQueries": 160,
+      "initializedTickCrossings": 0,
+      "peakObservedPending": 1,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 32,
+          "p50": 1.993,
+          "p95": 2.922
+        },
+        "approvalMs": {
+          "n": 32,
+          "p50": 10.134,
+          "p95": 12.507
+        },
+        "admissionMs": {
+          "n": 32,
+          "p50": 12.56,
+          "p95": 16.804
+        },
+        "fundingReceiptMs": {
+          "n": 32,
+          "p50": 139.492,
+          "p95": 193.431
+        },
+        "commitMs": {
+          "n": 32,
+          "p50": 139.492,
+          "p95": 193.431
+        },
+        "settlementMs": {
+          "n": 32,
+          "p50": 374.576,
+          "p95": 481.667
+        },
+        "recoveryMs": {
+          "n": 32,
+          "p50": 26.356,
+          "p95": 32.313
+        }
+      },
+      "waveDrainMs": {
+        "n": 32,
+        "p50": 372.689,
+        "p95": 479.121
+      },
+      "submitToSettlementMs": 12471.911,
+      "wallMs": 13359.478,
+      "settledOperationsPerSecond": 2.566,
+      "filledSwapsPerSecond": 2.566,
+      "offeredPerWallSecond": 2.395,
+      "recoveries": 32,
+      "cyclesDebited": {
+        "pool": 5011830968,
+        "token0": 47089158663,
+        "token1": 47089191960
+      },
+      "poolCyclesPerSettlementMean": 156619717.75
+    },
+    "partial": {
+      "width": 1,
+      "history": 1,
+      "waves": 20,
+      "amount": "8000",
+      "delay": 0,
+      "submitted": 20,
+      "settled": 20,
+      "fills": 20,
+      "refunded": 0,
+      "statusQueries": 60,
+      "initializedTickCrossings": 40,
+      "peakObservedPending": 1,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 20,
+          "p50": 2.085,
+          "p95": 2.528
+        },
+        "approvalMs": {
+          "n": 20,
+          "p50": 9.702,
+          "p95": 11.323
+        },
+        "admissionMs": {
+          "n": 20,
+          "p50": 11.003,
+          "p95": 15.156
+        },
+        "fundingReceiptMs": {
+          "n": 20,
+          "p50": 39.362,
+          "p95": 49.504
+        },
+        "commitMs": {
+          "n": 20,
+          "p50": 39.362,
+          "p95": 49.504
+        },
+        "settlementMs": {
+          "n": 20,
+          "p50": 54.318,
+          "p95": 98.753
+        },
+        "recoveryMs": {
+          "n": 0
+        }
+      },
+      "waveDrainMs": {
+        "n": 20,
+        "p50": 52.947,
+        "p95": 97.314
+      },
+      "submitToSettlementMs": 1286.192,
+      "wallMs": 1532.364,
+      "settledOperationsPerSecond": 15.55,
+      "filledSwapsPerSecond": 15.55,
+      "offeredPerWallSecond": 13.052,
+      "recoveries": 0,
+      "cyclesDebited": {
+        "pool": 2428366430,
+        "token0": 399499374,
+        "token1": 398880028
+      },
+      "poolCyclesPerSettlementMean": 121418321.5
+    },
+    "fullOnly": {
+      "width": 1,
+      "history": 4,
+      "waves": 20,
+      "amount": "4000",
+      "delay": 0,
+      "submitted": 20,
+      "settled": 20,
+      "fills": 0,
+      "refunded": 20,
+      "statusQueries": 60,
+      "initializedTickCrossings": 0,
+      "peakObservedPending": 1,
+      "latencyMs": {
+        "quoteMs": {
+          "n": 20,
+          "p50": 2.024,
+          "p95": 2.452
+        },
+        "approvalMs": {
+          "n": 20,
+          "p50": 9.534,
+          "p95": 10.909
+        },
+        "admissionMs": {
+          "n": 20,
+          "p50": 10.904,
+          "p95": 12.222
+        },
+        "fundingReceiptMs": {
+          "n": 20,
+          "p50": 36.522,
+          "p95": 38.828
+        },
+        "commitMs": {
+          "n": 20,
+          "p50": 36.522,
+          "p95": 38.828
+        },
+        "settlementMs": {
+          "n": 20,
+          "p50": 49.587,
+          "p95": 53.895
+        },
+        "recoveryMs": {
+          "n": 0
+        }
+      },
+      "waveDrainMs": {
+        "n": 20,
+        "p50": 48.239,
+        "p95": 52.337
+      },
+      "submitToSettlementMs": 1003.68,
+      "wallMs": 1236.575,
+      "settledOperationsPerSecond": 19.927,
+      "filledSwapsPerSecond": 0,
+      "offeredPerWallSecond": 16.174,
+      "recoveries": 0,
+      "cyclesDebited": {
+        "pool": 2210242410,
+        "token0": 329987308,
+        "token1": 329784117
+      },
+      "poolCyclesPerSettlementMean": 110512120.5
+    }
+  }
+}

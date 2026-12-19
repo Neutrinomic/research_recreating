@@ -1,0 +1,155 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 1 with 1 worker on 64 cores with 491MB heap and 64MB offheap memory [pid: 846586] (Linux 6.12.119 amd64, N/A 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-zbv3xqb2/checks/delivery-OK/tmps43y3cbg/IndependentDelivery.tla
+Parsing file /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-zbv3xqb2/checks/delivery-OK/tmps43y3cbg/Naturals.tla
+Semantic processing of module Naturals
+Semantic processing of module IndependentDelivery
+Starting... (2026-12-19 14:01:56)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-19 14:01:56.
+Error: Invariant NeverComplete is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+s = [ phase |-> "idle",
+  confirmed |-> 0,
+  copies |-> 0,
+  volume |-> 0,
+  saved |-> 0,
+  private |-> 0,
+  wrong |-> FALSE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 2: <Push line 13, col 5 to line 14, col 39 of module IndependentDelivery>
+s = [ phase |-> "sent",
+  confirmed |-> 0,
+  copies |-> 0,
+  volume |-> 0,
+  saved |-> 0,
+  private |-> 0,
+  wrong |-> FALSE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 3: <Transport line 16, col 5 to line 17, col 87 of module IndependentDelivery>
+s = [ phase |-> "paused",
+  confirmed |-> 0,
+  copies |-> 0,
+  volume |-> 0,
+  saved |-> 0,
+  private |-> 0,
+  wrong |-> FALSE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 4: <Apply line 19, col 5 to line 20, col 58 of module IndependentDelivery>
+s = [ phase |-> "committed",
+  confirmed |-> 0,
+  copies |-> 1,
+  volume |-> 0,
+  saved |-> 0,
+  private |-> 0,
+  wrong |-> FALSE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 5: <Confirm line 22, col 5 to line 23, col 56 of module IndependentDelivery>
+s = [ phase |-> "done",
+  confirmed |-> 1,
+  copies |-> 1,
+  volume |-> 0,
+  saved |-> 0,
+  private |-> 0,
+  wrong |-> FALSE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 6: <Import line 25, col 5 to line 26, col 39 of module IndependentDelivery>
+s = [ phase |-> "done",
+  confirmed |-> 1,
+  copies |-> 1,
+  volume |-> 20000,
+  saved |-> 0,
+  private |-> 0,
+  wrong |-> FALSE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 7: <Save line 28, col 5 to line 31, col 56 of module IndependentDelivery>
+s = [ phase |-> "done",
+  confirmed |-> 1,
+  copies |-> 1,
+  volume |-> 20000,
+  saved |-> 1,
+  private |-> 0,
+  wrong |-> FALSE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 8: <Reject line 33, col 5 to line 34, col 86 of module IndependentDelivery>
+s = [ phase |-> "done",
+  confirmed |-> 1,
+  copies |-> 1,
+  volume |-> 20000,
+  saved |-> 1,
+  private |-> 0,
+  wrong |-> TRUE,
+  accepted |-> FALSE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 9: <Backup line 36, col 5 to line 37, col 103 of module IndependentDelivery>
+s = [ phase |-> "done",
+  confirmed |-> 1,
+  copies |-> 1,
+  volume |-> 20000,
+  saved |-> 1,
+  private |-> 6,
+  wrong |-> TRUE,
+  accepted |-> TRUE,
+  retry |-> FALSE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+State 10: <Repeat line 39, col 5 to line 41, col 62 of module IndependentDelivery>
+s = [ phase |-> "done",
+  confirmed |-> 1,
+  copies |-> 1,
+  volume |-> 20000,
+  saved |-> 1,
+  private |-> 6,
+  wrong |-> TRUE,
+  accepted |-> TRUE,
+  retry |-> TRUE,
+  gross |-> 11,
+  paid |-> 9,
+  fee |-> 2 ]
+
+152 states generated, 50 distinct states found, 1 states left on queue.
+The depth of the complete state graph search is 10.
+The average outdegree of the complete state graph is 1 (minimum is 0, the maximum 3 and the 95th percentile is 3).
+Finished in 00s at (2026-12-19 14:01:56)

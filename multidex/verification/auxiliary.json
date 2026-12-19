@@ -1,0 +1,175 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "inputs": {
+    "verification/auxiliary.py": "6760a13c7c00ce120b9d8a7bcde655b66c82d5340ce7a7f814943e6a5df46d50",
+    "verification/rescue/Rescue.tla": "a2f0de5b380fe9b4e859451b23902b01e5e33dd376d1c3526d3e16841045c357",
+    "verification/rescue/Rescue.cfg": "6fc7b2b293d1d81b357bce96ee7de524d8b509d62f0cb2adeb294e7253ae6d21",
+    "verification/rescue/caller.cfg": "947b0bdb68b4caa8bacc58a16655dcba46244b755432004275846056bbab1589",
+    "verification/rescue/early.cfg": "c2cd3484bc78fd6b2309fc41099800dfd6b46b33241a3c6a8eeb4d196f1fc4f9",
+    "verification/rescue/guess.cfg": "aa42e5487cbb1c66b285088edce3e912a51aa1c587b21b8b873b3ad7133594b4",
+    "verification/rescue/key.cfg": "39b2142b0a3b4c9107e9ff1ba27e38a5ef960f5b73de729a65f7c8501e82acc9",
+    "verification/rescue/race.cfg": "a8450abcab33b2dce22e10ef93cebca429af63d5787b9d22cdffe3e37eb4d710",
+    "verification/rescue/retry.cfg": "0a134ad9f187debe28802522caf62fcbc4084bf5a69d15efa72cf75f13c3b8ce",
+    "verification/rescue/revoked.cfg": "93a6b2a119ce8e9184e60ed3873d6f72a1557d5522178dd47f417a72c101145e",
+    "verification/journal/Journal.tla": "62ee7c46a3ac0262b3b3b2d56206fde0bff17b454627e750dd7fae0509878e4e",
+    "verification/journal/Journal.cfg": "472a0c0c560ac3544f81bf83301017b4f89a3ebfca18ce15a1f09a8eadbff91f",
+    "verification/journal/legacy.cfg": "c8469b2d202199d8e7cf889a949068a0c9dde0edd99b1027f72f74457b3e07b6",
+    "verification/journal/reply.cfg": "060b579af4a46de6bd4d88a39f437d87d9a6438fc387bdf2c5d3bcb386f44d6b",
+    "verification/journal/unbounded.cfg": "ccde49312bf1618aa540e7cd23784af091eae692ce80a499b4ed7015e09de46c",
+    "verification/lanes/Lanes.tla": "729e92ba828c49553d6db99db8e3f9bd700b2b778839bb3d628aa9db5a97db6e",
+    "verification/lanes/Lanes.cfg": "4e644b45e30b67c9e89c1e734da0daf80168c099d805ebcdf4039ca16cb756e4",
+    "verification/lanes/asset.cfg": "9be442090f0f5f3a2a643889d72291b759614f62af561b190cd2a4fcbd16cd50",
+    "verification/lanes/owner.cfg": "1fa6bea1df471f62dfa21efa83441bc00d2f76c94f49018fe103953414d6c3b3",
+    "verification/lanes/pull.cfg": "097295d2b5961979407ad7e5ff783d44f3778b56c7c7d400a98d4de56eb0ebce",
+    "verification/lanes/retry.cfg": "1af8cea9147d9cd6003b68895f0b3570ea64ff1b075234bbb887e848261c6ea8",
+    "verification/lanes/total.cfg": "0837eec14b925cdf53dafc8f35615c427ef0eec6f310cf35be553cbb2d7a36e2"
+  },
+  "models": {
+    "Rescue": {
+      "invariant": "RescueSafety",
+      "outcome": "bounded",
+      "distinctStates": 54,
+      "loadedModules": [
+        "ICRules",
+        "Integers",
+        "Naturals",
+        "Rescue"
+      ],
+      "icRulesSha256": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "witnesses": {
+        "NeverPaid": "witness",
+        "NeverAbsent": "witness",
+        "NeverRevoked": "witness",
+        "NeverRace": "witness",
+        "NeverOwner": "witness"
+      },
+      "controls": {
+        "caller": {
+          "outcome": "refuted",
+          "invariant": "RescueSafety",
+          "initial": false
+        },
+        "early": {
+          "outcome": "refuted",
+          "invariant": "RescueSafety",
+          "initial": false
+        },
+        "revoked": {
+          "outcome": "refuted",
+          "invariant": "RescueSafety",
+          "initial": false
+        },
+        "race": {
+          "outcome": "refuted",
+          "invariant": "RescueSafety",
+          "initial": false
+        },
+        "key": {
+          "outcome": "refuted",
+          "invariant": "RescueSafety",
+          "initial": false
+        },
+        "retry": {
+          "outcome": "refuted",
+          "invariant": "RescueSafety",
+          "initial": false
+        },
+        "guess": {
+          "outcome": "refuted",
+          "invariant": "RescueSafety",
+          "initial": false
+        }
+      }
+    },
+    "Journal": {
+      "invariant": "JournalSafety",
+      "outcome": "bounded",
+      "distinctStates": 10914,
+      "loadedModules": [
+        "ICRules",
+        "Integers",
+        "Journal",
+        "Naturals"
+      ],
+      "icRulesSha256": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "witnesses": {
+        "NeverDrained": "witness",
+        "NeverRetry": "witness",
+        "NeverExtra": "witness",
+        "NeverLastLease": "witness"
+      },
+      "controls": {
+        "legacy": {
+          "outcome": "refuted",
+          "invariant": "JournalSafety",
+          "initial": false
+        },
+        "reply": {
+          "outcome": "refuted",
+          "invariant": "JournalSafety",
+          "initial": false
+        },
+        "unbounded": {
+          "outcome": "refuted",
+          "invariant": "JournalSafety",
+          "initial": false
+        },
+        "lease": {
+          "outcome": "refuted",
+          "invariant": "JournalSafety",
+          "initial": false,
+          "configSha256": "555ce31a23cc74490eca838b013684407f09f37b1bedeb0394702904f9a98de2"
+        }
+      }
+    },
+    "Lanes": {
+      "invariant": "Isolation",
+      "outcome": "bounded",
+      "distinctStates": 203,
+      "loadedModules": [
+        "FiniteSets",
+        "ICRules",
+        "Integers",
+        "Lanes",
+        "Naturals",
+        "Sequences"
+      ],
+      "icRulesSha256": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "witnesses": {
+        "NeverOwnerBlocked": "witness",
+        "NeverHealthyExit": "witness",
+        "NeverFullRetry": "witness",
+        "NeverDrain": "witness"
+      },
+      "controls": {
+        "owner": {
+          "outcome": "refuted",
+          "invariant": "Isolation",
+          "initial": false
+        },
+        "asset": {
+          "outcome": "refuted",
+          "invariant": "Isolation",
+          "initial": false
+        },
+        "pull": {
+          "outcome": "refuted",
+          "invariant": "Isolation",
+          "initial": false
+        },
+        "total": {
+          "outcome": "refuted",
+          "invariant": "Isolation",
+          "initial": false
+        },
+        "retry": {
+          "outcome": "refuted",
+          "invariant": "Isolation",
+          "initial": false
+        }
+      }
+    }
+  }
+}

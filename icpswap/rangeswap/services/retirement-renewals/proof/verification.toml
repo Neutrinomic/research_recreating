@@ -1,0 +1,102 @@
+version = 1
+inputs = ["proof", "stream.mjs", "lanes.mjs", "renewals.test.mjs", "fixture.mjs", "scale.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeRenewals"
+property = "Separate owner and asset renewal sequences preserve the ordinary high, refusal credit and pending gross. Reject missing predecessors, misbound index, prohibited holds, excess shared capacity and changed resumes. Never authorize clearance."
+assumptions = ["One owner, two assets, one prior exit and one protected renewal per side stand for eight. One shared slot. Fixed gross three, one interruption and one independent fault. Authenticated controller. Full-balance and protected admission are checked by the installed pool. No statement about ledger truth or progress."]
+
+[[check]]
+name = "renewals"
+kind = "model"
+claims = ["SafeRenewals"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--tlc-jar", "{tlc}",
+  "--witness","NeverSent","--witness","NeverPaid","--witness","NeverReleased","--witness","NeverCollision",
+  "--witness","NeverMixed","--witness","NeverGap","--witness","NeverOverflow","--witness","NeverChanged","--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipPrior"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/SkipPrior.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-SkipLane"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/SkipLane.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-SkipVersion"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/SkipVersion.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-SkipCap"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/SkipCap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-AllowHold"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/AllowHold.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-MoveHigh"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/MoveHigh.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-LoseHeld"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/LoseHeld.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-SkipIndex"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/SkipIndex.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-AllowClear"
+kind = "control"
+claims = ["SafeRenewals"]
+violation = "SafeRenewals"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Renewals.tla", "--config", "proof/AllowClear.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafeRenewals"]
+command = ["sha256sum","--check","proof/dependencies.sha256"]
+
+[[check]]
+name = "units"
+kind = "custom"
+claims = ["SafeRenewals"]
+command = ["node","--test","renewals.test.mjs"]
+
+[[check]]
+name = "scale"
+kind = "custom"
+claims = ["SafeRenewals"]
+command = ["node","--max-old-space-size=48","--max-semi-space-size=2","scale.mjs"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafeRenewals"]
+command = ["env","RANGESWAP_CONTINUED_ROWS=32767","{cli}","upgrade","rehearse","--baseline","../../target/candidate11/rangeswap.manifest.json","--candidate","../../target/upgrade1112/rangeswap.manifest.json","--scenario","scenario.mjs","--output","{out}.json"]

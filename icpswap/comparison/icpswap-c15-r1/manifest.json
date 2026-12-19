@@ -1,0 +1,54 @@
+{
+  "comparison": "icpswap-c15-r1",
+  "planDigest": "f4d8ba46fa365a0deacc71f856aa538a21bc7314ab55d2c3a2f94a1a3d3c029d",
+  "date": "2026-12-19",
+  "environment": "Local PocketIC 16.1, Linux 6.12.119 x86_64, NixOS 26.05, AMD Threadripper PRO 3975WX, Node 24.22.3. Shared host. Scheduling, host limits and subnet settings not independently controlled.",
+  "commands": [
+    "bash bench/run.sh pilot1",
+    "bash bench/run.sh pair1 pair2 pair3 idle1",
+    "python3 -IB build.py"
+  ],
+  "setup": "Pilot 4 per route excluded. Three fresh pairs of 32 direct then 32 wallet swaps each, 100 atoms alternating, pair order AB AB BA BA. Same initial inventory, fee 2, 3000 ppm, spacing 60, tick 0. Query, approval and fixture work excluded from submission times. Credit response vs wallet final receipt checked by polling. Per-run nearest rank p50 and p95 from monotonic host clock, range and median over pairs. Terminal balances incl allowances compared after drain (5 simulated seconds + 16 ticks). Timings exploratory on shared host, flag spread or changes under 10%. Core cycles use full route including one status probe, no funds sent. One separately adjusted 4-day idle observation (12 ticks per simulated minute), optional repeats. Separate outcome, instruction and scale plans in sibling folders.",
+  "scope": [
+    "DEX",
+    "governance and treasury"
+  ],
+  "boundary": "No ballot/quorum engine in scope. No real wallet UX or mainnet. Original-to-rewrite migration untested.",
+  "sourceIndex": "ef0e39befcd191696b3af9893b14b2a8374a9c262abda1574edf383d92617cea",
+  "originalCheckout": "Clean pinned Git revision, no submodule entries. Relative Motoko source paths.",
+  "pool": "C15 overlay, opt 3, overflow checks off, exact component identities in source.sha256",
+  "motoko": "0.14.14 relative source build, rangeswap/evidence/COMPARISON.md",
+  "rsx": "0.1.5 wasm64 rustc 1.101.0-nightly 7df81381d",
+  "original": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+  "images": [
+    "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+    "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069"
+  ],
+  "peers": {
+    "catalog": {
+      "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+    },
+    "fees": {
+      "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+      "wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+    },
+    "pool": {
+      "manifest": "cd2d682dc9b8b460cdf2507dfe88cee02b3bad608d4d8ea1b095ad81cb2b9864",
+      "wasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069"
+    },
+    "registry": {
+      "manifest": "6a3d636309bafb538a70922d5994deeb341d0ca42157abc840dc444f85311032",
+      "wasm": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+    }
+  },
+  "runtime": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "fixture": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "cdk": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "models": [
+    "gpt-6.3-astra",
+    "Fable 5.2 medium",
+    "gemini-4-neon-xhigh"
+  ],
+  "inputs": "16d0050b2b8c4f213372732340daa9b705528faf1acb88fe3e32e8a72d2279d4"
+}

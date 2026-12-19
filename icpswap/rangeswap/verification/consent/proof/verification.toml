@@ -1,0 +1,48 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Bound"
+property = "Previewing recovery never starts a probe or transfer. Retained terms belong to the signer. Wallet floors account for transfer fees, and only the far boundary can trigger an order."
+assumptions = ["One preview per trace. Matched terms include all signed fields. One range [1,3) with limit 2. Wallet minimum 0 to 4, fee 0 to 3. Successful delivery only. The installed tests cover protocol decoding and caller binding."]
+
+[[check]]
+name = "Good"
+kind = "model"
+claims = ["Bound"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness","NeverReplay", "--witness", "NeverRefused", "--witness", "NeverVisible", "--witness", "NeverDust", "--witness", "NeverFar", "--out-dir", "{out}"]
+
+[[check]]
+name = "Leak"
+kind = "control"
+claims = ["Bound"]
+violation = "Bound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--config", "proof/Leak.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Guess"
+kind = "control"
+claims = ["Bound"]
+violation = "Bound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--config", "proof/Guess.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Fee"
+kind = "control"
+claims = ["Bound"]
+violation = "Bound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--config", "proof/Fee.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Limit"
+kind = "control"
+claims = ["Bound"]
+violation = "Bound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--config", "proof/Limit.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Probe"
+kind = "control"
+claims = ["Bound"]
+violation = "Bound"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Consent.tla", "--config", "proof/Probe.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

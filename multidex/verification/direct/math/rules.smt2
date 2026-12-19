@@ -1,0 +1,52 @@
+; Integer arithmetic only. An out-of-range mathematical result is never
+; reinterpreted as a wrapped unsigned machine value.
+(set-logic QF_NIA)
+(define-fun U () Int 340282366920938463463374607431768211455)
+(define-fun M () Int 10000000000000000000000000000)
+(define-fun fits ((x Int)) Bool (and (<= 0 x) (<= x U)))
+(define-fun ceil ((x Int) (y Int)) Int (div (+ x (- y 1)) y))
+(define-fun limitGross ((cash Int)) Int (div (* cash 1000) 1001))
+(define-fun quantity ((cash Int) (scale Int) (price Int)) Int
+  (div (* (limitGross cash) scale) price))
+(define-fun cost ((qty Int) (price Int) (scale Int)) Int (div (* qty price) scale))
+(define-fun mf ((x Int)) Int (div x 2000))
+(define-fun tf ((x Int)) Int (div x 1000))
+(define-fun debit ((x Int)) Int (+ x (tf x)))
+(define-fun reserve ((grossCeiling Int)) Int (+ grossCeiling (ceil grossCeiling 1000)))
+(define-fun vault ((x Int)) Int (div (+ (mf x) (tf x)) 2))
+(define-fun treasury ((x Int)) Int (- (+ (mf x) (tf x)) (vault x)))
+(define-fun accepted ((buy Bool) (exact Bool) (own Bool) (filled Int) (target Int)
+                      (gross Int) (fee Int) (minimum Int)) Bool
+  (and (not own) (> filled 0) (or (not exact) (= filled target))
+       (>= (ite buy filled (- gross fee)) minimum)))
+
+; Both operands are reduced before the conditional subtraction.
+(define-fun carry ((r Int) (x Int) (d Int)) Int (ite (>= r (- d x)) 1 0))
+(define-fun addmod ((r Int) (x Int) (d Int)) Int
+  (ite (>= r (- d x)) (- r (- d x)) (+ r x)))
+(define-fun reduced ((r Int) (d Int)) Bool (and (>= r 0) (< r d)))
+(define-fun digit ((b Int)) Bool (or (= b 0) (= b 1)))
+
+; Each obligation has its own independent namespace of arbitrary inputs.
+(declare-const a Int)
+(declare-const b Int)
+(declare-const c Int)
+(declare-const d Int)
+(declare-const f Int)
+(declare-const g Int)
+(declare-const h Int)
+(declare-const k Int)
+(declare-const m Int)
+(declare-const n Int)
+(declare-const p Int)
+(declare-const q Int)
+(declare-const r Int)
+(declare-const s Int)
+(declare-const t Int)
+(declare-const v Int)
+(declare-const w Int)
+(declare-const x Int)
+(declare-const y Int)
+(declare-const z Int)
+(declare-const exact Bool)
+(declare-const own Bool)

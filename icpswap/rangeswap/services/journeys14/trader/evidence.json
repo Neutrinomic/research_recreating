@@ -1,0 +1,39 @@
+{
+  "scope": "Two fresh PocketIC installations. Balances and receipt values match the C13 example.",
+  "outcome": {
+    "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "creation": "8",
+    "used": 3015,
+    "residual": 985,
+    "fee": 10,
+    "output": 2995,
+    "net": 2993,
+    "block": "7",
+    "completed": 5
+  },
+  "owner": {
+    "entries": 3,
+    "transaction": 5,
+    "uncertain": 2995,
+    "before": 1,
+    "after": 0,
+    "stalePageRejected": true
+  },
+  "report": "b684988266bfc34341e37ba8bbcfcb42aa1e19d00b1de9965aa176855c67e21e",
+  "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "inputs": "25dbb477a6981a4ef77394d80b2fc6017d8e04f6a7b55c77494a9c35dc4960d7",
+  "logs": {
+    "current": "6b73246246bd00dced27035012b4303bc11e4e310dd6f2b3b92f04d3b69ae0b3",
+    "repeat": "a11cfd9a3f68f93e057e18294f4f5ddced2a5e06f14d0213ba8cc9edc51a97f2"
+  },
+  "rejected": [
+    "other release",
+    "stale page",
+    "missing receipt",
+    "repeated payment",
+    "released hold",
+    "other block"
+  ]
+}

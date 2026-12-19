@@ -1,0 +1,323 @@
+{
+  "scope": "Local test principals only. The deployed-system correspondence is unresolved.",
+  "wasm": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed",
+  "manifest": "e82bedec1adffa54fa43c3c81cbc1e4b4d7e6e0f5458fa276a2822e696622730",
+  "localSources": 173,
+  "ledger": "a273d741019b4324b22e2e64cfb0239de148ae9693e8801102a04118dfd383c0",
+  "coreDesign": {
+    "sha256": "56a96a2ca9af6144db6bb05e6d237917d650781eed11ddc7cc3fda3d511e61dd",
+    "checks": 23,
+    "witnesses": 206,
+    "controls": 104
+  },
+  "exchangeDesign": {
+    "sha256": "1d03f56a1710d5a9504ec62d9246dc11981b44b27d6e5e2965572f8c39f209dd",
+    "checks": 6,
+    "witnesses": 70,
+    "controls": 55,
+    "matched": true,
+    "reportSha256": "8ec04dc1933eb69e900c9791cd29f3fb22c1f14df399611cb4c45fec5f228f91",
+    "checkedSummarySha256": "1d03f56a1710d5a9504ec62d9246dc11981b44b27d6e5e2965572f8c39f209dd"
+  },
+  "sdkExamples": {
+    "tlaModules": 92,
+    "smtFiles": 14
+  },
+  "reviewedBaseline": {
+    "localSources": 127,
+    "archive": "7a9cca40e4e1ce0cf37a5d8558b665d39901d60f7a46f6403a9f8d7dc5bac95d",
+    "manifest": "21ec51e19b76a31845ed4d494b277c49723ec84c6efd120746e821a3a2cf975e"
+  },
+  "nativeWitnessReplay": {
+    "scope": "Native projections of ordered recovery witnesses. Peer events and rollback supplied.",
+    "manifest": "e82bedec1adffa54fa43c3c81cbc1e4b4d7e6e0f5458fa276a2822e696622730",
+    "wasm": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed",
+    "sourceFiles": 49,
+    "driver": "5680b47d52edb87de376296ff58309cc0f05e83c79b8ae8540a2a50e098f68bb",
+    "checker": "a79a6ecabfe803cbb0f55fb807c5127201e5a4b75f2e78023dc761d5e504ce03",
+    "observations": 86,
+    "witnesses": {
+      "NeverPremature": {
+        "observations": 3,
+        "log": "51a35b3ee73d975833c2d15f2a60d3247231e02ebdb5b7c80a29abce79f9d7b7"
+      },
+      "NeverArchive": {
+        "observations": 6,
+        "log": "0af881e3bd913c75daac658e6d9bf8b0fdb77dfa0b9a037cd16bd1abbc80f747"
+      },
+      "NeverGap": {
+        "observations": 6,
+        "log": "81b7c6fd2431f4a3f191abeb6ba35585448d8696fefc54f2ba6769dee1dff70c"
+      },
+      "NeverPartial": {
+        "observations": 7,
+        "log": "2dd65fc958dfe2c6b56d96065d042ddc134d93eff37ca02d4e679dff2aa5541f"
+      },
+      "NeverPayout": {
+        "observations": 9,
+        "log": "2d75f97bdc62c85b412ee21811859f3a2fb5e975c37f1f73cdbb35fafc0b0b56"
+      },
+      "NeverPull": {
+        "observations": 9,
+        "log": "94382d354d88715320b07d210d719645ca39c8ef0466f353f84034611f177456"
+      },
+      "NeverReturn": {
+        "observations": 8,
+        "log": "57b51edc2657bcd98f2b17e2c93e5e0e45ac7054b19ab998616db979d4c4e46b"
+      },
+      "NeverNoCredit": {
+        "observations": 6,
+        "log": "8116442dd6beb49ba70983a4f2775b0096f60b6488d923baf639851aa1979e23"
+      },
+      "NeverLate": {
+        "observations": 4,
+        "log": "475c846d0c6897f276ff7ffe70810c0ae007ed6b7079efb5cd0ba3b9b40cb766"
+      },
+      "NeverQueued": {
+        "observations": 4,
+        "log": "f9eae5dede248f2e24597f47f759e026a63113508c5ee2b4f3fdb91218fdcb68"
+      },
+      "NeverTrap": {
+        "observations": 4,
+        "log": "558d5f850c02295e5828ca0d8e6c4a14f7d94cba6e9e01c18b99f6f0ce2be69f"
+      },
+      "NeverStale": {
+        "observations": 8,
+        "log": "9e2d96ce19402399ae6337ebbb698553fc0e48f13d73b6f467640136d1b8fd19"
+      },
+      "NeverDuplicate": {
+        "observations": 6,
+        "log": "11d5ccb334c1c8727cb215ed82c919f96c753d5b061d9b1dd1a94a7d29c9f0a3"
+      },
+      "NeverWrongPeer": {
+        "observations": 6,
+        "log": "fe9263d6fd62b9c6284a460be0521fd9f55c6e0cbfeffbb7c295d165ac1cb51c"
+      }
+    }
+  },
+  "native": 62,
+  "decimalTests": 3,
+  "settlement": {
+    "sha256": "5ef038c8bcdb8d72f278afbe2ac16af3b5139c9790083c51446eb688def2c536",
+    "target": "ic",
+    "assumptionIds": [
+      "ic",
+      "rust",
+      "sdk",
+      "binding:/Types/Memory",
+      "binding:/Types/Data",
+      "binding:/Types/Error",
+      "binding:/Types/Operations",
+      "handler:/States/Post/Handler",
+      "operation-model",
+      "composed-scope",
+      "local-resolution"
+    ],
+    "implementation": "unresolved",
+    "status": "conditional",
+    "states": 31552,
+    "witnesses": [
+      "NeverBlocked",
+      "NeverBoth",
+      "NeverCollision",
+      "NeverRecovered",
+      "NeverReplay",
+      "NeverRolledBack"
+    ]
+  },
+  "installed": {
+    "rehearse": {
+      "sha256": "1517981bb30d59060cd4dcdfed97ef1531d7ec2151cf15e12eb1d1be1b4dc149",
+      "submissions": 195,
+      "scenarioSha256": "2534c3fc342864bc60bd4cff785031603c2d2670895515ff7fb909d0929f72f4"
+    },
+    "allowance": {
+      "sha256": "c4b675d5430e9d6ff1c4a368d1d24d112030e643137bfb05497180172addf761",
+      "submissions": 48,
+      "scenarioSha256": "dbecce60d855696cab82596d78f8cd18ee90f1ff435924fa860f5b18f71b9724"
+    },
+    "push": {
+      "sha256": "7ce41056443c637cae4c47269e1474e6a5d9c552e3883221787178e789f6d0dc",
+      "submissions": 117,
+      "scenarioSha256": "535d5f9ddfec87bda3a85dc8b0155126e3e840603b17a4dee2b3a4de6a5f1920"
+    },
+    "recovery": {
+      "sha256": "d97c2242cc6f256513c8c2582629bac8ec31af2d3499ff7d151a8e5221fb6583",
+      "submissions": 50,
+      "scenarioSha256": "9573114eb3858d3a6e58b5482ff2ab5542ea3fe794786fbc2d3e943a521c8217"
+    },
+    "spot": {
+      "sha256": "c5df50f97d1adebe0f676e240feab1d1ecb89ce4d8e6f4789acf552f9d993c45",
+      "submissions": 162,
+      "scenarioSha256": "647c515ab62434371b83b23450d445094fc2694ca38c7c32473025ce4317ec5f"
+    },
+    "route": {
+      "sha256": "655af85178b039d932f32e19c7ecbb03185dc76160d69a0859c08815b0b6b37d",
+      "submissions": 57,
+      "scenarioSha256": "ff754dd219e37ce2d0c8a1429d5dc4f907d1364c5a85c05511156d63577852f2"
+    },
+    "market": {
+      "sha256": "9e02b1a070f15500134108c61f9150831fd2a0697e133fafe2a27aa65a09c1fb",
+      "submissions": 47,
+      "scenarioSha256": "321a4a5eb615c0bbb3691229ad4a24c25d9488f2742311a38fecd17913ea252e"
+    },
+    "desk": {
+      "sha256": "6f47a088b9cfd788c26c7aeafe6916512f99cc7e694ef7afa94f99881e21658f",
+      "submissions": 161,
+      "scenarioSha256": "684885adf6ef3d02e5f6e3279a83b5906053e7c2912f518f5dd00b224c1ce2d5"
+    },
+    "exits": {
+      "sha256": "27d0bec118349a6d7a6e140e3fec25b95324f055605e45d87c04e7ae7d0583cb",
+      "submissions": 198,
+      "scenarioSha256": "f8021ea1c958bb82d7a583a6334760106139e35dde6d6991efb413d7763fe79b"
+    },
+    "deficit": {
+      "sha256": "507e3e322e4449cbeca2b5708d57129c979fa10b7d1b83f2535ec798fef19508",
+      "submissions": 54,
+      "scenarioSha256": "40c6bf5b6fdc09f3356d21bda3026ba564dbf630e995d96e54aa422db471a8fd"
+    },
+    "paths": {
+      "sha256": "5e16b78ff6a7dac4139e841aad4ab4e50a519cd061352fb3a0c1cd76548c3190",
+      "submissions": 204,
+      "scenarioSha256": "25396285a9d2d32aa244d253ffd812e5f4b87602f05cf2ae884db1cda825515f"
+    },
+    "pressure": {
+      "sha256": "ade8b0254af437d9ff2e2f8754b680b90ec27c0088e6e841029ea8120307c200",
+      "submissions": 87,
+      "scenarioSha256": "42b6f25d3c4eb7d3877d483392329f168c7fb948a342f69f1930f32d50631040"
+    },
+    "pull-recovery": {
+      "sha256": "5961364dee4e13bdb4505b407361a002537f3ef1f4286f09ee5cc6d8763426a6",
+      "submissions": 103,
+      "scenarioSha256": "93934cba96783741355070383bb043afe21c5d1b4fd78c721f2e33e8b6930045"
+    },
+    "proceeds": {
+      "sha256": "8ac5b63886588394ab25d24d867af73ba2f381da7d8cd6e61168089a6928bc59",
+      "submissions": 109,
+      "scenarioSha256": "9c6793871f87cf863cca9d4dddee31283b8262489edfcbbd9a44c7e1e9c77786"
+    },
+    "keep-rehearse": {
+      "sha256": "5c63798d213a207f4cd2d76690b4ee1d16b57b31b1d87ea344e0a4a3e8d57d0a",
+      "submissions": 217,
+      "scenarioSha256": "2534c3fc342864bc60bd4cff785031603c2d2670895515ff7fb909d0929f72f4",
+      "check": "Five reserves, caller receipts and payout deduplication survive KEEP.",
+      "baseline": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed",
+      "candidate": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed"
+    },
+    "keep-upgrade": {
+      "sha256": "f62456de3c1c5748e3ddda83dca236dac3b799acfd4ca5c78c5774de3b89bf4d",
+      "submissions": 134,
+      "scenarioSha256": "c71802fd7438664a2df07240c3ee46e6e3b916fccfcce584ee212d8239ab7cf6",
+      "check": "Paused KEEP retained a live order, a prepared payout and an uncertain debit. Both payouts settled once, the archived push was credited once and a fresh ckETH pull reconciled.",
+      "baseline": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed",
+      "candidate": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed"
+    },
+    "keep-rejected": {
+      "sha256": "e73730d150dec5d2f63dd0da72f7a9fd0ada4d6302bb37d96cd640919d8994cb",
+      "submissions": 100,
+      "scenarioSha256": "c71802fd7438664a2df07240c3ee46e6e3b916fccfcce584ee212d8239ab7cf6",
+      "check": "Rejected KEEP retained the paid but unposted withdrawal. Manual SDK resume posted that block once, leaving the other locks and trading pause intact.",
+      "baseline": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed",
+      "candidate": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed"
+    },
+    "keep-bridge": {
+      "sha256": "fb3a7001fda003ad65c957dafdcef3f16e35713aa91d07b994c6b2475b1ddfec",
+      "submissions": 237,
+      "scenarioSha256": "316a84bae8d3cd1d3850e5613cba17e3cf49468f1e895c542f48f3453f8de3c3",
+      "check": "Changed-image KEEP preserved the full ordinary table and both blocked exits. Evidence released the unpaid lock and five verified payouts emptied both accounts without reusing an old intent.",
+      "baseline": "c79849ad68e23f2011acf8b873aad4ed839252dbfdb70386a9b7d62807e34784",
+      "candidate": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed"
+    },
+    "keep-reopen": {
+      "sha256": "8a591964c1a520e82a4b0627d4737983bf4fe39e2ae919303b3287e032798aed",
+      "submissions": 268,
+      "scenarioSha256": "316a84bae8d3cd1d3850e5613cba17e3cf49468f1e895c542f48f3453f8de3c3",
+      "check": "Same-image KEEP preserved retired receipts, a full ordinary table and an unpaid lock. Recovery and five verified payouts emptied both accounts without reusing an old intent.",
+      "baseline": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed",
+      "candidate": "c746918a5e6903c855abe71d3614f1ed8af4b715cfd16aca6f46cace0779c9ed"
+    }
+  },
+  "exitAcceptance": {
+    "publicRelease": "blocked",
+    "previousManifestSha256": "21ec51e19b76a31845ed4d494b277c49723ec84c6efd120746e821a3a2cf975e",
+    "receiptSha256": {
+      "exits": "27d0bec118349a6d7a6e140e3fec25b95324f055605e45d87c04e7ae7d0583cb",
+      "keep-bridge": "fb3a7001fda003ad65c957dafdcef3f16e35713aa91d07b994c6b2475b1ddfec",
+      "keep-reopen": "8a591964c1a520e82a4b0627d4737983bf4fe39e2ae919303b3287e032798aed"
+    },
+    "freshInstall": "After ordinary capacity filled, cancellation and repeated payouts retained exit access. Paged ledger evidence distinguished an absent payment from a paid but unposted withdrawal. Replay preserved the final zero reserve."
+  },
+  "loadTests": {
+    "12-1-1": {
+      "sha256": "03b6fbca32d851ed5b037fc3ce8aa525ebd8ed6c0a74073a7894fb93d3c224a7",
+      "submissions": 217,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-1-2": {
+      "sha256": "03b6fbca32d851ed5b037fc3ce8aa525ebd8ed6c0a74073a7894fb93d3c224a7",
+      "submissions": 217,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-1-3": {
+      "sha256": "03b6fbca32d851ed5b037fc3ce8aa525ebd8ed6c0a74073a7894fb93d3c224a7",
+      "submissions": 217,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-1-profile": {
+      "sha256": "03b6fbca32d851ed5b037fc3ce8aa525ebd8ed6c0a74073a7894fb93d3c224a7",
+      "submissions": 217,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-6-1": {
+      "sha256": "b85f5ebdb065c4b252db625e689bf2125c634d47ccf7728a03c539c1cfcec28c",
+      "submissions": 112,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-6-2": {
+      "sha256": "b85f5ebdb065c4b252db625e689bf2125c634d47ccf7728a03c539c1cfcec28c",
+      "submissions": 112,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "12-6-3": {
+      "sha256": "b85f5ebdb065c4b252db625e689bf2125c634d47ccf7728a03c539c1cfcec28c",
+      "submissions": 112,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-1": {
+      "sha256": "ce8ee49a77fdd5884a4ef7a8fb2112aee3a8ac4343ece0bb4fbf8a3176cbc3c0",
+      "submissions": 177,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-2": {
+      "sha256": "ce8ee49a77fdd5884a4ef7a8fb2112aee3a8ac4343ece0bb4fbf8a3176cbc3c0",
+      "submissions": 177,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-3": {
+      "sha256": "ce8ee49a77fdd5884a4ef7a8fb2112aee3a8ac4343ece0bb4fbf8a3176cbc3c0",
+      "submissions": 177,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-1-profile": {
+      "sha256": "ce8ee49a77fdd5884a4ef7a8fb2112aee3a8ac4343ece0bb4fbf8a3176cbc3c0",
+      "submissions": 177,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-6-1": {
+      "sha256": "dfbab605399215f750befbd18de7c2265d6ee70c56b5dbae357b813291d1fb39",
+      "submissions": 72,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-6-2": {
+      "sha256": "dfbab605399215f750befbd18de7c2265d6ee70c56b5dbae357b813291d1fb39",
+      "submissions": 72,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    },
+    "2-6-3": {
+      "sha256": "dfbab605399215f750befbd18de7c2265d6ee70c56b5dbae357b813291d1fb39",
+      "submissions": 72,
+      "scenarioSha256": "b71b725784d2230e7b26801c9d924f52d616265031013f3be93be4c33aaade30"
+    }
+  },
+  "profileSummary": "18062c1a92d17d51bb18a84e12cdb6fd9fc748639bba9153d59837d02494db89"
+}

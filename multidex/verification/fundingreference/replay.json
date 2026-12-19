@@ -1,0 +1,1077 @@
+{
+  "reference": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "compiler": "Motoko compiler 1.9.0 (source 35fsjpd1-0hkclmma-09fiq9hf-xb9n8n3s)",
+  "coreDigest": "f166a702f9ad2dd260494fb0fa3f9a76d5c481e33a0313d6aded39d9ca9d6c74",
+  "blobs": {
+    "backend/lib/AMM.mo": "060199d21eb5b4a55b0f92b4221c6e3439ffe29b4713f1a1855954eea151c0b9",
+    "backend/lib/Accounts.mo": "12e59ffe291a1a54dfd56656b96133b0e98aab2c6953ecc1e8b6cb75f8db677b",
+    "backend/lib/Fixed.mo": "c290c51a4a17a72fc3203f9752d03e97ebf2aca5f51dd390a4620f6975e5ee21",
+    "backend/lib/SafeMath.mo": "d9e910cf09b4fb314bfbde86e621d61cc33ba378bfc663f4d96aa33235c8802f",
+    "backend/lib/Types.mo": "c0afd88cd9edabae4a1af7c0b47cdbd216dfdb26d70170ebe0593d485204a623",
+    "backend/main.mo": "d8ecb83df526cf838c53f0fa655b35b3bb78b1be9cf4e14eb1ea5ba8e1467215",
+    "bridge/main.mo": "90eb7bada0b31cf24cab2decf2372e075320f29840cdac21304e0cd134f5ad26",
+    "backend/mixins/UserAccount.mo": "c0738de09f420cea3b2527a9cc62de9029800be2789d09d62ad37d5c9e5f32b1"
+  },
+  "slices": {
+    "actor": {
+      "file": "backend/main.mo",
+      "lines": [
+        [
+          190,
+          190
+        ],
+        [
+          289,
+          289
+        ],
+        [
+          1037,
+          1037
+        ],
+        [
+          1068,
+          1068
+        ],
+        [
+          1607,
+          1646
+        ],
+        [
+          8165,
+          8165
+        ],
+        [
+          8188,
+          8189
+        ],
+        [
+          8354,
+          8364
+        ],
+        [
+          8375,
+          8420
+        ],
+        [
+          8445,
+          8458
+        ]
+      ]
+    },
+    "reserve": {
+      "file": "backend/main.mo",
+      "lines": [
+        [
+          8717,
+          8722
+        ],
+        [
+          8725,
+          8759
+        ]
+      ]
+    },
+    "credit": {
+      "file": "backend/main.mo",
+      "lines": [
+        [
+          8198,
+          8198
+        ],
+        [
+          8202,
+          8206
+        ],
+        [
+          8208,
+          8320
+        ],
+        [
+          8323,
+          8323
+        ],
+        [
+          8325,
+          8326
+        ]
+      ]
+    },
+    "withdraw": {
+      "file": "backend/mixins/UserAccount.mo",
+      "lines": [
+        [
+          235,
+          235
+        ],
+        [
+          248,
+          262
+        ],
+        [
+          264,
+          265
+        ]
+      ]
+    },
+    "claim": {
+      "file": "bridge/main.mo",
+      "lines": [
+        [
+          403,
+          404
+        ],
+        [
+          418,
+          418
+        ]
+      ]
+    },
+    "ack": {
+      "file": "bridge/main.mo",
+      "lines": [
+        [
+          420,
+          423
+        ]
+      ]
+    }
+  },
+  "program": "5d4b5be345fcad8079cf85cf3aeac8020368f7121fe25b8a0763c372a1bd5b9f",
+  "output": "31b4e2086877b4b0a912b441c52343716aa8bd6dd1957f9c6a2729bb564bb78e",
+  "inputs": {
+    "fixture.mo.in": "78fa9fdc872bf3f23bc8c68752faf9557d5539e7aabc7ed1cfe269f6def98189",
+    "replay.py": "a502d218fe49f4b197421beeef67a9387b5a5dfe67653a2cf5f88851b906c50c"
+  },
+  "scenarios": 8,
+  "observations": 45,
+  "rows": {
+    "overlap.reserve7": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 700000000,
+      "credited": 0,
+      "reserved": 700000000,
+      "charged": 700000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "overlap.reserve7Again": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 700000000,
+      "credited": 0,
+      "reserved": 700000000,
+      "charged": 700000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "overlap.lost": {
+      "result": "lost",
+      "balance": 700000000,
+      "held": 0,
+      "available": 700000000,
+      "admitted": 700000000,
+      "credited": 700000000,
+      "reserved": 0,
+      "charged": 700000000,
+      "registered": 1,
+      "confirmed": 700000000,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        700000000
+      ],
+      "events": [
+        700000000
+      ]
+    },
+    "overlap.reserve3": {
+      "result": "ok",
+      "balance": 700000000,
+      "held": 0,
+      "available": 700000000,
+      "admitted": 1000000000,
+      "credited": 700000000,
+      "reserved": 300000000,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 700000000,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        700000000
+      ],
+      "events": [
+        700000000
+      ]
+    },
+    "overlap.reserve2": {
+      "result": "ok",
+      "balance": 700000000,
+      "held": 0,
+      "available": 700000000,
+      "admitted": 1200000000,
+      "credited": 700000000,
+      "reserved": 500000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 0,
+      "pending": 200000000,
+      "journal": [
+        700000000
+      ],
+      "events": [
+        700000000
+      ]
+    },
+    "overlap.retry10": {
+      "result": "ok",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1200000000,
+      "credited": 1000000000,
+      "reserved": 200000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 1000000000,
+      "pending": 200000000,
+      "journal": [
+        700000000,
+        300000000
+      ],
+      "events": [
+        700000000,
+        300000000
+      ]
+    },
+    "overlap.again10": {
+      "result": "ok",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1200000000,
+      "credited": 1000000000,
+      "reserved": 200000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 1000000000,
+      "pending": 200000000,
+      "journal": [
+        700000000,
+        300000000
+      ],
+      "events": [
+        700000000,
+        300000000
+      ]
+    },
+    "overlap.old7": {
+      "result": "ok",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1200000000,
+      "credited": 1000000000,
+      "reserved": 200000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 1000000000,
+      "pending": 200000000,
+      "journal": [
+        700000000,
+        300000000
+      ],
+      "events": [
+        700000000,
+        300000000
+      ]
+    },
+    "overlap.nothing": {
+      "result": "nothing",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1200000000,
+      "credited": 1000000000,
+      "reserved": 200000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 1000000000,
+      "pending": 200000000,
+      "journal": [
+        700000000,
+        300000000
+      ],
+      "events": [
+        700000000,
+        300000000
+      ]
+    },
+    "overlap.divergent": {
+      "result": "diverged",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1200000000,
+      "credited": 1000000000,
+      "reserved": 200000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 1000000000,
+      "pending": 200000000,
+      "journal": [
+        700000000,
+        300000000
+      ],
+      "events": [
+        700000000,
+        300000000
+      ]
+    },
+    "overlap.overCeiling": {
+      "result": "ceiling",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1200000000,
+      "credited": 1000000000,
+      "reserved": 200000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 1000000000,
+      "pending": 200000000,
+      "journal": [
+        700000000,
+        300000000
+      ],
+      "events": [
+        700000000,
+        300000000
+      ]
+    },
+    "overlap.zero": {
+      "result": "zero",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1200000000,
+      "credited": 1000000000,
+      "reserved": 200000000,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1000000000,
+      "claimed": 1000000000,
+      "pending": 200000000,
+      "journal": [
+        700000000,
+        300000000
+      ],
+      "events": [
+        700000000,
+        300000000
+      ]
+    },
+    "overlap.finish": {
+      "result": "ok",
+      "balance": 1200000000,
+      "held": 0,
+      "available": 1200000000,
+      "admitted": 1200000000,
+      "credited": 1200000000,
+      "reserved": 0,
+      "charged": 1200000000,
+      "registered": 1,
+      "confirmed": 1200000000,
+      "claimed": 1200000000,
+      "pending": 0,
+      "journal": [
+        700000000,
+        300000000,
+        200000000
+      ],
+      "events": [
+        700000000,
+        300000000,
+        200000000
+      ]
+    },
+    "legacy.reserve2": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 200000000,
+      "credited": 0,
+      "reserved": 200000000,
+      "charged": 200000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "legacy.oneLeft": {
+      "result": "cap",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 200000000,
+      "credited": 0,
+      "reserved": 200000000,
+      "charged": 200000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "legacy.threeLeft": {
+      "result": "ok",
+      "balance": 300000000,
+      "held": 0,
+      "available": 300000000,
+      "admitted": 200000000,
+      "credited": 300000000,
+      "reserved": 200000000,
+      "charged": 500000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        300000000
+      ],
+      "events": [
+        300000000
+      ]
+    },
+    "legacy.replay": {
+      "result": "ok",
+      "balance": 300000000,
+      "held": 0,
+      "available": 300000000,
+      "admitted": 200000000,
+      "credited": 300000000,
+      "reserved": 200000000,
+      "charged": 500000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        300000000
+      ],
+      "events": [
+        300000000
+      ]
+    },
+    "legacy.pendingConfirmed": {
+      "result": "ok",
+      "balance": 500000000,
+      "held": 0,
+      "available": 500000000,
+      "admitted": 200000000,
+      "credited": 500000000,
+      "reserved": 0,
+      "charged": 500000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        300000000,
+        200000000
+      ],
+      "events": [
+        300000000,
+        200000000
+      ]
+    },
+    "absentHint.reserve2": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 200000000,
+      "credited": 0,
+      "reserved": 200000000,
+      "charged": 200000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "absentHint.legacy": {
+      "result": "ok",
+      "balance": 300000000,
+      "held": 0,
+      "available": 300000000,
+      "admitted": 200000000,
+      "credited": 300000000,
+      "reserved": 0,
+      "charged": 300000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        300000000
+      ],
+      "events": [
+        300000000
+      ]
+    },
+    "absentHint.later": {
+      "result": "cap",
+      "balance": 300000000,
+      "held": 0,
+      "available": 300000000,
+      "admitted": 200000000,
+      "credited": 300000000,
+      "reserved": 0,
+      "charged": 300000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        300000000
+      ],
+      "events": [
+        300000000
+      ]
+    },
+    "largeHint.reserve2": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 200000000,
+      "credited": 0,
+      "reserved": 200000000,
+      "charged": 200000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "largeHint.legacy": {
+      "result": "cap",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 200000000,
+      "credited": 0,
+      "reserved": 200000000,
+      "charged": 200000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "mixed.reserve4": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 400000000,
+      "credited": 0,
+      "reserved": 400000000,
+      "charged": 400000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "mixed.stale": {
+      "result": "mark",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 400000000,
+      "credited": 0,
+      "reserved": 400000000,
+      "charged": 400000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "mixed.pended": {
+      "result": "mark",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 400000000,
+      "credited": 0,
+      "reserved": 400000000,
+      "charged": 400000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "mixed.exactAge": {
+      "result": "ok",
+      "balance": 400000000,
+      "held": 0,
+      "available": 400000000,
+      "admitted": 400000000,
+      "credited": 400000000,
+      "reserved": 200000000,
+      "charged": 800000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        400000000
+      ],
+      "events": [
+        400000000
+      ]
+    },
+    "mixed.noReprice": {
+      "result": "ok",
+      "balance": 600000000,
+      "held": 0,
+      "available": 600000000,
+      "admitted": 400000000,
+      "credited": 600000000,
+      "reserved": 0,
+      "charged": 800000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        400000000,
+        200000000
+      ],
+      "events": [
+        400000000,
+        200000000
+      ]
+    },
+    "rounding.unbound": {
+      "result": "binding",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "rounding.shortOneAtom": {
+      "result": "cap",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "rounding.exact": {
+      "result": "ok",
+      "balance": 1,
+      "held": 0,
+      "available": 1,
+      "admitted": 0,
+      "credited": 1,
+      "reserved": 0,
+      "charged": 2,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1
+      ],
+      "events": [
+        1
+      ]
+    },
+    "play.reserve": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 1000000000,
+      "credited": 0,
+      "reserved": 1000000000,
+      "charged": 1000000000,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [],
+      "events": []
+    },
+    "play.fund": {
+      "result": "ok",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 1000000000,
+      "credited": 1000000000,
+      "reserved": 0,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": [
+        1000000000
+      ]
+    },
+    "play.zero": {
+      "result": "zero",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 1000000000,
+      "credited": 1000000000,
+      "reserved": 0,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": [
+        1000000000
+      ]
+    },
+    "play.full": {
+      "result": "held",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 1000000000,
+      "credited": 1000000000,
+      "reserved": 0,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": [
+        1000000000
+      ]
+    },
+    "play.oneOver": {
+      "result": "held",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 1000000000,
+      "credited": 1000000000,
+      "reserved": 0,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": [
+        1000000000
+      ]
+    },
+    "play.free": {
+      "result": "ok",
+      "balance": 400000000,
+      "held": 400000000,
+      "available": 0,
+      "admitted": 1000000000,
+      "credited": 1000000000,
+      "reserved": 0,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000,
+        -600000000
+      ],
+      "events": [
+        1000000000,
+        -600000000
+      ]
+    },
+    "play.repeat": {
+      "result": "held",
+      "balance": 400000000,
+      "held": 400000000,
+      "available": 0,
+      "admitted": 1000000000,
+      "credited": 1000000000,
+      "reserved": 0,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000,
+        -600000000
+      ],
+      "events": [
+        1000000000,
+        -600000000
+      ]
+    },
+    "play.unlocked": {
+      "result": "ok",
+      "balance": 0,
+      "held": 0,
+      "available": 0,
+      "admitted": 1000000000,
+      "credited": 1000000000,
+      "reserved": 0,
+      "charged": 1000000000,
+      "registered": 1,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000,
+        -600000000,
+        -400000000
+      ],
+      "events": [
+        1000000000,
+        -600000000,
+        -400000000
+      ]
+    },
+    "production.zero": {
+      "result": "disabled",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": []
+    },
+    "production.full": {
+      "result": "disabled",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": []
+    },
+    "production.oneOver": {
+      "result": "disabled",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": []
+    },
+    "production.free": {
+      "result": "disabled",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": []
+    },
+    "production.repeat": {
+      "result": "disabled",
+      "balance": 1000000000,
+      "held": 400000000,
+      "available": 600000000,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": []
+    },
+    "production.unlocked": {
+      "result": "disabled",
+      "balance": 1000000000,
+      "held": 0,
+      "available": 1000000000,
+      "admitted": 0,
+      "credited": 0,
+      "reserved": 0,
+      "charged": 0,
+      "registered": 0,
+      "confirmed": 0,
+      "claimed": 0,
+      "pending": 0,
+      "journal": [
+        1000000000
+      ],
+      "events": []
+    }
+  },
+  "controls": {
+    "double-credit": {
+      "row": "overlap.retry10",
+      "field": "balance",
+      "expected": 1000000000,
+      "observed": 1700000000
+    },
+    "miss-ack": {
+      "row": "overlap.retry10",
+      "field": "claimed",
+      "expected": 1000000000,
+      "observed": 0
+    },
+    "duplicate-reserve": {
+      "row": "overlap.reserve7Again",
+      "field": "charged",
+      "expected": 700000000,
+      "observed": 1400000000
+    },
+    "allow-divergence": {
+      "row": "overlap.divergent",
+      "field": "balance",
+      "expected": 1000000000,
+      "observed": 1400000000
+    },
+    "spend-pending": {
+      "row": "legacy.oneLeft",
+      "field": "reserved",
+      "expected": 200000000,
+      "observed": 0
+    },
+    "lose-pending": {
+      "row": "legacy.threeLeft",
+      "field": "reserved",
+      "expected": 200000000,
+      "observed": 0
+    },
+    "price-all": {
+      "row": "mixed.exactAge",
+      "field": "result",
+      "expected": "ok",
+      "observed": "cap"
+    },
+    "round-down": {
+      "row": "rounding.shortOneAtom",
+      "field": "result",
+      "expected": "cap",
+      "observed": "ok"
+    },
+    "spend-held": {
+      "row": "play.full",
+      "field": "balance",
+      "expected": 1000000000,
+      "observed": 0
+    },
+    "disable-interlock": {
+      "row": "production.free",
+      "field": "balance",
+      "expected": 1000000000,
+      "observed": 400000000
+    }
+  }
+}

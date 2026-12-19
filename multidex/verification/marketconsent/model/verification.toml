@@ -1,0 +1,242 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "MarketConsentSafety"
+property = "Review and reserve an exact market FOK once. Release only on a later dispatch, within the original signed tick bound, in full or with no fill. Rollback, replay and independent withdrawal locks preserve custody."
+assumptions = [
+  "One authenticated owner and request key, two whole ICP, two independent one-ICP maker slots already ordered by price and time. One optional new withdrawal lock, no ledger send.",
+  "Trusted local primary publisher data with synthetic USD to test ckUSDC mapping. Bounds use whole percentages in TLC, absolute price in E8 and quote balances in ledger atoms.",
+  "Thirty-two finite input sequences with fixed expected funds, receipts and histories. Includes message traps and a full journal. No liveness, cycle cost or implementation claim."
+]
+
+[[check]]
+name = "market"
+kind = "model"
+claims = ["MarketConsentSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--witness", "NeverBuy",
+           "--witness", "NeverFixed",
+           "--witness", "NeverSell",
+           "--witness", "NeverOver",
+           "--witness", "NeverUnder",
+           "--witness", "NeverAsk13",
+           "--witness", "NeverBid7",
+           "--witness", "NeverEmpty",
+           "--witness", "NeverShort",
+           "--witness", "NeverSelf",
+           "--witness", "NeverDueMaker",
+           "--witness", "NeverAge",
+           "--witness", "NeverChanged",
+           "--witness", "NeverUnmapped",
+           "--witness", "NeverFallback",
+           "--witness", "NeverWindow",
+           "--witness", "NeverNewBound",
+           "--witness", "NeverRange",
+           "--witness", "NeverOne",
+           "--witness", "NeverTickBuy",
+           "--witness", "NeverTickSell",
+           "--witness", "NeverFunds",
+           "--witness", "NeverWait",
+           "--witness", "NeverExpired",
+           "--witness", "NeverEpoch",
+           "--witness", "NeverPause",
+           "--witness", "NeverCancel",
+           "--witness", "NeverExit",
+           "--witness", "NeverPayout",
+           "--witness", "NeverConflict",
+           "--witness", "NeverTrap",
+           "--witness", "NeverBusy",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-bound"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/bound.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-commitment"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/commitment.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-conflict"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/conflict.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-deadline"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/deadline.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-dispatch"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/dispatch.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-epoch"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/epoch.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-fallback"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/fallback.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-future"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/future.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-held"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/held.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-limit"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/limit.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-maker"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/maker.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-mark"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/mark.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-partial"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/partial.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-range"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/range.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-resize"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/resize.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-round"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/round.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-rounding"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/rounding.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-self"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/self.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-stale"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-touch"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/touch.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-trap"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-unmapped"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/unmapped.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-widen"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/widen.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "market-window"
+kind = "control"
+claims = ["MarketConsentSafety"]
+violation = "MarketConsentSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/MarketConsent.tla",
+           "--config", "proof/window.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

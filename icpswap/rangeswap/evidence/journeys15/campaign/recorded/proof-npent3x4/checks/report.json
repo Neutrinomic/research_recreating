@@ -1,0 +1,473 @@
+{
+  "schema": "cdk-rsx-proof-workspace-v1",
+  "status": "checks-passed",
+  "implementation": "unresolved",
+  "scope": "App authors own all claim mappings, models, adapters and test assertions.",
+  "designOnly": false,
+  "checks": [
+    {
+      "name": "delivery-OK",
+      "kind": "model",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-OK.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-OK",
+        "--witness",
+        "NeverFrame",
+        "--witness",
+        "NeverIndependent",
+        "--witness",
+        "NeverRejected",
+        "--witness",
+        "NeverCommitted",
+        "--witness",
+        "NeverComplete",
+        "--witness",
+        "NeverOnlyPrivate"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "bounded",
+      "exitCode": 0,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-OK/summary.json",
+      "sha256": "467bcffb71f7ee7c70e87a11d96e36bcc96ac0fd54f3f4686cff5057ff96ec0d",
+      "witnesses": [
+        "NeverFrame",
+        "NeverIndependent",
+        "NeverRejected",
+        "NeverCommitted",
+        "NeverComplete",
+        "NeverOnlyPrivate"
+      ],
+      "operator": "IndependentDelivery",
+      "propertyKind": "invariant",
+      "distinctStates": 50,
+      "module": "IndependentDelivery",
+      "target": "ic",
+      "standards": [],
+      "loadedModules": [
+        "IndependentDelivery",
+        "Naturals"
+      ],
+      "configSha256": "f207945931e5985e39258727fcf35fd0db0ee72e25a1826b8f3457252b455ea7",
+      "scope": "finite TLA+ design only"
+    },
+    {
+      "name": "delivery-Frame",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Frame.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Frame"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Frame/summary.json",
+      "sha256": "ac934b68d3eb654a1622483f613cc782d9c2e138bc4dff91960f5754f79ef923",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Push",
+          "Transport"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "delivery-Catalog",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Catalog.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Catalog"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Catalog/summary.json",
+      "sha256": "a1ec25535026810fde437396336ae1ab58a3bf9f0fd9a3de87be4b24a0df17b9",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Import",
+          "Save"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "delivery-Credit",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Credit.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Credit"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Credit/summary.json",
+      "sha256": "93e47bec6f27e8424dbbc280fcfc8c78a583d7ebfd4b034d4bfc26d80eac6059",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Import",
+          "Save"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "delivery-Generation",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Generation.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Generation"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Generation/summary.json",
+      "sha256": "7c79647be1f00cb2be1c499ed8c27bfa1130e20820dbd04694c847bb49d360ad",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Reject"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "delivery-Private",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Private.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Private"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Private/summary.json",
+      "sha256": "e0781d08cac7753eb16202e791102aa799b9a8225066fa48a1f2d58ebebbc939",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Reject",
+          "Backup"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "delivery-Twice",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Twice.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Twice"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Twice/summary.json",
+      "sha256": "bee0793e0384fca44cbba7c0abb4d6057b2943cf5334bcbc64031da01a6d8a4a",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Import",
+          "Save",
+          "Reject",
+          "Backup",
+          "Repeat"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "delivery-Duplicate",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Duplicate.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Duplicate"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Duplicate/summary.json",
+      "sha256": "2702c957d83eba6a9ba94478e4d2575b31903c10b4ec456de8c85ce09ccace72",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Import",
+          "Save",
+          "Reject",
+          "Backup",
+          "Repeat"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "delivery-Transfer",
+      "kind": "control",
+      "command": [
+        "/home/devbox/.cargo/bin/cdk-rsx",
+        "model",
+        "check",
+        "--target",
+        "ic",
+        "--model",
+        "proof/IndependentDelivery.tla",
+        "--config",
+        "proof/Independent-Transfer.cfg",
+        "--tlc-jar",
+        "/tmp/tlc.jar",
+        "--out-dir",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Transfer"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "fault-detected",
+      "exitCode": 1,
+      "report": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Transfer/summary.json",
+      "sha256": "9a3a760796859063d7c8e63addd306e135903dc4579c88c3287f70cd28cb9f04",
+      "operator": "IndependentDelivery",
+      "counterexample": {
+        "invariant": "IndependentDelivery",
+        "initial": false,
+        "actions": [
+          "Import",
+          "Save"
+        ],
+        "log": "Safety.log"
+      }
+    },
+    {
+      "name": "observations",
+      "kind": "custom",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "proof_run.py",
+        "observations",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/observations"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "app-command-passed",
+      "exitCode": 0
+    },
+    {
+      "name": "installed",
+      "kind": "custom",
+      "command": [
+        "python3",
+        "-I",
+        "-B",
+        "proof_run.py",
+        "installed",
+        "/srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/installed"
+      ],
+      "claims": [
+        "IndependentDelivery"
+      ],
+      "status": "app-command-passed",
+      "exitCode": 0
+    }
+  ],
+  "skipped": [],
+  "qualificationRequested": false,
+  "qualified": false,
+  "claims": [
+    {
+      "id": "IndependentDelivery",
+      "property": "Each export advances only its own cursor. A transport acceptance cannot replace a Reactor business receipt. Duplicate catalog ingestion never increases volume. The protocol credit and net receipt stay unchanged.",
+      "assumptions": [
+        "One completed swap of 20000, one observed payment of 9 on gross 11 and fee 2, one source, a private page of six records, one wrong generation and one retry. A correct receiver can apply and return a business receipt. No progress or storage durability guarantee."
+      ],
+      "checks": [
+        "delivery-OK",
+        "delivery-Frame",
+        "delivery-Catalog",
+        "delivery-Credit",
+        "delivery-Generation",
+        "delivery-Private",
+        "delivery-Twice",
+        "delivery-Duplicate",
+        "delivery-Transfer",
+        "observations",
+        "installed"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "custom",
+        "model"
+      ],
+      "model": {
+        "name": "delivery-OK",
+        "status": "bounded",
+        "target": "ic",
+        "module": "IndependentDelivery",
+        "operator": "IndependentDelivery",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "IndependentDelivery",
+          "Naturals"
+        ],
+        "standards": [],
+        "configSha256": "f207945931e5985e39258727fcf35fd0db0ee72e25a1826b8f3457252b455ea7",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 50,
+        "witnesses": [
+          "NeverFrame",
+          "NeverIndependent",
+          "NeverRejected",
+          "NeverCommitted",
+          "NeverComplete",
+          "NeverOnlyPrivate"
+        ]
+      }
+    }
+  ],
+  "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "inputs": {
+    "campaign.py": "dfd4ff8288175d7d1163cc20c03c65a61bda5482757b5a7e532babe6c7870dee",
+    "delivery.mjs": "c78396adab52d1a80b07892f931d0a53d30d421b5a4385ed3513a11be6d949cf",
+    "evidence.json": "9ad0c5fe30992d618a5eb15bb2263f0982c68acfba7140786880a0759701c896",
+    "pins.json": "6b0dab9b066e4d952783bda2b623a7803965ff77fa0cf056e5848c0450424c30",
+    "proof/Independent-Catalog.cfg": "aa109da9f373924f65423b53a6e0ebcdba24185de586958c2b7f7bb71f8bd630",
+    "proof/Independent-Credit.cfg": "1b2e98eb69142c20a37c1302a5d9963bbb74397c167793d6b4df9cd6b53740d4",
+    "proof/Independent-Duplicate.cfg": "672a8a2e5602f7255e5d64fa1300dd4bb12e67cad154bc37a18aaa25c9c17450",
+    "proof/Independent-Frame.cfg": "64ff9306d92ae0c2050bae714aeb182a90000492bbcbdb23bb94a0091b9e2c69",
+    "proof/Independent-Generation.cfg": "d355a4097fc84a0d080c93395ad8b5d387d5afbaef5d14a20d3d1f434d2e475c",
+    "proof/Independent-OK.cfg": "f207945931e5985e39258727fcf35fd0db0ee72e25a1826b8f3457252b455ea7",
+    "proof/Independent-Private.cfg": "ceaf719d0b2692c8820c782183093cafcfb33949effcdb2987c739757f0c59f5",
+    "proof/Independent-Transfer.cfg": "685e3b6b9c6064048aadc702f61d2cf941a5def17fb48acd9c6c670e703fdaa5",
+    "proof/Independent-Twice.cfg": "fc9e83cbf4c40349f0fe774a64444e3eed20faba9ae34b82cf658b8aac1ff724",
+    "proof/IndependentDelivery.tla": "7b666243e870528ec06ab51423c6a1a2035ea7cea220934c7ec724df229c7cd0",
+    "proof/verification.toml": "cd7838601c1900f0a487e50640831d41a3abe9f0afa4a480285f014489dbf6bb",
+    "proof_run.py": "d488fecf03077fea94f86a4e25c7932a1da410da4a2f5f3135ff0295cc7b7704",
+    "returns.mjs": "ab337dc105a276b0ccd5b1dc1a1184ee638d472562e568a15de767d9afedbe54",
+    "test_verify.py": "4ad6b925881f29f475d14fd362e36448e1e89087456c6b853712c164cf8edeca",
+    "verify.py": "0dc82d68646032e52a5366e949a6942a461f6c9ad5b74c34c02b7a9debe887d9"
+  }
+}

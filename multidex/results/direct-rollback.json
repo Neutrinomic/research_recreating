@@ -1,0 +1,99 @@
+{
+  "inputs": {
+    "verification/direct/rollback.py": "b8364a3339d830f6f7ef9fef8c696ed5fe4b089d017c0ea7425f4d1a68001656",
+    "verification/route/probe.py": "6cd0625e71360c16720327aacab6f81f48ceb96b297c29afa56329e6e56201bc",
+    "results/direct-release.json": "4aebe85c8d8ddf403e7a34a84a8585da07667bf548edcf60f05578e380972c64",
+    "results/direct-cases.json": "f414bcc5b14b2aa8a070f91b2cf1c04ba5ac3012e14b2bb8e45aefec91d2ef40",
+    "exchange/artifacts/direct/exchange.manifest.json": "a20437227fd00f6917a4fa59a5d014a84ee5d19fcda4a2f1d9fc8028c428fdce",
+    "verification/route-trap.mjs": "1aa1f4d1f1e17b033dcef3a9d4811c80395765dd0bb115179c4b8c03a38d9f07",
+    "verification/direct-trap.mjs": "827cce8795c1272f80a6350a762485456046c71902dd7eb1a9d3d020f33085cf",
+    "verification/direct-control.mjs": "0002dcb99c2ad0df9f31a35dd193e608a00cddf8798ee11331b947ed9731922f"
+  },
+  "hooks": [
+    "src/lib.rs",
+    "src/spot/route/direct.rs",
+    "src/venue/reducer.rs"
+  ],
+  "trap": {
+    "status": "PASS",
+    "scenario": {
+      "bytes": 8309,
+      "path": "/srv/shared/exptemp_multidex/exchange/target/direct-rollback.uv32asp0/run.lyb7kdib/verification/direct-trap.mjs",
+      "sha256": "827cce8795c1272f80a6350a762485456046c71902dd7eb1a9d3d020f33085cf"
+    },
+    "pocketIc": {
+      "bytes": 147501120,
+      "path": "/home/devbox/.local/bin/pocket-ic",
+      "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "baseline": {
+      "bytes": 450717,
+      "path": "/srv/shared/exptemp_multidex/exchange/target/direct-rollback.uv32asp0/probe/artifacts/trap/exchange.manifest.json",
+      "sha256": "93e62139409f7b2216dc5485575dbc52b0ceadf13565261b60d0eca83958ea3b"
+    },
+    "stages": [
+      {
+        "step": 1,
+        "candidate": {
+          "bytes": 456014,
+          "path": "/srv/shared/exptemp_multidex/exchange/target/direct-rollback.uv32asp0/probe/artifacts/clean/exchange.manifest.json",
+          "sha256": "6f084802194fc8fcb2f111f0fcf2749d34993809d1ffb6d9fc19836d9a28154e"
+        },
+        "preflight": {
+          "baseline": {
+            "compiler": {
+              "identity": "dcb96a58f8cd13152ebc33994a6a6222f4927bf9603d7b04ba84afcd175e0e4c",
+              "raw": "dcb96a58f8cd13152ebc33994a6a6222f4927bf9603d7b04ba84afcd175e0e4c",
+              "scope": "compiler/wasm64-unknown-unknown"
+            },
+            "manifest": "/srv/shared/exptemp_multidex/exchange/target/direct-rollback.uv32asp0/probe/artifacts/trap/exchange.manifest.json",
+            "wasm_sha256": "6c120a88d4afa0c0b003e7fe771c9e77ee4510b7e9779316fe237912a7ff407d"
+          },
+          "candidate": {
+            "compiler": {
+              "identity": "dcb96a58f8cd13152ebc33994a6a6222f4927bf9603d7b04ba84afcd175e0e4c",
+              "raw": "dcb96a58f8cd13152ebc33994a6a6222f4927bf9603d7b04ba84afcd175e0e4c",
+              "scope": "compiler/wasm64-unknown-unknown"
+            },
+            "manifest": "/srv/shared/exptemp_multidex/exchange/target/direct-rollback.uv32asp0/probe/artifacts/clean/exchange.manifest.json",
+            "wasm_sha256": "b9ae65e178f58f7d9529bfd002b0506d03b2a257d4da1fccb4d895bea47bfa9c"
+          },
+          "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+          "status": "compiler-policy-match"
+        },
+        "check": "Four local traps rolled back direct swaps and book rollover. After KEEP one retry archived 125 tickets, committed one fill and 300300 fee atoms, preserving the 20020000 hold and all five ledger histories.",
+        "verified": true
+      }
+    ],
+    "ticks": {
+      "submitted": 226,
+      "asynchronous": 0,
+      "completed": 0
+    }
+  },
+  "control": {
+    "status": "PASS",
+    "scenario": {
+      "bytes": 393,
+      "path": "/srv/shared/exptemp_multidex/exchange/target/direct-rollback.uv32asp0/run.lyb7kdib/verification/direct-control.mjs",
+      "sha256": "0002dcb99c2ad0df9f31a35dd193e608a00cddf8798ee11331b947ed9731922f"
+    },
+    "pocketIc": {
+      "bytes": 147501120,
+      "path": "/home/devbox/.local/bin/pocket-ic",
+      "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "artifact": {
+      "bytes": 526863,
+      "path": "/srv/shared/exptemp_multidex/exchange/artifacts/direct/exchange.manifest.json",
+      "sha256": "a20437227fd00f6917a4fa59a5d014a84ee5d19fcda4a2f1d9fc8028c428fdce"
+    },
+    "assertionsPassed": true,
+    "ticks": {
+      "submitted": 193,
+      "asynchronous": 0,
+      "completed": 0
+    },
+    "installedWasmSha256": "100ca721a85063821fac3eb44c7ccd83467179f1e70d9d916bc032a0e0bf8886"
+  }
+}

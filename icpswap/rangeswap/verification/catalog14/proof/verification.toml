@@ -1,0 +1,150 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "CatalogSafe"
+property = "KEEP retains old catalog data. Registration checks capacity and uniqueness at commit. A retired or hidden pool retains positions. Owner pagination continues through empty filtered pages."
+assumptions = ["Two old and four new total keys stand for 64 and 128 generations. Two racing callbacks. Ordered IDs represent principal keys. Snapshot and exported prefixes are representative held records. Stable directory and preferences during each traversal. One or two keys per valid scan. Authorized enrollment and honest peer observations."]
+
+[[check]]
+name = "catalog"
+kind = "model"
+claims = ["CatalogSafe"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Good.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverPreserved","--witness","NeverFull","--witness","NeverLast","--witness","NeverDuplicate","--witness","NeverPair","--witness","NeverReplaced","--witness","NeverRemoved","--witness","NeverRestored","--witness","NeverEmpty","--witness","NeverBeyond","--witness","NeverInvalid","--witness","NeverStale"]
+
+[[check]]
+name = "bad-Drop"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Drop.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Last"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Last.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Duplicate"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Duplicate.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Pair"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Pair.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Retire"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Retire.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Reuse"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Reuse.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Hide"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Hide.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Remove"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Remove.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Stale"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Empty"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Empty.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-OldLimit"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/OldLimit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Full"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Full.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-RetiredKey"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/RetiredKey.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Active"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Active.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Held"
+kind = "control"
+claims = ["CatalogSafe"]
+violation = "CatalogSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Catalog.tla","--config","proof/Held.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id = "PagesSafe"
+property = "All 128 ordered pool keys can be scanned with any valid limit, including when a whole page contains no visible membership. Continue at the last key examined."
+assumptions = ["128 keys in a fixed order, including a gap, four visibility patterns, empty, exact and absent start cursors, invalid caller and limits 0 and 65. Membership stays fixed during a walk."]
+
+[[check]]
+name = "pages"
+kind = "model"
+claims = ["PagesSafe"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Pages.tla","--config","proof/PagesGood.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverFirstEmpty","--witness","NeverSecond","--witness","NeverAll","--witness","NeverGap","--witness","NeverRejected"]
+
+[[check]]
+name = "bad-PagesAccept"
+kind = "control"
+claims = ["PagesSafe"]
+violation = "PagesSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Pages.tla","--config","proof/PagesAccept.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-PagesHidden"
+kind = "control"
+claims = ["PagesSafe"]
+violation = "PagesSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Pages.tla","--config","proof/PagesHidden.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-PagesCount"
+kind = "control"
+claims = ["PagesSafe"]
+violation = "PagesSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Pages.tla","--config","proof/PagesCount.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

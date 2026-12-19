@@ -1,0 +1,117 @@
+{
+  "scope": "J15 and J16 creator wallet and pool activation. Offline local PocketIC, a fresh registry, pool and two ICRC ledger fixtures.",
+  "tools": {
+    "node": "24.22.3",
+    "cdk-rsx-cli": "0.1.5",
+    "tlcJarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "proof": {
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "checks": [
+      {
+        "name": "creator",
+        "status": "bounded",
+        "operator": "SafeCreator",
+        "distinctStates": 68,
+        "witnesses": [
+          "NeverActivated",
+          "NeverRepriced",
+          "NeverStale",
+          "NeverPending"
+        ]
+      },
+      {
+        "name": "repricing",
+        "status": "fault-detected",
+        "operator": "SafeCreator"
+      },
+      {
+        "name": "noqueue",
+        "status": "fault-detected",
+        "operator": "SafeCreator"
+      },
+      {
+        "name": "noapproval",
+        "status": "fault-detected",
+        "operator": "SafeCreator"
+      },
+      {
+        "name": "client",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "installed",
+        "status": "app-command-passed"
+      }
+    ]
+  },
+  "tests": {
+    "focusedPassed": 8,
+    "status": "PASS",
+    "assertionsPassed": true,
+    "ticks": {
+      "submitted": 94,
+      "asynchronous": 0,
+      "completed": 0
+    },
+    "installedWasmSha256": "4ec430e8d6c8e2e1707836be1cddde4a3d0abd4e042d56dfaebbafa79d91a826",
+    "covered": [
+      "No candidate, changed identity or terms, unavailable token and invalid initial price",
+      "Manual staging, ICRC-2 approval instructions, gross and net manager funding",
+      "Dropped issuance reply, original-price return after disablement and repricing",
+      "Pending withdrawal, rejected wrong block and successful reconcile_at without another transfer",
+      "Uncertain pull reconciled, competing creators, dropped creation reply, restricted pool and losing creator return",
+      "Cross-session duplicate prevention, conflicting receipt, paginated history and reserved exit guards"
+    ]
+  },
+  "limits": [
+    "The model bounds one owner and one right. The test journal uses memory. Real wallets must provide persistent atomic storage and trusted adapters.",
+    "Candidate availability is an observation. Registry capacity, admission and target validation can still change.",
+    "These checks do not prove implementation correspondence, progress or production readiness."
+  ],
+  "sourceSha256": {
+    "client.mjs": "c4ad350df60c8fbb97045a1954517ee0d8cbb13b3be511b0c08bde7b1a03f63e",
+    "client.test.mjs": "e10b1370cfa5ea500bdbd845a271cdd25bf7077d8bdbafc6afe78608ed735f2c",
+    "scenario.mjs": "85f6d24fa97cb6c89b5555c134ecd7c0b80b3cd6af0f080dc84490a55066f88f",
+    "package.json": "33a96344f48c3d164a2a9219489af39695437572cdfa0f4cd978b84b7b95866a",
+    "package-lock.json": "873951f9c41d1934a6661ed25afa94d5e75c24fd8acbe2e3b94cbf3b96c1eab4",
+    "proof/Consent.cfg": "274fb0d4b0187f275632c5a75a4a56bb4c521292954adbc808547ec94cc0fbe7",
+    "proof/Creator.tla": "a15e0e1f2a26e0559933d3373fb819579e7c9f73b8251be3fda0931ca081a1d4",
+    "proof/Gate.cfg": "07a1c1b6e3f4fbbdd3ce69c06738e769574eac16770c6b2ecd5c137e53b5bfe6",
+    "proof/Good.cfg": "6ac9f76423240d01a0dfc7e6dbdb09b4267b02593db6425a4e54441abc985ae4",
+    "proof/Price.cfg": "9f0e30dea9f84bfad4b6cafd67be841324dc38ac1a5172d921798b565acf61ff",
+    "proof/verification.toml": "ff423aa5233a67b46e5b0e9917d6136e288ad1c278ec347d041e0fe5930b80c9"
+  },
+  "dependencySha256": {
+    "../../test/wallet/prices.mjs": "920b7301930cbf20d4135da500cf792969af2a9997e65e7fe2345a011dc02211",
+    "../registry/test/rehearse.mjs": "d45ccbee686b6d4418aa3ae2c2966caa47358409d3303e21e9f99379c2de770e",
+    "../registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+    "../registry/test/package-lock.json": "c6579f8510927962bc36beb9c397212ecdab52f87e9150098c002eb8bd3380f1",
+    "../../test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "../../test/package-lock.json": "1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789",
+    "../../peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35"
+  },
+  "artifactSha256": {
+    "../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "../../target/registry/candidate8-pin/registry.manifest.json": "93e2445e1935aeb712283bd4e3830966512858c110ccee57605d7e954655c101",
+    "../../target/registry/candidate8-pin/registry.wasm": "4ec430e8d6c8e2e1707836be1cddde4a3d0abd4e042d56dfaebbafa79d91a826",
+    "../../target/registry/candidate8-pin/registry.wire.json": "6070d4af5e8d3c04b49019c25461a812b0686766167f4e0ab755106cf300885f",
+    "../../target/registry/candidate8-pin/registry.wire.ts": "938d906d6fd60562345b845e6c6f470a253a5a4c659e7043302f2619e8b09038",
+    "../../target/registry/candidate8-pin/registry.wire.runtime.mjs": "449dc8938b8426ec53f9328ca4036082c391f1cadfe86fea2baba164f649053d",
+    "../../target/registry/candidate8-pin/registry.wire.codec.mjs": "d117747ff6eebe864e7e14cbd02391b803451bbaf760d90081000afbecff33b7",
+    "../../target/candidate8/rangeswap.manifest.json": "b8fe213c43e466f603d19b3b67a7f4d9b714ad8667ab67ba80a52f6fbde39e12",
+    "../../target/candidate8/rangeswap.wasm": "0fc2f50b10f9c48eb95a6cff455ff9c3757e4869046077b1df93739899bdab4b",
+    "../../target/candidate8/rangeswap.wire.json": "f55b1454a0b02cf4fb1e8f8d6309ffd66b5b1107040d634edfbe44e7cdb014be",
+    "../../target/candidate8/rangeswap.wire.ts": "7badd1382a5b362c2df736416304b817a815e6c2cae919d29b72363060bfd123",
+    "../../target/candidate8/rangeswap.wire.runtime.mjs": "a9d280008d29cc112736198821c324538d4b178359a8eab1cc2d59c9110448bd",
+    "../../target/candidate8/rangeswap.wire.codec.mjs": "d117747ff6eebe864e7e14cbd02391b803451bbaf760d90081000afbecff33b7"
+  },
+  "reportSha256": {
+    "target/full3/report.json": "c32e2745cd01996af2ac83914658ff2eb84a0928bc0ee569e5dfdde4d84ea8bc",
+    "target/full3/installed.json": "7015212974052a1351178e7127c8566052f8f14dd014a2fd369fb2133a3e045f",
+    "target/full3/client.log": "bd3ad38d07bd3d36dfd0e6f506763fe7b03feb2f7e37cfb15a0b6e7698c2f51b",
+    "target/full3/installed.log": "5890b14dfe7fb2e70f348a20a40fbafb549a0c32cbfd96a4d072f6c88d0d6a6c"
+  }
+}

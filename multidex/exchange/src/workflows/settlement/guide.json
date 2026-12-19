@@ -1,0 +1,22 @@
+{
+  "workflows": {
+    "exchange.settlement": {
+      "graphSha256": "d51fae4eb04cc04a9df84988e181144e551b08bc76457a315767292858d848b3",
+      "steps": {
+        "Post": {
+          "next": "An accepted posting or an identical replay advances to Posted. A refusal leaves the transfer awaiting its own recovery path.",
+          "risk": "Queue admission is not confirmation. A timeout does not release a withdrawal or make an incoming deposit available.",
+          "title": "Record the ledger result",
+          "what": "Use the saved owner, request key and authenticated block index. Check the original transfer again and update the balance and its private history together."
+        },
+        "Posted": {
+          "next": "Check the original transfer status and receipt for its final amount and ledger block.",
+          "risk": "A workflow may expire. The transfer record and consumed block continue to guard against a duplicate posting.",
+          "title": "Finish local settlement",
+          "what": "This local task has processed the evidence. It never requests another external transfer."
+        }
+      },
+      "version": 1
+    }
+  }
+}

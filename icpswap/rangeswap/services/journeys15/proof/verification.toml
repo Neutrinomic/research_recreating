@@ -1,0 +1,81 @@
+version = 1
+inputs = ["proof","pins.json","campaign.py","verify.py","test_verify.py","delivery.mjs","returns.mjs","evidence.json","proof_run.py"]
+
+[[claim]]
+id = "IndependentDelivery"
+property = "Each export advances only its own cursor. A transport acceptance cannot replace a Reactor business receipt. Duplicate catalog ingestion never increases volume. The protocol credit and net receipt stay unchanged."
+assumptions = ["One completed swap of 20000, one observed payment of 9 on gross 11 and fee 2, one source, a private page of six records, one wrong generation and one retry. A correct receiver can apply and return a business receipt. No progress or storage durability guarantee."]
+
+[[check]]
+name = "delivery-OK"
+kind = "model"
+claims = ["IndependentDelivery"]
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-OK.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverFrame","--witness","NeverIndependent","--witness","NeverRejected","--witness","NeverCommitted","--witness","NeverComplete","--witness","NeverOnlyPrivate"]
+
+[[check]]
+name = "delivery-Frame"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Frame.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Catalog"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Catalog.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Credit"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Credit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Generation"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Generation.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Private"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Private.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Twice"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Twice.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Duplicate"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Duplicate.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Transfer"
+kind = "control"
+claims = ["IndependentDelivery"]
+violation = "IndependentDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/IndependentDelivery.tla","--config","proof/Independent-Transfer.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "observations"
+kind = "custom"
+claims = ["IndependentDelivery"]
+command = ["python3","-I","-B","proof_run.py","observations","{out}"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["IndependentDelivery"]
+command = ["python3","-I","-B","proof_run.py","installed","{out}"]

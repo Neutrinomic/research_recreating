@@ -1,0 +1,31 @@
+{
+  "manifests": {
+    "final": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+    "rebuilt": "076cbdc2b7c824f443a054fc3261b401d44cfbfa0c7a0ea37378f2c8314e6ff0"
+  },
+  "sources": 788,
+  "matchingOutputs": {
+    "registry.wasm": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "registry.raw.wasm": "71358ff04cc305e4189d8453eebb2c48cd0e95d9c12c0584202a568ce0091cd7",
+    "registry.wire.json": "1baed589c7880f5d7dbbeb108229a088a7326ad943de20c58a09b8008390c55e",
+    "registry.wire.ts": "bc1c378be81e042050890a0542227bcde10cd57446f76662358cbdd465b44d8e",
+    "registry.memory.json": "08ad6dc752820f99b0bb950d18a2c9ed24c5e51df8de4bbaba7d2e0c0fa31c01",
+    "registry.inspect.json": "50629cc08b2a868fa6ea704673c6298f3b144f01b08efe2d5f7ec799ed6cd8ac",
+    "registry.toolchain.txt": "b1e570b43f845b1731dff0f801ac4c5551acf60445e525bc2a5732a026a22451",
+    "registry.metadata.json.gz": "df32bec6885579b1cda3484cc422baad297a616c15ece56e1acd8a4c3ce35cb7",
+    "registry.source-before.json": "de6a8dede71d37070f6454bc95c9d5af47066041b4d33c44cc0e6804e95b966d",
+    "registry.wasm-tool": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "registry.raw.policies.json": "a1c7b78ad42e00a6025b3fe611745dca0d082a387371dfeade3e1052cf7baf2e",
+    "registry.policies.json": "a1c7b78ad42e00a6025b3fe611745dca0d082a387371dfeade3e1052cf7baf2e",
+    "registry.origin.json": "9b1c531b9e520dac3de193023dadcefb4b84d0de627cb093ccb682b8521477a6",
+    "registry.wire.runtime.mts": "ac05f23753189a1d0d4bd715ad785979a0ff5caab2f049b611954dae5c3aed78",
+    "registry.wire.codec.mts": "e08b7af4633b8c7700a7e7de9623ed2e78732601953aa96a189fc7e24be73bc9",
+    "registry.wire.runtime.mjs": "449dc8938b8426ec53f9328ca4036082c391f1cadfe86fea2baba164f649053d",
+    "registry.wire.codec.mjs": "d117747ff6eebe864e7e14cbd02391b803451bbaf760d90081000afbecff33b7",
+    "registry.source-archive.json.gz": "a63d105d1bf83e5e5f6bef2003448ddc62827a9e80e277ff257d9b4941383948"
+  },
+  "buildRecordDifferences": [
+    "generated_directories",
+    "build_seconds"
+  ]
+}

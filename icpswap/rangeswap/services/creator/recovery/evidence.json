@@ -1,0 +1,197 @@
+{
+  "report": "384f973f22f93736dc7d3e579f27a5fe5127f0ee48edec0d5fb721f3ae79f290",
+  "inputs": 56,
+  "checks": 49,
+  "design": {
+    "states": 1078,
+    "witnesses": 38,
+    "controls": 39,
+    "traces": 78
+  },
+  "accounting": {
+    "proof": 30,
+    "witness": 20,
+    "control": 11
+  },
+  "native": 81,
+  "installed": {
+    "stage": {
+      "route": "stage",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "f7f48f402a128cbd18dc7734c7f149f2814c8181766f39897a66d514d47ccf11",
+      "manager": 0,
+      "cold": {
+        "tips": 1,
+        "pages": 2,
+        "archives": 2
+      },
+      "resumedReads": {
+        "tips": 1,
+        "pages": 0,
+        "archives": 0
+      },
+      "kind": 1,
+      "id": "1",
+      "ticket": "1",
+      "gross": "14",
+      "fee": "2",
+      "net": "12",
+      "block": "5",
+      "checkpoints": [
+        4,
+        10
+      ],
+      "approvals": 1,
+      "updates": 1,
+      "reply": true,
+      "returned": "12",
+      "repriced": "17",
+      "creation": "7",
+      "earnings": "17",
+      "wallet": "9957",
+      "vault": "17",
+      "height": "14",
+      "requests": 7
+    },
+    "pull": {
+      "route": "pull",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "manager": 1,
+      "cold": {
+        "tips": 1,
+        "pages": 2,
+        "archives": 2
+      },
+      "resumedReads": {
+        "tips": 1,
+        "pages": 0,
+        "archives": 0
+      },
+      "kind": 2,
+      "id": "1",
+      "ticket": "1",
+      "gross": "15",
+      "fee": "3",
+      "net": "12",
+      "block": "5",
+      "checkpoints": [
+        4,
+        10
+      ],
+      "approvals": 1,
+      "updates": 1,
+      "reply": null,
+      "returned": "12",
+      "repriced": "17",
+      "creation": "7",
+      "earnings": "17",
+      "wallet": "12943",
+      "vault": "17",
+      "height": "14",
+      "requests": 7
+    },
+    "withdraw": {
+      "route": "withdraw",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "f7f48f402a128cbd18dc7734c7f149f2814c8181766f39897a66d514d47ccf11",
+      "manager": 0,
+      "cold": {
+        "tips": 1,
+        "pages": 2,
+        "archives": 2
+      },
+      "resumedReads": {
+        "tips": 1,
+        "pages": 0,
+        "archives": 0
+      },
+      "kind": 3,
+      "id": "4",
+      "ticket": "4",
+      "gross": "12",
+      "fee": "2",
+      "net": "10",
+      "block": "5",
+      "checkpoints": [
+        4,
+        10
+      ],
+      "approvals": 1,
+      "updates": 1,
+      "reply": true,
+      "returned": "12",
+      "repriced": "17",
+      "creation": "7",
+      "earnings": "17",
+      "wallet": "9960",
+      "vault": "17",
+      "height": "13",
+      "requests": 7
+    },
+    "shared": {
+      "route": "shared",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "f7f48f402a128cbd18dc7734c7f149f2814c8181766f39897a66d514d47ccf11",
+      "manager": 0,
+      "cold": {
+        "tips": 1,
+        "pages": 2,
+        "archives": 2
+      },
+      "resumedReads": {
+        "tips": 1,
+        "pages": 0,
+        "archives": 0
+      },
+      "kind": 1,
+      "id": "1",
+      "ticket": "2",
+      "gross": "14",
+      "fee": "2",
+      "net": "12",
+      "block": "5",
+      "checkpoints": [
+        4,
+        10
+      ],
+      "approvals": 1,
+      "updates": 1,
+      "reply": true,
+      "peerFree": "12",
+      "peerNet": "10",
+      "treasury": "17",
+      "treasuryNet": "15",
+      "returned": "12",
+      "repriced": "17",
+      "creation": "8",
+      "earnings": "17",
+      "wallet": "9947",
+      "vault": "0",
+      "height": "16",
+      "requests": 7
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

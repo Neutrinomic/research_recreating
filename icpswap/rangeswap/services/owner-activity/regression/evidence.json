@@ -1,0 +1,435 @@
+{
+  "status": "PASS",
+  "run": "current",
+  "total": 28,
+  "predecessor": "297ffa4d3e87ad98c8975273e6ecfc982cfd3c827c89de961a16b9e4c4cd7513",
+  "inputs": "b0e793c618f5283277cde00ca5bea559e3fe7e144739cb6f74cc5815990c9b9f",
+  "driver": "68023b27497b4a0785b348967ae99f051960941c378236fcd427d7351abb96a2",
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "cli": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c",
+  "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+  "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+  "cases": {
+    "trusted": {
+      "script": "test/trusted.mjs",
+      "report": "8444ce5b426dceb3f303fff394ad6c8c6f3ca62b13a6d2d87973d08d64dd029e",
+      "log": "dd790f520303517e74d6f0e4275fa498fb7713b41b7c0bd1d79f2afeec8ec987",
+      "ticks": {
+        "submitted": 118,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 118,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "diagnostics": {
+      "script": "test/diagnostics.mjs",
+      "report": "6eae46b74f47e32e2141ff09a6e5fbe24ee381261d4d2998ba14b68df7900fd1",
+      "log": "a02567f6affa5b869c47aa7fc0252c7cac1ca522ce1f6b567623c01c70323308",
+      "ticks": {
+        "submitted": 85,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 85,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "restart-jobs": {
+      "script": "test/restart-jobs.mjs",
+      "report": "bce5e6edee848aab5479da6d104d28e32d97102b857d734964a7e7cd86d9100a",
+      "log": "37c93510323bde9b7aecd1906cd52902d18c29d690a534e80aeff433ccf6614f",
+      "ticks": {
+        "submitted": 407,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 407,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "automation": {
+      "script": "test/automation.mjs",
+      "report": "0cee6ea31b988a501095aa375804c322e3d55330f873cadf85e947b2bad04f9c",
+      "log": "69e2d76e0ba0c4d0ecafb370615f7ee2c0b381e737e8aaa4b9732c329050961d",
+      "ticks": {
+        "submitted": 739,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 739,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "budget": {
+      "script": "test/budget.mjs",
+      "report": "51b49a996cad7930e701d33d3295e8f56acd8fec9e0748f468b7e7d4840c6423",
+      "log": "a659f15a28cb47f53700999939900c269044cc82dd3c4bc3e86347363a536a71",
+      "ticks": {
+        "submitted": 61,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 61,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "continuity": {
+      "script": "test/continuity.mjs",
+      "report": "290859c111d22cd63a70cebd317aa612b541ade959c1b34f454097231aa66879",
+      "log": "478a51f061daef3b2857f1a9d8bb53a7348b86f35090b1c0dfa5596f7bfa9324",
+      "ticks": {
+        "submitted": 89,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 89,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "history": {
+      "script": "test/history.mjs",
+      "report": "1133b47656cc47ed9075f470dab8b9e468aa008c7f23db42dc2c13dc46af6b83",
+      "log": "741dfb4069db81bdedab02c4cc2cbe21de51a29cb9679916708fa7e091f9ac4d",
+      "ticks": {
+        "submitted": 133,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 133,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "income": {
+      "script": "test/batch-income.mjs",
+      "report": "2fa0a1d5dfdf69aae1d32590cd77d661b3dcad41db7fbb9a6675573d04412f5b",
+      "log": "3b93f937290d8d6a022ae45f34d6fef7b6606cd2367dc7701b03335184019dab",
+      "ticks": {
+        "submitted": 88,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 88,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "order-refresh": {
+      "script": "test/order-refresh.mjs",
+      "report": "c3afd989e59f9aee84ef5b289720099fa98f0c62702c2f3a755cf457febb54bb",
+      "log": "a0bdbb69b8cf8294007cf05850d95a4faa18c1a4d52d2012eeb742e877ce3b63",
+      "ticks": {
+        "submitted": 163,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 163,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "payout-pressure": {
+      "script": "test/payout-pressure.mjs",
+      "report": "9fd1afb75afef8d407bd8e8e6e63d02d5a62bf0410e80e42b2b3f479c87223b7",
+      "log": "5bcb2fff45b6495124a0e8d6dd54f3f21928288693b4a8948e1a25bcac1b0e25",
+      "ticks": {
+        "submitted": 1613,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 1613,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "payouts": {
+      "script": "test/payouts.mjs",
+      "report": "60a91d3ca748d9075026cad74e90d28c0f846c1db6249a77db2532111ee0b6d3",
+      "log": "fe83ed2eaa68011f6e8ff5ba1942aab8e2d16e45b61b7fb19c4ce4afc254d6d5",
+      "ticks": {
+        "submitted": 367,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 367,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "protection": {
+      "script": "test/protection.mjs",
+      "report": "97527b71d56399db3d24bbf7fecfd8329f0224a6e0234f726a7c9b2bb659acb6",
+      "log": "56ae27750d35c8778eb2b9461dbf98c1d73aa6c09dea96fd040f36372d170859",
+      "ticks": {
+        "submitted": 54,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 54,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "refunds": {
+      "script": "services/refunds/scenario.mjs",
+      "report": "1552ee92d0d2e3325c4787e47b22099752e89e84fe818eabd6a7020e2d0cbb50",
+      "log": "b0c411d636e734989fd8f7f583bbc081b61d8df68d1ed7f10ad75b9b6a53b3b1",
+      "ticks": {
+        "submitted": 97,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 97,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "retirement": {
+      "script": "test/retirement.mjs",
+      "report": "ed501ceec66d36c48d3b2e557fe5abe550936829259038d9306af9a48ef8fed8",
+      "log": "20d142c57a5595c02e7e247a82fa3e61dde5cfd92575908dacd3a20c8147f46b",
+      "ticks": {
+        "submitted": 83,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 83,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "single-exit": {
+      "script": "test/wallet/single-exit.scenario.mjs",
+      "report": "270423f70f6522ac1e159b80709831acd6a99cd6f869e4adf31929469684986a",
+      "log": "73f3c6f44c27397bf8ae4deb92c219a6705c4239da0fda405fcd640bfe2486d5",
+      "ticks": {
+        "submitted": 42,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 42,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "wallet-recovery": {
+      "script": "test/wallet/recovery.scenario.mjs",
+      "report": "c60190b87cf27b7b30daf4318af794dcce307a917b307bf86b4176f3b39633c7",
+      "log": "456846f48bef27c7e73fe43d14d531ec2606cf59f65c5e4d6594fb70908f707a",
+      "ticks": {
+        "submitted": 70,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 70,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "wallet": {
+      "script": "test/wallet/return.mjs",
+      "report": "ac9b6a2b2682f00d74a2e29c913d24546cf1cd4c865dae9df95ede0456e9eb54",
+      "log": "4de3e6594cd6eb409e3c5916c36592b01aceee01a8c59386e78edcb4bd7ba6db",
+      "ticks": {
+        "submitted": 48,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 48,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "guarded": {
+      "script": "services/guarded-exit/guarded.mjs",
+      "report": "c3317982dd3c6fa7a6a35ba809711f842dc07643fcac7e61051d6c866a8ea2af",
+      "log": "f60ac2a51033ff99a3e584144f877f6ee148942443f706d0faaa3ae799231076",
+      "ticks": {
+        "submitted": 66,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 66,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "compatible": {
+      "script": "services/guarded-exit/compatibility.mjs",
+      "report": "01e89e69c930210db5f0f356aa44ee628e1b75c530f67749f4357d3923314a03",
+      "log": "20628fdda1474512449c325f29df4a4303acf992ded17d82a1648f655d5a0285",
+      "ticks": {
+        "submitted": 28,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 28,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "activated": {
+      "script": "test/renewal/activated.mjs",
+      "report": "64efb29f720f019b527c56a660e0e5ce6c6972c01f4a8f3505515177f0295071",
+      "log": "d852f96129a4317eaf04fd12ad9cf08d625733f5d1aa7de9bb1c89e999283980",
+      "ticks": {
+        "submitted": 76,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 76,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "pages": {
+      "script": "test/transactions/pages.mjs",
+      "report": "7ab15f00f6da5374975473f732866c5d6e37aa076b78276ec6151be3e6e35758",
+      "log": "3b125652a3e6eeda0bfde02d982cc9a8eb38dc52675299593f07366344bba9db",
+      "ticks": {
+        "submitted": 204,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 204,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "matrix": {
+      "script": "test/transactions/matrix.mjs",
+      "report": "fec90e00c97f3c5d69734d3f9b5f0fa0ba1e5f6b297695ec249d6fb9330b4201",
+      "log": "20d820378af52b71c36cfadc554c1cc9367dda7d41641cdb378d917b1cbb5842",
+      "ticks": {
+        "submitted": 175,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 175,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "lp-edges": {
+      "script": "test/lp-edges.mjs",
+      "report": "cb1b9682fa701fb4693841c994da5da08150c8ef18ec8ca2c420f202ca49855a",
+      "log": "dfe7bee52c0524c2d01c0275cbde3b7cd0a44e1db8060394150511fcb12c6b01",
+      "ticks": {
+        "submitted": 10173,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 10173,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "lp-funded-refusal": {
+      "script": "test/lp-funded-refusal.mjs",
+      "report": "2988db316ebb0e4ae977c1a8c4c95aecdd82102cab10e533043764d8843174a0",
+      "log": "23ff94b20c3fabbc21508cd337ae2f73424103edce42182e4009358c2ea1b884",
+      "ticks": {
+        "submitted": 10183,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 10183,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "lp-growth": {
+      "script": "test/lp-growth.mjs",
+      "report": "3bcb3c5d6f295b0cf07fb057b40fb5f987bf212bdea3d02192dfeab01fc9ba57",
+      "log": "df4c52112c5bfed6210fa0ae73a42559eb1e53cc8b5ca425d0911180f5d52279",
+      "ticks": {
+        "submitted": 10236,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 10236,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "lp-retirement": {
+      "script": "test/lp-retirement.mjs",
+      "report": "266ab99c0fe71eff3d9bb857c8935410dcaa5c7d8eb2a087f962fc61198c13b1",
+      "log": "954238c697bbd3a6cbca1d0e02dc86c1d8548e8e392dbf0d26496813fa1ecb41",
+      "ticks": {
+        "submitted": 291,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 291,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "lp-sweep": {
+      "script": "test/lp-sweep.mjs",
+      "report": "e49b6abcdb18deca2f8b03416b643fdf9af42666380b297ca813c138757db4b4",
+      "log": "5b6c6141450483661e946bbc7d575cc571a8acd145754b64661f8ee7a34653c9",
+      "ticks": {
+        "submitted": 10183,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 10183,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "matrix-renewal": {
+      "script": "test/transactions/matrix-renewal.mjs",
+      "report": "33265325e141e7a22552929ffad1d5af20dbc204e9e57916ddf4b3bff26e5c6d",
+      "log": "11f17193bef67c684ecea7b3894f165c5477422ce746d982ac31738af62002ae",
+      "ticks": {
+        "submitted": 1177,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "predecessorTicks": {
+        "submitted": 1177,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,1403 @@
+{
+  "revision": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "unit": "100000000",
+  "spot": [
+    {
+      "name": "worked-trade",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "100000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995000000",
+          "sol": "0",
+          "fee": "5000000"
+        },
+        "taker": {
+          "cash": "14990000000",
+          "sol": "100000000",
+          "fee": "10000000"
+        },
+        "vault": "7500000",
+        "treasury": "7500000",
+        "filled": "100000000",
+        "remaining": "100000000",
+        "book": [
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "100000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [],
+      "expected": {
+        "maker": {
+          "cash": "25000000000",
+          "sol": "300000000",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "25000000000",
+          "sol": "0",
+          "fee": "0"
+        },
+        "vault": "0",
+        "treasury": "0",
+        "filled": "0",
+        "remaining": "100000000",
+        "book": [],
+        "trades": []
+      }
+    },
+    {
+      "name": "non-crossing-limit",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "100000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10200000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "25000000000",
+          "sol": "300000000",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "25000000000",
+          "sol": "0",
+          "fee": "0"
+        },
+        "vault": "0",
+        "treasury": "0",
+        "filled": "0",
+        "remaining": "100000000",
+        "book": [
+          "100000000"
+        ],
+        "trades": []
+      }
+    },
+    {
+      "name": "sell-at-resting-bid",
+      "kind": "limit",
+      "side": "sell",
+      "quantity": "100000000",
+      "price": "9900000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "14995000000",
+          "sol": "100000000",
+          "fee": "5000000"
+        },
+        "taker": {
+          "cash": "34990000000",
+          "sol": "200000000",
+          "fee": "10000000"
+        },
+        "vault": "7500000",
+        "treasury": "7500000",
+        "filled": "100000000",
+        "remaining": "0",
+        "book": [
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "better-price-first",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "150000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10100000000",
+          "quantity": "100000000"
+        },
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "40042475000",
+          "sol": "150000000",
+          "fee": "7525000"
+        },
+        "taker": {
+          "cash": "9934950000",
+          "sol": "150000000",
+          "fee": "15050000"
+        },
+        "vault": "11287500",
+        "treasury": "11287500",
+        "filled": "150000000",
+        "remaining": "0",
+        "book": [
+          "50000000",
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          },
+          {
+            "quantity": "50000000",
+            "price": "10100000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fifo-within-level",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "150000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        },
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "39992500000",
+          "sol": "150000000",
+          "fee": "7500000"
+        },
+        "taker": {
+          "cash": "9985000000",
+          "sol": "150000000",
+          "fee": "15000000"
+        },
+        "vault": "11250000",
+        "treasury": "11250000",
+        "filled": "150000000",
+        "remaining": "0",
+        "book": [
+          "0",
+          "50000000"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          },
+          {
+            "quantity": "50000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "limit-residual",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10000000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10100000000",
+          "quantity": "100000000"
+        },
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995000000",
+          "sol": "200000000",
+          "fee": "5000000"
+        },
+        "taker": {
+          "cash": "14990000000",
+          "sol": "100000000",
+          "fee": "10000000"
+        },
+        "vault": "7500000",
+        "treasury": "7500000",
+        "filled": "100000000",
+        "remaining": "100000000",
+        "book": [
+          "100000000",
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "per-fill-rounding",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "100000204",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000001",
+          "quantity": "50000101"
+        },
+        {
+          "price": "10000000003",
+          "quantity": "50000103"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995020391",
+          "sol": "199999796",
+          "fee": "5000010"
+        },
+        "taker": {
+          "cash": "14989979579",
+          "sol": "100000204",
+          "fee": "10000020"
+        },
+        "vault": "7500014",
+        "treasury": "7500016",
+        "filled": "100000204",
+        "remaining": "0",
+        "book": [
+          "0",
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "50000101",
+            "price": "10000000001"
+          },
+          {
+            "quantity": "50000103",
+            "price": "10000000003"
+          }
+        ]
+      }
+    },
+    {
+      "name": "mixed-levels",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "100000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 1
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 3
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995500000",
+          "sol": "200000000",
+          "fee": "4500000"
+        },
+        "taker": {
+          "cash": "14993000000",
+          "sol": "100000000",
+          "fee": "7000000"
+        },
+        "vault": "5750000",
+        "treasury": "5750000",
+        "filled": "100000000",
+        "remaining": "0",
+        "book": [
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "maker-top-tier",
+      "kind": "limit",
+      "side": "buy",
+      "quantity": "100000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 4
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 4
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "35000000000",
+          "sol": "200000000",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "14994000000",
+          "sol": "100000000",
+          "fee": "6000000"
+        },
+        "vault": "3000000",
+        "treasury": "3000000",
+        "filled": "100000000",
+        "remaining": "0",
+        "book": [
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "market-partial",
+      "kind": "market",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995000000",
+          "sol": "200000000",
+          "fee": "5000000"
+        },
+        "taker": {
+          "cash": "14990000000",
+          "sol": "100000000",
+          "fee": "10000000"
+        },
+        "vault": "7500000",
+        "treasury": "7500000",
+        "filled": "100000000",
+        "remaining": "100000000",
+        "book": [
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "market-price-cap",
+      "kind": "market",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10000000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10100000000",
+          "quantity": "100000000"
+        },
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995000000",
+          "sol": "200000000",
+          "fee": "5000000"
+        },
+        "taker": {
+          "cash": "14990000000",
+          "sol": "100000000",
+          "fee": "10000000"
+        },
+        "vault": "7500000",
+        "treasury": "7500000",
+        "filled": "100000000",
+        "remaining": "100000000",
+        "book": [
+          "100000000",
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "market-slippage",
+      "kind": "market",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10100000000",
+      "slippage": "0",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10100000000",
+          "quantity": "100000000"
+        },
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995000000",
+          "sol": "200000000",
+          "fee": "5000000"
+        },
+        "taker": {
+          "cash": "14990000000",
+          "sol": "100000000",
+          "fee": "10000000"
+        },
+        "vault": "7500000",
+        "treasury": "7500000",
+        "filled": "100000000",
+        "remaining": "100000000",
+        "book": [
+          "100000000",
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fok-thin",
+      "kind": "fok",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "25000000000",
+          "sol": "300000000",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "25000000000",
+          "sol": "0",
+          "fee": "0"
+        },
+        "vault": "0",
+        "treasury": "0",
+        "filled": "0",
+        "remaining": "200000000",
+        "book": [
+          "100000000"
+        ],
+        "trades": []
+      }
+    },
+    {
+      "name": "fok-full",
+      "kind": "fok",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10100000000",
+          "quantity": "100000000"
+        },
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "45089950000",
+          "sol": "100000000",
+          "fee": "10050000"
+        },
+        "taker": {
+          "cash": "4879900000",
+          "sol": "200000000",
+          "fee": "20100000"
+        },
+        "vault": "15075000",
+        "treasury": "15075000",
+        "filled": "200000000",
+        "remaining": "0",
+        "book": [
+          "0",
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          },
+          {
+            "quantity": "100000000",
+            "price": "10100000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fok-out-of-band",
+      "kind": "fok",
+      "side": "buy",
+      "quantity": "200000000",
+      "price": "10100000000",
+      "slippage": "0",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "25000000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10100000000",
+          "quantity": "100000000"
+        },
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "25000000000",
+          "sol": "300000000",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "25000000000",
+          "sol": "0",
+          "fee": "0"
+        },
+        "vault": "0",
+        "treasury": "0",
+        "filled": "0",
+        "remaining": "200000000",
+        "book": [
+          "100000000",
+          "100000000"
+        ],
+        "trades": []
+      }
+    },
+    {
+      "name": "fok-buyer-exact",
+      "kind": "fok",
+      "side": "buy",
+      "quantity": "100000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "10010000000",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "34995000000",
+          "sol": "200000000",
+          "fee": "5000000"
+        },
+        "taker": {
+          "cash": "0",
+          "sol": "100000000",
+          "fee": "10000000"
+        },
+        "vault": "7500000",
+        "treasury": "7500000",
+        "filled": "100000000",
+        "remaining": "0",
+        "book": [
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "100000000",
+            "price": "10000000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "fok-buyer-short",
+      "kind": "fok",
+      "side": "buy",
+      "quantity": "100000000",
+      "price": "10100000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "25000000000",
+        "sol": "300000000",
+        "level": 0
+      },
+      "taker": {
+        "cash": "10009999999",
+        "sol": "0",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "10000000000",
+          "quantity": "100000000"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "25000000000",
+          "sol": "300000000",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "10009999999",
+          "sol": "0",
+          "fee": "0"
+        },
+        "vault": "0",
+        "treasury": "0",
+        "filled": "0",
+        "remaining": "100000000",
+        "book": [
+          "100000000"
+        ],
+        "trades": []
+      }
+    },
+    {
+      "name": "maker-floor-exact",
+      "kind": "fok",
+      "side": "sell",
+      "quantity": "3333333333",
+      "price": "999000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "33316649995",
+        "sol": "0",
+        "level": 0
+      },
+      "taker": {
+        "cash": "0",
+        "sol": "3333333333",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "999000000",
+          "quantity": "3333333333"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "0",
+          "sol": "3333333333",
+          "fee": "16649999"
+        },
+        "taker": {
+          "cash": "33266699997",
+          "sol": "0",
+          "fee": "33299999"
+        },
+        "vault": "24974999",
+        "treasury": "24974999",
+        "filled": "3333333333",
+        "remaining": "0",
+        "book": [
+          "0"
+        ],
+        "trades": [
+          {
+            "quantity": "3333333333",
+            "price": "999000000"
+          }
+        ]
+      }
+    },
+    {
+      "name": "maker-floor-short",
+      "kind": "fok",
+      "side": "sell",
+      "quantity": "3333333333",
+      "price": "999000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "33316649994",
+        "sol": "0",
+        "level": 0
+      },
+      "taker": {
+        "cash": "0",
+        "sol": "3333333333",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "999000000",
+          "quantity": "3333333333"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "33316649994",
+          "sol": "0",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "0",
+          "sol": "3333333333",
+          "fee": "0"
+        },
+        "vault": "0",
+        "treasury": "0",
+        "filled": "0",
+        "remaining": "3333333333",
+        "book": [
+          "3333333333"
+        ],
+        "trades": []
+      }
+    },
+    {
+      "name": "unfunded-maker",
+      "kind": "market",
+      "side": "sell",
+      "quantity": "3333333333",
+      "price": "999000000",
+      "slippage": "5000000",
+      "maker": {
+        "cash": "33316649994",
+        "sol": "0",
+        "level": 0
+      },
+      "taker": {
+        "cash": "0",
+        "sol": "3333333333",
+        "level": 0
+      },
+      "book": [
+        {
+          "price": "999000000",
+          "quantity": "3333333333"
+        }
+      ],
+      "expected": {
+        "maker": {
+          "cash": "33316649994",
+          "sol": "0",
+          "fee": "0"
+        },
+        "taker": {
+          "cash": "0",
+          "sol": "3333333333",
+          "fee": "0"
+        },
+        "vault": "0",
+        "treasury": "0",
+        "filled": "0",
+        "remaining": "3333333333",
+        "book": [
+          "0"
+        ],
+        "trades": []
+      }
+    }
+  ],
+  "margin": [
+    {
+      "name": "btc-long",
+      "asset": "BTC",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "10000000000",
+      "collateral": "5000000000",
+      "debt": "0",
+      "expected": {
+        "ltv": "90000000",
+        "deltaPerUnit": "-3500000000",
+        "headroom": "5000000000",
+        "fillRoom": "142857142",
+        "healthRoom": "142857142",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "eth-short",
+      "asset": "ETH",
+      "side": "sell",
+      "oracle": "10000000000",
+      "price": "10000000000",
+      "collateral": "5000000000",
+      "debt": "0",
+      "expected": {
+        "ltv": "90000000",
+        "deltaPerUnit": "-2500000000",
+        "headroom": "5000000000",
+        "fillRoom": "200000000",
+        "healthRoom": "142857142",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "icp-long",
+      "asset": "ICP",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "10000000000",
+      "collateral": "5000000000",
+      "debt": "0",
+      "expected": {
+        "ltv": "80000000",
+        "deltaPerUnit": "-4500000000",
+        "headroom": "5000000000",
+        "fillRoom": "111111111",
+        "healthRoom": "111111111",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "sol-long",
+      "asset": "SOL",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "10000000000",
+      "collateral": "5000000000",
+      "debt": "0",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "-4000000000",
+        "headroom": "5000000000",
+        "fillRoom": "125000000",
+        "healthRoom": "125000000",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "sol-short",
+      "asset": "SOL",
+      "side": "sell",
+      "oracle": "10000000000",
+      "price": "10000000000",
+      "collateral": "5000000000",
+      "debt": "0",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "-2500000000",
+        "headroom": "5000000000",
+        "fillRoom": "200000000",
+        "healthRoom": "125000000",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "at-initial",
+      "asset": "SOL",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "10100000000",
+      "collateral": "12500000000",
+      "debt": "10000000000",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "-4125000000",
+        "headroom": "0",
+        "fillRoom": "0",
+        "healthRoom": "0",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "at-maintenance",
+      "asset": "SOL",
+      "side": "sell",
+      "oracle": "10000000000",
+      "price": "9900000000",
+      "collateral": "11500000000",
+      "debt": "10000000000",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "-2600000000",
+        "headroom": "-1000000000",
+        "fillRoom": "0",
+        "healthRoom": "0",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "impaired",
+      "asset": "SOL",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "10100000000",
+      "collateral": "11000000000",
+      "debt": "10000000000",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "-4125000000",
+        "headroom": "-1500000000",
+        "fillRoom": "0",
+        "healthRoom": "0",
+        "expectedLoss": "216666667"
+      }
+    },
+    {
+      "name": "underwater",
+      "asset": "SOL",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "10100000000",
+      "collateral": "8000000000",
+      "debt": "10000000000",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "-4125000000",
+        "headroom": "-4500000000",
+        "fillRoom": "0",
+        "healthRoom": "0",
+        "expectedLoss": "3200000000"
+      }
+    },
+    {
+      "name": "rounding",
+      "asset": "SOL",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "10000000001",
+      "collateral": "15000000000",
+      "debt": "10000000001",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "-4000000002",
+        "headroom": "2499999998",
+        "fillRoom": "62499999",
+        "healthRoom": "62499999",
+        "expectedLoss": "0"
+      }
+    },
+    {
+      "name": "delta-nonnegative",
+      "asset": "SOL",
+      "side": "buy",
+      "oracle": "10000000000",
+      "price": "6000000000",
+      "collateral": "5000000000",
+      "debt": "0",
+      "expected": {
+        "ltv": "85000000",
+        "deltaPerUnit": "1000000000",
+        "headroom": "5000000000",
+        "fillRoom": "unbounded",
+        "healthRoom": "125000000",
+        "expectedLoss": "0"
+      }
+    }
+  ],
+  "vault": [
+    {
+      "name": "fully-liquid",
+      "balance": "10000000000",
+      "lock": "0",
+      "supply": "50000000000",
+      "totalLocked": "0",
+      "held": "50000000000",
+      "nav": "50000000000",
+      "keepBps": 9960,
+      "expected": {
+        "capLp": "10000000000",
+        "capUsd": "9960000000",
+        "payoutAtCap": "9960000000",
+        "lockAfterExit": "0"
+      }
+    },
+    {
+      "name": "loan-outstanding",
+      "balance": "10000000000",
+      "lock": "0",
+      "supply": "50000000000",
+      "totalLocked": "0",
+      "held": "30000000000",
+      "nav": "50000000000",
+      "keepBps": 9960,
+      "expected": {
+        "capLp": "6000000000",
+        "capUsd": "5976000000",
+        "payoutAtCap": "5976000000",
+        "lockAfterExit": "4000000000"
+      }
+    },
+    {
+      "name": "after-max-exit",
+      "balance": "4000000000",
+      "lock": "4000000000",
+      "supply": "44000000000",
+      "totalLocked": "4000000000",
+      "held": "24024000000",
+      "nav": "44024000000",
+      "keepBps": 9960,
+      "expected": {
+        "capLp": "0",
+        "capUsd": "0",
+        "payoutAtCap": "0",
+        "lockAfterExit": "4000000000"
+      }
+    },
+    {
+      "name": "another-holder",
+      "balance": "10000000000",
+      "lock": "0",
+      "supply": "44000000000",
+      "totalLocked": "4000000000",
+      "held": "24024000000",
+      "nav": "44024000000",
+      "keepBps": 9960,
+      "expected": {
+        "capLp": "6002725785",
+        "capUsd": "5981976000",
+        "payoutAtCap": "5981975999",
+        "lockAfterExit": "3997274214"
+      }
+    },
+    {
+      "name": "arrears",
+      "balance": "10000000000",
+      "lock": "0",
+      "supply": "50000000000",
+      "totalLocked": "0",
+      "held": "50000000000",
+      "nav": "47500000000",
+      "keepBps": 9960,
+      "expected": {
+        "capLp": "10000000000",
+        "capUsd": "9960000000",
+        "payoutAtCap": "9462000000",
+        "lockAfterExit": "0"
+      }
+    },
+    {
+      "name": "nonintegral",
+      "balance": "10000000001",
+      "lock": "300000007",
+      "supply": "50000000000",
+      "totalLocked": "3000000000",
+      "held": "31200000002",
+      "nav": "50200000003",
+      "keepBps": 9960,
+      "expected": {
+        "capLp": "6413494952",
+        "capUsd": "6413392336",
+        "payoutAtCap": "6413392336",
+        "lockAfterExit": "3586505049"
+      }
+    }
+  ],
+  "deposit": [
+    {
+      "name": "first-mint",
+      "value": "5000000000",
+      "supply": "0",
+      "nav": "0",
+      "weight": "0",
+      "target": "20000000",
+      "expected": {
+        "multiplier": "100000000",
+        "effective": "5000000000",
+        "minted": "5000000000"
+      }
+    },
+    {
+      "name": "underweight",
+      "value": "5000000000",
+      "supply": "50000000000",
+      "nav": "55000000000",
+      "weight": "10000000",
+      "target": "20000000",
+      "expected": {
+        "multiplier": "100000000",
+        "effective": "5000000000",
+        "minted": "4546279491"
+      }
+    },
+    {
+      "name": "target",
+      "value": "5000000000",
+      "supply": "50000000000",
+      "nav": "55000000000",
+      "weight": "20000000",
+      "target": "20000000",
+      "expected": {
+        "multiplier": "100000000",
+        "effective": "5000000000",
+        "minted": "4546279491"
+      }
+    },
+    {
+      "name": "overweight",
+      "value": "5000000001",
+      "supply": "50000000000",
+      "nav": "55000000000",
+      "weight": "28000007",
+      "target": "20000000",
+      "expected": {
+        "multiplier": "98399997",
+        "effective": "4919999850",
+        "minted": "4473538883"
+      }
+    },
+    {
+      "name": "fee-cap",
+      "value": "5000000000",
+      "supply": "50000000000",
+      "nav": "55000000000",
+      "weight": "60000000",
+      "target": "20000000",
+      "expected": {
+        "multiplier": "90000000",
+        "effective": "4500000000",
+        "minted": "4091651542"
+      }
+    }
+  ]
+}

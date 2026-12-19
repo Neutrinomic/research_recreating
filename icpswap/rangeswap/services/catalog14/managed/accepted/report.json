@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 17640,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/catalog14/managed/keep.mjs",
+    "sha256": "239e4110f47bcb7b64fb74c4fe3ef7ffbadf86f8da578c5a7c4b7af2c022409a"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "baseline": {
+    "bytes": 212702,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v1/build/catalog.manifest.json",
+    "sha256": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62"
+  },
+  "stages": [
+    {
+      "step": 1,
+      "candidate": {
+        "bytes": 217828,
+        "path": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v2/build/catalog.manifest.json",
+        "sha256": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a"
+      },
+      "preflight": {
+        "baseline": {
+          "compiler": {
+            "identity": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "raw": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v1/build/catalog.manifest.json",
+          "wasm_sha256": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+        },
+        "candidate": {
+          "compiler": {
+            "identity": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "raw": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v2/build/catalog.manifest.json",
+          "wasm_sha256": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+        },
+        "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+        "status": "compiler-policy-match"
+      },
+      "check": "V1 retained 64 entries, LP staging, preferences, operator grants and pending fills. Both clients read 128 registered pools. The original owner recovered the retired final LP once.",
+      "verified": true
+    }
+  ],
+  "ticks": {
+    "submitted": 3416,
+    "asynchronous": 0,
+    "completed": 0
+  }
+}

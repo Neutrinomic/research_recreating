@@ -1,0 +1,157 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "RosterSafe"
+property = "A stable, read-only registry traversal preserves distinct generations. Only reviewed and enrolled immutable identities with matching release hashes enter a proposed maintenance set. Conflicts and malformed scans fail closed."
+assumptions = ["Pinned registry and catalog identities, trusted query results, monotone records covering each registry change, six representative generations, two rows per page, one attempt. A restart discards the entire proposal. Pool status can change after the observation. The helper does not register pools, grant authority or dispatch work."]
+
+[[check]]
+name = "roster"
+kind = "model"
+claims = ["RosterSafe"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Good.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverBoth","--witness","NeverProbe","--witness","NeverEmpty","--witness","NeverHistorical","--witness","NeverConflict","--witness","NeverStale","--witness","NeverOverflow","--witness","NeverHash","--witness","NeverIdentity","--witness","NeverRetired"]
+
+[[check]]
+name = "bad-Pool"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Pool.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Creation"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Creation.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Order"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Order.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Cap"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Cap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Registry"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Registry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Conflict"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Conflict.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-StaleDisplay"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/StaleDisplay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Absent"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Absent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Unapproved"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Unapproved.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Approval"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Approval.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Hash"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Hash.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Historical"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Historical.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Pair"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Pair.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Probe"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Probe.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Drift"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Drift.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Enroll"
+kind = "control"
+claims = ["RosterSafe"]
+violation = "RosterSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Roster.tla","--config","proof/Enroll.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id = "WindowSafe"
+property = "All legal registry distributions fit at most 128 combined generations. At width 32 each complete phase requires one final short or empty page."
+assumptions = ["Arbitrary legal count over earlier phases and current phase through the first overflow. Strictly ordered unique keys. A full query includes exactly 32 entries and the source returns every entry after the supplied key. The maximal creation key uses a finite stand-in."]
+
+[[check]]
+name = "windows"
+kind = "model"
+claims = ["WindowSafe"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Window.tla","--config","proof/WindowGood.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","Never128","--witness","NeverSplit","--witness","NeverExcess"]
+
+[[check]]
+name = "bad-WindowExcess"
+kind = "control"
+claims = ["WindowSafe"]
+violation = "WindowSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Window.tla","--config","proof/WindowExcess.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-WindowEarly"
+kind = "control"
+claims = ["WindowSafe"]
+violation = "WindowSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Window.tla","--config","proof/WindowEarly.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-WindowProbe"
+kind = "control"
+claims = ["WindowSafe"]
+violation = "WindowSafe"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Window.tla","--config","proof/WindowProbe.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

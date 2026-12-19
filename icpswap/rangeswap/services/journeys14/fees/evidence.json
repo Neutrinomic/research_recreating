@@ -1,0 +1,208 @@
+{
+  "artifacts": {
+    "catalog": {
+      "file": "target/index/catalog-growth-v1/build/catalog.manifest.json",
+      "manifest": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62",
+      "wasm": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+    },
+    "feesV3": {
+      "file": "services/fees-v3/target/exact/build/fees.manifest.json",
+      "manifest": "c517354fd04a3d4c0f063b0307700e19cfcee451e052bde1fa95017b49f04dd7",
+      "wasm": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7"
+    },
+    "feesV4": {
+      "file": "services/fees-v4/target/exact/build/fees.manifest.json",
+      "manifest": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d",
+      "wasm": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89"
+    },
+    "pool": {
+      "file": "target/candidate14/rangeswap.manifest.json",
+      "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+      "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369"
+    },
+    "registry": {
+      "file": "target/reg14-strict/final/build/registry.manifest.json",
+      "manifest": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+      "wasm": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf"
+    }
+  },
+  "capacityFreshAndKeep": {
+    "cursor": 256,
+    "exit": {
+      "commands": 385,
+      "listed": 126,
+      "paid": 96,
+      "route": 127,
+      "used": 128,
+      "wallet": 192
+    },
+    "pagesAt128": [
+      32,
+      32,
+      32,
+      32,
+      0
+    ],
+    "retired": [
+      0,
+      127
+    ],
+    "sweep": {
+      "claims": 256,
+      "emptyClaims": 255,
+      "emptyConversions": 126,
+      "paid": 96
+    },
+    "tokens": 128
+  },
+  "checks": {
+    "expectedRejection": "reject",
+    "fresh": [
+      "settlement",
+      "registry",
+      "market",
+      "operations",
+      "trace",
+      "rehearse",
+      "protocol",
+      "operator",
+      "overflow",
+      "capacity",
+      "repeat",
+      "race",
+      "fresh128"
+    ],
+    "keep": [
+      "large",
+      "ring",
+      "upgrade_payment",
+      "retained"
+    ],
+    "total": 18,
+    "withoutPoolOrRegistry": [
+      "operator",
+      "reject"
+    ]
+  },
+  "cli": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "decodedMethods": [
+    "advance",
+    "balances",
+    "base_balances",
+    "bind_registry",
+    "configure",
+    "confirm_pool",
+    "confirm_transfer",
+    "cycle_info",
+    "debug_log",
+    "events",
+    "info",
+    "init_args",
+    "logs",
+    "recover_worker",
+    "register",
+    "request",
+    "retry_skipped",
+    "route",
+    "route_capacity",
+    "route_cursor",
+    "routes",
+    "set_dispatch_paused",
+    "set_policy",
+    "start",
+    "status",
+    "tokens",
+    "transfer_all",
+    "version"
+  ],
+  "evidence": {
+    "adapted": {
+      "fresh128": "cf44ebade27d8103a3c66a9b858cabdfb4b3c3e95d1a8f433404546f905b9249",
+      "large": "d272ec1341adabd83bf799bd1b72d8d4fd640000d15bd44eba3dbc03c17fdab3",
+      "race": "88e799a12d776fa4c3e9d89699ff82ec6ef90896107a45fd242fcb80f170f8c6",
+      "ring": "665c8542f3a3c0a5fb07fe4ebeb5684360ed529322e0a9780f959c9cc5bcd70b"
+    },
+    "plan": "4d5b71520916c67ba5ac960fa2ee1a86fab9b0dcf7d4b22eeb12b181c314c9f2",
+    "previousMatched": [
+      "capacity",
+      "discovery",
+      "installed",
+      "market",
+      "operations",
+      "operator_reads",
+      "overflow",
+      "protocol",
+      "retained",
+      "scan_race",
+      "settlement",
+      "trace",
+      "upgrade_large",
+      "upgrade_payment",
+      "upgrade_reject",
+      "upgrade_ring"
+    ],
+    "previousSha256": "916261e0dd52a7f7a6571236db8ccd70d512f20db0ca53eb47a4d86932d10e70",
+    "sha256": "56f227dccc95aa034849864d42800529791993cbe90ed7b49008542f6d83bf22"
+  },
+  "fixtureLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "ring": {
+    "after": {
+      "block": "132",
+      "first": 142,
+      "includes141": false,
+      "last": 653,
+      "retained": 512
+    },
+    "before": {
+      "block": "132",
+      "first": 13,
+      "last": 140,
+      "paid": "16",
+      "pending": 141,
+      "retained": 128
+    }
+  },
+  "scan": {
+    "conflicts": [
+      {
+        "after": "193",
+        "before": "192",
+        "code": 10,
+        "ready": false,
+        "retained": 31,
+        "update": "approve_hash"
+      },
+      {
+        "after": "195",
+        "before": "193",
+        "code": 10,
+        "ready": false,
+        "retained": 33,
+        "update": "retire"
+      }
+    ],
+    "retry": {
+      "earned": "99",
+      "listed": 32,
+      "paid": 33,
+      "used": 33
+    }
+  },
+  "scope": "J19 local PocketIC only",
+  "settlementTwice": {
+    "backedWallets": "21",
+    "deposit": "1192",
+    "governanceNet": "1177",
+    "input": "1198",
+    "minimum": "1123",
+    "output": "1183",
+    "protocolGross": "1199",
+    "protocolNet": "1197",
+    "refunded": "3",
+    "staged": "2",
+    "treasuryGross": "3",
+    "treasuryNet": "1"
+  },
+  "status": "PASS"
+}

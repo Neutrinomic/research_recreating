@@ -1,0 +1,179 @@
+// The runner assembles the pinned actor's settlement and staging logic offline.
+import AMM "AMM";
+import Accounts "Accounts";
+import BorrowEngine "BorrowEngine";
+import Debug "mo:core/Debug";
+import Fixed "Fixed";
+import Int "mo:core/Int";
+import Iter "mo:core/Iter";
+import List "mo:core/List";
+import Map "mo:core/Map";
+import MarginEngine "MarginEngine";
+import MarginPools "MarginPools";
+import Nat "mo:core/Nat";
+import Option "mo:core/Option";
+import Principal "mo:core/Principal";
+import SafeMath "SafeMath";
+import Text "mo:core/Text";
+import Types "Types";
+import VaultLock "VaultLock";
+import VaultMath "VaultMath";
+
+let alice = Principal.fromBlob("\01");
+let bo = Principal.fromBlob("\02");
+func ammPrincipal() : Principal { Principal.fromBlob("\03") };
+func treasuryPrincipal() : Principal { Principal.fromBlob("\04") };
+func insurancePrincipal() : Principal { Principal.fromBlob("\05") };
+let unit = 100_000_000;
+let second = 1_000_000_000;
+let usd = Types.QUOTE_TOKEN;
+let btc = "BTC-ICPUSD";
+let eth = "ETH-ICPUSD";
+let start = 1_000_000_000_000 : Int;
+let vault = ammPrincipal();
+let treasury = treasuryPrincipal();
+
+func suite(groupName : Text) {
+  var clock = start;
+  let Time = { now = func() : Int { clock } };
+  var msg = { caller = alice };
+  var sealing = false;
+  func requireAuth(p : Principal) { assert p == alice or p == bo };
+  func sealingRefusal() : ?Text { if (sealing) ?"sealed" else null };
+  func revalidateUserOrders(_p : Principal, _t : Int) : Nat { 0 };
+  func bumpUserVersion(_p : Principal) {};
+  func exitFolds(_p : Principal, _t : Int, _d : Bool) : Bool { false };
+  func foldDustExit(_p : Principal, _n : Nat, _k : {#lp : (Nat, [(Text,Nat)])}) { Debug.todo() };
+  func r6n(n : Nat) : Text { Nat.toText(n) };
+  func r2n(n : Nat) : Text { Nat.toText(n) };
+  func logEvent(_a : Text, _b : Text, _c : Text, _d : ?Text) {};
+  type Event = {
+    #lpWithdraw : { lpBurned : Nat; basket : [(Text,Nat)] };
+    #lpDeposit : { marketId : Text; baseAmount : Nat; quoteAmount : Nat; lpMinted : Nat };
+  };
+  var events = 0;
+  func emitEvent(_p : Principal, _x : ?Text, _kind : Event) { events += 1 };
+  // @state
+  // @lookup
+  // No soft holds in the test margin account.
+  let reservedBalance = getReserved;
+  // @loans
+  // @value
+  // @mint
+  // @burn
+  // @stage
+  // @deposit
+  // @withdraw
+  // @cancel
+  // @status
+
+  func mark(token : Text, price : Nat, age : Int) {
+    let market = token # "-" # usd;
+    Map.add(markets, Text.compare, market, (token, usd));
+    let pool = AMM.emptyPool(market, token);
+    Map.add(pools, Text.compare, market, {pool with enabled = true; refPrice = price; refPriceUpdatedNs = Time.now() - age})
+  };
+  mark("BTC", 100*unit, 0);
+  mark("ETH", 10*unit, 0);
+  let borrower = poolPrincipalOf(1);
+  Map.add(marginPools,Nat.compare,1,{id=1;owner=bo;mode=#isolated;name="loans";createdAt=clock});
+  ignore MarginEngine.open(marginAccounts,borrower,clock);
+  func credit(p : Principal, base : Nat, cash : Nat) {
+    if (base > 0) { Accounts.addBalance(accounts,p,"BTC",base) };
+    if (cash > 0) { Accounts.addBalance(accounts,p,usd,cash) }
+  };
+  func seed(a : Nat, b : Nat, base : Nat, cash : Nat) {
+    credit(vault,base,cash);
+    vaultLPSupply := a+b;
+    vaultCostBasis := a+b;
+    addVaultLp(alice,a);
+    addVaultLp(bo,b)
+  };
+  func loan(amount : Nat) : Text {
+    switch (BorrowEngine.borrow(loans,marginAccounts,accounts,reservedBalance,vault,borrower,usd,amount,clock,marginPriceLookup)) {
+      case (#ok(_)) "lent";
+      case (#err(e)) classify(e)
+    }
+  };
+  func shrink(n : Nat, paid : Bool) : Text {
+    if (paid) {
+      switch (BorrowEngine.repay(loans,accounts,vault,borrower,usd,n,clock,marginPriceLookup)) {
+        case (#ok(_)) {};
+        case (#err(_)) Debug.todo()
+      };
+      settleVaultLocksOnMutation();
+      "paid"
+    } else {
+      assert BorrowEngine.writeOffLoan(loans,borrower,usd,n,clock) == #ok(n);
+      settleVaultLocksOnWriteOff(n);
+      "loss"
+    }
+  };
+  func classify(e : Text) : Text {
+    for ((part, code) in [
+      ("Nothing to deposit","empty"),("Insufficient available BTC","baseHeld"),("Insufficient available ICPUSD","cashHeld"),
+      ("First LP deposit","first"),("Deposit value below","minimum"),("concentration cap","weight"),
+      ("mint 0 LP","zeroMint"),("Vault valuation unavailable","zeroNav"),("exceeds your instant","illiquid"),
+      ("pay out 0","zeroBasket"),("AMM has reserved","vaultHeld"),("refPrice is stale","stale"),
+      ("awaiting circuit","pended"),("already pending","duplicate"),("a price fetch","flight"),
+      ("committed for settlement","wait"),("Not your","foreign"),("cancelled by owner","cancelled"),
+      ("nothing settled","expired"),("sealed","sealed"),("Insufficient unreserved LP","lpHeld"),
+      ("Insufficient LP balance","shares"),("Vault borrow cap","borrowCap"),("no reference price","unpriced"),
+      ("Pool refPrice not set","unpriced"),("Amount must be positive","positive")
+    ].vals()) {
+      if (Text.contains(e,#text(part))) { return code }
+    };
+    Debug.print(e);
+    Debug.todo()
+  };
+  func mint(p : Principal, b : Nat, q : Nat) : Text {
+    switch (performLpDeposit(p,btc,b,q)) {
+      case (#ok(_)) "mint"; case (#err(e)) classify(e)
+    }
+  };
+  func burn(p : Principal, n : Nat) : Text {
+    switch (performLpWithdraw(p,n)) {
+      case (#ok(_)) "burn"; case (#err(e)) classify(e)
+    }
+  };
+  func staged(x : {#ok : StagedLpRequest; #err : Text}) : Text {
+    switch (x) { case (#ok(r)) "stage"#Nat.toText(r.id); case (#err(e)) classify(e) }
+  };
+  func cancel(id : Nat) : Text {
+    switch (cancelStagedLpRequest(id)) { case (#ok) "cancel"; case (#err(e)) classify(e) }
+  };
+  func tick() : Text { processStagedLp(clock); "tick" };
+  func show(name : Text, result : Text) {
+    let a = getVaultLp(alice);
+    let b = getVaultLp(bo);
+    let al = vaultLockOf(alice,vaultLockScale,a);
+    let bl = vaultLockOf(bo,vaultLockScale,b);
+    let total = VaultLock.totalLock(vaultLockRawSum,vaultLockScale,vaultLPSupply);
+    let h = vaultHoldingsUsd();
+    let nav = currentVaultValue().totalQuoteValue;
+    let view = getMyStagedLpRequests();
+    var waits = 0;
+    for (req in view.pending.vals()) { waits += req.waitingOn.size() };
+    let latest = if (view.recent.size() > 0) view.recent[0].id else 0;
+    let outcome = if (view.recent.size() == 0) "-" else switch (view.recent[0].outcome) {
+      case (#cancelled(e)) classify(e); case (#minted(n)) "mint"#Nat.toText(n);
+      case (#redeemed(r)) "burn"#Nat.toText(r.btc)#"/"#Nat.toText(r.icpusd)
+    };
+    func cash(p : Principal) : Nat { Accounts.getBalance(accounts,p,usd) };
+    func base(p : Principal) : Nat { Accounts.getBalance(accounts,p,"BTC") };
+    let snapshot = [
+      cash(alice),base(alice),cash(bo),base(bo),cash(vault),base(vault),cash(treasury),base(treasury),
+      insurancePoolValue(),insuranceOwedUsd,h,vaultLentOutUsd(),vaultImpairmentReserveUsd(),nav,
+      vaultLPSupply,vaultCostBasis,a,b,al,bl,total,vaultLockScale,
+      VaultLock.capLp(a,al,vaultLPSupply,total,h,nav),
+      VaultLock.capLp(b,bl,vaultLPSupply,total,h,nav),cash(borrower),
+      getReserved(alice,usd),getReserved(alice,"BTC"),lpReservedOf(alice),getReserved(vault,usd),getReserved(vault,"BTC"),
+      view.pending.size(),view.recent.size(),latest,waits,Map.size(_geptorDeadline),events,vaultImpairmentGrossUsd,vaultImpairedLoans
+    ];
+    var row = groupName # "." # name # " " # result;
+    for (n in snapshot.vals()) { row #= " " # Nat.toText(n) };
+    Debug.print(row # " T " # outcome)
+  };
+  // @cases
+};
+// @calls

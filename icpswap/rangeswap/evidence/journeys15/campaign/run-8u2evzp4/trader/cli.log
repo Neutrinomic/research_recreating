@@ -1,0 +1,4 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+OWNER15 {"entries":3,"transaction":5,"uncertain":2995,"before":1,"after":0,"stalePageRejected":true}
+TRADER15 {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","registry":"041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c","creation":"8","used":3015,"residual":985,"fee":10,"output":2995,"net":2993,"block":"7","completed":5}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-8u2evzp4/trader/report.json

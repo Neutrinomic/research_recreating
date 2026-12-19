@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+"""Replay staged FOK interruption checks on the local v14 price-guard build."""
+from rollback import run
+
+
+if __name__ == '__main__':
+    run(__doc__, 'stage')

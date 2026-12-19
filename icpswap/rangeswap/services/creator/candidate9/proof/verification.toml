@@ -1,0 +1,92 @@
+version = 1
+inputs = ["proof", "scenario.mjs", "verify.mjs", "pins.json"]
+
+[[claim]]
+id = "SafeCreator"
+property = "Each client update needs fresh confirmation, the pinned session and the required launch conditions. Spending and returning a code are mutually exclusive. Refunds retain the original issuance price."
+assumptions = ["One owner, one right, a single price change and loss of availability, one funding and one withdrawal. Eligibility abstracts canonical price, queue, registry and launch validation at review time. Registry receipts are authoritative. Reconciliation is a separate confirmation. No progress or race-free admission guarantee."]
+
+[[check]]
+name = "creator"
+kind = "model"
+claims = ["SafeCreator"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../proof/Creator.tla", "--config", "../proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverActivated", "--witness", "NeverRepriced", "--witness", "NeverStale", "--witness", "NeverPending", "--out-dir", "{out}"]
+
+[[check]]
+name = "repricing"
+kind = "control"
+claims = ["SafeCreator"]
+violation = "SafeCreator"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../proof/Creator.tla", "--config", "../proof/Price.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "noqueue"
+kind = "control"
+claims = ["SafeCreator"]
+violation = "SafeCreator"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../proof/Creator.tla", "--config", "../proof/Gate.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "noapproval"
+kind = "control"
+claims = ["SafeCreator"]
+violation = "SafeCreator"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../proof/Creator.tla", "--config", "../proof/Consent.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "BoundConsent"
+property = "A preview cannot authorize or move funds. Display only exact supported arguments, keep ticket prices and pending fees immutable, and reveal private terms only to their owner."
+assumptions = ["One local preview reads either price 3 or price 5. The signed price or fee and the retained ticket or pending fee are 3. Exact decoding, authentic message caller, no remote access. No guarantee of later execution."]
+
+[[check]]
+name = "consent"
+kind = "model"
+claims = ["BoundConsent"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Consent.tla", "--tlc-jar", "{tlc}", "--witness", "NeverCold", "--witness", "NeverIssue", "--witness", "NeverCreate", "--witness", "NeverReturn", "--witness", "NeverRecover", "--witness", "NeverPrivateRefusal", "--witness", "NeverExpiredPrice", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-projection-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "../../registry/proof/ConsentProjection.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-leak-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "../../registry/proof/ConsentLeak.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-rewrite-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "../../registry/proof/ConsentRewrite.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "consent-dispatch-fault"
+kind = "control"
+claims = ["BoundConsent"]
+violation = "BoundConsent"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Consent.tla", "--tlc-jar", "{tlc}", "--config", "../../registry/proof/ConsentDispatch.cfg", "--out-dir", "{out}"]
+
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["SafeCreator", "BoundConsent"]
+command = ["node", "verify.mjs"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["SafeCreator"]
+command = ["node", "--test", "../client.test.mjs"]
+
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafeCreator", "BoundConsent"]
+command = ["{cli}", "test", "--artifact", "../../../target/registry/main9/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

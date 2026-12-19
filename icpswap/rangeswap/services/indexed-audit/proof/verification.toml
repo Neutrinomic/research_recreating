@@ -1,0 +1,42 @@
+version = 1
+inputs = ["proof","check.py","scenario.mjs","replay.rs","attest.py","package.json","package-lock.json"]
+
+[[claim]]
+id = "SafeReplay"
+property = "All records up to the certified anchor are required, including non-admission actions. Continued and Expanded records are bound to their exact chain indices."
+assumptions = ["Five symbolic records with a mode event, a Continued admission and two Expanded admissions. A trusted source, certified tip and exact action decoding. Real payloads and control of each page are checked in the local installed exercise."]
+
+[[check]]
+name = "replay"
+kind = "model"
+claims = ["SafeReplay"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/IndexedReplay.tla", "--tlc-jar","{tlc}", "--witness","NeverComplete", "--witness","NeverWrong", "--witness","NeverWrongExpanded", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipHeight"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/IndexedReplay.tla", "--config","proof/SkipHeight.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-AllowPrefix"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/IndexedReplay.tla", "--config","proof/AllowPrefix.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+
+[[check]]
+name = "bad-Downgrade"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/IndexedReplay.tla", "--config","proof/Downgrade.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+
+[[check]]
+name = "replay-evidence"
+kind = "custom"
+claims = ["SafeReplay"]
+command = ["python3", "-I", "-B", "attest.py"]

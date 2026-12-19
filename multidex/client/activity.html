@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1016">
+  <title>Activity · MULTI/DEX</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./portfolio.css">
+  <script defer src="./activity.js"></script>
+</head>
+<body>
+  <header>
+    <div class="top wrap">
+      <a class="brand" id="home" href="/" aria-label="Multi Dex trading">
+        <svg viewBox="0 0 36 28" aria-hidden="true"><path fill="currentColor" d="M0 25 11 3h7L7 25zm10 0L21 3h7L17 25zm10 0 8-16 8 16h-7l-1-3-1 3Z"/></svg>
+        <span>MULTI<span>/</span>DEX</span>
+      </a>
+      <nav class="selector" aria-label="Workspace">
+        <a id="trade" href="/">Trade</a>
+        <a id="account" href="/portfolio.html">Account</a>
+        <a id="activity" href="/activity.html" aria-current="page">Activity</a>
+      </nav>
+      <div class="actions">
+        <span class="simulation"><i id="dot"></i>Simulation</span>
+        <label class="identity"><span class="avatar" id="avatar">A</span>
+          <select id="user" aria-label="Demo player"><option>Alice</option><option>Bo</option><option>Cy</option></select>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="strip">
+      <h1>Activity <span>/ SOL</span></h1>
+      <div class="right-tools">
+        <select id="mode" aria-label="Trading mode"><option value="0">Open play</option><option value="1">Ranked</option></select>
+        <button id="refresh" class="quiet">Refresh</button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to read this local simulation.</noscript>
+    <section class="summary panel account-banner" aria-label="Market status">
+      <div class="account-id"><div class="eyebrow">Local simulation · No real assets</div><h2 id="scope">Loading…</h2></div>
+      <dl class="stats" id="stats"></dl>
+    </section>
+    <div id="sections" role="group" aria-label="History">
+      <button id="mine" aria-pressed="true">My activity</button>
+      <button id="fills" aria-pressed="false">Public trades</button>
+    </div>
+    <p id="error" class="warning" role="alert" hidden></p>
+    <section class="panel activity" aria-label="History records">
+      <div class="book-footer">
+        <label class="field"><input id="filter" type="search" maxlength="60" placeholder="Search loaded rows" aria-label="Search loaded rows"></label>
+        <button id="download" class="primary" disabled>Download JSON</button>
+      </div>
+      <p class="caption" id="description"></p>
+      <div id="records"></div>
+      <div class="book-footer">
+        <span id="status" role="status">Reading history…</span>
+        <button id="older" disabled>Load older</button>
+      </div>
+    </section>
+    <footer><span>JSON includes only the matching rows loaded here, with exact integer values.</span><span id="asof"></span></footer>
+  </main>
+</body>
+</html>

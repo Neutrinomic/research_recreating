@@ -1,0 +1,4 @@
+/target/
+/artifacts/
+/test/node_modules/
+/examples/node_modules/

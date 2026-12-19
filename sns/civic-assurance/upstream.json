@@ -1,0 +1,735 @@
+{
+  "commit": "49a94778d9aff90139cadc4f9c14b98b2aae42a4",
+  "files": {
+    "governance": {
+      "file": "rs/sns/governance/canister/governance.did",
+      "sha256": "302c60f65ad8514ace351830637938a5b9f3c94db8fdb576fe7f9774ff616f59"
+    },
+    "root": {
+      "file": "rs/sns/root/canister/root.did",
+      "sha256": "9867bfe913aa17d42d891c22187273e643eedb3ec8e4b3af4b894e74945d5806"
+    },
+    "swap": {
+      "file": "rs/sns/swap/canister/swap.did",
+      "sha256": "2f0c524b3f4dd84a63ef0cbe8df37042ad662f7befc9612afe9b9e15ce900f56"
+    },
+    "ledger": {
+      "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+      "sha256": "6ce029d5dc6a430bd9cdc8adcabfb32f7e497dcafaa360974d3d1770b225df52"
+    },
+    "archive": {
+      "file": "rs/ledger_suite/icrc1/archive/archive.did",
+      "sha256": "e0a2ec22f38e8fd450b2aff24d68aefddbf5108bb43c23ee7e854bb956e9c0ee"
+    },
+    "index": {
+      "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+      "sha256": "c029dc066f5b8a9312fb79d1ae193c59228a3818b649df25773ac3e1fadbeab6"
+    },
+    "deployer": {
+      "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+      "sha256": "22e29d842421411234454008847eadb74cb8aec9afa1f903d96eaae4ef9a779f"
+    },
+    "treasury_manager": {
+      "file": "rs/sns/treasury_manager/treasury_manager.did",
+      "sha256": "5342870c769876a02e79071ae96e1a516622a7b97f3dc21af5f90e843392464c"
+    },
+    "permission": {
+      "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+      "sha256": "2e189494c6f67025aae3d38f45459feb81dfa3fcb9036279cdc10cadcb67fa5b"
+    }
+  },
+  "groups": {
+    "governance": {
+      "claim_swap_neurons": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1062
+      },
+      "fail_stuck_upgrade_in_progress": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1063
+      },
+      "get_build_metadata": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1064
+      },
+      "get_latest_reward_event": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1065
+      },
+      "get_maturity_modulation": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1066
+      },
+      "get_metadata": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1067
+      },
+      "get_metrics": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1068
+      },
+      "get_metrics_replicated": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1069
+      },
+      "get_mode": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1070
+      },
+      "get_nervous_system_parameters": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1071
+      },
+      "get_neuron": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1072
+      },
+      "get_proposal": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1073
+      },
+      "get_root_canister_status": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1074
+      },
+      "get_running_sns_version": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1075
+      },
+      "get_sns_initialization_parameters": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1076
+      },
+      "get_upgrade_journal": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1077
+      },
+      "list_nervous_system_functions": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1078
+      },
+      "list_neurons": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1079
+      },
+      "list_proposals": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1080
+      },
+      "list_topics": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1081
+      },
+      "manage_neuron": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1082
+      },
+      "set_mode": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1083
+      },
+      "reset_timers": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1084
+      },
+      "get_timers": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 1085
+      }
+    },
+    "root": {
+      "canister_status": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 235
+      },
+      "change_canister": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 236
+      },
+      "clean_up_failed_register_extension": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 237
+      },
+      "get_build_metadata": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 238
+      },
+      "get_sns_canisters_summary": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 239
+      },
+      "list_sns_canisters": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 242
+      },
+      "manage_dapp_canister_settings": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 243
+      },
+      "register_extension": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 246
+      },
+      "register_dapp_canister": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 247
+      },
+      "register_dapp_canisters": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 248
+      },
+      "set_dapp_controllers": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 249
+      },
+      "reset_timers": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 252
+      },
+      "get_timers": {
+        "file": "rs/sns/root/canister/root.did",
+        "line": 253
+      }
+    },
+    "swap": {
+      "error_refund_icp": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 473
+      },
+      "finalize_swap": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 474
+      },
+      "get_auto_finalization_status": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 475
+      },
+      "get_buyer_state": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 478
+      },
+      "get_buyers_total": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 479
+      },
+      "get_canister_status": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 480
+      },
+      "get_derived_state": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 481
+      },
+      "get_init": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 482
+      },
+      "get_lifecycle": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 483
+      },
+      "get_open_ticket": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 484
+      },
+      "get_sale_parameters": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 485
+      },
+      "get_state": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 486
+      },
+      "list_community_fund_participants": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 487
+      },
+      "list_direct_participants": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 490
+      },
+      "list_sns_neuron_recipes": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 493
+      },
+      "new_sale_ticket": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 496
+      },
+      "notify_payment_failure": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 497
+      },
+      "refresh_buyer_tokens": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 498
+      },
+      "reset_timers": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 501
+      },
+      "get_timers": {
+        "file": "rs/sns/swap/canister/swap.did",
+        "line": 502
+      }
+    },
+    "ledger": {
+      "archives": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 606
+      },
+      "get_transactions": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 607
+      },
+      "get_blocks": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 608
+      },
+      "get_data_certificate": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 609
+      },
+      "icrc1_name": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 611
+      },
+      "icrc1_symbol": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 612
+      },
+      "icrc1_decimals": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 613
+      },
+      "icrc1_metadata": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 614
+      },
+      "icrc1_total_supply": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 615
+      },
+      "icrc1_fee": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 616
+      },
+      "icrc1_minting_account": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 617
+      },
+      "icrc1_balance_of": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 618
+      },
+      "icrc1_transfer": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 619
+      },
+      "icrc1_supported_standards": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 620
+      },
+      "icrc2_approve": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 622
+      },
+      "icrc2_allowance": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 623
+      },
+      "icrc2_transfer_from": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 624
+      },
+      "icrc3_get_archives": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 626
+      },
+      "icrc3_get_tip_certificate": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 627
+      },
+      "icrc3_get_blocks": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 628
+      },
+      "icrc3_supported_block_types": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 629
+      },
+      "icrc21_canister_call_consent_message": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 631
+      },
+      "icrc10_supported_standards": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 632
+      },
+      "icrc103_get_allowances": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 634
+      },
+      "icrc106_get_index_principal": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 636
+      },
+      "icrc152_mint": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 638
+      },
+      "icrc152_burn": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 639
+      },
+      "is_ledger_ready": {
+        "file": "rs/ledger_suite/icrc1/ledger/ledger.did",
+        "line": 641
+      }
+    },
+    "archive": {
+      "append_blocks": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 148
+      },
+      "remaining_capacity": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 149
+      },
+      "get_transaction": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 150
+      },
+      "get_transactions": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 151
+      },
+      "get_blocks": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 152
+      },
+      "icrc3_get_archives": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 153
+      },
+      "icrc3_get_tip_certificate": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 154
+      },
+      "icrc3_get_blocks": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 155
+      },
+      "icrc3_supported_block_types": {
+        "file": "rs/ledger_suite/icrc1/archive/archive.did",
+        "line": 156
+      }
+    },
+    "index": {
+      "get_account_transactions": {
+        "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+        "line": 191
+      },
+      "get_blocks": {
+        "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+        "line": 192
+      },
+      "get_fee_collectors_ranges": {
+        "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+        "line": 193
+      },
+      "icrc1_balance_of": {
+        "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+        "line": 194
+      },
+      "ledger_id": {
+        "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+        "line": 195
+      },
+      "list_subaccounts": {
+        "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+        "line": 196
+      },
+      "status": {
+        "file": "rs/ledger_suite/icrc1/index-ng/index-ng.did",
+        "line": 197
+      }
+    },
+    "deployer": {
+      "add_wasm": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 322
+      },
+      "deploy_new_sns": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 323
+      },
+      "get_allowed_principals": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 324
+      },
+      "get_deployed_sns_by_proposal_id": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 325
+      },
+      "get_latest_sns_version_pretty": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 328
+      },
+      "get_next_sns_version": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 329
+      },
+      "get_proposal_id_that_added_wasm": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 332
+      },
+      "get_sns_subnet_ids": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 335
+      },
+      "get_wasm": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 336
+      },
+      "get_wasm_metadata": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 337
+      },
+      "insert_upgrade_path_entries": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 340
+      },
+      "list_deployed_snses": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 343
+      },
+      "list_upgrade_steps": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 344
+      },
+      "update_allowed_principals": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 347
+      },
+      "update_sns_subnet_list": {
+        "file": "rs/nns/sns-wasm/canister/sns-wasm.did",
+        "line": 350
+      }
+    },
+    "treasury_manager": {
+      "deposit": {
+        "file": "rs/sns/treasury_manager/treasury_manager.did",
+        "line": 297
+      },
+      "withdraw": {
+        "file": "rs/sns/treasury_manager/treasury_manager.did",
+        "line": 298
+      },
+      "balances": {
+        "file": "rs/sns/treasury_manager/treasury_manager.did",
+        "line": 299
+      },
+      "audit_trail": {
+        "file": "rs/sns/treasury_manager/treasury_manager.did",
+        "line": 300
+      }
+    },
+    "command": {
+      "Split": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 113
+      },
+      "Follow": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 114
+      },
+      "SetFollowing": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 115
+      },
+      "DisburseMaturity": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 116
+      },
+      "ClaimOrRefresh": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 117
+      },
+      "Configure": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 118
+      },
+      "RegisterVote": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 119
+      },
+      "MakeProposal": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 120
+      },
+      "StakeMaturity": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 121
+      },
+      "RemoveNeuronPermissions": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 122
+      },
+      "AddNeuronPermissions": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 123
+      },
+      "MergeMaturity": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 124
+      },
+      "Disburse": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 125
+      }
+    },
+    "configure": {
+      "ChangeAutoStakeMaturity": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 661
+      },
+      "StopDissolving": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 662
+      },
+      "StartDissolving": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 663
+      },
+      "IncreaseDissolveDelay": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 664
+      },
+      "SetDissolveTimestamp": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 665
+      }
+    },
+    "proposal": {
+      "ManageNervousSystemParameters": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 7
+      },
+      "AddGenericNervousSystemFunction": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 8
+      },
+      "SetTopicsForCustomProposals": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 9
+      },
+      "ManageDappCanisterSettings": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 10
+      },
+      "RemoveGenericNervousSystemFunction": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 11
+      },
+      "UpgradeSnsToNextVersion": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 12
+      },
+      "AdvanceSnsTargetVersion": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 13
+      },
+      "RegisterDappCanisters": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 14
+      },
+      "RegisterExtension": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 15
+      },
+      "UpgradeExtension": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 16
+      },
+      "ExecuteExtensionOperation": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 17
+      },
+      "TransferSnsTreasuryFunds": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 18
+      },
+      "UpgradeSnsControlledCanister": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 19
+      },
+      "DeregisterDappCanisters": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 20
+      },
+      "MintSnsTokens": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 21
+      },
+      "ManageSnsMetadata": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 23
+      },
+      "ExecuteGenericNervousSystemFunction": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 24
+      },
+      "ManageLedgerParameters": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 25
+      },
+      "Motion": {
+        "file": "rs/sns/governance/canister/governance.did",
+        "line": 26
+      }
+    },
+    "permission": {
+      "CONFIGURE_DISSOLVE_STATE": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 18
+      },
+      "MANAGE_PRINCIPALS": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 24
+      },
+      "SUBMIT_PROPOSAL": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 29
+      },
+      "VOTE": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 32
+      },
+      "DISBURSE": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 35
+      },
+      "SPLIT": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 38
+      },
+      "MERGE_MATURITY": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 42
+      },
+      "DISBURSE_MATURITY": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 46
+      },
+      "STAKE_MATURITY": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 49
+      },
+      "MANAGE_VOTING_PERMISSION": {
+        "file": "rs/sns/governance/proto/ic_sns_governance/pb/v1/governance.proto",
+        "line": 53
+      }
+    }
+  }
+}

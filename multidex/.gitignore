@@ -1,0 +1,32 @@
+# Local Rust / RSX output and JavaScript dependencies
+target/
+artifacts/
+node_modules/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Private run folders contain raw receipts, reviewer notes and build copies.
+# info/index.html is the portable report. Preserve reviewed results/ archives.
+/comparison/
+/.local/
+*.wasm
+*.wasm.gz
+*.wasm-tool
+*.jar
+
+# Workstation state, credentials and local test identities
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.dfx/
+.ic/
+.DS_Store
+*.swp
+*~

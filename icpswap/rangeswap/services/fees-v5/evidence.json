@@ -1,0 +1,578 @@
+{
+  "scope": "Local PocketIC and finite models. Implementation correspondence unresolved.",
+  "images": {
+    "baseline": {
+      "manifest": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d",
+      "wasm": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89",
+      "archive": "85de817498c27e977d2a1ad698bc1e654b529d6d2347fe2ff9ca998cbfce80fc",
+      "sources": 434,
+      "outputs": 19
+    },
+    "candidate": {
+      "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+      "wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "archive": "953ce030f2854da485686ede834c5062767674e7e2a399270cf96856cce11b9b",
+      "sources": 460,
+      "outputs": 19
+    },
+    "compiler": "37cba0df20c88f836cc6a3efa80dc3504a7aa2bdcd64358c5dc1e3bc646d4619",
+    "changedSources": [
+      "proof/dependencies.sha256",
+      "proof/verification.toml",
+      "src/lib.rs",
+      "src/root/mod.rs",
+      "test/large.mjs",
+      "test/reject.mjs"
+    ],
+    "addedSources": [
+      "proof/Wake.cfg",
+      "proof/Wake.smt2",
+      "proof/Wake.tla",
+      "proof/WakeCancel.cfg",
+      "proof/WakeCatchUp.cfg",
+      "proof/WakeCheck.py",
+      "proof/WakeDisabled.cfg",
+      "proof/WakeForget.cfg",
+      "proof/WakeGuard.cfg",
+      "proof/WakeNoDrop.cfg",
+      "proof/WakeOverlap.cfg",
+      "proof/WakePaused.cfg",
+      "proof/WakePoll.cfg",
+      "proof/WakePostpone.cfg",
+      "proof/WakeResurrect.cfg",
+      "proof/WakeSilent.cfg",
+      "proof/WakeStart.cfg",
+      "proof/WakeSwap.cfg",
+      "src/wake.rs",
+      "stage.py",
+      "test/wake-again.mjs",
+      "test/wake-cancel.mjs",
+      "test/wake-cost.mjs",
+      "test/wake-keep.mjs",
+      "test/wake-manual.mjs",
+      "test/wake.mjs"
+    ],
+    "wire": "319b0cd6b93f57ba34ee6c3f37d5d9a2993a0ed24d23ec7bc73f9cd786628974",
+    "retainedMethods": 28,
+    "localInputs": 125
+  },
+  "peers": {
+    "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "localFixtures": false
+  },
+  "reports": {
+    "design": "dbee9ca9c8f47360d044b30b9853c6b9bb017bca9474d63d93b9582ca2d60fd3",
+    "checked": "66308053228c73676cd54096a855db93bb9e6c9e50e060e3b74343d8219034d5"
+  },
+  "checks": 78,
+  "models": {
+    "states": {
+      "SafePrice": 270,
+      "SafeReceipt": 22,
+      "SafeRecovery": 63,
+      "SafeOperatorRead": 8833,
+      "SafeRoutes": 64,
+      "CompletePage": 1572,
+      "SafeSnapshot": 328,
+      "GrowthSafe": 1074,
+      "ReceiptWindow": 11845,
+      "SafeWake": 10176
+    },
+    "witnesses": 60,
+    "controls": [
+      "zero",
+      "resend",
+      "release",
+      "disclosure",
+      "partial_import",
+      "pagesOldBudget",
+      "pagesIgnoreTail",
+      "snapshot_prefix",
+      "snapshot_revision",
+      "snapshot_read",
+      "snapshot_stale",
+      "deskGrowthCursor",
+      "deskGrowthReindex",
+      "deskGrowthHistory",
+      "deskGrowthJournal",
+      "deskGrowthPending",
+      "deskGrowthOverflow",
+      "deskGrowthWrap",
+      "deskGrowthReopen",
+      "deskGrowthReset",
+      "receiptGrowthFloor",
+      "receiptGrowthFirst",
+      "receiptGrowthIndex",
+      "receiptGrowthEarly",
+      "receiptGrowthRetry",
+      "wakeCatchUp",
+      "wakeDisabled",
+      "wakePostpone",
+      "wakeStart",
+      "wakeGuard",
+      "wakeSwap",
+      "wakePaused",
+      "wakeOverlap",
+      "wakeForget",
+      "wakeNoDrop",
+      "wakeResurrect",
+      "wakeCancel",
+      "wakePoll",
+      "wakeSilent"
+    ]
+  },
+  "nativeTests": 37,
+  "installed": 23,
+  "receiverCosts": {
+    "costBaseline": {
+      "disabled-1": {
+        "loss": 19254230,
+        "paused": 0,
+        "excess": 19254230
+      },
+      "disabled-360": {
+        "loss": 5163521638,
+        "paused": 427223920,
+        "excess": 4736297718
+      },
+      "automatic-1": {
+        "loss": 19248130,
+        "paused": 0,
+        "excess": 19248130
+      },
+      "automatic-360": {
+        "loss": 5163556206,
+        "paused": 427223920,
+        "excess": 4736332286
+      }
+    },
+    "costCurrent": {
+      "disabled-1": {
+        "loss": 0,
+        "paused": 0,
+        "excess": 0
+      },
+      "disabled-360": {
+        "loss": 427238719,
+        "paused": 427238719,
+        "excess": 0
+      },
+      "automatic-1": {
+        "loss": 19257812,
+        "paused": 0,
+        "excess": 19257812
+      },
+      "automatic-360": {
+        "loss": 427238719,
+        "paused": 427238719,
+        "excess": 0
+      }
+    }
+  },
+  "revenueReplay": {
+    "checkpoint": {
+      "mode": "checkpoint",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "receiver": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "manager": 1,
+      "treasury": {
+        "method": "reconcile_surplus",
+        "id": "1",
+        "gross": "60",
+        "fee": "3",
+        "net": "57",
+        "block": "5",
+        "reply": true,
+        "tips": [
+          4,
+          14
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 2,
+          "archives": 1
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "payment": {
+        "method": "confirm_transfer",
+        "id": "1",
+        "gross": "57",
+        "fee": "3",
+        "net": "54",
+        "block": "15",
+        "reply": null,
+        "tips": [
+          14,
+          20
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 2,
+          "archives": 2
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "balances": {
+        "wallet": "12860",
+        "vault": "28",
+        "receiver": "0",
+        "governance": "54",
+        "height": "21",
+        "supply": "12942",
+        "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+      },
+      "refunded": "12",
+      "free": "28",
+      "earned": "60",
+      "paid": "60"
+    },
+    "genesis": {
+      "mode": "genesis",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "receiver": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "manager": 1,
+      "treasury": {
+        "method": "reconcile_surplus",
+        "id": "1",
+        "gross": "60",
+        "fee": "3",
+        "net": "57",
+        "block": "5",
+        "reply": null,
+        "tips": [
+          null,
+          14
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 3,
+          "archives": 2
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "payment": {
+        "method": "confirm_transfer",
+        "id": "1",
+        "gross": "57",
+        "fee": "3",
+        "net": "54",
+        "block": "15",
+        "reply": true,
+        "tips": [
+          null,
+          20
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 5,
+          "archives": 6
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "balances": {
+        "wallet": "12860",
+        "vault": "28",
+        "receiver": "0",
+        "governance": "54",
+        "height": "21",
+        "supply": "12942",
+        "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+      },
+      "refunded": "12",
+      "free": "28",
+      "earned": "60",
+      "paid": "60"
+    }
+  },
+  "fresh": {
+    "syncedThrough": 33,
+    "bytes": 3234,
+    "retained": 33,
+    "listed": 32,
+    "earned": "99"
+  },
+  "beforeKeep": {
+    "saved": 32,
+    "refused": 33,
+    "code": 7,
+    "stagedCredit": 98,
+    "paused": true
+  },
+  "priorRuns": {
+    "installed": "945bcd70a73ccb63c4d9e96177272025072bdbeec9e61c59f6e22004db066f2e",
+    "protocol": "60d9122034639f338625510ef575c70b78e001c3085dc405eea192c3c26ab889",
+    "discovery": "2a24d8ee27f008393d8b349cae446db48aa10083984f141653ed4ee7b865fb91",
+    "market": "b9b8090a447550138e1073f34b35162a960cc0e51f06e0da218a546186a215ea",
+    "operations": "8d14ba1a58010975fc0fb2d71fe4598379885e669a33b973c0f72b1f863f484f",
+    "operator_reads": "ce9a4c64617ec54629c622209e057511c9bada66713500f69ed3d3555a119fc0",
+    "overflow": "17a65ced7f94014fba0d76188500ab5b094f3eae8695cc07e377e0b9e303d4b7",
+    "settlement": "900fee03f990f90450e94c1227d45066ce0965de4d0fffa19d0d56ae2953409b",
+    "trace": "ed1b499028b1c7586da34618fe58419c705c996c3e659e5647dd50209046d9bb",
+    "retained": "f18e5da0a165ad6f9529f3837fbea64278e2f94d22966bb4ebffe033cc5cb3e9",
+    "upgrade_payment": "2dd561cd773641ccf48872c2992d03997bc77587133aed2e17c4b7c47a4fa7f0"
+  },
+  "paidScan": {
+    "pages": [
+      {
+        "limit": 32,
+        "used": 32,
+        "listed": 32,
+        "pages": [
+          32,
+          0
+        ],
+        "tokens": 33,
+        "receiverBefore": "99912411141452",
+        "receiverAfter": "99912370299466",
+        "receiverDelta": "40841986"
+      },
+      {
+        "limit": 128,
+        "used": 33,
+        "listed": 33,
+        "pages": [
+          32,
+          1
+        ],
+        "tokens": 34,
+        "receiverBefore": "99904342579454",
+        "receiverAfter": "99904276595618",
+        "receiverDelta": "65983836"
+      },
+      {
+        "limit": 128,
+        "used": 64,
+        "listed": 64,
+        "pages": [
+          32,
+          32,
+          0
+        ],
+        "tokens": 65,
+        "receiverBefore": "99904261894816",
+        "receiverAfter": "99904181423676",
+        "receiverDelta": "80471140"
+      },
+      {
+        "limit": 128,
+        "used": 65,
+        "listed": 65,
+        "pages": [
+          32,
+          32,
+          1
+        ],
+        "tokens": 66,
+        "receiverBefore": "99904166722474",
+        "receiverAfter": "99904085189908",
+        "receiverDelta": "81532566"
+      },
+      {
+        "limit": 128,
+        "used": 96,
+        "listed": 96,
+        "pages": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "tokens": 97,
+        "receiverBefore": "99904070488658",
+        "receiverAfter": "99903974594036",
+        "receiverDelta": "95894622"
+      },
+      {
+        "limit": 128,
+        "used": 97,
+        "listed": 97,
+        "pages": [
+          32,
+          32,
+          32,
+          1
+        ],
+        "tokens": 98,
+        "receiverBefore": "99903959892386",
+        "receiverAfter": "99903863405998",
+        "receiverDelta": "96486388"
+      },
+      {
+        "limit": 128,
+        "used": 127,
+        "listed": 127,
+        "pages": [
+          32,
+          32,
+          32,
+          31
+        ],
+        "tokens": 128,
+        "receiverBefore": "99903848704300",
+        "receiverAfter": "99903743470068",
+        "receiverDelta": "105234232"
+      },
+      {
+        "limit": 128,
+        "used": 128,
+        "listed": 128,
+        "pages": [
+          32,
+          32,
+          32,
+          32,
+          0
+        ],
+        "tokens": 128,
+        "receiverBefore": "99903728767842",
+        "receiverAfter": "99903616790562",
+        "receiverDelta": "111977280"
+      },
+      {
+        "limit": 128,
+        "used": 128,
+        "listed": 126,
+        "pages": [
+          32,
+          32,
+          32,
+          30
+        ],
+        "tokens": 127,
+        "receiverBefore": "99890631813344",
+        "receiverAfter": "99890526875600",
+        "receiverDelta": "104937744"
+      }
+    ],
+    "keep": {
+      "baseline": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7",
+      "candidate": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+      "originalMethods": 27,
+      "methods": 28,
+      "before": "99912166726024",
+      "after": "99904425714980",
+      "receiverDelta": "7741011044"
+    },
+    "work": {
+      "claims": 256,
+      "emptyClaims": 255,
+      "paid": 96,
+      "emptyConversions": 126,
+      "claimReceiverBefore": "99903609933592",
+      "claimReceiverAfter": "99896154488168",
+      "claimReceiverDelta": "7455445424",
+      "conversionReceiverBefore": "99896105074414",
+      "conversionReceiverAfter": "99890778949956",
+      "conversionReceiverDelta": "5326124458"
+    },
+    "exit": {
+      "route": 127,
+      "listed": 126,
+      "used": 128,
+      "paid": 96,
+      "wallet": 192,
+      "commands": 385
+    },
+    "result": {
+      "routes": 128,
+      "tokens": 128,
+      "claims": 256,
+      "conversions": 126,
+      "commands": 385,
+      "retired": [
+        0,
+        127
+      ],
+      "wallet": 192,
+      "receiverCycles": "99890387039334"
+    }
+  },
+  "retry": {
+    "paid": 33,
+    "used": 33,
+    "listed": 32,
+    "earned": "99"
+  },
+  "ring": {
+    "ledgerTransfers": 615,
+    "gross": "8592",
+    "governance": "5783",
+    "other": "964"
+  },
+  "afterKeep": {
+    "routes": 128,
+    "tokens": 128,
+    "claims": 256,
+    "conversions": 126,
+    "commands": 385,
+    "retired": [
+      0,
+      127
+    ],
+    "wallet": 192
+  },
+  "receiptAndLogSha256": {
+    "installed": "fe376bb2325e8a26311191d502d3ff086408d979c1b5dec3550d49cfc21af5ea",
+    "protocol": "1c1b6b3b294855359fbfb5090d9a3bdea010a09369bb197db242c2a75e8ec198",
+    "discovery": "614b54cf261012eb4fb0a9d4282e2c48305c2ad75f763f23a2165f34e5a8845b",
+    "market": "9d4eb4922271fd5fa872bbf8ca77396ba5e13827b7a233a3a17a213e27effa48",
+    "operations": "8f95207eaa92bde5c58064e29ffa410a1bc06aeeac5d2162945f5a741e2deb3f",
+    "operator_reads": "87788b9b75cefe8772adab10b00cdfce1aae4148845dfecd4229abcb74b320d3",
+    "overflow": "f805cddb4cc18db46c89903ff8acb26666db58c7122af1ed0c422a638048dc92",
+    "settlement": "248990fa196b05c912cabfaf68960fead70ae22ac1906dc2e09d10a48a961864",
+    "trace": "f607021147c38f6ee91d46dd695346800d979464c6e673287879087b1bf7493f",
+    "capacity": "785860aa491df45f657e364661c02e6a651a7dc42ab53dde995ae300e6855487",
+    "retained": "e341d255aff7c66b8c1dec6291134c1ac466b7fcaaea7f49793cc8165ae7c23a",
+    "upgrade_payment": "787ba10eba584dcef090f7fc6612f10397386f09e01b1b1682e4a0995a024fd0",
+    "scan_race": "85ed9c102377ec904beafe96d3dae0b3a1c7765c1f8b5621f63fdf534c0c1bee",
+    "upgrade_large": "f5e7e2b08665adde1aca0ac1d4ed7f67dca6e9c7aeb7f414c8fa916ce74ddc5e",
+    "upgrade_ring": "9da5db64a206943de2a18af794d9f4581f7184f1f101124610c353ce36363f8a",
+    "upgrade_reject": "df9a258f8dd1c3ed6132b6f5139bc622aa9ec28f92816c63743db5919a134da4",
+    "wakeFresh": "0d56f983765abed4c9f24fd2c3ab3277a68e27e8e5379e21ed8d5198f7bd7770",
+    "wakeKeep": "f0609f236aa0873fba730dc833a4c694f42324ec2662b2a14736d5c6475f2da9",
+    "wakeAgain": "1d69076ce3973dc65f2417853994a7e0763e0fd3c84358349bb018f6246bd2c8",
+    "costBaseline": "6b30592e94607b6b0952452c4fb76bd3db68c14d495d27e26d7547d1c217e939",
+    "costCurrent": "41d6b3f52384cea23fc172d054b2e5a1291c3be3d152c88f3302d6ac990cd47b",
+    "wakeCancelDelay": "66aef40fc0f2913cfef4cba8eeccf513bea61aefbd5ae45f34f71e0d87b76a20",
+    "wakeManual": "6844cd04e8f3a0bda76802f3f38f56394680eb78ddfcaa3bd0ef2eec506a68fa"
+  }
+}

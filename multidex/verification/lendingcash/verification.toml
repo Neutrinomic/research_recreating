@@ -1,0 +1,54 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "LendingCashSafety"
+property = "Each staged cash deposit, cancellation or burn can spend only its owner’s available claim. A refused, trapped or replayed action cannot move cash twice. Each funded holder retains a fully backed exit during pause."
+assumptions = [
+  "Two existing seats. One cash leg. Ten model atoms per unit. No inventory except cash, leverage, trading, loans, income, arrears or losses.",
+  "Trusted caller and price outcomes. Only a strictly later accepted dispatch permits minting. Each owner has one modeled deposit key and a new key for each authorized burn.",
+  "Bounded conditional histories only. No timing guarantee, application qualification or implementation claim."
+]
+
+[[check]]
+name = "lending-cash"
+kind = "model"
+claims = ["LendingCashSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/LendingCash.tla",
+           "--witness", "NeverMinimum",
+           "--witness", "NeverSmall",
+           "--witness", "NeverSpendAll",
+           "--witness", "NeverDust",
+           "--witness", "NeverZero",
+           "--witness", "NeverProtected",
+           "--witness", "NeverOwnership",
+           "--witness", "NeverFresh",
+           "--witness", "NeverExpired",
+           "--witness", "NeverCancel",
+           "--witness", "NeverPause",
+           "--witness", "NeverCapacity",
+           "--witness", "NeverReserved",
+           "--witness", "NeverSplit",
+           "--witness", "NeverLost",
+           "--witness", "NeverStageRollback",
+           "--witness", "NeverMintRollback",
+           "--witness", "NeverExitRollback",
+           "--witness", "NeverContended",
+           "--witness", "NeverOrdered",
+           "--witness", "NeverDepart",
+           "--witness", "NeverCollision",
+           "--witness", "NeverMintQuote",
+           "--witness", "NeverCashQuote",
+           "--witness", "NeverBurnQuote",
+           "--witness", "NeverRace",
+           "--witness", "NeverConcurrent",
+           "--witness", "NeverReversed",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "lending-trap"
+kind = "control"
+claims = ["LendingCashSafety"]
+violation = "LendingCashSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/LendingCash.tla",
+           "--config", "proof/Trap.cfg","--tlc-jar", "{tlc}", "--out-dir", "{out}"]

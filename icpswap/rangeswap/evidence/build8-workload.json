@@ -1,0 +1,1286 @@
+{
+  "e8-benchmark": {
+    "mode": "ordinary",
+    "pocketIcVersion": "16.1.0",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "poolWasmSha256": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+    "wireDescriptorSha256": "87f980e82648750204e8c408626f56797d055328c8e6ba5e0137cd098bc7fd70",
+    "machine": {
+      "platform": "linux",
+      "release": "6.12.119",
+      "arch": "x64",
+      "cpu": "AMD Ryzen Threadripper PRO 3975WX 32-Cores",
+      "parallelism": 64,
+      "node": "v24.22.3"
+    },
+    "seed": {
+      "tick": 0,
+      "liquidity": 1000000,
+      "range": [
+        -60,
+        60
+      ],
+      "feePpm": 3000,
+      "ledgerFees": [
+        2,
+        3
+      ],
+      "walletEach": "500000",
+      "vaultEach": 2996,
+      "firstInput": "token1",
+      "order": "alternate direction per wave"
+    },
+    "measurement": {
+      "latency": "Nearest-rank milliseconds. Funding receipt and decision are first observed by status polls every two ticks.",
+      "throughput": "Sum of wave durations from first submission through final settled status. Wall time adds quote, approval and fixture fault controls.",
+      "drain": "Time from final ticket submitted to last settlement observed. Pending counts sampled after each poll pass.",
+      "costs": "Canister status deltas across measured waves, including ledger approvals and fault controls. Activity forwarding disabled.",
+      "delay": "Output ledger self-calls after commit. Recovery also loses the reply and reconciles the saved receipt."
+    },
+    "runs": [
+      {
+        "width": 1,
+        "history": 4,
+        "waves": 32,
+        "amount": "100",
+        "delay": 0,
+        "name": "single",
+        "submitted": 32,
+        "settled": 32,
+        "fills": 32,
+        "refunded": 0,
+        "timeouts": 0,
+        "statusQueries": 96,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 32,
+          "p50": 19,
+          "p95": 19
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 32,
+            "p50": 1.776,
+            "p95": 2.52
+          },
+          "approvalMs": {
+            "n": 32,
+            "p50": 7.994,
+            "p95": 12.208
+          },
+          "admissionMs": {
+            "n": 32,
+            "p50": 5.923,
+            "p95": 8.426
+          },
+          "fundingReceiptMs": {
+            "n": 32,
+            "p50": 25.981,
+            "p95": 34.799
+          },
+          "commitMs": {
+            "n": 32,
+            "p50": 25.981,
+            "p95": 34.799
+          },
+          "settlementMs": {
+            "n": 32,
+            "p50": 36.944,
+            "p95": 47.147
+          },
+          "recoveryMs": {
+            "n": 0
+          }
+        },
+        "waveDrainMs": {
+          "n": 32,
+          "p50": 35.468,
+          "p95": 44.92
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 1,
+        "endBacklog": 0,
+        "partialTicks": [],
+        "initializedTickCrossings": 0,
+        "submitToSettlementMs": 1177.346,
+        "settledOperationsPerSecond": 27.18,
+        "filledSwapsPerSecond": 27.18,
+        "wallMs": 1503.972,
+        "offeredPerWallSecond": 21.277,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99983448341151",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99996095273008",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998444195813",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "25",
+          "fills": "4"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99980342015827",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99995741104914",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998090186191",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "217",
+          "fills": "36"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "3106325324",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "354168094",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "354009622",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      },
+      {
+        "width": 1,
+        "history": 64,
+        "waves": 32,
+        "amount": "100",
+        "delay": 0,
+        "name": "history",
+        "submitted": 32,
+        "settled": 32,
+        "fills": 32,
+        "refunded": 0,
+        "timeouts": 0,
+        "statusQueries": 96,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 32,
+          "p50": 19,
+          "p95": 19
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 32,
+            "p50": 1.687,
+            "p95": 2.39
+          },
+          "approvalMs": {
+            "n": 32,
+            "p50": 8.97,
+            "p95": 11.046
+          },
+          "admissionMs": {
+            "n": 32,
+            "p50": 6.676,
+            "p95": 8.678
+          },
+          "fundingReceiptMs": {
+            "n": 32,
+            "p50": 29.694,
+            "p95": 35.824
+          },
+          "commitMs": {
+            "n": 32,
+            "p50": 29.694,
+            "p95": 35.824
+          },
+          "settlementMs": {
+            "n": 32,
+            "p50": 41.757,
+            "p95": 49.625
+          },
+          "recoveryMs": {
+            "n": 0
+          }
+        },
+        "waveDrainMs": {
+          "n": 32,
+          "p50": 40.627,
+          "p95": 47.08
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 1,
+        "endBacklog": 0,
+        "partialTicks": [],
+        "initializedTickCrossings": 0,
+        "submitToSettlementMs": 1316.373,
+        "settledOperationsPerSecond": 24.309,
+        "filledSwapsPerSecond": 24.309,
+        "wallMs": 1667.117,
+        "offeredPerWallSecond": 19.195,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99986744878591",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99997775748440",
+            "heapBytes": "1376256",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99997776029064",
+            "heapBytes": "1376256",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "385",
+          "fills": "64"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99983534994181",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99997405031057",
+            "heapBytes": "1441792",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99997405418315",
+            "heapBytes": "1441792",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "577",
+          "fills": "96"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "3209884410",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "370717383",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "370610749",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      },
+      {
+        "width": 2,
+        "history": 4,
+        "waves": 16,
+        "amount": "100",
+        "delay": 0,
+        "name": "pair",
+        "submitted": 32,
+        "settled": 32,
+        "fills": 32,
+        "refunded": 0,
+        "timeouts": 0,
+        "statusQueries": 64,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 32,
+          "p50": 19,
+          "p95": 19
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 32,
+            "p50": 1.922,
+            "p95": 3.266
+          },
+          "approvalMs": {
+            "n": 32,
+            "p50": 8.257,
+            "p95": 10.307
+          },
+          "admissionMs": {
+            "n": 32,
+            "p50": 11.845,
+            "p95": 22.123
+          },
+          "fundingReceiptMs": {
+            "n": 32,
+            "p50": 41.086,
+            "p95": 53.237
+          },
+          "commitMs": {
+            "n": 32,
+            "p50": 41.086,
+            "p95": 53.237
+          },
+          "settlementMs": {
+            "n": 32,
+            "p50": 41.086,
+            "p95": 53.237
+          },
+          "recoveryMs": {
+            "n": 0
+          }
+        },
+        "waveDrainMs": {
+          "n": 16,
+          "p50": 40.305,
+          "p95": 52.658
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 2,
+        "endBacklog": 0,
+        "partialTicks": [],
+        "initializedTickCrossings": 0,
+        "submitToSettlementMs": 720.201,
+        "settledOperationsPerSecond": 44.432,
+        "filledSwapsPerSecond": 44.432,
+        "wallMs": 1059.733,
+        "offeredPerWallSecond": 30.196,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99983448341151",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99996087991924",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998436914337",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "25",
+          "fills": "4"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99981383855229",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99995734002212",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998082912334",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "217",
+          "fills": "36"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "2064485922",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "353989712",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "354002003",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      },
+      {
+        "width": 8,
+        "history": 4,
+        "waves": 4,
+        "amount": "100",
+        "delay": 0,
+        "name": "burst",
+        "submitted": 32,
+        "settled": 32,
+        "fills": 32,
+        "refunded": 0,
+        "timeouts": 0,
+        "statusQueries": 32,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 32,
+          "p50": 19,
+          "p95": 19
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 32,
+            "p50": 2.145,
+            "p95": 2.635
+          },
+          "approvalMs": {
+            "n": 32,
+            "p50": 8.415,
+            "p95": 9.372
+          },
+          "admissionMs": {
+            "n": 32,
+            "p50": 67.397,
+            "p95": 106.088
+          },
+          "fundingReceiptMs": {
+            "n": 32,
+            "p50": 86.025,
+            "p95": 126.124
+          },
+          "commitMs": {
+            "n": 32,
+            "p50": 86.025,
+            "p95": 126.124
+          },
+          "settlementMs": {
+            "n": 32,
+            "p50": 86.025,
+            "p95": 126.124
+          },
+          "recoveryMs": {
+            "n": 0
+          }
+        },
+        "waveDrainMs": {
+          "n": 4,
+          "p50": 85.578,
+          "p95": 126.741
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 0,
+        "endBacklog": 0,
+        "partialTicks": [],
+        "initializedTickCrossings": 0,
+        "submitToSettlementMs": 415.398,
+        "settledOperationsPerSecond": 77.035,
+        "filledSwapsPerSecond": 77.035,
+        "wallMs": 745.166,
+        "offeredPerWallSecond": 42.943,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99992630410971",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99996044303454",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998393225985",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "25",
+          "fills": "4"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99991303279473",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99995690371356",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998039257091",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "217",
+          "fills": "36"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "1327131498",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "353932098",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "353968894",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      },
+      {
+        "width": 1,
+        "history": 4,
+        "waves": 32,
+        "amount": "100",
+        "delay": 255,
+        "name": "delayed",
+        "submitted": 32,
+        "settled": 32,
+        "fills": 32,
+        "refunded": 0,
+        "timeouts": 0,
+        "statusQueries": 128,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 32,
+          "p50": 19,
+          "p95": 19
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 32,
+            "p50": 1.617,
+            "p95": 2.336
+          },
+          "approvalMs": {
+            "n": 32,
+            "p50": 8.717,
+            "p95": 10.511
+          },
+          "admissionMs": {
+            "n": 32,
+            "p50": 6.754,
+            "p95": 7.983
+          },
+          "fundingReceiptMs": {
+            "n": 32,
+            "p50": 109.135,
+            "p95": 124.833
+          },
+          "commitMs": {
+            "n": 32,
+            "p50": 109.135,
+            "p95": 124.833
+          },
+          "settlementMs": {
+            "n": 32,
+            "p50": 279.933,
+            "p95": 318.552
+          },
+          "recoveryMs": {
+            "n": 0
+          }
+        },
+        "waveDrainMs": {
+          "n": 32,
+          "p50": 278.18,
+          "p95": 316.895
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 1,
+        "endBacklog": 0,
+        "partialTicks": [],
+        "initializedTickCrossings": 0,
+        "submitToSettlementMs": 8848.373,
+        "settledOperationsPerSecond": 3.616,
+        "filledSwapsPerSecond": 3.616,
+        "wallMs": 9368.337,
+        "offeredPerWallSecond": 3.416,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99983448341151",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998444251948",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998444195343",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "25",
+          "fills": "4"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99980342015827",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99951784029377",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99951783761750",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "217",
+          "fills": "36"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "3106325324",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "46660222571",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "46660433593",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      },
+      {
+        "width": 1,
+        "history": 4,
+        "waves": 32,
+        "amount": "100",
+        "delay": 255,
+        "name": "recovery",
+        "loseOutputReply": true,
+        "submitted": 32,
+        "settled": 32,
+        "fills": 32,
+        "refunded": 0,
+        "timeouts": 0,
+        "statusQueries": 160,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 32,
+          "p50": 19,
+          "p95": 19
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 32,
+            "p50": 1.632,
+            "p95": 2.24
+          },
+          "approvalMs": {
+            "n": 32,
+            "p50": 9.006,
+            "p95": 10.85
+          },
+          "admissionMs": {
+            "n": 32,
+            "p50": 7.266,
+            "p95": 8.646
+          },
+          "fundingReceiptMs": {
+            "n": 32,
+            "p50": 108.2,
+            "p95": 177.827
+          },
+          "commitMs": {
+            "n": 32,
+            "p50": 108.2,
+            "p95": 177.827
+          },
+          "settlementMs": {
+            "n": 32,
+            "p50": 296.9,
+            "p95": 388.234
+          },
+          "recoveryMs": {
+            "n": 32,
+            "p50": 22.527,
+            "p95": 31.812
+          }
+        },
+        "waveDrainMs": {
+          "n": 32,
+          "p50": 295.716,
+          "p95": 386.562
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 1,
+        "endBacklog": 0,
+        "partialTicks": [],
+        "initializedTickCrossings": 0,
+        "submitToSettlementMs": 9967.479,
+        "settledOperationsPerSecond": 3.21,
+        "filledSwapsPerSecond": 3.21,
+        "wallMs": 10730.183,
+        "offeredPerWallSecond": 2.982,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99992630410971",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998444252104",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998444195617",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "25",
+          "fills": "4"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99988078116405",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99951530992766",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99951531203368",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "217",
+          "fills": "36"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "4552294566",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "46913259338",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "46912992249",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      },
+      {
+        "width": 1,
+        "history": 1,
+        "waves": 20,
+        "amount": "8000",
+        "delay": 0,
+        "name": "partial",
+        "submitted": 20,
+        "settled": 20,
+        "fills": 20,
+        "refunded": 0,
+        "timeouts": 0,
+        "statusQueries": 60,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 20,
+          "p50": 20,
+          "p95": 20
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 20,
+            "p50": 2.376,
+            "p95": 3.683
+          },
+          "approvalMs": {
+            "n": 20,
+            "p50": 12.005,
+            "p95": 16.776
+          },
+          "admissionMs": {
+            "n": 20,
+            "p50": 9.426,
+            "p95": 13.835
+          },
+          "fundingReceiptMs": {
+            "n": 20,
+            "p50": 39.205,
+            "p95": 97.035
+          },
+          "commitMs": {
+            "n": 20,
+            "p50": 39.205,
+            "p95": 97.035
+          },
+          "settlementMs": {
+            "n": 20,
+            "p50": 56.111,
+            "p95": 112.658
+          },
+          "recoveryMs": {
+            "n": 0
+          }
+        },
+        "waveDrainMs": {
+          "n": 20,
+          "p50": 54.215,
+          "p95": 110.42
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 1,
+        "endBacklog": 0,
+        "partialTicks": [
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272,
+          887271,
+          -887272
+        ],
+        "initializedTickCrossings": 40,
+        "submitToSettlementMs": 1495.595,
+        "settledOperationsPerSecond": 13.373,
+        "filledSwapsPerSecond": 13.373,
+        "wallMs": 1805.471,
+        "offeredPerWallSecond": 11.077,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99983717274657",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99996116952700",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998480835777",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "tick": -887272,
+          "records": "10",
+          "fills": "1"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99981574707695",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99995827167952",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998191494801",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "tick": -887272,
+          "records": "190",
+          "fills": "21"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "2142566962",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "289784748",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "289340976",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      },
+      {
+        "width": 1,
+        "history": 4,
+        "waves": 20,
+        "amount": "4000",
+        "delay": 0,
+        "name": "fullOnly",
+        "submitted": 20,
+        "settled": 20,
+        "fills": 0,
+        "refunded": 20,
+        "timeouts": 0,
+        "statusQueries": 60,
+        "admissionRefusals": 0,
+        "submitBytes": {
+          "n": 20,
+          "p50": 20,
+          "p95": 20
+        },
+        "latencyMs": {
+          "quoteMs": {
+            "n": 20,
+            "p50": 2.53,
+            "p95": 3.792
+          },
+          "approvalMs": {
+            "n": 20,
+            "p50": 12.029,
+            "p95": 15.59
+          },
+          "admissionMs": {
+            "n": 20,
+            "p50": 10.285,
+            "p95": 18.612
+          },
+          "fundingReceiptMs": {
+            "n": 20,
+            "p50": 41.592,
+            "p95": 62.772
+          },
+          "commitMs": {
+            "n": 20,
+            "p50": 41.592,
+            "p95": 62.772
+          },
+          "settlementMs": {
+            "n": 20,
+            "p50": 61.474,
+            "p95": 91.601
+          },
+          "recoveryMs": {
+            "n": 0
+          }
+        },
+        "waveDrainMs": {
+          "n": 20,
+          "p50": 58.418,
+          "p95": 85.722
+        },
+        "startBacklog": 0,
+        "peakObservedPending": 1,
+        "endBacklog": 0,
+        "partialTicks": [],
+        "initializedTickCrossings": 0,
+        "submitToSettlementMs": 1262.743,
+        "settledOperationsPerSecond": 15.839,
+        "filledSwapsPerSecond": 0,
+        "wallMs": 1575.314,
+        "offeredPerWallSecond": 12.696,
+        "before": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99983448341151",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99996095273008",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998444195813",
+            "heapBytes": "1245184",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "25",
+          "fills": "4"
+        },
+        "after": {
+          "pool": {
+            "wasm": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+            "cycles": "99981528318275",
+            "heapBytes": "31522816",
+            "stableBytes": "0"
+          },
+          "token0": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99995874678918",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "token1": {
+            "wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+            "cycles": "99998223642273",
+            "heapBytes": "1310720",
+            "stableBytes": "0"
+          },
+          "tick": -1,
+          "records": "145",
+          "fills": "4"
+        },
+        "costs": {
+          "pool": {
+            "cyclesDebited": "1920022876",
+            "heapGrowthBytes": "0",
+            "stableGrowthBytes": "0"
+          },
+          "token0": {
+            "cyclesDebited": "220594090",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          },
+          "token1": {
+            "cyclesDebited": "220553540",
+            "heapGrowthBytes": "65536",
+            "stableGrowthBytes": "0"
+          }
+        }
+      }
+    ]
+  },
+  "profile-6-full": {
+    "mode": "instruction-capture",
+    "pocketIcVersion": "16.1.0",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "poolWasmSha256": "c8ffbfe1c1e76eb1522f1272456a74e618250374d4a820ad648fc74230736015",
+    "wireDescriptorSha256": "4a2ad3e871216a85c93623f653858011542a4c97040c093e7b060d124bdc0510",
+    "machine": {
+      "platform": "linux",
+      "release": "6.12.119",
+      "arch": "x64",
+      "cpu": "AMD Ryzen Threadripper PRO 3975WX 32-Cores",
+      "parallelism": 64,
+      "node": "v24.22.3"
+    },
+    "seed": {
+      "tick": 0,
+      "liquidity": 1000000,
+      "range": [
+        -60,
+        60
+      ],
+      "feePpm": 3000,
+      "ledgerFees": [
+        2,
+        3
+      ],
+      "walletEach": "500000",
+      "vaultEach": 2996,
+      "firstInput": "token1",
+      "order": "alternate direction per wave"
+    },
+    "capture": {
+      "history": 4,
+      "settled": 1,
+      "width": 1,
+      "amount": "100",
+      "poolExecutions": "15",
+      "poolQueryInstructions": "1339078",
+      "poolReplicatedInstructions": "16777367",
+      "pages": {
+        "accessed_executions": "15",
+        "accessed_max": "16",
+        "accessed_mean": 7.7,
+        "detail_complete": true,
+        "distinct_accessed": "16",
+        "distinct_written": "10",
+        "written_executions": "12",
+        "written_max": "10",
+        "written_mean": 5.3
+      },
+      "outcomes": {
+        "no_response": "8",
+        "reply": "7"
+      },
+      "truncatedDetails": 0,
+      "profilerSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "rawSha256": "373f0a0ff1b0c717b8938b3a96a3cebe9fba45d9a22441d2d40a8e6b0a41330e",
+    "executionCharges": [
+      {
+        "amount": "960060000000",
+        "events": "17",
+        "kind": "prepayment",
+        "nominal_cycles": "960060000000",
+        "rule_id": "ic.cycles.execution.v1",
+        "unit": "cycles"
+      },
+      {
+        "amount": "959966445266",
+        "events": "17",
+        "kind": "refund",
+        "nominal_cycles": "959966445266",
+        "rule_id": "ic.cycles.execution.v1",
+        "unit": "cycles"
+      }
+    ]
+  },
+  "profile-8-full": {
+    "mode": "instruction-capture",
+    "pocketIcVersion": "16.1.0",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "poolWasmSha256": "8adf47d0f09466cf9303fc0f0c08e3e5d8a881cb5dea92f28c3e303cf85f48fb",
+    "wireDescriptorSha256": "87f980e82648750204e8c408626f56797d055328c8e6ba5e0137cd098bc7fd70",
+    "machine": {
+      "platform": "linux",
+      "release": "6.12.119",
+      "arch": "x64",
+      "cpu": "AMD Ryzen Threadripper PRO 3975WX 32-Cores",
+      "parallelism": 64,
+      "node": "v24.22.3"
+    },
+    "seed": {
+      "tick": 0,
+      "liquidity": 1000000,
+      "range": [
+        -60,
+        60
+      ],
+      "feePpm": 3000,
+      "ledgerFees": [
+        2,
+        3
+      ],
+      "walletEach": "500000",
+      "vaultEach": 2996,
+      "firstInput": "token1",
+      "order": "alternate direction per wave"
+    },
+    "capture": {
+      "history": 4,
+      "settled": 1,
+      "width": 1,
+      "amount": "100",
+      "poolExecutions": "15",
+      "poolQueryInstructions": "1346060",
+      "poolReplicatedInstructions": "15329054",
+      "pages": {
+        "accessed_executions": "15",
+        "accessed_max": "14",
+        "accessed_mean": 7.2,
+        "detail_complete": true,
+        "distinct_accessed": "14",
+        "distinct_written": "9",
+        "written_executions": "12",
+        "written_max": "9",
+        "written_mean": 4.9
+      },
+      "outcomes": {
+        "no_response": "8",
+        "reply": "7"
+      },
+      "truncatedDetails": 0,
+      "profilerSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+    },
+    "rawSha256": "503eb52a805fe8b1f9ca8a7d55e29e9d36486978327aa080e6c75c9f255bc456",
+    "executionCharges": [
+      {
+        "amount": "960060000000",
+        "events": "17",
+        "kind": "prepayment",
+        "nominal_cycles": "960060000000",
+        "rule_id": "ic.cycles.execution.v1",
+        "unit": "cycles"
+      },
+      {
+        "amount": "959969341892",
+        "events": "17",
+        "kind": "refund",
+        "nominal_cycles": "959969341892",
+        "rule_id": "ic.cycles.execution.v1",
+        "unit": "cycles"
+      }
+    ]
+  }
+}

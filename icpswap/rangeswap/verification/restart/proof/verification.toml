@@ -1,0 +1,57 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Guarded"
+property = "An authorized bounded wake preserves the active scan and deadline. It cannot resend an uncertain transfer. An optional fee action requires both replies and a fresh authority, policy and task check."
+assumptions = ["One order, one pending leg and one page abstract the worker notifications. Two successive calls can request recovery before an optional pair read. A failed gate abstracts unauthorized callers, unactivated pools, dispatch pause or mode 2. The existing timer and Takt handlers still own all preparation, reconciliation, ticket and accounting effects. No delivery or scheduler liveness claim."]
+
+[[check]]
+name = "restart"
+kind = "model"
+claims = ["Guarded"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Restart.tla", "--tlc-jar", "{tlc}",
+           "--witness","NeverWake","--witness","NeverKeep","--witness","NeverFee","--witness","NeverLate",
+           "--witness","NeverBusy","--witness","NeverUnknown","--witness","NeverExit","--witness","NeverUnauthorized","--out-dir","{out}"]
+
+[[check]]
+name = "reject-Fence"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Restart.tla", "--config", "proof/RestartFence.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Rewind"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Restart.tla", "--config", "proof/RestartRewind.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Postpone"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Restart.tla", "--config", "proof/RestartPostpone.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Retry"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Restart.tla", "--config", "proof/RestartRetry.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Reticket"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Restart.tla", "--config", "proof/RestartReticket.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reject-Stale"
+kind = "control"
+claims = ["Guarded"]
+violation = "Guarded"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Restart.tla", "--config", "proof/RestartStale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

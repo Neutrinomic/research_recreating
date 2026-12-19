@@ -1,0 +1,70 @@
+{
+  "comparison": "icpswap-c15-r1",
+  "planDigest": "f4d8ba46fa365a0deacc71f856aa538a21bc7314ab55d2c3a2f94a1a3d3c029d",
+  "title": "ICPSwap vs RangeSwap",
+  "rowIds": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "paired": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C12"
+  ],
+  "missing": [
+    "C11"
+  ],
+  "coverage": 96.0,
+  "weight": 96,
+  "index": [
+    70.83333333333333,
+    94.79166666666667
+  ],
+  "equalWeight": [
+    69.0909090909091,
+    92.72727272727273
+  ],
+  "release": "blocked",
+  "open": [
+    "G2",
+    "G3",
+    "G4",
+    "G5"
+  ],
+  "dissent": [
+    "C01",
+    "C03",
+    "C07",
+    "C12"
+  ],
+  "slices": [
+    "J4",
+    "J6",
+    "J7",
+    "J8",
+    "J10",
+    "J11"
+  ],
+  "setup": [
+    "J3",
+    "J9"
+  ]
+}

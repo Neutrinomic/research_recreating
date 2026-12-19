@@ -1,0 +1,48 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "OwnerBound"
+property = "Each owner sees only their own rows after the cursor. A skipped number is missing. Automatic exits remain distinct from manual actions and pending payments remain unsettled."
+assumptions = ["Two owners, a visitor, request numbers 1 through 3, two-row pages. Direct trades have no outstanding payment. Cancellation and automatic exit have an outstanding payment. The model abstracts amounts and ledger events."]
+
+[[check]]
+name = "history"
+kind = "model"
+claims = ["OwnerBound"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/OwnerHistory.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverAuto", "--witness", "NeverGap", "--witness", "NeverContinue", "--witness", "NeverDifferent", "--out-dir", "{out}"]
+
+[[check]]
+name = "Leak"
+kind = "control"
+claims = ["OwnerBound"]
+violation = "OwnerBound"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/OwnerHistory.tla", "--config", "proof/Leak.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Repeat"
+kind = "control"
+claims = ["OwnerBound"]
+violation = "OwnerBound"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/OwnerHistory.tla", "--config", "proof/Repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Gap"
+kind = "control"
+claims = ["OwnerBound"]
+violation = "OwnerBound"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/OwnerHistory.tla", "--config", "proof/Gap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Manual"
+kind = "control"
+claims = ["OwnerBound"]
+violation = "OwnerBound"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/OwnerHistory.tla", "--config", "proof/Manual.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Early"
+kind = "control"
+claims = ["OwnerBound"]
+violation = "OwnerBound"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/OwnerHistory.tla", "--config", "proof/Early.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

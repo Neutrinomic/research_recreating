@@ -1,0 +1,254 @@
+version = 1
+inputs = ["proof","src","Cargo.toml","Cargo.lock","rust-toolchain.toml","stage.py","test/manager-exits.mjs","test/manager-prices.mjs","test/manager-treasury.mjs","test/manager-pages.mjs","test/manager-window.mjs","test/manager-controls.mjs"]
+
+[[claim]]
+id = "EventProjection"
+property = "Each committed financial event retains its request identity, original issue price and event-time meaning. Current state is separate. Only a confirmed ledger response shows a block, including block zero."
+assumptions = ["One retained operation per trace from ten representative key examples, overlapping IDs, two wallet owners and one treasury. Governance access and intact journal and receipt indexes are assumed. Local issue, return and existing-pool outcomes have no asynchronous reply. A peer can execute before a receipt is observed. No eventual reply, full ledger math or authorization proof."]
+
+[[check]]
+name = "events"
+kind = "model"
+claims = ["EventProjection"]
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverLost","--witness","NeverLate","--witness","NeverZero","--witness","NeverRefused","--witness","NeverReturn","--witness","NeverActive","--witness","NeverExisting","--witness","NeverExit","--witness","NeverTreasury"]
+
+[[check]]
+name = "eventsTicket"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsTicket.cfg"]
+
+[[check]]
+name = "eventsOwner"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsOwner.cfg"]
+
+[[check]]
+name = "eventsSequence"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsSequence.cfg"]
+
+[[check]]
+name = "eventsLane"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsLane.cfg"]
+
+[[check]]
+name = "eventsPrice"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsPrice.cfg"]
+
+[[check]]
+name = "eventsPremature"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsPremature.cfg"]
+
+[[check]]
+name = "eventsMissing"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsMissing.cfg"]
+
+[[check]]
+name = "eventsActivation"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsActivation.cfg"]
+
+[[check]]
+name = "eventsZero"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsZero.cfg"]
+
+[[check]]
+name = "eventsState"
+kind = "control"
+claims = ["EventProjection"]
+violation = "EventProjection"
+command = ["{cli}","model","check","--target","ic","--model","proof/Events.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/EventsState.cfg"]
+
+[[claim]]
+id = "PrivateWindow"
+property = "Each page checks current governance and returns the chronological suffix under one registry, revision and tip. A rejected page reveals no entries. A successful terminal page completes the selected window."
+assumptions = ["Trusted query snapshots and journal metadata. Tags abstract record linkage by index. The model samples representative counts and limits, including a zero count, the 5000-record default and the 131072-record cap. Small windows run through completion. The default truncation case stops after the first page. One optional append, caller change or input fault can occur on a page. Data projection and Wire encoding are checked separately."]
+
+[[check]]
+name = "pages"
+kind = "model"
+claims = ["PrivateWindow"]
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverEmpty","--witness","NeverDefault","--witness","NeverFull","--witness","NeverRevoked","--witness","NeverAppended","--witness","NeverInterrupted","--witness","NeverEndMismatch"]
+
+[[check]]
+name = "pages-authority"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesAuthority.cfg"]
+
+[[check]]
+name = "pages-bounds"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesBounds.cfg"]
+
+[[check]]
+name = "pages-registry"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesRegistry.cfg"]
+
+[[check]]
+name = "pages-revision"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesRevision.cfg"]
+
+[[check]]
+name = "pages-cursor"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesCursor.cfg"]
+
+[[check]]
+name = "pages-previous"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesPrevious.cfg"]
+
+[[check]]
+name = "pages-body"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesBody.cfg"]
+
+[[check]]
+name = "pages-terminal"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesTerminal.cfg"]
+
+[[check]]
+name = "pages-reverse"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesReverse.cfg"]
+
+[[check]]
+name = "pages-partial"
+kind = "control"
+claims = ["PrivateWindow"]
+violation = "PrivateWindow"
+command = ["{cli}","model","check","--target","ic","--model","proof/Pages.tla","--tlc-jar","{tlc}","--out-dir","{out}","--config","proof/PagesPartial.cfg"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["sha256sum","--check","--strict","proof/inputs.sha256"]
+
+[[check]]
+name = "bounds"
+kind = "custom"
+claims = ["PrivateWindow"]
+command = ["python3","-IB","proof/bounds.py"]
+
+[[check]]
+name = "format"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["cargo","fmt","--check"]
+
+[[check]]
+name = "lint"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["cargo","clippy","--offline","--locked","--all-targets","--","-D","warnings"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["cargo","test","--offline","--locked","--lib"]
+
+[[check]]
+name = "compiled"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["python3","-IB","stage.py","--verify-only"]
+
+[[check]]
+name = "exits"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","upgrade","rehearse","--baseline","../../target/reg14-strict/final/build/registry.manifest.json","--candidate","target/exact/build/registry.manifest.json","--scenario","test/manager-exits.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "prices"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","upgrade","rehearse","--baseline","../../target/reg14-strict/final/build/registry.manifest.json","--candidate","target/exact/build/registry.manifest.json","--scenario","test/manager-prices.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "treasury"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","upgrade","rehearse","--baseline","../../target/reg14-strict/final/build/registry.manifest.json","--candidate","target/exact/build/registry.manifest.json","--scenario","test/manager-treasury.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "keep"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","upgrade","rehearse","--baseline","../../target/reg14-strict/final/build/registry.manifest.json","--candidate","target/exact/build/registry.manifest.json","--scenario","../registry/test/keep.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "window"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","test","--artifact","target/exact/build/registry.manifest.json","--scenario","test/manager-window.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "controls"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","test","--artifact","target/exact/build/registry.manifest.json","--scenario","test/manager-controls.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "continuity"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","test","--artifact","target/exact/build/registry.manifest.json","--scenario","../registry/test/continuity.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "controller-race"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","test","--artifact","target/exact/build/registry.manifest.json","--scenario","../registry/test/controller-race.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "exit-race"
+kind = "custom"
+claims = ["PrivateWindow","EventProjection"]
+command = ["env","RANGESWAP_POOL_DIR=../../../target/candidate14","{cli}","test","--artifact","target/exact/build/registry.manifest.json","--scenario","../registry/test/exit-race.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]

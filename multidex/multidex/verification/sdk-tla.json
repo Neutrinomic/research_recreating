@@ -1,0 +1,1091 @@
+{
+  "scope": "Bounded SDK examples only, independent of application guarantees",
+  "cli": "cdk-rsx-cli 0.1.5",
+  "kitSha256": "3747af1e4fdff272c5ba92c3ecea40a6eaea0e2b06aed1d93b2029db1b571bee",
+  "tlcSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "modules": 92,
+  "shippedConfigs": 47,
+  "checked": 52,
+  "control": 14,
+  "witness": 21,
+  "runs": [
+    {
+      "case": "AsyncDelivery",
+      "module": "AsyncDelivery",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 262,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "Order",
+      "module": "Order",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 346,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "Progress",
+      "module": "AsyncDelivery",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 238,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "Base",
+      "module": "DeliveryInduction",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 1,
+      "loaded": [
+        "AsyncDelivery",
+        "DeliveryInduction",
+        "ICCall",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "Step",
+      "module": "DeliveryInduction",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 576,
+      "loaded": [
+        "AsyncDelivery",
+        "DeliveryInduction",
+        "ICCall",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "CallTurns",
+      "module": "CallTurns",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 144,
+      "loaded": [
+        "CallTurns",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "DeliveryCluster",
+      "module": "DeliveryCluster",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 43931,
+      "loaded": [
+        "DeliveryCluster",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "NativeCallbacks",
+      "module": "NativeCallbacks",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 280,
+      "loaded": [
+        "ICRules",
+        "NativeCallbacks"
+      ]
+    },
+    {
+      "case": "PriorityAcks",
+      "module": "PriorityAcks",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 306,
+      "loaded": [
+        "ICRules",
+        "PriorityAcks"
+      ]
+    },
+    {
+      "case": "Directory",
+      "module": "Directory",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 46,
+      "loaded": [
+        "Directory",
+        "OwnerIndexes"
+      ]
+    },
+    {
+      "case": "BookPages",
+      "module": "BookPages",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 81,
+      "loaded": [
+        "BookPages",
+        "OwnerOrdered"
+      ]
+    },
+    {
+      "case": "ReceiptQueue",
+      "module": "ReceiptQueue",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 2946,
+      "loaded": [
+        "OwnerSequences",
+        "ReceiptQueue"
+      ]
+    },
+    {
+      "case": "Settlement",
+      "module": "Settlement",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 113,
+      "loaded": [
+        "ICRules",
+        "OwnerLaws",
+        "OwnerTurns",
+        "Rechain",
+        "Recovery",
+        "Settlement",
+        "VaultOps"
+      ]
+    },
+    {
+      "case": "Notices",
+      "module": "Notices",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 14,
+      "loaded": [
+        "NoticeRules",
+        "Notices"
+      ]
+    },
+    {
+      "case": "Duplicate",
+      "module": "Notices",
+      "outcome": "control",
+      "expectedViolation": "Monotone",
+      "distinctStates": 7,
+      "loaded": [
+        "NoticeRules",
+        "Notices"
+      ]
+    },
+    {
+      "case": "Checkout",
+      "module": "Checkout",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 1143,
+      "loaded": [
+        "Checkout",
+        "ICRCLedger",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "HistoryReader",
+      "module": "HistoryReader",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 744,
+      "loaded": [
+        "HistoryReader",
+        "ICRCHistory"
+      ]
+    },
+    {
+      "case": "LedgerDesk",
+      "module": "LedgerDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 264,
+      "loaded": [
+        "ICRCLedger",
+        "LedgerDesk"
+      ]
+    },
+    {
+      "case": "PairedOrders",
+      "module": "PairedOrders",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 685,
+      "loaded": [
+        "ICRCLedger",
+        "PairedOrders",
+        "Recovery"
+      ]
+    },
+    {
+      "case": "ApiDesk",
+      "module": "ApiDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 2433,
+      "loaded": [
+        "ApiDesk",
+        "ICSystemAPI"
+      ]
+    },
+    {
+      "case": "BuilderDesk",
+      "module": "BuilderDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 190,
+      "loaded": [
+        "BuilderDesk",
+        "ICCallBuilder",
+        "ICContext",
+        "ICCycles",
+        "ICRules",
+        "ICSystemAPI"
+      ]
+    },
+    {
+      "case": "CertifiedDesk",
+      "module": "CertifiedDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 374,
+      "loaded": [
+        "CertifiedDesk",
+        "ICCertification"
+      ]
+    },
+    {
+      "case": "ChunkDesk",
+      "module": "ChunkDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 120,
+      "loaded": [
+        "ChunkDesk",
+        "ICChunks",
+        "ICInstall",
+        "ICManagement"
+      ]
+    },
+    {
+      "case": "ClockDesk",
+      "module": "ClockDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 1072,
+      "loaded": [
+        "ClockDesk",
+        "ICClock"
+      ]
+    },
+    {
+      "case": "ContextDesk",
+      "module": "ContextDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 372,
+      "loaded": [
+        "ContextDesk",
+        "ICContext",
+        "ICCycles",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "CycleCall",
+      "module": "CycleCall",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 17602,
+      "loaded": [
+        "CycleCall",
+        "ICCycles",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "DrawDesk",
+      "module": "DrawDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 490,
+      "loaded": [
+        "DrawDesk",
+        "ICManagement",
+        "ICRandom",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "EnvelopeDesk",
+      "module": "EnvelopeDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 94,
+      "loaded": [
+        "EnvelopeDesk",
+        "ICEnvelope",
+        "ICIngress"
+      ]
+    },
+    {
+      "case": "FleetDesk",
+      "module": "FleetDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 79,
+      "loaded": [
+        "FleetDesk",
+        "ICManagement",
+        "ICObservations"
+      ]
+    },
+    {
+      "case": "FlexibleDesk",
+      "module": "FlexibleDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 126,
+      "loaded": [
+        "FlexibleDesk",
+        "ICFlexibleHttp",
+        "ICHttpOutcall"
+      ]
+    },
+    {
+      "case": "GatewayDesk",
+      "module": "GatewayDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 1127,
+      "loaded": [
+        "GatewayDesk",
+        "ICHttpGateway"
+      ]
+    },
+    {
+      "case": "ImageDesk",
+      "module": "ImageDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 46,
+      "loaded": [
+        "ICChunks",
+        "ICImageTransfer",
+        "ICInstall",
+        "ICManagement",
+        "ICRules",
+        "ICSnapshot",
+        "ICStable",
+        "ICSystemTasks",
+        "ImageDesk"
+      ]
+    },
+    {
+      "case": "IngressDesk",
+      "module": "IngressDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 8882,
+      "loaded": [
+        "ICCertification",
+        "ICIngress",
+        "IngressDesk"
+      ]
+    },
+    {
+      "case": "KeyDesk",
+      "module": "KeyDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 258,
+      "loaded": [
+        "ICChainKey",
+        "KeyDesk"
+      ]
+    },
+    {
+      "case": "ManagementDesk",
+      "module": "ManagementDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 1364,
+      "loaded": [
+        "ICManagement",
+        "ManagementDesk"
+      ]
+    },
+    {
+      "case": "Market",
+      "module": "Market",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 766,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "Market",
+        "MarketReducers",
+        "ReactorFrame",
+        "Rechain",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "OutcallDesk",
+      "module": "OutcallDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 1422,
+      "loaded": [
+        "ICHttpOutcall",
+        "ICRules",
+        "OutcallDesk"
+      ]
+    },
+    {
+      "case": "ProvisionDesk",
+      "module": "ProvisionDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 236,
+      "loaded": [
+        "ICInstall",
+        "ICManagement",
+        "ICProvision",
+        "ICRules",
+        "ProvisionDesk"
+      ]
+    },
+    {
+      "case": "QueryDesk",
+      "module": "QueryDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 42,
+      "loaded": [
+        "ICCycles",
+        "ICQuery",
+        "ICRules",
+        "QueryDesk"
+      ]
+    },
+    {
+      "case": "RecoveryDesk",
+      "module": "RecoveryDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 2895,
+      "loaded": [
+        "ICRules",
+        "Recovery",
+        "RecoveryDesk"
+      ]
+    },
+    {
+      "case": "ResourceDesk",
+      "module": "ResourceDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 486,
+      "loaded": [
+        "ICManagement",
+        "ICResources",
+        "ICSystemAPI",
+        "ResourceDesk"
+      ]
+    },
+    {
+      "case": "SnapshotDesk",
+      "module": "SnapshotDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 22,
+      "loaded": [
+        "ICManagement",
+        "ICSnapshot",
+        "SnapshotDesk"
+      ]
+    },
+    {
+      "case": "StableDesk",
+      "module": "StableDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 180,
+      "loaded": [
+        "ICRules",
+        "ICStable",
+        "StableDesk"
+      ]
+    },
+    {
+      "case": "StopDuringHttp",
+      "module": "StopDuringHttp",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 20,
+      "loaded": [
+        "ICHttpOutcall",
+        "ICManagement",
+        "ICRules",
+        "StopDuringHttp"
+      ]
+    },
+    {
+      "case": "UpgradeDesk",
+      "module": "UpgradeDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 152,
+      "loaded": [
+        "ICInstall",
+        "ICManagement",
+        "UpgradeDesk"
+      ]
+    },
+    {
+      "case": "VisibilityDesk",
+      "module": "VisibilityDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 202,
+      "loaded": [
+        "ICManagement",
+        "ICVisibility",
+        "VisibilityDesk"
+      ]
+    },
+    {
+      "case": "WakeDesk",
+      "module": "WakeDesk",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 344,
+      "loaded": [
+        "ICRules",
+        "ICSystemTasks",
+        "WakeDesk"
+      ]
+    },
+    {
+      "case": "OwnerChecks",
+      "module": "OwnerChecks",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 74,
+      "loaded": [
+        "Nested",
+        "OwnerChecks",
+        "OwnerLaws",
+        "Rechain"
+      ]
+    },
+    {
+      "case": "Bank",
+      "module": "ReducerGraph",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 7,
+      "loaded": [
+        "Bank",
+        "Rechain",
+        "ReducerGraph"
+      ]
+    },
+    {
+      "case": "SequenceGraph",
+      "module": "ReducerGraph",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 15,
+      "loaded": [
+        "OwnerSequences",
+        "ReducerGraph",
+        "SequenceGraph"
+      ]
+    },
+    {
+      "case": "StreetRows",
+      "module": "ReducerGraph",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 74,
+      "loaded": [
+        "Nested",
+        "OwnerIndexes",
+        "OwnerLaws",
+        "Rechain",
+        "ReducerGraph",
+        "StreetRows"
+      ]
+    },
+    {
+      "case": "ExpiryReachable",
+      "module": "TransactionExpiry",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 190,
+      "loaded": [
+        "TransactionExpiry"
+      ]
+    },
+    {
+      "case": "ExpiryStep",
+      "module": "TransactionExpiry",
+      "outcome": "checked",
+      "expectedViolation": null,
+      "distinctStates": 1000,
+      "loaded": [
+        "TransactionExpiry"
+      ]
+    },
+    {
+      "case": "ExpiryNeverAtExpiry",
+      "module": "TransactionExpiry",
+      "outcome": "witness",
+      "expectedViolation": "NeverAtExpiry",
+      "distinctStates": 188,
+      "loaded": [
+        "TransactionExpiry"
+      ]
+    },
+    {
+      "case": "ExpiryNeverLate",
+      "module": "TransactionExpiry",
+      "outcome": "witness",
+      "expectedViolation": "NeverLate",
+      "distinctStates": 189,
+      "loaded": [
+        "TransactionExpiry"
+      ]
+    },
+    {
+      "case": "ExpiryNeverLateUnapplied",
+      "module": "TransactionExpiry",
+      "outcome": "witness",
+      "expectedViolation": "NeverLateUnapplied",
+      "distinctStates": 159,
+      "loaded": [
+        "TransactionExpiry"
+      ]
+    },
+    {
+      "case": "ExpiryDropLive",
+      "module": "TransactionExpiry",
+      "outcome": "control",
+      "expectedViolation": "AtMostOnce",
+      "distinctStates": 117,
+      "loaded": [
+        "TransactionExpiry"
+      ]
+    },
+    {
+      "case": "ExpirySkipExpiry",
+      "module": "TransactionExpiry",
+      "outcome": "control",
+      "expectedViolation": "AtMostOnce",
+      "distinctStates": 138,
+      "loaded": [
+        "TransactionExpiry"
+      ]
+    },
+    {
+      "case": "NeverReplayed",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverReplayed",
+      "distinctStates": 120,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverCleanedAfterEffect",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverCleanedAfterEffect",
+      "distinctStates": 29,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverStranded",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverStranded",
+      "distinctStates": 11,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverBlocked",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverBlocked",
+      "distinctStates": 48,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverTimedOutLive",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverTimedOutLive",
+      "distinctStates": 7,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverReplyBeforeAck",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverReplyBeforeAck",
+      "distinctStates": 32,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverLateCommit",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverLateCommit",
+      "distinctStates": 37,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverRefused",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverRefused",
+      "distinctStates": 3,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverReconciled",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverReconciled",
+      "distinctStates": 61,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverRetryRace",
+      "module": "AsyncDelivery",
+      "outcome": "witness",
+      "expectedViolation": "NeverRetryRace",
+      "distinctStates": 15,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "ForgetPrefix",
+      "module": "AsyncDelivery",
+      "outcome": "control",
+      "expectedViolation": "AtMostOnce",
+      "distinctStates": 124,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "BlindRetry",
+      "module": "AsyncDelivery",
+      "outcome": "control",
+      "expectedViolation": "NoBlindRetry",
+      "distinctStates": 62,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "FreeOnTimeout",
+      "module": "AsyncDelivery",
+      "outcome": "control",
+      "expectedViolation": "CallbackAccounting",
+      "distinctStates": 7,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "CommitTrap",
+      "module": "AsyncDelivery",
+      "outcome": "control",
+      "expectedViolation": "TrapPreservesFrame",
+      "distinctStates": 12,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "Overtake",
+      "module": "AsyncDelivery",
+      "outcome": "control",
+      "expectedViolation": "RequestOrder",
+      "distinctStates": 33,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NoAckFairness",
+      "module": "AsyncDelivery",
+      "outcome": "control",
+      "expectedViolation": "EventuallyClassified",
+      "distinctStates": 238,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "NeverShipped",
+      "module": "Order",
+      "outcome": "witness",
+      "expectedViolation": "NeverShipped",
+      "distinctStates": 62,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "ShipOnAck",
+      "module": "Order",
+      "outcome": "control",
+      "expectedViolation": "PaidBeforeShipping",
+      "distinctStates": 25,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "Order",
+        "ReactorFrame",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "MarketNeverSettled",
+      "module": "Market",
+      "outcome": "witness",
+      "expectedViolation": "NeverSettled",
+      "distinctStates": 64,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "Market",
+        "MarketReducers",
+        "ReactorFrame",
+        "Rechain",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "OutcallDeskNeverAgedQuorum",
+      "module": "OutcallDesk",
+      "outcome": "witness",
+      "expectedViolation": "NeverAgedQuorum",
+      "distinctStates": 360,
+      "loaded": [
+        "ICHttpOutcall",
+        "ICRules",
+        "OutcallDesk"
+      ]
+    },
+    {
+      "case": "CheckoutNeverRecovered",
+      "module": "Checkout",
+      "outcome": "witness",
+      "expectedViolation": "NeverRecovered",
+      "distinctStates": 276,
+      "loaded": [
+        "Checkout",
+        "ICRCLedger",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "HistoryReaderNeverArchivedRead",
+      "module": "HistoryReader",
+      "outcome": "witness",
+      "expectedViolation": "NeverArchivedRead",
+      "distinctStates": 424,
+      "loaded": [
+        "HistoryReader",
+        "ICRCHistory"
+      ]
+    },
+    {
+      "case": "LedgerDeskNeverSpent",
+      "module": "LedgerDesk",
+      "outcome": "witness",
+      "expectedViolation": "NeverSpent",
+      "distinctStates": 48,
+      "loaded": [
+        "ICRCLedger",
+        "LedgerDesk"
+      ]
+    },
+    {
+      "case": "PairedOrdersNeverRetry",
+      "module": "PairedOrders",
+      "outcome": "witness",
+      "expectedViolation": "NeverRetry",
+      "distinctStates": 466,
+      "loaded": [
+        "ICRCLedger",
+        "PairedOrders",
+        "Recovery"
+      ]
+    },
+    {
+      "case": "PairedOrdersNeverFenced",
+      "module": "PairedOrders",
+      "outcome": "witness",
+      "expectedViolation": "NeverFenced",
+      "distinctStates": 477,
+      "loaded": [
+        "ICRCLedger",
+        "PairedOrders",
+        "Recovery"
+      ]
+    },
+    {
+      "case": "MarketShipOnAck",
+      "module": "Market",
+      "outcome": "control",
+      "expectedViolation": "PaidBeforeSale",
+      "distinctStates": 27,
+      "loaded": [
+        "AsyncDelivery",
+        "ICCall",
+        "Market",
+        "MarketReducers",
+        "ReactorFrame",
+        "Rechain",
+        "TaktRemote"
+      ]
+    },
+    {
+      "case": "CheckoutRefundOnTrap",
+      "module": "Checkout",
+      "outcome": "control",
+      "expectedViolation": "NoDoublePayout",
+      "distinctStates": 19,
+      "loaded": [
+        "Checkout",
+        "ICRCLedger",
+        "ICRules"
+      ]
+    },
+    {
+      "case": "OutcallDeskFirstShare",
+      "module": "OutcallDesk",
+      "outcome": "control",
+      "expectedViolation": "Quorum",
+      "distinctStates": 51,
+      "loaded": [
+        "ICHttpOutcall",
+        "ICRules",
+        "OutcallDesk"
+      ]
+    },
+    {
+      "case": "PairedOrdersReplayPost",
+      "module": "PairedOrders",
+      "outcome": "control",
+      "expectedViolation": "SinglePost",
+      "distinctStates": 107,
+      "loaded": [
+        "ICRCLedger",
+        "PairedOrders",
+        "Recovery"
+      ]
+    }
+  ]
+}

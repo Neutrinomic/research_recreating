@@ -1,0 +1,2 @@
+App model check failed: Invariant IndependentDelivery is violated. See Safety.log and summary.json. See /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Credit
+cdk-rsx: model runner failed (exit status: 1). See /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/delivery-Credit

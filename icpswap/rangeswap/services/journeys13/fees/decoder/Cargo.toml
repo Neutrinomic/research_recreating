@@ -1,0 +1,16 @@
+[package]
+name = "fee-page-decoder"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "fee-page-decoder"
+path = "main.rs"
+
+[dependencies]
+cdk-rsx-wire = "=0.1.5"
+ic_principal = { version = "=0.1.5", features = ["serde"] }
+serde = { version = "=1.0.230", features = ["derive"] }

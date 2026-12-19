@@ -1,0 +1,4873 @@
+{
+  "status": "design-checked",
+  "implementation": "unresolved",
+  "designOnly": true,
+  "qualified": false,
+  "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "inputs": {
+    "proof/allowance/AllowancePull.cfg": "7d4379ce308bb616fe1c1d4e5d19a2a79f89200ecd7a81d7ea410a3ea9c92244",
+    "proof/allowance/AllowancePull.tla": "04af0482d97b04c96707d034ca9ac630541cecaf2e5e6da1cc89ba674f3bd31b",
+    "proof/allowance/Forget.cfg": "f456f8c18a9c977cef99cc00c34493a46a622268a508e29b2c8c05b8cea130a7",
+    "proof/allowance/Overwrite.cfg": "e07916e098feacd38874a3db0682202d946a2c406e6c98d36bd2d68cd598a8e9",
+    "proof/allowance/README.md": "65db15ec95a01b5c85380ccb85d6ff023fff2b09b1594ab80cc20d8d9a023a2f",
+    "proof/allowance/Refresh.cfg": "fd8f13c90946c82676661433d2b82d3eed31fd5a82967c008317ba3e891120e1",
+    "proof/allowance/Refusal.cfg": "17f948174b5748d6cb6687834c89a800032a9905eb5f8ce7e47d947560676bae",
+    "proof/allowance/Reprice.cfg": "eea08edb4eeb7df791d357c76c0557229759e644052cbe0fedf5907dbefabbf0",
+    "proof/allowance/WrongOwner.cfg": "5d11e3e24e7d81efec61c48dd23acde197be1f6128cbe156f0801c11db55265d",
+    "proof/archive/ArchiveHandoff.cfg": "bc369b6b8d8848f98e54cbf6ce662d9e5f5db3d7646109e32bc0bfa9dea3ed56",
+    "proof/archive/ArchiveHandoff.tla": "e2017c0f02c9db1f430a565201840f96ba98e3ec21dba79836cdd002345cf296",
+    "proof/archive/GrowingQueue.cfg": "632bca646578bf4f645932cab744a63ed1a5a9f995b8761d18ccc39dc932d4ea",
+    "proof/archive/IgnoreFull.cfg": "7b615d6d6e8d8387a74455dfea52823f0b26fe21ad48f446ff5388b45cf3b9d4",
+    "proof/archive/README.md": "70fb0e42d3ed2d05f28cc5e01f3c01acfaab76e87efbaab30b02639a3d6294e6",
+    "proof/archive/StaleAfterStore.cfg": "7e24e4efe830e70ab8661a1a5b5d2aef5424f3408ba6352c96d231e5b52b6009",
+    "proof/arithmetic/README.md": "49b489cb20e92a4aceff35b460706544c10d9f42aa0261e0bb1d196f3c090721",
+    "proof/arithmetic/Settlement.smt2": "4b9f87863ab6de50e91dbb7fd128bc60704227df8cdf33c75175280023772eb6",
+    "proof/arithmetic/VaultCeiling.smt2": "a553e80b3a09b0aa1a2b3c6e04f576b91de8235bf4bda65dcc6b6d5f9f924a32",
+    "proof/arithmetic/VaultFloor.smt2": "6273bab2ba574d1c07a8de4a11dcee43eeb51e31c4f1645d4e11ee296854e714",
+    "proof/arithmetic/check.py": "178c4e1837f64b5dbc14b337b1ac92a09d60581989662e143a13952fc94aa3fc",
+    "proof/book/CountDust.cfg": "7fddc45b7ffc5354ed0001271f6e6ea7c2cf60ff69a94d880ec06b9fa123e678",
+    "proof/book/MakerBook.cfg": "2d762a2148a81bd644bb56dbc929a948bb85e05a046a3289a199c19c08d78f4f",
+    "proof/book/MakerBook.tla": "5bca95b31ec5513355f76081c09d53d32e04a2ef81bea2eac73793a7f779aca8",
+    "proof/book/README.md": "55767fc082cb43d75a65285f09dfb76f990b832bda57bf0dace96bde4d5f085c",
+    "proof/book/ReverseId.cfg": "0c1e8d7aa565dd6af0ec701c191bbc563efb0ac250850902997c020dbd60e375",
+    "proof/consent/Consent.cfg": "d9bf93f56ca7a9bf4cde07f03eadcc6cf4dd5da3b5efc166de487efbbecedd4b",
+    "proof/consent/Consent.tla": "8b39a2fa8520abd43ee1275b6fe79778ff135a70a0f9b4d4a9468a9f1548a58a",
+    "proof/consent/DoubleSend.cfg": "c7da734fa88c73c5f4583009419c18065fa9057e070e1a0a66a8e10c2afabb90",
+    "proof/consent/LostReply.cfg": "91a42f1149244ce7c02ed9fe8e3233d94980454fb3f082be0e641019f734191d",
+    "proof/consent/OldPoll.cfg": "15d9e792902168ece059f7127a9370edec64f5def5608224e74354d61dd6bed8",
+    "proof/consent/Payload.cfg": "3bae6991388d9f07d5816d12ae6c5f9b524b4993523fa5a6e4d90e0d9f815ab7",
+    "proof/consent/README.md": "50b93393bd9d7d669df17d3267aa69dc75fb6bedef75c3640acc19ba5fb4662f",
+    "proof/consent/Resume.cfg": "5298c19814abb63e622254e42db5916e4a9fa0680b9465798485e53cd729921e",
+    "proof/consent/WrongAccount.cfg": "f1be37b7d68c37c6f8860b7fee6435976175b3357f627f36fbae3820b67832b2",
+    "proof/custody/Custody.cfg": "e1d9fb18d69d705c60c62e0d29daa263e91e7aaa088bf4acaeb02d26a0cf1408",
+    "proof/custody/Custody.tla": "7000a1bda7e4625a7e4cb04f05507432a505bde89eecaec22a3c415fa54b0a1f",
+    "proof/custody/README.md": "99e08c9fc0dc92ed26cc1fae0c9c8315a83393de3939d36fbfbf46005a4902e3",
+    "proof/custody/fee.cfg": "8060cd1b2e44ca1be0375886a7d57d5d4928492e73b7e02b63a1d475e481d26b",
+    "proof/custody/forget.cfg": "dd38963d567fea577256d2d4b397434fe879af697aaf54fa5bf9129e418203b7",
+    "proof/custody/grant.cfg": "1b8bfe5b734009d9ab9b6697bf6e5277732674afcb9f7abdc05693b8495313c4",
+    "proof/custody/net.cfg": "40f30b2885ac0091650b1ae76079e49e26e9a557cecd9b3ec303ab74b26828f1",
+    "proof/custody/pause.cfg": "ad74361ffcfbaa318738a892df0ac135661d294049e94296136b62f3ad61bdd5",
+    "proof/custody/repeat.cfg": "a1737ab4e2cae1b49711a72ab91f2074e92e2c7721139221e6aac31da5e6dc20",
+    "proof/custody/timeout.cfg": "d9407cb9f17b60e029276a5432d2b9f7f31c0d7c4bd40d9e2f64070324d94c06",
+    "proof/custody/unit.cfg": "22bb3babc763486b6d3d5eede77a993dfbeb44baa69cd9e3433538e5ada98dc8",
+    "proof/departure/Departure.cfg": "e1b81c6d84c2fe1eb3a805ac711f33c9447d7430d2c625521c13614f4577ecff",
+    "proof/departure/Departure.tla": "cacec91487c86fca1f936f18e96a88eaac4aa3bd6d1d616021f6c7da73b92a0c",
+    "proof/departure/README.md": "fdd93a2f530e326a2a9ab271cf4943b23b27b39e84ed2bc5cabeb428ac5d8ce5",
+    "proof/departure/lateFill.cfg": "e9580191da4cb87e8706594e0b7ef83c22d52c2720efea4598bed50556d43734",
+    "proof/departure/none-progress.cfg": "d060c5119dddf938acd21597dc3da5220606bb5b0a078282d73a081fa3800ecb",
+    "proof/departure/refund.cfg": "d6ec864196f62875b5917974ab2491b2fd9fe6e650ea192eb084a15289d6f7df",
+    "proof/departure/retry.cfg": "a846d1cdd967034503d59b402ac9b35c148658578c05b40b537d74b8388784d8",
+    "proof/departure/skip.cfg": "dc10b9cfa074e5980b57b4af76d26de769dcc81c2cfa38c7de79bb299541b75c",
+    "proof/departure/stale.cfg": "bf68c75729fac60b7eb1d3724c01ab09b84aabfffa9ca3afd925e1b7f8240d42",
+    "proof/departure/stall-progress.cfg": "2e1a466faaf954f987e2388d87cb0d2c4e5c992e0b7a7ade2059f36adfb31544",
+    "proof/departure/touch.cfg": "fd3df3d4f71d3c8da00fa022c0095655ddb4a76f73023fb6be39d1f0e7701d25",
+    "proof/deposit/Deposit.cfg": "9e8d3dad8b47775f198262ea4dfab3cf749fa08a4a6ae1eb344c2443a56483b2",
+    "proof/deposit/Deposit.tla": "3806e8bd8ea1ef3963c4628ecd563a7366196cf7750a6a79940754dc5aa53dd4",
+    "proof/deposit/README.md": "a844388d896701a93d6ff832a5fd0d26ef3cf96baf9ec5be64b05a9d8e2178c0",
+    "proof/deposit/amount.cfg": "f344e851d429b804ed727a1e8dff311d47fb749625e608fe17718d29ebbe936e",
+    "proof/deposit/blind.cfg": "de1046d81ee28d056d47eb3564dd54ecea34ff2bdc566d335e13f23d67f3fd8b",
+    "proof/deposit/early.cfg": "254d0bde5b6e622856b2690b2eb57b0ecc715de4a09781eb428e84902de82272",
+    "proof/deposit/fee.cfg": "0a552cedf2d1cc02db109c6fb52ef61a04d45dd0fb46ea66e680e5d9286eada9",
+    "proof/deposit/forget.cfg": "f425307ea0023af6e21d58098b80dd063911eb4dd9fe0278353a1c7abedd891b",
+    "proof/deposit/memo.cfg": "3bf7199ef9b5ed853ab029cb748df18de67d17778e43e62a052abe5066de445b",
+    "proof/deposit/old.cfg": "ae0c30ec2ad4d834d4001b81502c16721f4ef9279fa6a9df00093432a8a30a2d",
+    "proof/deposit/owner.cfg": "67775dc266cda5b48625fe2459c71b49355dde6186a317d90a46ae48428318ba",
+    "proof/deposit/payer.cfg": "e03936874e9d25327f28222d237a3250207aa573e67cb9263f76fba3ca4b1720",
+    "proof/deposit/reuse.cfg": "0b2c6c2c821a5e903029bf239a7e80dd12f2fab39ee705d9337489909f32895b",
+    "proof/deposit/scope.cfg": "1da5640e6d281496143f836ddc4348d8e6676f31db13ec4b742a8347f6e14eee",
+    "proof/deposit/staleClaim.cfg": "a86f5a9633c5ef3f31ab229619c06e37013b966194c0c583c259bb3aef31a4bc",
+    "proof/deposit/target.cfg": "db7521a3d569fbbff61ae619167ead080a4dfcdde21ac4110dd387a50253b900",
+    "proof/deposit/userKey.cfg": "9d1e56b2e0488b2d93d53a05639cc99f26c89d942e93280c93f222e60bbff021",
+    "proof/deposit/walk.cfg": "3b50ac699717069acae9577c669eaa34f9046b2e5739996320b9964cc6e316d4",
+    "proof/funding/CompleteOnAck.cfg": "d498542062983663e7f3f533fc6836512d6086907b27e7d00a03ff078e6f2d64",
+    "proof/funding/Funding.cfg": "6c735ca46644b9c447862eb2601982dc4ee6e5292d9e28ea3a1f4ac79e4d66c7",
+    "proof/funding/Funding.tla": "3a7ca37128a661419e6ae192379a11b935afc289e7d874b4ec5415da39b46aed",
+    "proof/funding/Payee.cfg": "5aafb358a718d34e54d5f256cb733a4f48544409f794d2343c860e60784036cd",
+    "proof/funding/README.md": "eb84f7c735efa6ed4abfbdf3c122978bbe7d4fcb42f0781c060dfecfeb19abbb",
+    "proof/funding/Reuse.cfg": "cd33747da3d3ad3e52600bbe5e5049b9def328b89ec4565adb3b0a34bbb8cf45",
+    "proof/funding/Trap.cfg": "0be59f903d36a14428bf2952daf2cdd9fef8de99c847c4a815532faa148ae359",
+    "proof/funding/Trust.cfg": "3c7fc6413178686a51c38e9877b21c2c2981efd7a3000bb9a65a204b8d78d11d",
+    "proof/holds/ClearAll.cfg": "cff7ab00ba7306bc427bc4c301fe9068fff33c3c1e088a5889d18966d0f94e90",
+    "proof/holds/IgnoreHolds.cfg": "2a2b639c4b49701b181065d45c0638b782a1442a8dc26c650f7d4dd34c66d9a0",
+    "proof/holds/README.md": "8d5555c503ffe9dd3709832e26e3af97869e4ad9753c6e0eddcd1df82bad3982",
+    "proof/holds/WalletHolds.cfg": "a135f96b4dc283940d53d842cbfe9ae79bfb0a9a262ddb44a8dc462c2d70f147",
+    "proof/holds/WalletHolds.tla": "d29f37f6f19a6a3205224fd469ddc0d536582bd112a1acb3e25f34420ad52428",
+    "proof/incentives/README.md": "1a3361a851fb854cc2050cb8723ae1b6e21715902544b504047a8686ae8c5c98",
+    "proof/incentives/check.py": "330e65e2d092f570727af0468e77ed60207a07a3ad96261c0c66f3bd5a5da391",
+    "proof/insurance/Insurance.smt2": "ed6bdec65dc471d56f875420fa9800f6d1fb470fda8d84d48268d30c035a3030",
+    "proof/insurance/README.md": "b7fb7ffadb904bae159523d3d6d8d8c6dcdd130c91e454ee85d00e8705d1509d",
+    "proof/insurance/check.py": "a18bc834feef326c2b45733614b8be960c697379259d0d67db89b6797c908f67",
+    "proof/journey/FundedTrade.cfg": "343634beb237967839b074d19dc5d2ae8738f11db248281a6bc3684d0f95f709",
+    "proof/journey/FundedTrade.tla": "84d4bde0b046e3373e073bfc19c0ef841d12612c7d7aaa272626701df6efaca3",
+    "proof/journey/Premature.cfg": "c69d7f0246eebb72516fa9040b0f035a2671f689b9fb671832e54639a041222e",
+    "proof/modes/Modes.cfg": "ec470bc45c232fe7d0e72c12b92a844014f0b8d56bdfb8434dcd9daa0110fc87",
+    "proof/modes/Modes.tla": "c9c6a7591c9fcd9250233c4a24e95968fa0d197df9d5c7c0b5ae56858dc1c610",
+    "proof/modes/README.md": "89da34335b50d47082640ef1e0f6c9d9430711103bfdf983329243f3b735c0f2",
+    "proof/modes/cross.cfg": "19610a05860027bbee51bd945f28a3c844e39e761f9fa7a9c9ec7091ca40c072",
+    "proof/modes/double.cfg": "6d1ca1700719eb63abda84057a0a0812a70e2e77dee568d1a43767d72ae04a3b",
+    "proof/modes/import.cfg": "0b47769260623290e44cc9d4b82ead801e0115b7f6354f768d67a77b90386266",
+    "proof/modes/shared.cfg": "08b208dd8998a0369416cc7b04b56e363a92d965bce7881c0fcbbf736290915a",
+    "proof/modes/stale.cfg": "b00265d6847efdfea3efd5eb8f2e36d22950a626a52d092d475b850388d83a23",
+    "proof/priority/Append.cfg": "507eb404c7ec2ee3c8310420c4ae00775c3a08ea8c3093452f1f56e8c39c4d81",
+    "proof/priority/Channel.cfg": "987633e8f9dee624ddb5aa9aa092e38d416d6051b3bae2228992ead99f378420",
+    "proof/priority/Dry.cfg": "b43b2f61538e463316249be09a2f23fa7024cecf525ddef9a6ccf1ae73aa11fa",
+    "proof/priority/Equal.cfg": "8230dc7608ab4a41b54b755958dbe1215d1df96382f06bd2137a441c15470991",
+    "proof/priority/IgnoreCancel.cfg": "bef65ae2e081911bfd235482acc0634cae6d4aa05acddaef147349f907a5a87b",
+    "proof/priority/Progress.cfg": "47038f9bdd4f4084014de12102c16b44ae6bcc52796359d9b6cbd026bc8ed196",
+    "proof/priority/README.md": "c636fb689d2c053b4a73b767831de99f88474f76aad0693f5ecab3aacceed181",
+    "proof/priority/RankedPass.cfg": "63914e21c3a37c70f58ab8525ac139dd1b0301771fa95dd721d112dff4cc4b5d",
+    "proof/priority/RankedPass.tla": "fcc6aa96d76d985c451715f7455c44dda88b5801d9be32b8ebc02d44965affd6",
+    "proof/priority/Tier.cfg": "f178552870155da72f284909bf067b50adae90d20a20f621c261ac6f540bdec9",
+    "proof/priority/Truncate.cfg": "5f1318bc6b12804e50e0a9dc4fa032b95a329adcb2698d83631d6decaa7bdb54",
+    "proof/receipts/BareId.cfg": "447cf8e98f4ddae80649ed1f74951016ddcac3e089703c99a21ac71a5749e568",
+    "proof/receipts/README.md": "b1060589e3041c6905069ebedf54b340f5b369c810b66dd40a2834e1664557fb",
+    "proof/receipts/Receipts.cfg": "93c9360fdc3eed38eeeae2477a05c91c92321087f0d4f533b1ea73b7bfc5b3d4",
+    "proof/receipts/Receipts.tla": "259077e7388a713f7c54b53d1a16ef547985af0c9841d7be1cce79aa940494dc",
+    "proof/receipts/SharedKey.cfg": "c74b5ee239109d277e629dd96a1d88e1a49dab3c677f638a6ac4042322c7d013",
+    "proof/reduce/README.md": "91cfd5bd5d230cbf1eaa67c6508210d8daec12278c72c30c1c2e7535e8e51b2f",
+    "proof/reduce/ReduceOnly.cfg": "63375aa0d17e9c751fcfcf5cb4a25e5a51bdf639add083fd3ad3239d19403a77",
+    "proof/reduce/ReduceOnly.tla": "47dc60075cfcf24e6516d700d3aedd35a5406058e5a5adedd2896b0bfc231c8c",
+    "proof/reduce/SharedCap.cfg": "a352c1e344d17f4417f4023a3c91bf52ef94029e71785a50bf2b8885ec3ee1c5",
+    "proof/reduce/StaleSize.cfg": "5febd91a9cb191f56378fe1a03e9647128113df696b2871edd845d8b2bfb1b00",
+    "proof/reduce/WrongEpisode.cfg": "212d21a694414d7f35e1ff56f187704a1601caf50690728f86ddadd3991e5048",
+    "proof/reserves/README.md": "46925c4ebf2e71ecf7dbc62b14e69deea0d329e8958b3af5d761e9da8bc254dc",
+    "proof/reserves/Reserves.smt2": "b446e2504833463f7720d04143fb695236bb8b78c048a829ecdac00914b825ec",
+    "proof/reserves/check.py": "564314ff07369c9515ba00e8d819932b396cd5eb663522a8569cafdd8c45e8fe",
+    "proof/reserves/summary.json": "67f93806aeb0603c51a2f88909543625f67e34d6694514f62d5c6bc468481eaf",
+    "proof/seasons/README.md": "1201101c7ee215e28f47bad7de7ffe7304a25a02ce30e90735eb7a0cc1eecde8",
+    "proof/seasons/Seasons.cfg": "fd32eee7a1e2309087d63c38d7f49d2cd3ce1b0e08d47061b627a6d986739975",
+    "proof/seasons/Seasons.tla": "fc3017155fb0b34f433844912d394fc3df7f4dcd476a9ec7607b31fb110d4fe9",
+    "proof/seasons/fullAmount.cfg": "4f9be8cb1966a0e9d7073516f6af2582db4070c42d899c3510ef5c0379368f4a",
+    "proof/seasons/ignoreHint.cfg": "c862928d89a57431de11360dd4741de23b6ddec5591a000d6eefe1e5ccbcb93c",
+    "proof/seasons/lateAck.cfg": "f8ad69c24ea3111e4bd935bddd347e4d1c7b42c20a7a4f20e1f0beb5b2ad2390",
+    "proof/seasons/oldAck.cfg": "e710438d0b5e1092893df288deeaeb02b56fef834e2f6404f68db2079ff82f82",
+    "proof/seasons/oldClaim.cfg": "e19822279c94919378580b29157752f67cf580583b83ac4828e60e744d3cddce",
+    "proof/solver.py": "a1b96229a628fc883242cde58b44f934fbccb764cc330884f4f317d9f8a29227",
+    "proof/standings/README.md": "ae70f3a909a97f074aae51e9ffa9be59a7d77888342a1b22008c86610f8c9d74",
+    "proof/standings/Standings.cfg": "4629dbd74af5ea9aa1e6c0bbbddbdab53c66b582bdbe22ba1b0abf5022f9292f",
+    "proof/standings/Standings.tla": "5038ec31496b69aa63e2ef6935d7bb406170a5a56082012fd4dfb15daba3cec0",
+    "proof/standings/mixed.cfg": "25b0479f0c47fa86e3cdd9e8927d630f734723ac439ce4f92c78b231d8e2d212",
+    "proof/standings/omit.cfg": "a3bebbd82355c95a8bee17ffd94da2ace8ab97a300831e45b603ff50aa330f49",
+    "proof/standings/partial.cfg": "39fb999b112e35745c16883ba45c8240b393c7fc7f46a62c07ae292d1da9e9bc",
+    "proof/standings/recut.cfg": "0bc99c94a97979b0b5e77659d1ff73d82095d84c7d415bf2e55405c0f712248d",
+    "proof/standings/seed.cfg": "a47ca95003d5b6f1e815d07a5f6d5c33cc2ddb85f6a31f69fa3882da11d7d8db",
+    "proof/standings/split.cfg": "7ca672423ee0d77e8d63b2203dba03db589b0dbdfa08af6d4d3161a5f8df7ed1",
+    "proof/standings/stale.cfg": "773b01b402bb0e941cd7a9772c8bcdba90f54eeec6bd929c802f61c63cb39a74",
+    "proof/swap/CrossSwap.cfg": "eeb6ce3c91484d90b54642edb7b4804469860cd637d3305acf53ac16ef8439fd",
+    "proof/swap/CrossSwap.tla": "07b4949e41fd973774f4d3ba9aa7b4b5ca72bde87fb330063e0028e5bedabee7",
+    "proof/swap/Gross.cfg": "090d8648228167f36107c5c8b558cd8f15ac69b0f2012952bf9e787456718030",
+    "proof/swap/Lower.cfg": "16e20d9c54cdfe50fa2ea0a99e6ef100995bd258e057b80b9291cc1702224632",
+    "proof/swap/NoConsent.cfg": "78fd6895bde97f4c2d93616fe2cb5f5baff3ee6be0f291de7f669f338b3b457d",
+    "proof/swap/PartialFok.cfg": "8deea21ca1e96e8cd5c6a273235d3f5467d745330c9c19dfa1b47ced3ecefea9",
+    "proof/swap/README.md": "395ad7c371486f1c89d4eaa7dc579e97e888aa5448e901e266fba674708538f8",
+    "proof/swap/Trap.cfg": "1838068af43a15d90ef04cfaa2c5c185acdbf45a64faf5f7af5bec81f619ac18",
+    "proof/trade/Alias.cfg": "633fa7525cf94cd9da677e6456433df1c5630138c56cc85a2927ab6cfa0ab1c2",
+    "proof/trade/Equal.cfg": "9b5fb9fa449d77977d4651855669f314e9fa6fe68be13dad9471a20fc81f7e66",
+    "proof/trade/Expiry.cfg": "37806055a2eb072b72a7fc09653e68ec2127b64d0941b8ce0ecc7e899d75e84e",
+    "proof/trade/Flight.cfg": "9c58019ca350b74a000b47df86a1979eedef8c4bb32b4dbf5ed5d7cde7bd054c",
+    "proof/trade/Progress.cfg": "9b9cf9639ff6abe691334cd1d993b26153b03767e6ad3b20853d880318138bfe",
+    "proof/trade/Refund.cfg": "5def7d275fd28c798172995b7db214045148bdcfd858d6479cc7c6ed8a6ac559",
+    "proof/trade/Refusal.cfg": "5ccfb2285ff6922da7a748ed3542a5ce5c74f83fdff0a3ecce0f5f891b6ce62c",
+    "proof/trade/Release.cfg": "435d02c2005a9b0976574aee6ffb439ee76aa7604f8dbbe072cb3ff14faaa750",
+    "proof/trade/SealedTrade.cfg": "e11de5a6cfef2e0be4d9411a406a63c5478c518d55674cb587d1b1474c3de4f2",
+    "proof/trade/SealedTrade.tla": "18c906f8bc41ac87fa057781b515511ea3dd7c047533d20b6d655a9ddece8a31",
+    "proof/trade/Stall.cfg": "a3410a7b2d707b1e28887522932632e5525dc57ad2610323f736f5d2fae026b7",
+    "proof/trade/TradeRules.tla": "cea8e8055a45a2f5022b5f8479f32bb6278d76e6033b060674caa746acb370e9",
+    "proof/trade/Trap.cfg": "d52146ff194945a5c8cebc267b0688325bc298a00144e3a9eb321e31d0031ede",
+    "proof/vault/README.md": "b9db0240f20c9f184cc9ce88f41d1fdb00699489fb66aa20a0aa085ec90092b1",
+    "proof/vault/Vault.smt2": "2382120e6646e46ca6501dd8870e3c7d2687cd9bd29a50191685dbc62b424c0e",
+    "proof/vault/check.py": "528a11d640b4d96d55d2fd0098b0fc5c12d91955129047daad84eceded30f5e3",
+    "proof/verification.toml": "fadb073e822d36f96b2a226a2d909b1a09305489d500f23da3946b6e90db84db",
+    "proof/withdrawal/README.md": "73ae3d4a869a87b814512ee4cb95e4d93a96117d5828784925053fdd9d67c260",
+    "proof/withdrawal/Withdrawal.cfg": "1fae881dd645f38a10d3b4e2adabf2f765b95fb96a8470c8e8fbc8cfd9e57a8d",
+    "proof/withdrawal/Withdrawal.tla": "45a2b420a05107419426d78e6d89e173bb80f6c6abb06489bd5bbfc17d4e4c28",
+    "proof/withdrawal/caller.cfg": "6460c3e5432b94d2d796780f223a3ee9e9a131c97e2b6afad0b705a19568b7ea",
+    "proof/withdrawal/early.cfg": "3d1f2c431920bb891a13c703811e34013077f0faf6dc2f4b4d44bebfedb79883",
+    "proof/withdrawal/expired.cfg": "6fb482fcb015b56324ebd6d12199bd514bf92cf4ce7c21521e623956da673e2a",
+    "proof/withdrawal/fee.cfg": "7328377b8255609cf24cfdc38453b367c78e62a65d2c9d29e02ba483f25f86fa",
+    "proof/withdrawal/rebuild.cfg": "e586dae933d5c7fd3db65ae2d027ea7f7217d7a9791b7eccd225203031382aa5",
+    "proof/withdrawal/retryRefusal.cfg": "7fc5f6c10dcbc712b45b420b01533382a85f1867ccfc0a8f2c43631eb893ade5",
+    "proof/withdrawal/stale.cfg": "4d2660f6446800381b47686d1bae92ee52bf97601786d9f79a379ae1e9ab61a5"
+  },
+  "claims": [
+    {
+      "id": "ExactTrade",
+      "property": "A sealed bid has exactly one hold. At release, only the funded ask can settle. The quantity, wallet balances, fee split and replayed record agree through cancellation and retry.",
+      "assumptions": [
+        "One venue, registered L0 buyer with 250 ICPUSD, L0 seller with 1 SOL, one 2 SOL bid at 101, one ask at 100. No other liquidity.",
+        "Prices and amounts for this fixture are exact in milli-ICPUSD and whole SOL. The private command history starts empty.",
+        "The only placement key belongs to the buyer. A retry uses the same payload. The seller may pull the ask before release."
+      ],
+      "checks": [
+        "accounting",
+        "extra-refund"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "accounting",
+        "status": "bounded",
+        "target": "ic",
+        "module": "SealedTrade",
+        "operator": "ExactTrade",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICClock",
+          "ICIngress",
+          "ICRules",
+          "Naturals",
+          "Rechain",
+          "SealedTrade",
+          "Sequences",
+          "TLC",
+          "TradeRules"
+        ],
+        "standards": [],
+        "configSha256": "e11de5a6cfef2e0be4d9411a406a63c5478c518d55674cb587d1b1474c3de4f2",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 10948,
+        "witnesses": [
+          "NeverPartialCancel",
+          "NeverMakerExit",
+          "NeverRetry",
+          "NeverLostRecovery",
+          "NeverBusy",
+          "NeverRollback"
+        ]
+      }
+    },
+    {
+      "id": "ReleasePolicy",
+      "property": "Fresh execution requires a later dispatch. Timeout waits 15 seconds. The owner can cancel exactly through valid handles during permitted windows. Refusals and trapped callbacks preserve the recorded state. User expiry at or before a release prevents settlement.",
+      "assumptions": [
+        "Ordered age classes represent 0, 1 second, 3 seconds minus 1 ns, 3 seconds, 15 seconds minus 1 ns and 15 seconds. The user deadline is absent or 3 seconds. Time stops when staging ends. Later resting expiry and alias eviction are outside this model.",
+        "An accepted feed has constant mark 100. A prior or equal fetch may reply out of order. Fresh callback and users-only timeout are separate turns. The 2 percent fallback collar is nonbinding. A trap consumes the single newer fetch lane. A guard stranded by failed cleanup is outside this model.",
+        "A later fetch blocks staged cancellation from age 3 until it resolves or age 15. The buyer and seller try placement handle 1, release handle 2 and unknown handle 3. Resting orders have no commitment lock."
+      ],
+      "checks": [
+        "timing",
+        "equal-dispatch",
+        "unknown-cancel-handle",
+        "cancel-during-fetch",
+        "cancel-refusal-write",
+        "callback-trap-write",
+        "expiry-off-by-one"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "timing",
+        "status": "bounded",
+        "target": "ic",
+        "module": "SealedTrade",
+        "operator": "ReleasePolicy",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICClock",
+          "ICIngress",
+          "ICRules",
+          "Naturals",
+          "Rechain",
+          "SealedTrade",
+          "Sequences",
+          "TLC",
+          "TradeRules"
+        ],
+        "standards": [],
+        "configSha256": "435d02c2005a9b0976574aee6ffb439ee76aa7604f8dbbe072cb3ff14faaa750",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 10948,
+        "witnesses": [
+          "NeverOld",
+          "NeverEqual",
+          "NeverLocked",
+          "NeverStagedCancel",
+          "NeverTimeoutCancel",
+          "NeverRefused",
+          "NeverPartialCancel",
+          "NeverBeforeLock",
+          "NeverBeforeTimeout",
+          "NeverOriginalCancel",
+          "NeverReleasedCancel",
+          "NeverUnknownHandle",
+          "NeverEarlyHandle",
+          "NeverForeignResting",
+          "NeverDeadline",
+          "NeverTimeoutExpiry",
+          "NeverBeforeDeadline",
+          "NeverRollback"
+        ]
+      }
+    },
+    {
+      "id": "LeavesSeal",
+      "property": "An accepted bid eventually leaves staging, even if the fresh price callback never arrives.",
+      "assumptions": [
+        "Weak fairness for clock ticks and successful timeout servicing. No fairness for user actions or price delivery.",
+        "The fixture permits a users-only release at age 15. Resting orders may wait indefinitely. No progress claim for an unavailable venue."
+      ],
+      "checks": [
+        "progress",
+        "missing-timeout"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "progress",
+        "status": "bounded",
+        "target": "ic",
+        "module": "SealedTrade",
+        "operator": "LeavesSeal",
+        "propertyKind": "temporal",
+        "loadedModules": [
+          "FiniteSets",
+          "ICClock",
+          "ICIngress",
+          "ICRules",
+          "Naturals",
+          "Rechain",
+          "SealedTrade",
+          "Sequences",
+          "TLC",
+          "TradeRules"
+        ],
+        "standards": [],
+        "configSha256": "9b9cf9639ff6abe691334cd1d993b26153b03767e6ad3b20853d880318138bfe",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 10948,
+        "witnesses": [
+          "NeverFallback"
+        ]
+      },
+      "progress": "design-only"
+    },
+    {
+      "id": "ExactFunding",
+      "property": "A completed simulated claim has exactly one recorded 250-unit credit backed by its matching ledger transfer. Neither retries nor a transport acknowledgement duplicate or complete the credit.",
+      "assumptions": [
+        "One admitted reservation, player, adapter, token and season with a fixed request per route. Fees burn one unit per ledger operation.",
+        "An authenticated ledger and receipt lookup, externally checked certificate verdicts, a symbolic digest and a complete one- or two-block history.",
+        "Three ledger clock readings, at most two payment attempts, one Reactor stream and a single Takt remote task. Delivery and recovery can stall."
+      ],
+      "checks": [
+        "funding",
+        "funding-ack",
+        "wrong-beneficiary",
+        "skip-trust",
+        "commit-on-trap",
+        "reuse-reservation"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "funding",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Funding",
+        "operator": "ExactFunding",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "Funding",
+          "ICCall",
+          "ICRCHistory",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "ReactorFrame",
+          "Rechain",
+          "Sequences",
+          "TLC",
+          "TaktRemote"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "6c735ca46644b9c447862eb2601982dc4ee6e5292d9e28ea3a1f4ac79e4d66c7",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 16463,
+        "witnesses": [
+          "NeverDirect",
+          "NeverRecovered",
+          "NeverUncertain",
+          "NeverRefused",
+          "NeverExpiredRetry",
+          "NeverLate",
+          "NeverUntrusted",
+          "NeverStale",
+          "NeverWrongLedger",
+          "NeverOverlap"
+        ]
+      }
+    },
+    {
+      "id": "FundedBeforeTrading",
+      "property": "Trading can begin only after one verified exchange credit. A transport ACK alone gives no purchasing power. Spending and fees reconcile to ledger backing.",
+      "assumptions": [
+        "Compose the single simulated 250-unit funding claim with the L0 trade at 1000 milli-ICPUSD per whole ledger unit.",
+        "After projecting a committed claim its ledger entry and exchange receipt remain immutable. No subsequent funding, withdrawals or season changes.",
+        "One beneficiary maps to the buyer. No AMM, concurrent market or other deposit. This checks safety and possible completion."
+      ],
+      "checks": [
+        "journey",
+        "spend-on-ack"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "journey",
+        "status": "bounded",
+        "target": "ic",
+        "module": "FundedTrade",
+        "operator": "FundedBeforeTrading",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "FundedTrade",
+          "Funding",
+          "ICCall",
+          "ICClock",
+          "ICIngress",
+          "ICRCHistory",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "ReactorFrame",
+          "Rechain",
+          "SealedTrade",
+          "Sequences",
+          "TLC",
+          "TaktRemote",
+          "TradeRules"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "343634beb237967839b074d19dc5d2ae8738f11db248281a6bc3684d0f95f709",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 38359,
+        "witnesses": [
+          "NeverEarlyAck",
+          "NeverFundedTrade"
+        ]
+      }
+    },
+    {
+      "id": "WalletSafety",
+      "property": "Two staged bids on one wallet retain their own holds. Only free quote can be withdrawn. Cancellation, fills and retries conserve both assets and fees, and committed keys appear at most once in replayable history.",
+      "assumptions": [
+        "One authenticated play buyer starts with 240 ICPUSD. Two indivisible 1 SOL bids at 101 and 102 compete with simulated withdrawals of 240, 36.797 and 50 ICPUSD. One L0 seller funds 2 SOL at 100.",
+        "Each operation and ID has fixed arguments for one season. Refusals leave no receipt. Successful retries reuse the same key. Release and cancellation eligibility are supplied by the venue.",
+        "No fractional sizing, competing maker, external ledger, production withdrawals, or progress claim."
+      ],
+      "checks": [
+        "wallet-holds",
+        "withdraw-locked-funds",
+        "clear-unrelated-hold"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "wallet-holds",
+        "status": "bounded",
+        "target": "ic",
+        "module": "WalletHolds",
+        "operator": "WalletSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICRules",
+          "Naturals",
+          "Rechain",
+          "Sequences",
+          "TLC",
+          "WalletHolds"
+        ],
+        "standards": [],
+        "configSha256": "a135f96b4dc283940d53d842cbfe9ae79bfb0a9a262ddb44a8dc462c2d70f147",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 2444,
+        "witnesses": [
+          "NeverExact",
+          "NeverShortBid",
+          "NeverCancelRetry",
+          "NeverTwoFills",
+          "NeverDrawRetry",
+          "NeverRetryAfterSpend",
+          "NeverBothRolledBack"
+        ]
+      }
+    },
+    {
+      "id": "BookPriority",
+      "property": "Each committed match uses the best eligible resting price, then earliest time and lowest ID. Passed self and unfunded makers are cancelled, expired and excluded makers survive. A failed fill-or-kill changes no maker or trade.",
+      "assumptions": [
+        "One fresh release in either direction, fully funded taker requesting 1\u20134 lots, four distinct one-lot orders at two prices with one timestamp tie. The cap admits the best level alone or both.",
+        "One additional buy asks for 20 tokens plus one raw unit. At prices 0.50 and 0.51, the last unit has zero gross quote and cannot settle.",
+        "Independent funding per external maker. Eligibility varies at the first two positions. A visit costs one step including skips, with 2 or 4 available. No pending locks, margin draws or balance changes between visits.",
+        "The entire tentative walk is private until a single IC commit. This checks execution priority and refusal, excluding reservation release, fee arithmetic, notices and outside calls."
+      ],
+      "checks": [
+        "maker-order",
+        "reverse-id",
+        "count-dust"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "maker-order",
+        "status": "bounded",
+        "target": "ic",
+        "module": "MakerBook",
+        "operator": "BookPriority",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICRules",
+          "MakerBook",
+          "Naturals",
+          "Sequences"
+        ],
+        "standards": [],
+        "configSha256": "2d762a2148a81bd644bb56dbc929a948bb85e05a046a3289a199c19c08d78f4f",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 6918,
+        "witnesses": [
+          "NeverBidLadder",
+          "NeverTieCut",
+          "NeverSelfCancel",
+          "NeverSkipped",
+          "NeverTruncated",
+          "NeverCapKill",
+          "NeverDustKill",
+          "NeverDustPartial",
+          "NeverRollback"
+        ]
+      }
+    },
+    {
+      "id": "SeasonFunding",
+      "property": "The play wallet credits only newly confirmed units. Repeated admissions preserve the cap, pending units retain their reservation, and delayed earlier-season messages cannot move current balances or advance claims.",
+      "assumptions": [
+        "One verified player and asset, one active Bridge operation, two seasons, units 7 then 3. Either 7 starts as a legacy claim or both deposits use reservations. New units cost 1 each. Legacy excess uses a fresh 2 or 3 against cap 17, or refuses when stale.",
+        "A reservation lookup is authoritative after remote execution ends. A trapped callback can lose knowledge of a committed effect. One successful request and its possible acknowledgement can be replayed.",
+        "A full season wipe is a coordinated cut after the live guard drains. Same-season exchange resets, partial wipes, owner authentication and true cross-key concurrency are outside this model."
+      ],
+      "checks": [
+        "season-funding",
+        "season-credit-full-amount",
+        "season-spend-pending",
+        "season-old-claim",
+        "season-old-reply",
+        "season-late-after-credit"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "season-funding",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Seasons",
+        "operator": "SeasonFunding",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Seasons"
+        ],
+        "standards": [],
+        "configSha256": "fd32eee7a1e2309087d63c38d7f49d2cd3ce1b0e08d47061b627a6d986739975",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 2065,
+        "witnesses": [
+          "NeverOverlap",
+          "NeverProtected",
+          "NeverCapRefusal",
+          "NeverDivergence",
+          "NeverPruned",
+          "NeverVerified",
+          "NeverReplay",
+          "NeverOldSequence",
+          "NeverDrained",
+          "NeverOldClaim",
+          "NeverOldAck",
+          "NeverNewSeason",
+          "NeverLateAfterCredit"
+        ]
+      }
+    },
+    {
+      "id": "DurableReceipts",
+      "property": "A lost placement acknowledgement remains recoverable after a restart. Changed quantities conflict, both book IDs resolve to the owner's current receipt, and an old generation cannot cancel a reused order ID.",
+      "assumptions": [
+        "Two authenticated principals use the same place request number in one season. Each may place once per generation with quantity two or three. Alice's ingress reply is lost. A final retry arrives at the original payload deadline.",
+        "Release fills one lot and assigns a second alias. Cancellation is eligible on time and targets the placement alias. One same-season reset may follow Alice's first staged two-lot order. A restart reconstructs from an intact ordered command log.",
+        "The model tracks active-generation requests only. A generation increments without wrap or rollback. The trade model separately checks price, holds, fees and cancellation windows."
+      ],
+      "checks": [
+        "receipt-recovery",
+        "missing-request-owner",
+        "unscoped-cancel"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "receipt-recovery",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Receipts",
+        "operator": "DurableReceipts",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICIngress",
+          "Naturals",
+          "Receipts",
+          "Rechain",
+          "Recovery",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "93c9360fdc3eed38eeeae2477a05c91c92321087f0d4f533b1ea73b7bfc5b3d4",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 7876,
+        "witnesses": [
+          "NeverSharedId",
+          "NeverRecovered",
+          "NeverConflict",
+          "NeverStaleCancel"
+        ]
+      }
+    },
+    {
+      "id": "ExactArchive",
+      "property": "The archive is a contiguous prefix of captured events. Invalid responses change no records. Full segments rotate even without new writes. Every event beyond the acknowledged cursor remains queued, and the cursor never advances beyond durable history.",
+      "assumptions": [
+        "One season and sender, two or three distinct linked events numbered from 100, a batch of at most two, one outstanding request, one optional rollover with an initial capacity of one, two or three.",
+        "One old epoch and a response exceeding the sent extent by one represent invalid acknowledgements. A matching in-range success from the archive is trusted.",
+        "A missed reply permits retry. No pruning, intentional gaps, certificate checks, concurrent archive replacement or eventual delivery guarantee."
+      ],
+      "checks": [
+        "archive-handoff",
+        "archive-growing-queue",
+        "archive-stale-after-store",
+        "archive-ignore-full"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "archive-handoff",
+        "status": "bounded",
+        "target": "ic",
+        "module": "ArchiveHandoff",
+        "operator": "ExactArchive",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "ArchiveHandoff",
+          "ICRules",
+          "Naturals",
+          "Sequences"
+        ],
+        "standards": [],
+        "configSha256": "bc369b6b8d8848f98e54cbf6ce662d9e5f5db3d7646109e32bc0bfa9dea3ed56",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 575,
+        "witnesses": [
+          "NeverRoll",
+          "NeverLostFull",
+          "NeverRetried",
+          "NeverRecovered",
+          "NeverOvershoot",
+          "NeverStale",
+          "NeverTrap",
+          "NeverOldDurable",
+          "NeverExactRoll"
+        ]
+      }
+    },
+    {
+      "id": "ConsentSafety",
+      "property": "A single approved proposal can send only its exact request once. Private replies stay with the original session. A lost reply leaves the result uncertain, reload never sends, and a delayed poll cannot reopen a cancelled order.",
+      "assumptions": [
+        "One reviewed 2 SOL buy at 101 for Alice. Fixed 202.202 ICPUSD hold against 250 in a simulated wallet. Altered owner, venue, generation, request key, side, quantity, debit bound or proposal revision are tested separately.",
+        "One browser session for Alice, then Bob, then Alice. The client can retrieve its own durable intent after sign-in. A submitted update can commit after logout. At most one delayed receipt poll at a time.",
+        "A sent request may remain in flight. One eligible cancellation without intervening fills. Authentication, durable storage, actual UI and provider privacy are external assumptions. Recovery need not finish."
+      ],
+      "checks": [
+        "consent",
+        "consent-foreign-view",
+        "consent-lost-is-refused",
+        "consent-stale-view",
+        "consent-changed-bounds",
+        "consent-double-send",
+        "consent-automatic-resend"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "consent",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Consent",
+        "operator": "ConsentSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "Consent",
+          "FiniteSets",
+          "ICIngress",
+          "Naturals",
+          "Rechain",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "d9bf93f56ca7a9bf4cde07f03eadcc6cf4dd5da3b5efc166de487efbbecedd4b",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 659,
+        "witnesses": [
+          "NeverDeclined",
+          "NeverChanged",
+          "NeverPreConfirm",
+          "NeverPreSend",
+          "NeverOnce",
+          "NeverRecover",
+          "NeverAway",
+          "NeverPrivate",
+          "NeverOldSession",
+          "NeverLostCancel",
+          "NeverOldStage",
+          "NeverEmptyPoll"
+        ]
+      }
+    },
+    {
+      "id": "ExitSafety",
+      "property": "A committed five-second wallet expiry gates each possible fill and survives a restart. Closing releases the single hold once and preserves every fill and fee. An unresolved cancellation stays visible to the returning owner until an authoritative read.",
+      "assumptions": [
+        "One venue, one L0 two-SOL bid at 101, 250 ICPUSD, two seller lots, an optional fresh fetch at 1 s. The first lot trades at 100 and a further seller may take the resting bid at 101. Quote precision of 0.00001 ICPUSD is exact here.",
+        "Times 0, 1, 3, 4, 5 and 15 seconds. The absolute deadline is fixed at admission. No renewal or change of scope. An expired hold can remain until processing. Pool and LP work are separate.",
+        "One authenticated manual cancellation, processed before result loss. A pending key survives logout and the same user returns. One restart replays an intact order log with durable time, timer, request status and outstanding call. No promise of client reconnection."
+      ],
+      "checks": [
+        "departure",
+        "departure-skip-locked",
+        "departure-late-fill",
+        "departure-extend-on-refusal",
+        "departure-second-refund",
+        "departure-stale-view",
+        "departure-repeat-refusal"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "departure",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Departure",
+        "operator": "ExitSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "Departure",
+          "FiniteSets",
+          "ICClock",
+          "ICIngress",
+          "ICRules",
+          "Naturals",
+          "Rechain",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "e1b81c6d84c2fe1eb3a805ac711f33c9447d7430d2c625521c13614f4577ecff",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 15168,
+        "witnesses": [
+          "NeverLockedExpiry",
+          "NeverDelayed",
+          "NeverLate",
+          "NeverBoundary",
+          "NeverOfflineFill",
+          "NeverRestingExpiry",
+          "NeverFilled",
+          "NeverManual",
+          "NeverRacedFill",
+          "NeverUnknown",
+          "NeverRecovered",
+          "NeverRefused"
+        ]
+      }
+    },
+    {
+      "id": "ExitProgress",
+      "property": "With a fair clock and fair expiry service, the original wallet bid eventually closes even if the price response and client never return.",
+      "assumptions": [
+        "Same fixed five-second expiry, clock classes and one wallet fixture as ExitSafety.",
+        "Weak fairness for advancing the clock and processing the due timer. No fairness for user actions, quote delivery, matching or fallback. No bound on service delay."
+      ],
+      "checks": [
+        "departure-progress",
+        "departure-no-timer"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "departure-progress",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Departure",
+        "operator": "ExitProgress",
+        "propertyKind": "temporal",
+        "loadedModules": [
+          "Departure",
+          "FiniteSets",
+          "ICClock",
+          "ICIngress",
+          "ICRules",
+          "Naturals",
+          "Rechain",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "d060c5119dddf938acd21597dc3da5220606bb5b0a078282d73a081fa3800ecb",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 15168,
+        "witnesses": [
+          "NeverDelayed"
+        ]
+      },
+      "progress": "design-only"
+    },
+    {
+      "id": "SwapSafety",
+      "property": "A proposed cross-swap spends only fresh net sale proceeds including buy fees. Both legs settle in one turn, respect the confirmed output floor and preserve unrelated funds. A quote-only outcome requires prior consent. Fill-or-kill settles both requested lots or neither.",
+      "assumptions": [
+        "A player has 2 staged SOL, 25 ICPUSD including 20 reserved elsewhere, and one confirmed ticket. A funded external bid for up to 2 SOL at 100.10 faces an ask for up to 2 ICP at 99.90 or 100 that may have expired. All participants are L0.",
+        "Whole lots, exact micro-ICPUSD accounting, one fixed price per leg, no competing writes. Preview and release may differ. The authenticated release snapshot is trusted. A trapped turn may retry on the same book.",
+        "Partial tickets authorize 1 or 2 minimum ICP. Only an explicit cash fallback accepts zero destination on positive raw depth when no destination lot is executable. Full execution requires selling 2 SOL and receiving 2 ICP. No general sizing, timing, authentication or progress claim."
+      ],
+      "checks": [
+        "swap-net-proceeds",
+        "swap-gross-budget",
+        "swap-lower-minimum",
+        "swap-unapproved-cash",
+        "swap-partial-fok",
+        "swap-commit-trap"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "swap-net-proceeds",
+        "status": "bounded",
+        "target": "ic",
+        "module": "CrossSwap",
+        "operator": "SwapSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "CrossSwap",
+          "FiniteSets",
+          "ICRules",
+          "Naturals",
+          "Rechain",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "eeb6ce3c91484d90b54642edb7b4804469860cd637d3305acf53ac16ef8439fd",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 725,
+        "witnesses": [
+          "NeverFull",
+          "NeverTooThin",
+          "NeverPartial",
+          "NeverNetLimit",
+          "NeverFloor",
+          "NeverStale",
+          "NeverCashOnly",
+          "NeverEmpty",
+          "NeverRolledBack"
+        ]
+      }
+    },
+    {
+      "id": "ProtectiveClose",
+      "property": "A protective margin close gets a separate slot even at ordinary capacity. It can reduce only the original signed position, trims excess at service and cannot trade against a later episode. Refusals and traps leave the recorded pool unchanged.",
+      "assumptions": [
+        "One authenticated owner, one pool and market, 32 ordinary slots occupied and one separate protective slot. One eligible close of a long or short two-lot position. A new close while pending is refused.",
+        "One possible same-episode outside reduction by one lot, a possible flatten and one reopening. Service offers one or two lots. One retry or transition to a resting limit is possible. Net position and episode change atomically.",
+        "An abstract signed exposure model. No borrowing, pricing, equity, interest, debt repayment, liquidation arithmetic, fees, liquidity guarantee or scheduling guarantee."
+      ],
+      "checks": [
+        "protective-close",
+        "close-stale-size",
+        "close-wrong-episode",
+        "close-shared-capacity"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "protective-close",
+        "status": "bounded",
+        "target": "ic",
+        "module": "ReduceOnly",
+        "operator": "ProtectiveClose",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Rechain",
+          "ReduceOnly",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "63375aa0d17e9c751fcfcf5cb4a25e5a51bdf639add083fd3ad3239d19403a77",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 896,
+        "witnesses": [
+          "NeverAtCapacity",
+          "NeverSecondClose",
+          "NeverOrdinaryRefusal",
+          "NeverLongCut",
+          "NeverShortMaker",
+          "NeverAfterFlat",
+          "NeverNewEpisode",
+          "NeverRetryCut",
+          "NeverPartialEpisode",
+          "NeverSplit",
+          "NeverTrap"
+        ]
+      }
+    },
+    {
+      "id": "FairRelease",
+      "property": "A fresh ranked pass visits only its frozen eligible orders in server acceptance order. Earned level, channel and internal status cannot move a ticket ahead. Cancellations, new arrivals and log replay preserve other players' places and available lots.",
+      "assumptions": [
+        "One market and one accepted dispatch at time 3. Equally funded, equally priced one-lot bids face one or two lots. Two user bids precede the cutoff. An internal bid is either earlier or exactly at it. A fourth bid may arrive at time 4 between pages.",
+        "The server assigns immutable increasing tickets before comparing level or channel. Each service turn visits one ticket. At most one cancellation is already authorized. One restart replays an intact action log.",
+        "The new ranked-season policy changes fresh staged priority. Price validity, admission fairness, cancellation timing, wallet settlement and later passes are separate."
+      ],
+      "checks": [
+        "ranked-pass",
+        "ranked-tier",
+        "ranked-channel",
+        "ranked-equal-cut",
+        "ranked-append-late",
+        "ranked-ignore-cancel",
+        "ranked-truncate"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "ranked-pass",
+        "status": "bounded",
+        "target": "ic",
+        "module": "RankedPass",
+        "operator": "FairRelease",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "Naturals",
+          "OwnerOrdered",
+          "RankedPass",
+          "Rechain",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "63914e21c3a37c70f58ab8525ac139dd1b0301771fa95dd721d112dff4cc4b5d",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 1744,
+        "witnesses": [
+          "NeverWebLow",
+          "NeverWebHigh",
+          "NeverApiLow",
+          "NeverApiHigh",
+          "NeverInternalLast",
+          "NeverHeadExit",
+          "NeverResumed"
+        ]
+      }
+    },
+    {
+      "id": "DrainsPass",
+      "property": "Once a fresh ranked pass starts, all of its tickets eventually leave staging and the cursor reaches the end even when no offers remain.",
+      "assumptions": [
+        "Weak fairness for the one-ticket service turn after a finite cohort freezes. A successful dispatch and the start of a pass are outside the progress guarantee.",
+        "The fresh pass has two or three eligible bids. Bids with no remaining liquidity may rest. No guarantee of execution, future passes, wall-clock delay or recovery from a permanent outage."
+      ],
+      "checks": [
+        "ranked-progress",
+        "ranked-stop-when-dry"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "ranked-progress",
+        "status": "bounded",
+        "target": "ic",
+        "module": "RankedPass",
+        "operator": "DrainsPass",
+        "propertyKind": "temporal",
+        "loadedModules": [
+          "FiniteSets",
+          "Naturals",
+          "OwnerOrdered",
+          "RankedPass",
+          "Rechain",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [],
+        "configSha256": "47038f9bdd4f4084014de12102c16b44ae6bcc52796359d9b6cbd026bc8ed196",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 1744,
+        "witnesses": [
+          "NeverNoDepth"
+        ]
+      },
+      "progress": "design-only"
+    },
+    {
+      "id": "CommonStandings",
+      "property": "All official scores use a single frozen, usable cut. The seeded account is excluded. Identical net wealth ties, a retirement of cash is neutral, and only complete standings appear.",
+      "assumptions": [
+        "One isolated ranked round. Three players get 250 simulated cash each. Two buy one SOL at 100 plus 0.10 in fees. One may retire 100 cash at par before or after the cut. The fourth account is an ineligible operator.",
+        "An immutable snapshot is available. The cutoff price is 100 or 110 and a supplied quality verdict gates scoring. Each page visits one account. A restart can reload durable progress. No further fills, borrowing, share accounting or in-kind withdrawals.",
+        "Safety and possible publication only. The provenance of marks, durable snapshot construction and delivery of results are outside this model."
+      ],
+      "checks": [
+        "ranked-standings",
+        "score-mixed",
+        "score-split",
+        "score-omit",
+        "score-seed",
+        "score-partial",
+        "score-stale",
+        "score-recut"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "ranked-standings",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Standings",
+        "operator": "CommonStandings",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Sequences",
+          "Standings"
+        ],
+        "standards": [],
+        "configSha256": "4629dbd74af5ea9aa1e6c0bbbddbdab53c66b582bdbe22ba1b0abf5022f9292f",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 2480,
+        "witnesses": [
+          "NeverTiedLeaders",
+          "NeverCashAhead",
+          "NeverLiveExit",
+          "NeverDeferred"
+        ]
+      }
+    },
+    {
+      "id": "ModeIsolation",
+      "property": "Each mode changes only its own records. A ranked start grants 250 cash once to a pre-enrolled player. Open grants, order keys, holds and retired cash stay isolated, and a delayed round-one cancellation cannot affect a reused round-two key.",
+      "assumptions": [
+        "One authenticated player, one authorized round manager, one open account and at most two ranked rounds. Each venue can accept one placement with client key 7. A staged bid holds 101.101 from a 250 grant. A ranked retirement takes 100 of free cash once.",
+        "An authorized rollover after an outstanding bid abstracts finalization, cancellation and reset. The next enrollment and grant start from zero. The epoch does not roll back. The open account retains its epoch and records.",
+        "One IC turn per action. Prices, fills, ranking arithmetic, additional deposits, external funding delivery, caller authentication and eventual service are outside this model."
+      ],
+      "checks": [
+        "mode-isolation",
+        "mode-shared",
+        "mode-stale",
+        "mode-double",
+        "mode-cross",
+        "mode-import"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "mode-isolation",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Modes",
+        "operator": "ModeIsolation",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "ICRules",
+          "Modes",
+          "Naturals"
+        ],
+        "standards": [],
+        "configSha256": "ec470bc45c232fe7d0e72c12b92a844014f0b8d56bdfb8434dcd9daa0110fc87",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 442,
+        "witnesses": [
+          "NeverOverlap",
+          "NeverDuplicate",
+          "NeverLateCancel",
+          "NeverNoJoin",
+          "NeverRollback",
+          "NeverRollover",
+          "NeverRepeatClaim",
+          "NeverRepeatExit",
+          "NeverRepeatStart"
+        ]
+      }
+    },
+    {
+      "id": "AllowanceSafety",
+      "property": "The exchange requests one owner-authorized ICRC-2 pull under the reviewed accounts, amount, fee budget and expiry. Retries preserve the original request even after upgrade and never collect a second payment. An inconclusive later refusal cannot erase a committed transfer.",
+      "assumptions": [
+        "One identified external ledger with the SDK's ordinary fee-burning account policy. Eight decimals, 100000000 atoms of principal, approval and transfer fees of 10000 each, a possible fee rise to 20000, and integer time classes 0 through 4.",
+        "One customer's source subaccount 7, unique exchange spender subaccount 9 and exchange reserve subaccount 11. One other deliberate user approval may change, revoke or replenish the grant for its own fee.",
+        "One outstanding operation at a time. A first attempt can drop or lose a successful reply. At most one identical retry per step and one upgrade while uncertain. Authenticated history is assumed, current absence cannot prove failure, and local credit and eventual recovery are outside scope."
+      ],
+      "checks": [
+        "owner-allowance",
+        "allowance-foreign-owner",
+        "allowance-overwrite",
+        "allowance-reprice",
+        "allowance-refresh",
+        "allowance-upgrade",
+        "allowance-terminal-refusal"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "owner-allowance",
+        "status": "bounded",
+        "target": "ic",
+        "module": "AllowancePull",
+        "operator": "AllowanceSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "AllowancePull",
+          "FiniteSets",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "7d4379ce308bb616fe1c1d4e5d19a2a79f89200ecd7a81d7ea410a3ea9c92244",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 767,
+        "witnesses": [
+          "NeverPaid",
+          "NeverPreexisting",
+          "NeverRevocation",
+          "NeverExpire",
+          "NeverExpiredApproval",
+          "NeverFeeRise",
+          "NeverScopeRefusal",
+          "NeverApprovalRetry",
+          "NeverRestored",
+          "NeverNoCommit",
+          "NeverNotRuledOut",
+          "NeverVerified"
+        ]
+      }
+    },
+    {
+      "id": "DepositSafety",
+      "property": "Each allowlist generation indexes an authenticated contiguous ledger prefix or writes nothing. Exactly the first transfer matching the intent is eligible. A confirmed sweep backs at most one net credit per ledger and block, including after a changed client key, an upgrade or ledger replacement.",
+      "assumptions": [
+        "One custody canister, one authenticated beneficiary and one other payer. Two successive pinned ledger principals for one asset. No simulated mode can post. Each ledger has one intent and six inbound transfers, including two archived blocks. Only block 1 qualifies.",
+        "The SDK ICRCHistory reader receives external certificate authenticity and freshness verdicts and a symbolic parent digest. The SDK ICRCLedger peer burns one atom per transfer. A sweep returns success or loses its reply after committing. Recovery checks the identical dated request inside the duplicate window and its exact history entry.",
+        "One atomic checkpoint per ledger. Repeated and unmatched deposits stay segregated. A completed credit can survive one identity upgrade. Assumes trustworthy ledger semantics, durable storage and a correctly decoded schema. Excludes real certificate verification, tail following, withdrawals, refunds, recovery past the duplicate window and liveness."
+      ],
+      "checks": [
+        "deposit-index",
+        "deposit-amount",
+        "deposit-blind",
+        "deposit-early",
+        "deposit-fee",
+        "deposit-forget",
+        "deposit-memo",
+        "deposit-old",
+        "deposit-owner",
+        "deposit-payer",
+        "deposit-reuse",
+        "deposit-scope",
+        "deposit-staleclaim",
+        "deposit-target",
+        "deposit-userkey",
+        "deposit-walk"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "deposit-index",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Deposit",
+        "operator": "DepositSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "Deposit",
+          "FiniteSets",
+          "ICRCHistory",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "9e8d3dad8b47775f198262ea4dfab3cf749fa08a4a6ae1eb344c2443a56483b2",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 201,
+        "witnesses": [
+          "NeverPosted",
+          "NeverReceiptReplay",
+          "NeverUpgrade",
+          "NeverRepeatIntent",
+          "NeverOldClaim",
+          "NeverUnknown",
+          "NeverForeign",
+          "NeverWrongIndex",
+          "NeverSplice",
+          "NeverGap",
+          "NeverWrongAsset",
+          "NeverWrongVersion",
+          "NeverWrongSource",
+          "NeverStaleTip",
+          "NeverIndexTrap",
+          "NeverWrongMode",
+          "NeverUntrusted",
+          "NeverPostingTrap",
+          "NeverBusy",
+          "NeverUnconfirmed",
+          "NeverRecovered",
+          "NeverReplaced",
+          "NeverBoth"
+        ]
+      }
+    },
+    {
+      "id": "WithdrawalSafety",
+      "property": "An authorized external ICRC-1 withdrawal locks principal and fee before sending. A retry preserves the raw request, custody reconciles with user claims through lost replies and upgrades, and only conclusive nonexecution releases the lock.",
+      "assumptions": [
+        "One profiled ledger with authenticated replies and a single custody writer. Alice owns 110 raw units and Bob 101. One key pays 100 to a fixed subaccount plus a fee of 1. The ledger may raise its fee to 2. Alice can also move 9 of her free units to Bob.",
+        "Time 0, 1 or 2 represents an inclusive one-tick maximum age, zero drift and monotonic execution-time rejection outside that window. One identical retry, one IC lane with possible late arrival, and one upgrade with an intact stable row after an unknown result.",
+        "Deduplication and exact result indices follow ICRCLedger. The profile supplies externally authenticated complete history, ledger time coverage and a symbolic digest. Nonexecution by history requires coverage strictly past the acceptance bound. A pending case can stay locked indefinitely. No live ledger, upgrade codec, endpoint throughput or delivery guarantee."
+      ],
+      "checks": [
+        "withdrawal",
+        "withdrawal-wrong-owner",
+        "withdrawal-omit-fee",
+        "withdrawal-new-memo",
+        "withdrawal-late-retry",
+        "withdrawal-retry-rejection",
+        "withdrawal-early-refund",
+        "withdrawal-stale-tip"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "withdrawal",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Withdrawal",
+        "operator": "WithdrawalSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICCall",
+          "ICInstall",
+          "ICManagement",
+          "ICRCHistory",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Sequences",
+          "TLC",
+          "Withdrawal"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "1fae881dd645f38a10d3b4e2adabf2f765b95fb96a8470c8e8fbc8cfd9e57a8d",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 7580,
+        "witnesses": [
+          "NeverForeign",
+          "NeverConflict",
+          "NeverPaidReplay",
+          "NeverDuplicate",
+          "NeverUpgrade",
+          "NeverFeeChange",
+          "NeverOldRetry",
+          "NeverAfterWindow",
+          "NeverFirstRefusal",
+          "NeverWait",
+          "NeverFinalAbsence",
+          "NeverBeforeFence",
+          "NeverUnsent",
+          "NeverStale",
+          "NeverShort",
+          "NeverTrap"
+        ]
+      }
+    },
+    {
+      "id": "CustodySafety",
+      "property": "Each exchange reserve covers all customer and protocol claims in its own asset. Independent ICRC payouts after a partial fill can lose their replies, survive a pause or upgrade and settle without duplicate execution, unsupported credit or release of uncertain withdrawals.",
+      "assumptions": [
+        "Two allowlisted ICRC-1 fee-burning ledgers, amount 1000 base and 250000 quote, each charged one atomic unit per external transfer. Each ledger gives its first deposit index 0. History is an authentic exact-match oracle. Identity and subaccount binding are fixed.",
+        "One bid and one ask. Custody uses fully backed resting holds. The only fill pays 100100 quote, credits 99950 to the seller and 75 each to two protocol accounts. Outputs can be withdrawn independently with all fees reserved. Cancellation and reconciliation remain available during a trading pause.",
+        "The ledger applies identical dated retries inside its supported window. No post-window reissue. One upgrade preserving durable state, no external outflows except authorized payouts. This safety model makes no liveness or endpoint certification claim."
+      ],
+      "checks": [
+        "custody",
+        "custody-unit",
+        "custody-repeat",
+        "custody-fee",
+        "custody-pause",
+        "custody-net",
+        "custody-timeout",
+        "custody-forget",
+        "custody-grant"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "custody",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Custody",
+        "operator": "CustodySafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "Custody",
+          "FiniteSets",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "e1d9fb18d69d705c60c62e0d29daa263e91e7aaa088bf4acaeb02d26a0cf1408",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 1303,
+        "witnesses": [
+          "NeverRoundTrip",
+          "NeverTwoUnknown",
+          "NeverMixed",
+          "NeverUpgrade",
+          "NeverReconciled",
+          "NeverDuplicate",
+          "NeverTrap",
+          "NeverRefund",
+          "NeverRollback",
+          "NeverExitPaused"
+        ]
+      }
+    }
+  ],
+  "examples": {
+    "accounting": {
+      "NeverPartialCancel": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle",
+        "CancelHandle"
+      ],
+      "NeverMakerExit": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "PullAsk",
+        "Callback",
+        "CancelHandle"
+      ],
+      "NeverRetry": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle",
+        "Retry"
+      ],
+      "NeverLostRecovery": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "Retry"
+      ],
+      "NeverBusy": [
+        "Submit"
+      ],
+      "NeverRollback": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback"
+      ]
+    },
+    "extra-refund": {
+      "invariant": "ExactTrade",
+      "initial": false,
+      "actions": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle"
+      ]
+    },
+    "timing": {
+      "NeverOld": [
+        "Submit",
+        "Callback"
+      ],
+      "NeverEqual": [
+        "Submit",
+        "Callback"
+      ],
+      "NeverLocked": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fetch",
+        "CancelHandle"
+      ],
+      "NeverStagedCancel": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "CancelHandle"
+      ],
+      "NeverTimeoutCancel": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fetch",
+        "CancelHandle"
+      ],
+      "NeverRefused": [
+        "Submit",
+        "CancelHandle"
+      ],
+      "NeverPartialCancel": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle",
+        "CancelHandle"
+      ],
+      "NeverBeforeLock": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "CancelHandle"
+      ],
+      "NeverBeforeTimeout": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fetch",
+        "CancelHandle"
+      ],
+      "NeverOriginalCancel": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle"
+      ],
+      "NeverReleasedCancel": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle"
+      ],
+      "NeverUnknownHandle": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle"
+      ],
+      "NeverEarlyHandle": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "CancelHandle"
+      ],
+      "NeverForeignResting": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback",
+        "CancelHandle"
+      ],
+      "NeverDeadline": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fetch",
+        "Callback"
+      ],
+      "NeverTimeoutExpiry": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fallback"
+      ],
+      "NeverBeforeDeadline": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Fetch",
+        "Callback"
+      ],
+      "NeverRollback": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback"
+      ]
+    },
+    "equal-dispatch": {
+      "invariant": "ReleasePolicy",
+      "initial": false,
+      "actions": [
+        "Submit",
+        "Callback"
+      ]
+    },
+    "unknown-cancel-handle": {
+      "invariant": "ReleasePolicy",
+      "initial": false,
+      "actions": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "CancelHandle"
+      ]
+    },
+    "cancel-during-fetch": {
+      "invariant": "ReleasePolicy",
+      "initial": false,
+      "actions": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fetch",
+        "CancelHandle"
+      ]
+    },
+    "cancel-refusal-write": {
+      "invariant": "ReleasePolicy",
+      "initial": false,
+      "actions": [
+        "Submit",
+        "CancelHandle"
+      ]
+    },
+    "callback-trap-write": {
+      "invariant": "ReleasePolicy",
+      "initial": false,
+      "actions": [
+        "Submit",
+        "Tick",
+        "Fetch",
+        "Callback"
+      ]
+    },
+    "expiry-off-by-one": {
+      "invariant": "ReleasePolicy",
+      "initial": false,
+      "actions": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fetch",
+        "Callback"
+      ]
+    },
+    "progress": {
+      "NeverFallback": [
+        "Submit",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fallback"
+      ]
+    },
+    "missing-timeout": {
+      "properties": [
+        "LeavesSeal"
+      ],
+      "actions": [
+        "Submit",
+        "Tick",
+        "PullAsk",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Callback",
+        "Tick",
+        "Tick",
+        "Callback",
+        "Retry",
+        "Fetch"
+      ],
+      "cycleStart": 11,
+      "stutter": false
+    },
+    "funding": {
+      "NeverDirect": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Receive",
+        "Ack",
+        "Apply",
+        "Reply"
+      ],
+      "NeverRecovered": [
+        "Approve",
+        "Pay",
+        "Pay",
+        "Archive",
+        "Archive",
+        "Verify",
+        "Send",
+        "Receive",
+        "Apply",
+        "Apply",
+        "Replay",
+        "Reply",
+        "Reconcile"
+      ],
+      "NeverUncertain": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Receive",
+        "Ack",
+        "Deadline"
+      ],
+      "NeverRefused": [
+        "Approve",
+        "Wait",
+        "Pay"
+      ],
+      "NeverExpiredRetry": [
+        "Wait",
+        "Pay",
+        "Wait",
+        "Pay",
+        "Verify",
+        "Send",
+        "Receive",
+        "Apply",
+        "Reply"
+      ],
+      "NeverLate": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Lost",
+        "Send",
+        "Late",
+        "Receive",
+        "Ack",
+        "Apply"
+      ],
+      "NeverUntrusted": [
+        "Pay",
+        "Verify"
+      ],
+      "NeverStale": [
+        "Pay",
+        "Verify"
+      ],
+      "NeverWrongLedger": [
+        "Pay",
+        "Verify"
+      ],
+      "NeverOverlap": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Lost",
+        "Send",
+        "Late",
+        "Receive",
+        "Ack",
+        "Apply"
+      ]
+    },
+    "funding-ack": {
+      "invariant": "ExactFunding",
+      "initial": false,
+      "actions": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Receive",
+        "Ack"
+      ]
+    },
+    "journey": {
+      "NeverEarlyAck": [
+        "PayLedger",
+        "VerifyPayment",
+        "SendClaim",
+        "StoreFrame",
+        "AckFrame"
+      ],
+      "NeverFundedTrade": [
+        "ApproveAllowance",
+        "PayLedger",
+        "VerifyPayment",
+        "SendClaim",
+        "StoreFrame",
+        "ApplyClaim",
+        "Project",
+        "SubmitBid",
+        "AdvanceTime",
+        "FetchMark",
+        "ReceiveMark",
+        "CancelOrder"
+      ]
+    },
+    "spend-on-ack": {
+      "invariant": "FundedBeforeTrading",
+      "initial": false,
+      "actions": [
+        "PayLedger",
+        "VerifyPayment",
+        "SendClaim",
+        "StoreFrame",
+        "AckFrame"
+      ]
+    },
+    "wrong-beneficiary": {
+      "invariant": "ExactFunding",
+      "initial": false,
+      "actions": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Receive",
+        "Apply"
+      ]
+    },
+    "skip-trust": {
+      "invariant": "ExactFunding",
+      "initial": false,
+      "actions": [
+        "Pay",
+        "Verify"
+      ]
+    },
+    "commit-on-trap": {
+      "invariant": "ExactFunding",
+      "initial": false,
+      "actions": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Receive"
+      ]
+    },
+    "reuse-reservation": {
+      "invariant": "ExactFunding",
+      "initial": false,
+      "actions": [
+        "Pay",
+        "Verify",
+        "Send",
+        "Receive",
+        "Apply"
+      ]
+    },
+    "wallet-holds": {
+      "NeverExact": [
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn"
+      ],
+      "NeverShortBid": [
+        "Turn",
+        "Turn",
+        "Turn"
+      ],
+      "NeverCancelRetry": [
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn"
+      ],
+      "NeverTwoFills": [
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn"
+      ],
+      "NeverDrawRetry": [
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn"
+      ],
+      "NeverRetryAfterSpend": [
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn",
+        "Turn"
+      ],
+      "NeverBothRolledBack": [
+        "Turn",
+        "Turn",
+        "Turn"
+      ]
+    },
+    "withdraw-locked-funds": {
+      "invariant": "WalletSafety",
+      "initial": false,
+      "actions": [
+        "Turn",
+        "Turn"
+      ]
+    },
+    "clear-unrelated-hold": {
+      "invariant": "WalletSafety",
+      "initial": false,
+      "actions": [
+        "Turn",
+        "Turn",
+        "Turn"
+      ]
+    },
+    "maker-order": {
+      "NeverBidLadder": [
+        "Release"
+      ],
+      "NeverTieCut": [
+        "Release"
+      ],
+      "NeverSelfCancel": [
+        "Release"
+      ],
+      "NeverSkipped": [
+        "Release"
+      ],
+      "NeverTruncated": [
+        "Release"
+      ],
+      "NeverCapKill": [
+        "Release"
+      ],
+      "NeverDustKill": [
+        "Release"
+      ],
+      "NeverDustPartial": [
+        "Release"
+      ],
+      "NeverRollback": [
+        "Release"
+      ]
+    },
+    "reverse-id": {
+      "invariant": "BookPriority",
+      "initial": false,
+      "actions": [
+        "Release"
+      ]
+    },
+    "count-dust": {
+      "invariant": "BookPriority",
+      "initial": false,
+      "actions": [
+        "Release"
+      ]
+    },
+    "season-funding": {
+      "NeverOverlap": [
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginDeposit",
+        "Admit",
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Confirm",
+        "BeginClaim",
+        "Settle"
+      ],
+      "NeverProtected": [
+        "BeginDeposit",
+        "Admit",
+        "BeginClaim",
+        "Settle"
+      ],
+      "NeverCapRefusal": [
+        "BeginDeposit",
+        "Admit",
+        "BeginClaim",
+        "Settle"
+      ],
+      "NeverDivergence": [
+        "BeginDeposit",
+        "Admit",
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Confirm",
+        "BeginClaim",
+        "Settle"
+      ],
+      "NeverPruned": [
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginDeposit",
+        "Admit",
+        "Confirm"
+      ],
+      "NeverVerified": [
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginDeposit",
+        "Admit",
+        "Confirm"
+      ],
+      "NeverReplay": [
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "BeginClaim",
+        "Settle"
+      ],
+      "NeverOldSequence": [
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginDeposit",
+        "Admit",
+        "Redeliver"
+      ],
+      "NeverDrained": [
+        "BeginDeposit",
+        "Arm",
+        "Admit",
+        "Rollover"
+      ],
+      "NeverOldClaim": [
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Rollover",
+        "Redeliver"
+      ],
+      "NeverOldAck": [
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Rollover",
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginClaim",
+        "LateReply"
+      ],
+      "NeverNewSeason": [
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Rollover",
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginClaim",
+        "Settle",
+        "Callback"
+      ],
+      "NeverLateAfterCredit": [
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Rollover",
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "BeginClaim",
+        "LateReply"
+      ]
+    },
+    "season-credit-full-amount": {
+      "invariant": "SeasonFunding",
+      "initial": false,
+      "actions": [
+        "BeginDeposit",
+        "Admit",
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Confirm",
+        "BeginClaim",
+        "Settle"
+      ]
+    },
+    "season-spend-pending": {
+      "invariant": "SeasonFunding",
+      "initial": false,
+      "actions": [
+        "BeginDeposit",
+        "Admit",
+        "BeginClaim",
+        "Settle"
+      ]
+    },
+    "season-old-claim": {
+      "invariant": "SeasonFunding",
+      "initial": false,
+      "actions": [
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Rollover",
+        "Redeliver"
+      ]
+    },
+    "season-old-reply": {
+      "invariant": "SeasonFunding",
+      "initial": false,
+      "actions": [
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Rollover",
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginClaim",
+        "LateReply"
+      ]
+    },
+    "receipt-recovery": {
+      "NeverSharedId": [
+        "Next",
+        "Next"
+      ],
+      "NeverRecovered": [
+        "Next",
+        "Next",
+        "Next",
+        "Next",
+        "Next"
+      ],
+      "NeverConflict": [
+        "Next",
+        "Next"
+      ],
+      "NeverStaleCancel": [
+        "Next",
+        "Next",
+        "Next",
+        "Next",
+        "Next"
+      ]
+    },
+    "missing-request-owner": {
+      "invariant": "DurableReceipts",
+      "initial": false,
+      "actions": [
+        "Next"
+      ]
+    },
+    "unscoped-cancel": {
+      "invariant": "DurableReceipts",
+      "initial": false,
+      "actions": [
+        "Next",
+        "Next",
+        "Next",
+        "Next",
+        "Next"
+      ]
+    },
+    "archive-handoff": {
+      "NeverRoll": [
+        "Send",
+        "Capture",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return"
+      ],
+      "NeverLostFull": [
+        "Send",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return"
+      ],
+      "NeverRetried": [
+        "Send",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return"
+      ],
+      "NeverRecovered": [
+        "Send",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return"
+      ],
+      "NeverOvershoot": [
+        "Send",
+        "Capture",
+        "Peer",
+        "Return"
+      ],
+      "NeverStale": [
+        "Send",
+        "Peer",
+        "Return"
+      ],
+      "NeverTrap": [
+        "Send",
+        "Peer",
+        "Return"
+      ],
+      "NeverOldDurable": [
+        "Send",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer"
+      ],
+      "NeverExactRoll": [
+        "Send",
+        "Capture",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return"
+      ]
+    },
+    "archive-growing-queue": {
+      "invariant": "ExactArchive",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Capture",
+        "Peer",
+        "Return"
+      ]
+    },
+    "season-late-after-credit": {
+      "invariant": "SeasonFunding",
+      "initial": false,
+      "actions": [
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "Rollover",
+        "BeginDeposit",
+        "Admit",
+        "Confirm",
+        "BeginClaim",
+        "Settle",
+        "Callback",
+        "BeginClaim",
+        "LateReply"
+      ]
+    },
+    "archive-stale-after-store": {
+      "invariant": "ExactArchive",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return"
+      ]
+    },
+    "archive-ignore-full": {
+      "invariant": "ExactArchive",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Capture",
+        "Peer",
+        "Return",
+        "Send",
+        "Peer",
+        "Return"
+      ]
+    },
+    "consent": {
+      "NeverDeclined": [
+        "Decline"
+      ],
+      "NeverChanged": [
+        "Confirm"
+      ],
+      "NeverPreConfirm": [
+        "Reload",
+        "Reload"
+      ],
+      "NeverPreSend": [
+        "Confirm",
+        "Reload",
+        "Reload"
+      ],
+      "NeverOnce": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "DoubleClick"
+      ],
+      "NeverRecover": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "Reload",
+        "Reload",
+        "ReadNow"
+      ],
+      "NeverAway": [
+        "Confirm",
+        "Send",
+        "Reload",
+        "Commit"
+      ],
+      "NeverPrivate": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "BeginPoll",
+        "Reload",
+        "DeliverPoll"
+      ],
+      "NeverOldSession": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "BeginPoll",
+        "Reload",
+        "Reload",
+        "DeliverPoll"
+      ],
+      "NeverLostCancel": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "Cancel"
+      ],
+      "NeverOldStage": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "BeginPoll",
+        "Cancel",
+        "ReadNow",
+        "DeliverPoll"
+      ],
+      "NeverEmptyPoll": [
+        "Confirm",
+        "Send",
+        "BeginPoll",
+        "Commit",
+        "DeliverPoll"
+      ]
+    },
+    "consent-foreign-view": {
+      "invariant": "ConsentSafety",
+      "initial": false,
+      "actions": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "BeginPoll",
+        "Reload",
+        "DeliverPoll"
+      ]
+    },
+    "consent-lost-is-refused": {
+      "invariant": "ConsentSafety",
+      "initial": false,
+      "actions": [
+        "Confirm",
+        "Send",
+        "Commit"
+      ]
+    },
+    "consent-stale-view": {
+      "invariant": "ConsentSafety",
+      "initial": false,
+      "actions": [
+        "Confirm",
+        "Send",
+        "Commit",
+        "BeginPoll",
+        "Cancel",
+        "DeliverPoll"
+      ]
+    },
+    "consent-changed-bounds": {
+      "invariant": "ConsentSafety",
+      "initial": false,
+      "actions": [
+        "Confirm"
+      ]
+    },
+    "consent-double-send": {
+      "invariant": "ConsentSafety",
+      "initial": false,
+      "actions": [
+        "Confirm",
+        "Send",
+        "DoubleClick"
+      ]
+    },
+    "consent-automatic-resend": {
+      "invariant": "ConsentSafety",
+      "initial": false,
+      "actions": [
+        "Confirm",
+        "Reload",
+        "Reload"
+      ]
+    },
+    "departure": {
+      "NeverLockedExpiry": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Serve"
+      ],
+      "NeverDelayed": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fallback"
+      ],
+      "NeverLate": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Serve",
+        "Callback"
+      ],
+      "NeverBoundary": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Callback"
+      ],
+      "NeverOfflineFill": [
+        "Tick",
+        "Fetch",
+        "Logout",
+        "Callback"
+      ],
+      "NeverRestingExpiry": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Callback",
+        "Tick",
+        "TakeRemainder"
+      ],
+      "NeverFilled": [
+        "Tick",
+        "Fetch",
+        "Callback",
+        "TakeRemainder",
+        "Poll"
+      ],
+      "NeverManual": [
+        "Tick",
+        "Tick",
+        "Cancel"
+      ],
+      "NeverRacedFill": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Cancel",
+        "Tick",
+        "Callback",
+        "Reconcile"
+      ],
+      "NeverUnknown": [
+        "Tick",
+        "Fetch",
+        "Callback",
+        "Cancel"
+      ],
+      "NeverRecovered": [
+        "Tick",
+        "Fetch",
+        "Callback",
+        "Cancel",
+        "Logout",
+        "Return",
+        "Restart",
+        "Reconcile"
+      ],
+      "NeverRefused": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Cancel"
+      ]
+    },
+    "departure-skip-locked": {
+      "invariant": "ExitSafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Serve"
+      ]
+    },
+    "departure-late-fill": {
+      "invariant": "ExitSafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fallback"
+      ]
+    },
+    "departure-extend-on-refusal": {
+      "invariant": "ExitSafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Cancel"
+      ]
+    },
+    "departure-second-refund": {
+      "invariant": "ExitSafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Fetch",
+        "Callback",
+        "Cancel"
+      ]
+    },
+    "departure-stale-view": {
+      "invariant": "ExitSafety",
+      "initial": false,
+      "actions": [
+        "Cancel",
+        "StalePoll"
+      ]
+    },
+    "departure-repeat-refusal": {
+      "invariant": "ExitSafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Cancel",
+        "Callback",
+        "Reconcile"
+      ]
+    },
+    "departure-progress": {
+      "NeverDelayed": [
+        "Tick",
+        "Fetch",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Fallback"
+      ]
+    },
+    "departure-no-timer": {
+      "properties": [
+        "ExitProgress"
+      ],
+      "actions": [
+        "Tick",
+        "Restart",
+        "Cancel",
+        "Reconcile",
+        "Logout",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Tick",
+        "Return"
+      ],
+      "cycleStart": 10,
+      "stutter": false
+    },
+    "swap-net-proceeds": {
+      "NeverFull": [
+        "Recheck",
+        "Settle"
+      ],
+      "NeverTooThin": [
+        "Recheck",
+        "Settle"
+      ],
+      "NeverPartial": [
+        "Recheck",
+        "Settle"
+      ],
+      "NeverNetLimit": [
+        "Recheck",
+        "Settle"
+      ],
+      "NeverFloor": [
+        "Recheck",
+        "Settle"
+      ],
+      "NeverStale": [
+        "Recheck",
+        "Settle",
+        "Repeat"
+      ],
+      "NeverCashOnly": [
+        "Recheck",
+        "Settle",
+        "Repeat"
+      ],
+      "NeverEmpty": [
+        "Recheck",
+        "Settle"
+      ],
+      "NeverRolledBack": [
+        "Recheck",
+        "Trap"
+      ]
+    },
+    "swap-gross-budget": {
+      "invariant": "SwapSafety",
+      "initial": false,
+      "actions": [
+        "Recheck",
+        "Settle"
+      ]
+    },
+    "swap-lower-minimum": {
+      "invariant": "SwapSafety",
+      "initial": false,
+      "actions": [
+        "Recheck",
+        "Settle"
+      ]
+    },
+    "swap-unapproved-cash": {
+      "invariant": "SwapSafety",
+      "initial": false,
+      "actions": [
+        "Recheck",
+        "Settle"
+      ]
+    },
+    "swap-partial-fok": {
+      "invariant": "SwapSafety",
+      "initial": false,
+      "actions": [
+        "Recheck",
+        "Settle"
+      ]
+    },
+    "swap-commit-trap": {
+      "invariant": "SwapSafety",
+      "initial": false,
+      "actions": [
+        "Recheck",
+        "Trap"
+      ]
+    },
+    "protective-close": {
+      "NeverAtCapacity": [
+        "Close"
+      ],
+      "NeverSecondClose": [
+        "Close",
+        "Retry",
+        "Close"
+      ],
+      "NeverOrdinaryRefusal": [
+        "Turn"
+      ],
+      "NeverLongCut": [
+        "Close",
+        "EarlierFill",
+        "Match"
+      ],
+      "NeverShortMaker": [
+        "Close",
+        "Rest",
+        "EarlierFill",
+        "Match"
+      ],
+      "NeverAfterFlat": [
+        "Close",
+        "Flatten",
+        "Match"
+      ],
+      "NeverNewEpisode": [
+        "Close",
+        "Retry",
+        "Flatten",
+        "Reopen",
+        "Match"
+      ],
+      "NeverRetryCut": [
+        "Close",
+        "EarlierFill",
+        "Retry"
+      ],
+      "NeverPartialEpisode": [
+        "Close",
+        "Match",
+        "Flatten",
+        "Reopen",
+        "Match"
+      ],
+      "NeverSplit": [
+        "Close",
+        "Match",
+        "Match"
+      ],
+      "NeverTrap": [
+        "Close",
+        "Match",
+        "Match"
+      ]
+    },
+    "close-stale-size": {
+      "invariant": "ProtectiveClose",
+      "initial": false,
+      "actions": [
+        "Close",
+        "EarlierFill",
+        "Match"
+      ]
+    },
+    "close-wrong-episode": {
+      "invariant": "ProtectiveClose",
+      "initial": false,
+      "actions": [
+        "Close",
+        "Flatten",
+        "Reopen",
+        "Match"
+      ]
+    },
+    "close-shared-capacity": {
+      "invariant": "ProtectiveClose",
+      "initial": false,
+      "actions": [
+        "Close"
+      ]
+    },
+    "ranked-pass": {
+      "NeverWebLow": [
+        "Freeze",
+        "Service",
+        "Service"
+      ],
+      "NeverWebHigh": [
+        "Freeze",
+        "Service",
+        "Service"
+      ],
+      "NeverApiLow": [
+        "Freeze",
+        "Service",
+        "Service"
+      ],
+      "NeverApiHigh": [
+        "Freeze",
+        "Service",
+        "Service"
+      ],
+      "NeverInternalLast": [
+        "Freeze",
+        "Service",
+        "Service",
+        "Service"
+      ],
+      "NeverHeadExit": [
+        "Freeze",
+        "Cancel",
+        "Service",
+        "Service"
+      ],
+      "NeverResumed": [
+        "Freeze",
+        "Service",
+        "Arrive",
+        "Restart",
+        "Service"
+      ]
+    },
+    "ranked-tier": {
+      "invariant": "FairRelease",
+      "initial": false,
+      "actions": [
+        "Freeze",
+        "Service"
+      ]
+    },
+    "ranked-channel": {
+      "invariant": "FairRelease",
+      "initial": false,
+      "actions": [
+        "Freeze",
+        "Service"
+      ]
+    },
+    "ranked-equal-cut": {
+      "invariant": "FairRelease",
+      "initial": false,
+      "actions": [
+        "Freeze"
+      ]
+    },
+    "ranked-append-late": {
+      "invariant": "FairRelease",
+      "initial": false,
+      "actions": [
+        "Freeze",
+        "Service",
+        "Arrive"
+      ]
+    },
+    "ranked-ignore-cancel": {
+      "invariant": "FairRelease",
+      "initial": false,
+      "actions": [
+        "Freeze",
+        "Cancel",
+        "Service"
+      ]
+    },
+    "ranked-truncate": {
+      "invariant": "FairRelease",
+      "initial": false,
+      "actions": [
+        "Freeze",
+        "Service",
+        "Arrive",
+        "Restart"
+      ]
+    },
+    "ranked-progress": {
+      "NeverNoDepth": [
+        "Freeze",
+        "Service",
+        "Arrive",
+        "Restart",
+        "Service",
+        "Service"
+      ]
+    },
+    "ranked-stop-when-dry": {
+      "properties": [
+        "DrainsPass"
+      ],
+      "actions": [
+        "Freeze",
+        "Service",
+        "Arrive",
+        "Restart",
+        "Cancel"
+      ],
+      "cycleStart": 6,
+      "stutter": true
+    },
+    "ranked-standings": {
+      "NeverTiedLeaders": [
+        "Page",
+        "Move",
+        "Resume",
+        "Page",
+        "Page",
+        "Page",
+        "Publish"
+      ],
+      "NeverCashAhead": [
+        "Page",
+        "Page",
+        "Page",
+        "Page",
+        "Publish"
+      ],
+      "NeverLiveExit": [
+        "Page",
+        "Move",
+        "Exit",
+        "Resume",
+        "Page",
+        "Page",
+        "Page",
+        "Publish"
+      ],
+      "NeverDeferred": [
+        "Move"
+      ]
+    },
+    "score-mixed": {
+      "invariant": "CommonStandings",
+      "initial": false,
+      "actions": [
+        "Page",
+        "Move",
+        "Page"
+      ]
+    },
+    "score-split": {
+      "invariant": "CommonStandings",
+      "initial": false,
+      "actions": [
+        "Page",
+        "Page",
+        "Page",
+        "Page",
+        "Publish"
+      ]
+    },
+    "score-omit": {
+      "invariant": "CommonStandings",
+      "initial": false,
+      "actions": [
+        "Page"
+      ]
+    },
+    "score-seed": {
+      "invariant": "CommonStandings",
+      "initial": false,
+      "actions": [
+        "Page"
+      ]
+    },
+    "score-partial": {
+      "invariant": "CommonStandings",
+      "initial": false,
+      "actions": [
+        "Page",
+        "Page",
+        "Publish"
+      ]
+    },
+    "score-stale": {
+      "invariant": "CommonStandings",
+      "initial": false,
+      "actions": [
+        "Page"
+      ]
+    },
+    "score-recut": {
+      "invariant": "CommonStandings",
+      "initial": false,
+      "actions": [
+        "Page",
+        "Move",
+        "Resume"
+      ]
+    },
+    "mode-isolation": {
+      "NeverOverlap": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ],
+      "NeverDuplicate": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ],
+      "NeverLateCancel": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Rollover",
+        "Step",
+        "Step",
+        "Step",
+        "LateCancel"
+      ],
+      "NeverNoJoin": [
+        "Step",
+        "Step"
+      ],
+      "NeverRollback": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Trap"
+      ],
+      "NeverRollover": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Rollover"
+      ],
+      "NeverRepeatClaim": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ],
+      "NeverRepeatExit": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ],
+      "NeverRepeatStart": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ]
+    },
+    "mode-shared": {
+      "invariant": "ModeIsolation",
+      "initial": false,
+      "actions": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ]
+    },
+    "mode-stale": {
+      "invariant": "ModeIsolation",
+      "initial": false,
+      "actions": [
+        "Step",
+        "Step",
+        "Step",
+        "Rollover",
+        "Step",
+        "Step",
+        "Step",
+        "LateCancel"
+      ]
+    },
+    "mode-double": {
+      "invariant": "ModeIsolation",
+      "initial": false,
+      "actions": [
+        "Step",
+        "Step"
+      ]
+    },
+    "mode-cross": {
+      "invariant": "ModeIsolation",
+      "initial": false,
+      "actions": [
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ]
+    },
+    "mode-import": {
+      "invariant": "ModeIsolation",
+      "initial": false,
+      "actions": [
+        "Step",
+        "Step",
+        "Step",
+        "Step"
+      ]
+    },
+    "owner-allowance": {
+      "NeverPaid": [
+        "Send",
+        "Peer",
+        "Send",
+        "Peer"
+      ],
+      "NeverPreexisting": [
+        "Send",
+        "OwnerActs",
+        "Peer"
+      ],
+      "NeverRevocation": [
+        "Send",
+        "Peer",
+        "Send",
+        "OwnerActs",
+        "Peer"
+      ],
+      "NeverExpire": [
+        "Tick",
+        "Tick",
+        "Send",
+        "Peer",
+        "Send",
+        "Tick",
+        "Peer"
+      ],
+      "NeverExpiredApproval": [
+        "Tick",
+        "Tick",
+        "Send",
+        "Tick",
+        "Peer"
+      ],
+      "NeverFeeRise": [
+        "Send",
+        "Peer",
+        "Send",
+        "FeeRise",
+        "Peer"
+      ],
+      "NeverScopeRefusal": [
+        "Send",
+        "Peer",
+        "ConflictingCall"
+      ],
+      "NeverApprovalRetry": [
+        "Send",
+        "Peer",
+        "Upgrade",
+        "Send",
+        "Peer"
+      ],
+      "NeverRestored": [
+        "Send",
+        "Peer",
+        "Send",
+        "Peer",
+        "OwnerActs",
+        "Upgrade",
+        "Send",
+        "Peer"
+      ],
+      "NeverNoCommit": [
+        "Send",
+        "Peer",
+        "Send",
+        "Drop",
+        "Send",
+        "Peer"
+      ],
+      "NeverNotRuledOut": [
+        "Tick",
+        "Tick",
+        "Send",
+        "Peer",
+        "Send",
+        "Peer",
+        "Send",
+        "Tick",
+        "Tick",
+        "Peer"
+      ],
+      "NeverVerified": [
+        "Tick",
+        "Tick",
+        "Send",
+        "Peer",
+        "Send",
+        "Peer",
+        "Tick",
+        "Tick",
+        "Reconcile"
+      ]
+    },
+    "allowance-foreign-owner": {
+      "invariant": "AllowanceSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Peer",
+        "ConflictingCall"
+      ]
+    },
+    "allowance-overwrite": {
+      "invariant": "AllowanceSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "OwnerActs",
+        "Peer"
+      ]
+    },
+    "allowance-reprice": {
+      "invariant": "AllowanceSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "FeeRise",
+        "Peer"
+      ]
+    },
+    "allowance-refresh": {
+      "invariant": "AllowanceSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Peer",
+        "Send",
+        "Peer",
+        "OwnerActs",
+        "Send",
+        "Peer"
+      ]
+    },
+    "allowance-upgrade": {
+      "invariant": "AllowanceSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Drop",
+        "Upgrade"
+      ]
+    },
+    "allowance-terminal-refusal": {
+      "invariant": "AllowanceSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Peer",
+        "Send",
+        "Peer",
+        "Send",
+        "FeeRise",
+        "Peer"
+      ]
+    },
+    "deposit-index": {
+      "NeverPosted": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit"
+      ],
+      "NeverReceiptReplay": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Upgrade",
+        "Credit"
+      ],
+      "NeverUpgrade": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Upgrade"
+      ],
+      "NeverRepeatIntent": [
+        "IndexCurrent",
+        "Sweep",
+        "RepeatIntent"
+      ],
+      "NeverOldClaim": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Replace",
+        "IndexCurrent",
+        "Sweep",
+        "OldClaim"
+      ],
+      "NeverUnknown": [
+        "IndexCurrent",
+        "Sweep",
+        "Unassigned"
+      ],
+      "NeverForeign": [
+        "IndexCurrent",
+        "Sweep",
+        "WrongOwner"
+      ],
+      "NeverWrongIndex": [
+        "IndexCurrent"
+      ],
+      "NeverSplice": [
+        "IndexCurrent"
+      ],
+      "NeverGap": [
+        "IndexCurrent"
+      ],
+      "NeverWrongAsset": [
+        "IndexCurrent"
+      ],
+      "NeverWrongVersion": [
+        "IndexCurrent"
+      ],
+      "NeverWrongSource": [
+        "IndexCurrent"
+      ],
+      "NeverStaleTip": [
+        "IndexCurrent"
+      ],
+      "NeverIndexTrap": [
+        "TrapIndex"
+      ],
+      "NeverWrongMode": [
+        "IndexCurrent"
+      ],
+      "NeverUntrusted": [
+        "IndexCurrent"
+      ],
+      "NeverPostingTrap": [
+        "IndexCurrent",
+        "Sweep",
+        "TrapCredit"
+      ],
+      "NeverBusy": [
+        "IndexCurrent",
+        "Sweep",
+        "Replace"
+      ],
+      "NeverUnconfirmed": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit"
+      ],
+      "NeverRecovered": [
+        "IndexCurrent",
+        "Sweep",
+        "RetrySweep"
+      ],
+      "NeverReplaced": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Replace",
+        "IndexEarlier"
+      ],
+      "NeverBoth": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Replace",
+        "IndexCurrent",
+        "Sweep",
+        "Credit"
+      ]
+    },
+    "deposit-amount": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "deposit-blind": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "deposit-early": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit"
+      ]
+    },
+    "deposit-fee": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit"
+      ]
+    },
+    "deposit-forget": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Upgrade"
+      ]
+    },
+    "deposit-memo": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "deposit-old": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Replace",
+        "IndexEarlier"
+      ]
+    },
+    "deposit-owner": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent",
+        "Sweep",
+        "WrongOwner"
+      ]
+    },
+    "deposit-payer": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "deposit-reuse": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "deposit-scope": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "deposit-staleclaim": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Replace",
+        "IndexCurrent",
+        "Sweep",
+        "OldClaim"
+      ]
+    },
+    "deposit-target": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "deposit-userkey": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent",
+        "Sweep",
+        "Credit",
+        "Credit"
+      ]
+    },
+    "deposit-walk": {
+      "invariant": "DepositSafety",
+      "initial": false,
+      "actions": [
+        "IndexCurrent"
+      ]
+    },
+    "withdrawal": {
+      "NeverForeign": [
+        "Request"
+      ],
+      "NeverConflict": [
+        "Request",
+        "Send",
+        "Request"
+      ],
+      "NeverPaidReplay": [
+        "Request",
+        "Send",
+        "Process",
+        "Callback",
+        "Request"
+      ],
+      "NeverDuplicate": [
+        "Request",
+        "Send",
+        "Process",
+        "Lost",
+        "Send",
+        "Process",
+        "Callback"
+      ],
+      "NeverUpgrade": [
+        "Request",
+        "Send",
+        "Process",
+        "Lost",
+        "Upgrade",
+        "Send",
+        "Process",
+        "Callback"
+      ],
+      "NeverFeeChange": [
+        "Request",
+        "Send",
+        "Process",
+        "Lost",
+        "Send",
+        "RaiseFee",
+        "Process",
+        "Callback"
+      ],
+      "NeverOldRetry": [
+        "Request",
+        "Send",
+        "Process",
+        "Lost",
+        "Send",
+        "Tick",
+        "Tick",
+        "Process",
+        "Callback"
+      ],
+      "NeverAfterWindow": [
+        "Request",
+        "Send",
+        "Process",
+        "Lost",
+        "Send",
+        "Tick",
+        "Tick",
+        "Process",
+        "Callback",
+        "Reconcile"
+      ],
+      "NeverFirstRefusal": [
+        "Request",
+        "Send",
+        "RaiseFee",
+        "Process",
+        "Callback"
+      ],
+      "NeverWait": [
+        "Request",
+        "Send",
+        "Lost",
+        "Reconcile"
+      ],
+      "NeverFinalAbsence": [
+        "Request",
+        "Send",
+        "Lost",
+        "Tick",
+        "Tick",
+        "MoveFree",
+        "Reconcile",
+        "Late"
+      ],
+      "NeverBeforeFence": [
+        "Request",
+        "Send",
+        "Process",
+        "Lost",
+        "Tick",
+        "Tick",
+        "Reconcile"
+      ],
+      "NeverUnsent": [
+        "Request",
+        "Tick",
+        "Tick",
+        "ExpireUnsent"
+      ],
+      "NeverStale": [
+        "Request",
+        "Send",
+        "Process",
+        "Lost",
+        "Tick",
+        "Tick",
+        "Reconcile"
+      ],
+      "NeverShort": [
+        "Request",
+        "Send",
+        "Lost",
+        "MoveFree"
+      ],
+      "NeverTrap": [
+        "Request",
+        "Send",
+        "Process",
+        "Callback",
+        "Reconcile"
+      ]
+    },
+    "withdrawal-wrong-owner": {
+      "invariant": "WithdrawalSafety",
+      "initial": false,
+      "actions": [
+        "Request"
+      ]
+    },
+    "withdrawal-omit-fee": {
+      "invariant": "WithdrawalSafety",
+      "initial": false,
+      "actions": [
+        "Request"
+      ]
+    },
+    "withdrawal-new-memo": {
+      "invariant": "WithdrawalSafety",
+      "initial": false,
+      "actions": [
+        "Request",
+        "Send",
+        "Lost",
+        "Upgrade",
+        "Send"
+      ]
+    },
+    "withdrawal-late-retry": {
+      "invariant": "WithdrawalSafety",
+      "initial": false,
+      "actions": [
+        "Request",
+        "Send",
+        "Lost",
+        "Tick",
+        "Tick",
+        "Send"
+      ]
+    },
+    "withdrawal-retry-rejection": {
+      "invariant": "WithdrawalSafety",
+      "initial": false,
+      "actions": [
+        "Request",
+        "Send",
+        "Lost",
+        "Send",
+        "RaiseFee",
+        "Process",
+        "Callback"
+      ]
+    },
+    "withdrawal-early-refund": {
+      "invariant": "WithdrawalSafety",
+      "initial": false,
+      "actions": [
+        "Request",
+        "Send",
+        "Lost",
+        "Reconcile"
+      ]
+    },
+    "withdrawal-stale-tip": {
+      "invariant": "WithdrawalSafety",
+      "initial": false,
+      "actions": [
+        "Request",
+        "Send",
+        "Lost",
+        "Tick",
+        "Tick",
+        "Reconcile"
+      ]
+    },
+    "custody": {
+      "NeverRoundTrip": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send",
+        "Reserve",
+        "Send",
+        "Cancel"
+      ],
+      "NeverTwoUnknown": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send",
+        "Reserve",
+        "Send"
+      ],
+      "NeverMixed": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send",
+        "Reserve",
+        "Silent"
+      ],
+      "NeverUpgrade": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send",
+        "Upgrade"
+      ],
+      "NeverReconciled": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send",
+        "Freeze",
+        "Upgrade",
+        "Reconcile"
+      ],
+      "NeverDuplicate": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send",
+        "Send"
+      ],
+      "NeverTrap": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send"
+      ],
+      "NeverRefund": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Refund",
+        "Reserve",
+        "Send"
+      ],
+      "NeverRollback": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill"
+      ],
+      "NeverExitPaused": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Freeze",
+        "Cancel"
+      ]
+    },
+    "custody-unit": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "PayIn",
+        "Credit"
+      ]
+    },
+    "custody-repeat": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "PayIn",
+        "Credit",
+        "Credit"
+      ]
+    },
+    "custody-fee": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill"
+      ]
+    },
+    "custody-pause": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Freeze",
+        "Fill"
+      ]
+    },
+    "custody-net": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve"
+      ]
+    },
+    "custody-timeout": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Send",
+        "Refund"
+      ]
+    },
+    "custody-forget": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "PayIn",
+        "Credit",
+        "PayIn",
+        "Credit",
+        "Place",
+        "Fill",
+        "Reserve",
+        "Upgrade"
+      ]
+    },
+    "custody-grant": {
+      "invariant": "CustodySafety",
+      "initial": false,
+      "actions": [
+        "Synthetic"
+      ]
+    }
+  },
+  "arithmetic": {
+    "settlement": {
+      "status": "inductive",
+      "results": [
+        {
+          "name": "initial",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "initialStep",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "base",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "enabled",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "inputCoverage",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "expectedSuccessor",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "preservation",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "guarantee:ExactAllocation",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "guarantee:RefusalFrame",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "consequence",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "cover:initial:Worked",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "cover:initial:ShortByOne",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "cover:initial:SellTaker",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "path:Odd,Odd",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        }
+      ]
+    },
+    "control": {
+      "status": "refuted",
+      "results": [
+        {
+          "name": "initial",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "initialStep",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "base",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "enabled",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "inputCoverage",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "expectedSuccessor",
+          "expected": "unsat",
+          "actual": "sat",
+          "passed": false
+        },
+        {
+          "name": "preservation",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "guarantee:ExactAllocation",
+          "expected": "unsat",
+          "actual": "sat",
+          "passed": false
+        },
+        {
+          "name": "guarantee:RefusalFrame",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "consequence",
+          "expected": "unsat",
+          "actual": "unsat",
+          "passed": true
+        },
+        {
+          "name": "cover:initial:Worked",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "cover:initial:ShortByOne",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "cover:initial:SellTaker",
+          "expected": "sat",
+          "actual": "sat",
+          "passed": true
+        },
+        {
+          "name": "path:Odd,Odd",
+          "expected": "sat",
+          "actual": "unsat",
+          "passed": false
+        }
+      ]
+    }
+  },
+  "vault": {
+    "solver": "Z3 version 4.15.4 - 64 bit",
+    "scope": "vault design arithmetic",
+    "passed": true,
+    "model_sha256": "2382120e6646e46ca6501dd8870e3c7d2687cd9bd29a50191685dbc62b424c0e",
+    "results": [
+      {
+        "name": "quote_matches_guard",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "quote_matches_guard.smt2"
+      },
+      {
+        "name": "payout_within_share",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "payout_within_share.smt2"
+      },
+      {
+        "name": "lock_consumes_share",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "lock_consumes_share.smt2"
+      },
+      {
+        "name": "max_leaves_less_than_one_at_old_rate",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "max_leaves_less_than_one_at_old_rate.smt2"
+      },
+      {
+        "name": "other_holders_protected",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "other_holders_protected.smt2"
+      },
+      {
+        "name": "two_exit_bound",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "two_exit_bound.smt2"
+      },
+      {
+        "name": "index_write_rounding",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "index_write_rounding.smt2"
+      },
+      {
+        "name": "cash_repayment_scale",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "cash_repayment_scale.smt2"
+      },
+      {
+        "name": "exact_cap",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "exact_cap.smt2"
+      },
+      {
+        "name": "rounded_cap",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "rounded_cap.smt2"
+      },
+      {
+        "name": "one_over",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "one_over.smt2"
+      },
+      {
+        "name": "two_payouts",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "two_payouts.smt2"
+      },
+      {
+        "name": "read_back_extra_atom",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "read_back_extra_atom.smt2"
+      },
+      {
+        "name": "partial_repayment",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "partial_repayment.smt2"
+      },
+      {
+        "name": "balance_only_guard",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "balance_only_guard.smt2"
+      },
+      {
+        "name": "round_payout_up",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "round_payout_up.smt2"
+      },
+      {
+        "name": "round_lock_down",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "round_lock_down.smt2"
+      },
+      {
+        "name": "skip_lock",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "skip_lock.smt2"
+      }
+    ]
+  },
+  "insurance": {
+    "solver": "Z3 version 4.15.4 - 64 bit",
+    "scope": "insurance design arithmetic",
+    "passed": true,
+    "model_sha256": "ed6bdec65dc471d56f875420fa9800f6d1fb470fda8d84d48268d30c035a3030",
+    "results": [
+      {
+        "name": "individual_share",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "individual_share.smt2"
+      },
+      {
+        "name": "decline_below_minimum",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "decline_below_minimum.smt2"
+      },
+      {
+        "name": "two_claims_fit",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "two_claims_fit.smt2"
+      },
+      {
+        "name": "splitting_never_improves",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "splitting_never_improves.smt2"
+      },
+      {
+        "name": "split_rounding_at_most_one",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "split_rounding_at_most_one.smt2"
+      },
+      {
+        "name": "other_shares_protected",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "other_shares_protected.smt2"
+      },
+      {
+        "name": "no_dilution",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "no_dilution.smt2"
+      },
+      {
+        "name": "no_free_round_trip",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "no_free_round_trip.smt2"
+      },
+      {
+        "name": "equal_claims_after_loss",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "equal_claims_after_loss.smt2"
+      },
+      {
+        "name": "cashless_unpaid_yield",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "cashless_unpaid_yield.smt2"
+      },
+      {
+        "name": "positive_quote_below_minimum",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "positive_quote_below_minimum.smt2"
+      },
+      {
+        "name": "one_atom_residue",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "one_atom_residue.smt2"
+      },
+      {
+        "name": "positive_round_trip",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "positive_round_trip.smt2"
+      },
+      {
+        "name": "sequential_offset",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "sequential_offset.smt2"
+      },
+      {
+        "name": "count_uncollected_yield",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "count_uncollected_yield.smt2"
+      },
+      {
+        "name": "round_up",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "round_up.smt2"
+      },
+      {
+        "name": "asymmetric_mint",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "asymmetric_mint.smt2"
+      }
+    ]
+  },
+  "reserves": {
+    "solver": "Z3 version 4.15.4 - 64 bit",
+    "scope": "per-ledger spot reserve arithmetic",
+    "passed": true,
+    "model_sha256": "b446e2504833463f7720d04143fb695236bb8b78c048a829ecdac00914b825ec",
+    "results": [
+      {
+        "name": "credit_ledger_partition",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "credit_ledger_partition.smt2"
+      },
+      {
+        "name": "cap_after_partial_fill",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "cap_after_partial_fill.smt2"
+      },
+      {
+        "name": "reserve_includes_fee",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "reserve_includes_fee.smt2"
+      },
+      {
+        "name": "exact_protocol_split",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "exact_protocol_split.smt2"
+      },
+      {
+        "name": "stage_cancel",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "stage_cancel.smt2"
+      },
+      {
+        "name": "both_legs_and_holds",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "both_legs_and_holds.smt2"
+      },
+      {
+        "name": "reject_or_trap",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "reject_or_trap.smt2"
+      },
+      {
+        "name": "release_remainder",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "release_remainder.smt2"
+      },
+      {
+        "name": "unavailable_no_send",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "unavailable_no_send.smt2"
+      },
+      {
+        "name": "ambiguous_before_or_after_debit",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "ambiguous_before_or_after_debit.smt2"
+      },
+      {
+        "name": "confirmed_once",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "confirmed_once.smt2"
+      },
+      {
+        "name": "definitive_refusal",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "definitive_refusal.smt2"
+      },
+      {
+        "name": "funded_trade_then_withdraw",
+        "kind": "proof",
+        "expected": "unsat",
+        "actual": "unsat",
+        "passed": true,
+        "query": "funded_trade_then_withdraw.smt2"
+      },
+      {
+        "name": "eight_to_six_partial",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "eight_to_six_partial.smt2"
+      },
+      {
+        "name": "six_to_eight_odd_fee",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "six_to_eight_odd_fee.smt2"
+      },
+      {
+        "name": "subatom_rounding",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "subatom_rounding.smt2"
+      },
+      {
+        "name": "positive_quantity_dust",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "positive_quantity_dust.smt2"
+      },
+      {
+        "name": "credit_with_unmatched_inbound",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "credit_with_unmatched_inbound.smt2"
+      },
+      {
+        "name": "refused_restores_exactly",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "refused_restores_exactly.smt2"
+      },
+      {
+        "name": "sent_with_fee",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "sent_with_fee.smt2"
+      },
+      {
+        "name": "both_unknown_outcomes",
+        "kind": "witness",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "both_unknown_outcomes.smt2"
+      },
+      {
+        "name": "reuse_receipt_against_new_inbound",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "reuse_receipt_against_new_inbound.smt2"
+      },
+      {
+        "name": "pool_ledger_reserves",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "pool_ledger_reserves.smt2"
+      },
+      {
+        "name": "omit_decimal_conversion",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "omit_decimal_conversion.smt2"
+      },
+      {
+        "name": "omit_fee_hold",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "omit_fee_hold.smt2"
+      },
+      {
+        "name": "one_leg_only",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "one_leg_only.smt2"
+      },
+      {
+        "name": "round_vault_up",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "round_vault_up.smt2"
+      },
+      {
+        "name": "ignore_withdrawal_fee",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "ignore_withdrawal_fee.smt2"
+      },
+      {
+        "name": "refund_unresolved_before_debit",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "refund_unresolved_before_debit.smt2"
+      },
+      {
+        "name": "refund_after_lost_success",
+        "kind": "control",
+        "expected": "sat",
+        "actual": "sat",
+        "passed": true,
+        "query": "refund_after_lost_success.smt2"
+      }
+    ]
+  },
+  "incentives": {
+    "scope": "A finite illustrative game, no empirical player model",
+    "price_milli": 100000,
+    "private_value_milli": 101000,
+    "cost_milli": 50,
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "policies": {
+      "tier_first": {
+        "payoffs": [
+          [
+            450,
+            450
+          ],
+          [
+            0,
+            860
+          ],
+          [
+            860,
+            0
+          ],
+          [
+            405,
+            405
+          ]
+        ],
+        "pure_equilibria": [
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "fee_only": {
+        "payoffs": [
+          [
+            450,
+            450
+          ],
+          [
+            450,
+            405
+          ],
+          [
+            405,
+            450
+          ],
+          [
+            405,
+            405
+          ]
+        ],
+        "pure_equilibria": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "uniform": {
+        "payoffs": [
+          [
+            450,
+            450
+          ],
+          [
+            450,
+            400
+          ],
+          [
+            400,
+            450
+          ],
+          [
+            400,
+            400
+          ]
+        ],
+        "pure_equilibria": [
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "cost_grid_milli": [
+      0,
+      500,
+      1
+    ],
+    "outright_win_example_whole": {
+      "steady": {
+        "total_profit_two_equiprobable_outcomes": 16,
+        "outright_wins": 0
+      },
+      "risky": {
+        "total_profit_two_equiprobable_outcomes": 10,
+        "outright_wins": 1
+      }
+    },
+    "reference_after_SOL_exit_milli": [
+      -100,
+      9900
+    ]
+  }
+}

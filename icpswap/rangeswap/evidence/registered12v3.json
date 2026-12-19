@@ -1,0 +1,81 @@
+{
+  "pool": "14c1f58b191a7fe7281897d07012e1e844fc5cb390475037bddb1ebb1733096a",
+  "registry": "617404e844daf55cb0680e7aecd259a916514f9556aa3805268fdef8e23065fb",
+  "fixture": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "ledgerHashes": [
+    {
+      "tag": "2026-03-09",
+      "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+      "archiveHash": "f7f48f402a128cbd18dc7734c7f149f2814c8181766f39897a66d514d47ccf11"
+    },
+    {
+      "tag": "2026-02-02",
+      "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+      "archiveHash": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+    }
+  ],
+  "manifests": {
+    "pool": "52c1d136ba6a5a4c7e3883d69587dbc6aee8e97c4b114728d4e8dfe356b4b7f6",
+    "registry": "d289598c75a2256960970f8fcfee65602f24e4dcca771abd41ab85ec1b4d3669"
+  },
+  "inputs": {
+    "test/official/release.mjs": "23e7e89e1b9271850551a4d59a711dbbe03fb7dd7acf82c7b706b843a50e8041",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "services/fees/test/registry.mjs": "de774401a2d60d4c41ac81fbc550f0709f046b9792ae2d51b33b27e97e815383",
+    "services/registry/test/rehearse.mjs": "a5556bdbbbb4bb44680dbe6b3af1ae076dbbfc528350a540bd66043ad3241b59",
+    "services/registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+    "services/standard-review/review.mjs": "7983a037bdac6b8c6906d7fbe1b2f721b87132c2e4172bc7be0fec0e5067814e",
+    "services/receipts/certified.mjs": "1c1a5d38c142b217a9c865152cfeaaa05845c5ead0a63793654cd50c5c08c099",
+    "services/receipts/client.mjs": "ebb8cd3905a95f6191527242b385c4ae5c6f3dc14ad7f5e1d669c1f0f132d454",
+    "services/receipts/package-lock.json": "84cf9b2f092511d4b02f8c7b9f21c32bdffcdc1ff1b8a9286cf41d4535bf9e47",
+    "services/registry/test/package-lock.json": "c6579f8510927962bc36beb9c397212ecdab52f87e9150098c002eb8bd3380f1",
+    "services/fees/test/package-lock.json": "4a386cb1400e3ca1d153627060574f5ff5d3d1fc65269dfaec397d2996437579",
+    "services/standard-review/package-lock.json": "9427367ac7638ea5cca35f1e3b790ea5999ed157b23d65890f8f847829d3d420",
+    "test/package-lock.json": "1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789",
+    "tools/registered_ledgers.py": "f5b13dd31b6f38f73d831bc69bdb67c6c9f57d92cfcdf3c009c1aa20d9f360ce",
+    "test/wallet/accounting.mjs": "68587bff8117a1fb71e36ff956e2cdb0f8852c6271a591f7737a2d045e28728f",
+    "test/wallet/funding.mjs": "2c707288f8466964d26b31cd9856e24161fd73b951cd0cbd79f220d2cadb8a45",
+    "test/wallet/funding-journal.mjs": "073cc58bc31b99eded0f3b3cff0fad643dd96982a4eed4625b24972a0bf2fdc1",
+    "test/wallet/prices.mjs": "920b7301930cbf20d4135da500cf792969af2a9997e65e7fe2345a011dc02211",
+    "test/wallet/wallet.mjs": "a62376135556742d448c9b50b8d278b77050e7597a4eaf068cb5e903f70eec74",
+    "services/receipts/registered/bindings.json": "1af7a49a85419d49e155ccd5d321c6ec28bead8faffa7e38137d11c5b8f7b89d",
+    "services/receipts/registered/official.mjs": "1b41016785119a029a497f2b79d4e89b4654ca75f103090b704a50d6b923e82f",
+    "services/receipts/registered/receipts.mjs": "356b7f1bf5de6c6df15c2e479a386285eac68eab0b0e50222078a9df9f743217",
+    "services/receipts/registered/route.mjs": "47cb81d04c1a07471730c5f46b8eeb1ca3ad26ae41cd67e4ab332dd982e8bb6e",
+    "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "target/official/2026-03-09-SHA256SUMS": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+    "target/official/2026-03-09-ledger.did": "02a42599e3d2036a19dcfa53db04ad5a5271b0bd78ac1a5986b3dd361f33a99c",
+    "target/official/2026-03-09-ic-icrc1-ledger.wasm.gz": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+    "target/official/2026-02-02-SHA256SUMS": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+    "target/official/2026-02-02-ledger.did": "02a42599e3d2036a19dcfa53db04ad5a5271b0bd78ac1a5986b3dd361f33a99c",
+    "target/official/2026-02-02-ic-icrc1-ledger.wasm.gz": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+    "tools/registered_ledgers12.py": "2fa42f8d77f1ff45468e94739d5fbb0194140f22e0d6976ee94b7c7c08d880c5",
+    "evidence/registered12.json": "2e5b03cadb607b49d389f760b03b1ae174a0b6a04191be55f4eadfa8eee87990",
+    "services/receipts/registered12/official.mjs": "8f8055fce612a001a004051023d1a22fe4891bb8e0c07b580b4b9f2aceb069b8",
+    "services/receipts/registered12/receipts.mjs": "356b7f1bf5de6c6df15c2e479a386285eac68eab0b0e50222078a9df9f743217",
+    "services/receipts/registered12/route.mjs": "649dc93c90caa1ee1e68505cd0f5ebe366787da694854233fc57e1cbcbe62922",
+    "tools/registered_ledgers12v3.py": "9c719de80b60f7d328aec29076ece6dca4e91cec6bc3fc28eef9c7e3bb5d57fe"
+  },
+  "tests": {
+    "official": {
+      "report": "345b3e42f9fccef8d04dd5dbb3fee6053734e11d4e205e42286328f59c7b9032",
+      "log": "e17f9a712634f7164f9b57e9e9e9f520fb909e9765fdbfc68b367e8d12abcecc",
+      "scenario": "47d227b79217c06b40640f6c996b63985b5e7923305bdcaafa2fb0c54b80e140",
+      "submittedTicks": 225
+    },
+    "receipts": {
+      "report": "0e1b5d51c5a59ffc4694687316cb206d62347fae0ee928dd3b0bf0c050f6fd10",
+      "log": "ad83d4b022afb5d64be929f7ca30f5d9f76e92458aeb4c2bc010daf421d6ae60",
+      "scenario": "356b7f1bf5de6c6df15c2e479a386285eac68eab0b0e50222078a9df9f743217",
+      "submittedTicks": 284
+    },
+    "route": {
+      "report": "1e57219e4b5c5dda0b1029c8e48d4d1e5895c88f0f3c26745cccbebcbd801c29",
+      "log": "b823d3a18c7ecdcc024a7b08ef0e06857bf9ce9395edb173dbdd0a14648ff2f8",
+      "scenario": "889bc600247eed47ef0e2b85de108d56a847ff99db9d00d2a711357ddb50b108",
+      "submittedTicks": 101
+    }
+  }
+}

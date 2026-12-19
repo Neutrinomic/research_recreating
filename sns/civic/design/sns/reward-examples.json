@@ -1,0 +1,175 @@
+[
+  {
+    "name": "Flat test rate",
+    "initial_bps": 500,
+    "final_bps": 500,
+    "transition_seconds": 0,
+    "round_seconds": 86400,
+    "previous_round": 0,
+    "final_round": 1,
+    "supply_e8s": 125000000000000,
+    "previous_empty_purse_e8s": 0,
+    "end_rates_bps": [
+      "500"
+    ],
+    "purse_e8s": "25000000000000/1461",
+    "frozen_shares": [
+      2,
+      6,
+      2
+    ],
+    "awards_e8s": [
+      3422313483,
+      10266940451,
+      3422313483
+    ],
+    "rollover_e8s": 0
+  },
+  {
+    "name": "Transition halfway",
+    "initial_bps": 700,
+    "final_bps": 300,
+    "transition_seconds": 345600,
+    "round_seconds": 86400,
+    "previous_round": 1,
+    "final_round": 2,
+    "supply_e8s": 125000000000000,
+    "previous_empty_purse_e8s": 0,
+    "end_rates_bps": [
+      "400"
+    ],
+    "purse_e8s": "20000000000000/1461",
+    "frozen_shares": [
+      1,
+      1
+    ],
+    "awards_e8s": [
+      6844626967,
+      6844626967
+    ],
+    "rollover_e8s": 0
+  },
+  {
+    "name": "Catch up across final rate",
+    "initial_bps": 756,
+    "final_bps": 155,
+    "transition_seconds": 345600,
+    "round_seconds": 86400,
+    "previous_round": 0,
+    "final_round": 5,
+    "supply_e8s": 124999999980000,
+    "previous_empty_purse_e8s": 0,
+    "end_rates_bps": [
+      "7889/16",
+      "1221/4",
+      "3081/16",
+      "155",
+      "155"
+    ],
+    "purse_e8s": "21681249996531/487",
+    "frozen_shares": [
+      1,
+      5,
+      17
+    ],
+    "awards_e8s": [
+      1935653066,
+      9678265331,
+      32906102128
+    ],
+    "rollover_e8s": 0
+  },
+  {
+    "name": "Immediate final rate",
+    "initial_bps": 600,
+    "final_bps": 200,
+    "transition_seconds": 0,
+    "round_seconds": 86400,
+    "previous_round": 0,
+    "final_round": 1,
+    "supply_e8s": 125000000000000,
+    "previous_empty_purse_e8s": 0,
+    "end_rates_bps": [
+      "200"
+    ],
+    "purse_e8s": "10000000000000/1461",
+    "frozen_shares": [
+      1
+    ],
+    "awards_e8s": [
+      6844626967
+    ],
+    "rollover_e8s": 0
+  },
+  {
+    "name": "No proposals",
+    "initial_bps": 500,
+    "final_bps": 500,
+    "transition_seconds": 0,
+    "round_seconds": 86400,
+    "previous_round": 0,
+    "final_round": 1,
+    "supply_e8s": 125000000000000,
+    "previous_empty_purse_e8s": 0,
+    "end_rates_bps": [
+      "500"
+    ],
+    "purse_e8s": "25000000000000/1461",
+    "frozen_shares": [],
+    "awards_e8s": [],
+    "rollover_e8s": 17111567419
+  },
+  {
+    "name": "Prior empty purse and changed supply",
+    "initial_bps": 500,
+    "final_bps": 500,
+    "transition_seconds": 0,
+    "round_seconds": 86400,
+    "previous_round": 1,
+    "final_round": 2,
+    "supply_e8s": 124999999990000,
+    "previous_empty_purse_e8s": 17111567419,
+    "end_rates_bps": [
+      "500"
+    ],
+    "purse_e8s": "49999999997159/1461",
+    "frozen_shares": [
+      5,
+      3
+    ],
+    "awards_e8s": [
+      21389459273,
+      12833675563
+    ],
+    "rollover_e8s": 0
+  },
+  {
+    "name": "Shutdown of issuance at end of transition",
+    "initial_bps": 500,
+    "final_bps": 0,
+    "transition_seconds": 259200,
+    "round_seconds": 86400,
+    "previous_round": 0,
+    "final_round": 4,
+    "supply_e8s": 125000000000000,
+    "previous_empty_purse_e8s": 0,
+    "end_rates_bps": [
+      "2000/9",
+      "500/9",
+      "0",
+      "0"
+    ],
+    "purse_e8s": "125000000000000/13149",
+    "frozen_shares": [
+      1,
+      2,
+      3
+    ],
+    "awards_e8s": [
+      1584404390,
+      3168808781,
+      4753213172
+    ],
+    "rollover_e8s": 0
+  }
+]

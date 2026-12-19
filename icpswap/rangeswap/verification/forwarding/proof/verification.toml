@@ -1,0 +1,47 @@
+version = 1
+inputs = ["proof"]
+[[claim]]
+id = "Exact"
+property = "The index is a prefix. A batch advances its cursor only on a matching complete receipt, never on a transport ACK."
+assumptions = ["Five immutable symbols, one trusted consumer, one outstanding address, one through four records, atomic turns. An authenticated address and ordered Reactor transport are assumed. No delivery deadline."]
+
+[[check]]
+name = "Good"
+claims = ["Exact"]
+kind = "model"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Forwarding.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverAckBeforeIndex", "--witness", "NeverConcurrent", "--witness", "NeverReplay", "--witness", "NeverMixed", "--witness", "NeverDone"]
+
+[[check]]
+name = "Ack"
+claims = ["Exact"]
+kind = "control"
+violation = "Exact"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Forwarding.tla", "--config", "proof/Ack.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Partial"
+claims = ["Exact"]
+kind = "control"
+violation = "Exact"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Forwarding.tla", "--config", "proof/Partial.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Short"
+claims = ["Exact"]
+kind = "control"
+violation = "Exact"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Forwarding.tla", "--config", "proof/Short.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Long"
+claims = ["Exact"]
+kind = "control"
+violation = "Exact"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Forwarding.tla", "--config", "proof/Long.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Content"
+claims = ["Exact"]
+kind = "control"
+violation = "Exact"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Forwarding.tla", "--config", "proof/Content.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

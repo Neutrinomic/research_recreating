@@ -1,0 +1,104 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "ClaimHistory"
+property = "Each nonzero realized protocol discharge credits the permitted pinned receiver once and records both amounts at the collection time in the same commit. Public pages expose only the retained ascending prefix. Preserve any gap in legacy coverage until a full replay reconstructs it."
+assumptions = ["Up to four realized amounts, two assets, one receiver and one pool. Whole seconds, nonzero monotone IC time, seven days equal 604800 seconds. One immediate trigger retry after each success. Legacy storage retains the most recent collection time. A complete replay knows historical counters. Pages of one or two rows, at most one newer claim and one invalid continuation. No external ledger effect or proof of implementation correspondence."]
+
+[[check]]
+name = "claims"
+kind = "model"
+claims = ["ClaimHistory"]
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverBoth","--witness","NeverBoundary","--witness","NeverRetired","--witness","NeverEarly","--witness","NeverDenied","--witness","NeverEmpty","--witness","NeverPinned","--witness","NeverLegacy","--witness","NeverSuffix","--witness","NeverReplay","--witness","NeverInvalid"]
+
+[[check]]
+name = "claims-Policy"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Policy.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Early"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Early.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Retire"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Retire.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Failed"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Failed.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Replay"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Replay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Credit"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Credit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Stamp"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Stamp.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Amount"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Amount.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Private"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Private.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Legacy"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Legacy.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Reverse"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Reverse.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-High"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-High.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "claims-Cursor"
+kind = "control"
+claims = ["ClaimHistory"]
+violation = "ClaimHistory"
+command = ["{cli}","model","check","--target","ic","--model","proof/ProtocolClaims.tla","--config","proof/Claims-Cursor.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

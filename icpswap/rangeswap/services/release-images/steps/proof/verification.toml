@@ -1,0 +1,103 @@
+version = 1
+inputs = ["Cargo.toml","Cargo.lock","native.rs","graph.rs","proof","test/graph.mjs","test/package.json","test/package-lock.json"]
+
+[[claim]]
+id = "SafeImages"
+property = "Only a complete single-uploader image with the expected digest becomes visible for approval. Clear cancels staging with an exact session check, never touching retained approvals."
+assumptions = ["Two sessions, two chunks, three distinct principals, exact digest predicate, atomic local writes. A peer can miss any committed result. Registry jobs consume immutable approvals only."]
+
+[[check]]
+name = "images"
+kind = "model"
+claims = ["SafeImages"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--witness","NeverSealed","--witness","NeverPartial","--witness","NeverRemoved","--witness","NeverRecovered","--witness","NeverRetained","--witness","NeverRestarted","--witness","NeverStale","--witness","NeverRefused","--witness","NeverKept","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Mixed"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Mixed.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Hash"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Hash.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Stale"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Stale.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Cleanup"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Cleanup.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Erase"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Erase.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Auth"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Auth.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SafeImages"]
+command = ["{cli}","build","--manifest-path","../Cargo.toml","--name","releases","--locked","--archive-sources",
+    "--generated-dir","target","--generated-dir","test/node_modules",
+    "--source-file","native.rs","--source-file","graph.rs","--source-file","Cargo.toml","--source-file","Cargo.lock",
+    "--source-file","test/graph.mjs","--source-file","test/package.json","--source-file","test/package-lock.json",
+    "--source-file","proof/verification.toml","--source-file","proof/Rules.tla",
+    "--source-file","proof/project.py","--source-file","proof/images.smt2",
+    "--source-file","proof/Images.tla","--source-file","proof/Images.cfg",
+    "--source-file","proof/Mixed.cfg","--source-file","proof/Hash.cfg","--source-file","proof/Auth.cfg",
+    "--source-file","proof/Cleanup.cfg","--source-file","proof/Stale.cfg","--source-file","proof/Erase.cfg",
+    "--out-dir","{out}"]
+
+[[check]]
+name = "graph"
+kind = "installed"
+claims = ["SafeImages"]
+command = ["{cli}","model","compare","--target","ic","--model","proof/Rules.tla","--tlc-jar","{tlc}",
+    "--input","native.rs","--input","graph.rs","--input","Cargo.toml","--input","Cargo.lock",
+    "--input","../src/releases/mod.rs","--input","../src/releases/memory/v1.rs","--input","../src/lib.rs",
+    "--input","proof/images.smt2","--input","proof/project.py","--input","test/package-lock.json",
+    "--build-manifest","{run}/build/releases.manifest.json","--installed-scenario","test/graph.mjs",
+    "--min-states","33","--require-outcome","commit","--require-outcome","refusal","--out-dir","{out}",
+    "--","cargo","test","--locked","--offline","--lib","release_graph"]
+
+[[check]]
+name = "induction"
+kind = "induction"
+claims = ["SafeImages"]
+command = ["{cli}","model","induct","--target","portable","--model","proof/images.smt2",
+    "--component","Complete","--case","Setup","--case","Start","--case","Append","--case","Seal",
+    "--case","Clear","--case","Publish","--case","Reject","--enabled","Enabled","--successor","Expected",
+    "--guarantee","ExactApproval","--guarantee","KeepApprovals","--guarantee","OwnerBound","--guarantee","RefusalFrame",
+    "--path","Setup,Start,Append,Seal,Reject,Clear,Start,Seal,Publish,Start,Seal,Publish","--out-dir","{out}"]
+
+[[check]]
+name = "steps"
+kind = "steps"
+claims = ["SafeImages"]
+mapping = "Complete and OwnerBound require an exact hash and uploader. ExactApproval demands the same session and approval role. KeepApprovals preserves first and active releases when clearing. RefusalFrame excludes writes on denial. Every sampled retained image is also read byte for byte."
+command = ["{cli}","model","steps","--target","ic","--comparison","{run}/graph/report.json",
+    "--induction","{run}/induction/result.json","--adapter","proof/project.py",
+    "--boundary","One controller setup followed by one generated public update per action. Full retained images are checked alongside the scalar status. Digest equality is modeled exactly. No calls to the external registry are inferred.",
+    "--require-case","Setup","--require-case","Start","--require-case","Append","--require-case","Seal",
+    "--require-case","Clear","--require-case","Publish","--out-dir","{out}"]

@@ -1,0 +1,24 @@
+{
+  "FormatVersion": 1,
+  "Workflow": {"Id": "civic.payment", "Version": 1},
+  "Modules": {"M": "./memory/v1", "O": "./Operations", "R": "./Rules"},
+  "Types": {"Memory": "M.Memory", "Data": "M.Progress", "Error": "M.Error", "Operations": "O.Operations"},
+  "Progress": ["Reserved", "Ready", "Receipt", "Final"],
+  "Defaults": {"OnExhausted": "Pause", "TimeoutMillis": 60000},
+  "StartAt": "Authorize",
+  "States": {
+    "Authorize": {
+      "Type": "Local", "Handler": "ops.authorize", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Reserved", "Output": "Ready", "Next": "Transfer"
+    },
+    "Transfer": {
+      "Type": "Remote", "Handler": "ops.transfer", "Contract": "R.LEDGER",
+      "Input": "Ready", "Output": "Receipt", "Next": "Account"
+    },
+    "Account": {
+      "Type": "Local", "Handler": "ops.account", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Receipt", "Output": "Final", "Next": "Done"
+    },
+    "Done": {"Type": "Succeed", "Input": "Final"}
+  }
+}

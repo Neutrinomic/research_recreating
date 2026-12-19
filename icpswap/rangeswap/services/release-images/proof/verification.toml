@@ -1,0 +1,136 @@
+version = 1
+inputs = ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "DESIGN.md", "src", "proof", "read.mjs", "test/package.json", "test/package-lock.json", "test/factory.mjs", "test/fixtures.mjs", "test/rehearse.mjs", "test/read.test.mjs"]
+
+[[claim]]
+id = "SafeImages"
+property = "Only a complete single-uploader image with the expected digest becomes visible for approval. Clear cancels staging with an exact session check, never touching retained approvals."
+assumptions = ["Two sessions, two chunks, three distinct principals, exact digest predicate, atomic local writes. A peer can miss any committed result. Registry jobs consume immutable approvals only."]
+
+[[check]]
+name = "images"
+kind = "model"
+claims = ["SafeImages"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Images.tla", "--tlc-jar", "{tlc}", "--witness","NeverSealed","--witness","NeverPartial","--witness","NeverRemoved","--witness","NeverRecovered","--witness","NeverRetained","--witness","NeverRestarted","--witness","NeverStale","--witness","NeverRefused","--witness","NeverKept","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Mixed"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Mixed.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Hash"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Hash.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Stale"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Stale.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Cleanup"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Cleanup.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Erase"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Erase.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "fault-Auth"
+kind = "control"
+claims = ["SafeImages"]
+violation = "SafeImages"
+command = ["{cli}","model","check","--target","ic","--model","proof/Images.tla","--tlc-jar","{tlc}","--config","proof/Auth.cfg","--out-dir","{out}"]
+
+[[check]]
+name = "style"
+kind = "custom"
+claims = ["SafeImages"]
+command = ["cargo", "fmt", "--all", "--check"]
+
+[[check]]
+name = "clippy"
+kind = "custom"
+claims = ["SafeImages"]
+command = ["cargo", "clippy", "--offline", "--locked", "--all-targets", "--", "-D", "warnings"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SafeImages"]
+command = ["cargo", "test", "--locked", "--offline", "--lib"]
+
+[[check]]
+name = "reader"
+kind = "custom"
+claims = ["SafeImages"]
+command = ["node", "--test", "test/read.test.mjs"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SafeImages"]
+command = ["{cli}", "build", "--name", "releases", "--locked", "--archive-sources",
+  "--source-file", "Cargo.toml",
+  "--source-file", "Cargo.lock",
+  "--source-file", "rust-toolchain.toml",
+  "--source-file", "DESIGN.md",
+  "--source-file", "src/lib.rs",
+  "--source-file", "src/releases/memory/mod.rs",
+  "--source-file", "src/releases/memory/v1.rs",
+  "--source-file", "src/releases/mod.rs",
+  "--source-file", "src/releases/tests.rs",
+  "--source-file", "src/root/memory/mod.rs",
+  "--source-file", "src/root/memory/v1.rs",
+  "--source-file", "src/root/mod.rs",
+  "--source-file", "proof/Auth.cfg",
+  "--source-file", "proof/Cleanup.cfg",
+  "--source-file", "proof/Erase.cfg",
+  "--source-file", "proof/Hash.cfg",
+  "--source-file", "proof/Images.cfg",
+  "--source-file", "proof/Images.tla",
+  "--source-file", "proof/Mixed.cfg",
+  "--source-file", "proof/Stale.cfg",
+  "--source-file", "proof/dependencies.sha256",
+  "--source-file", "proof/verification.toml",
+  "--source-file", "read.mjs",
+  "--source-file", "test/package.json",
+  "--source-file", "test/package-lock.json",
+  "--source-file", "test/factory.mjs",
+  "--source-file", "test/fixtures.mjs",
+  "--source-file", "test/rehearse.mjs",
+  "--source-file", "test/read.test.mjs",
+  "--source-file", "../../services/registry/test/wallet.mjs",
+  "--source-file", "../../services/registry/test/provision.mjs",
+  "--source-file", "../../services/registry/test/rehearse.mjs",
+  "--source-file", "../../services/registry/test/package-lock.json",
+  "--source-file", "../../test/chunked.mjs",
+  "--source-file", "../../test/package-lock.json",
+  "--source-file", "../../peers/ledger/idl.mjs",
+  "--source-file", "../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm",
+  "--source-file", "../../target/registry/guarded9-main/build/registry.manifest.json",
+  "--source-file", "../../target/candidate10/rangeswap.manifest.json", "--out-dir", "{out}"]
+
+[[check]]
+name = "factory"
+kind = "installed"
+claims = ["SafeImages"]
+command = ["{cli}","test","--artifact","{run}/build/releases.manifest.json","--scenario","test/factory.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]
+
+[[check]]
+name = "installer"
+kind = "installed"
+claims = ["SafeImages"]
+command = ["{cli}","upgrade","rehearse","--baseline","{run}/build/releases.manifest.json","--candidate","{run}/build/releases.manifest.json","--scenario","test/rehearse.mjs","--pocket-ic","{pocketic}","--output","{out}.json"]

@@ -1,0 +1,147 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "FuelSafety",
+  "standard": "icrc",
+  "runner": "343687cc3eb49804f3c19a669adf13073d53311ea81355a193f3420f58ade6d7",
+  "model": {
+    "config": "f4f56c09003d48669e34ee4b4492dc328ccb54d8d7fa74555a694048b5706c9b",
+    "distinctStates": 5472,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverDebit",
+      "NeverTooSmall",
+      "NeverVisitor",
+      "NeverRefused",
+      "NeverNet",
+      "NeverOpen",
+      "NeverPaidUnknown",
+      "NeverInsufficient",
+      "NeverLate",
+      "NeverProved",
+      "NeverLost",
+      "NeverRetry",
+      "NeverProcessing",
+      "NeverDouble",
+      "NeverTerminal",
+      "NeverCap",
+      "NeverManual",
+      "NeverPrior",
+      "NeverIndependent"
+    ],
+    "modules": {
+      "Fuel": "c47486ecb648384bf54ec455dc744b780317e8b66487ca7eb66b348f24140e81",
+      "ICRCLedger": "d49bc9dcaf26b6b8de81e19e82ab838f450bc1fbe44d44abf9ebae5a2a0c8195",
+      "ICCall": "0e98d3359e1e7191dc5d9b3ed59c39fd74c8e486e015356fb557075e75dcc3f7",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "fee": {
+      "config": "aef0cca6797d5aa1cb0da438615a2638ef3d3388c97df4ac486df98f22f214eb",
+      "refuted": "FuelSafety"
+    },
+    "custody": {
+      "config": "278caba49d8a7d9c8c36f90ffc6851e5e8a66f83c028078c9c868ffd7750ab2f",
+      "refuted": "FuelSafety"
+    },
+    "net": {
+      "config": "0eed243b1420ed7c0e1c0010dbf10fc494bd634b4d634819950c8961f82b4423",
+      "refuted": "FuelSafety"
+    },
+    "keep": {
+      "config": "7c57e205c124c62943a857b700ae267cf4b542361c566250f00a28d487602c46",
+      "refuted": "FuelSafety"
+    },
+    "refund": {
+      "config": "61298c7d8f911c85e75c18fafd4df74a687c44427a4452fdd9c543899fa56950",
+      "refuted": "FuelSafety"
+    },
+    "terminal": {
+      "config": "76c2843d70e88efeed71f363a907ecfa8df2bebcfa969a859ca12fda21677d64",
+      "refuted": "FuelSafety"
+    },
+    "respend": {
+      "config": "e5855ae5919dcfacbaacdb50291006101c7a0f124481a73d6e1550c3940e437c",
+      "refuted": "FuelSafety"
+    },
+    "index": {
+      "config": "d50e7c77582fc16024bb68b8edb6fa4509ff3e26cfc585e6f4302a25bea54177",
+      "refuted": "FuelSafety"
+    },
+    "twice": {
+      "config": "b8f819752960a4407cb85f7245606c980659be596877959c0aea325fc6fe41d2",
+      "refuted": "FuelSafety"
+    },
+    "erase": {
+      "config": "69a2d0da32e9549768ec59a60732140e2b1198d8547c1e125fab883f495d44c6",
+      "refuted": "FuelSafety"
+    },
+    "budget": {
+      "config": "5491abfdd8ca4f3078a32cad588d1b05e9b703c5074342d6b27c939ca71352fc",
+      "refuted": "FuelSafety"
+    },
+    "remeter": {
+      "config": "d835bbf1d73858e14f8b2314370e406d7f90dae31c3d08bd6cc9fcf54734af00",
+      "refuted": "FuelSafety"
+    },
+    "authority": {
+      "config": "b3399f09e6c798f3ffa31b34a98f7dc82abef2d43683e2aa5cd228cb3c8b50ee",
+      "refuted": "FuelSafety"
+    },
+    "threshold": {
+      "config": "754ff16e975935955587f96dc2a7db928b4a6b954848b9ffabade2c115cc7c76",
+      "refuted": "FuelSafety"
+    },
+    "cap": {
+      "config": "a7c395cbbaca234f5db2b397c84fdd3f33bfb48c556ae007f56750e12fd47875",
+      "refuted": "FuelSafety"
+    },
+    "manual": {
+      "config": "b552095b25b6345d17a44d17f3e452b8a7992ec144a4415534d02f8be5f44daf",
+      "refuted": "FuelSafety"
+    },
+    "inflight": {
+      "config": "611086a575e3495eba9de03acd846a1ebb4ce539e92f4c242eeb99cc13adba24",
+      "refuted": "FuelSafety"
+    },
+    "ambiguous": {
+      "config": "74b86f42f718b883b07b4837a3d2cfc537354d20e073f8b9bfca0471ef4bf1da",
+      "refuted": "FuelSafety"
+    },
+    "pending": {
+      "config": "4f5fddae5e64b4434ed264adf3eba161415fe802418011fbf6e7ecf17c29e1ca",
+      "refuted": "FuelSafety"
+    },
+    "ledger": {
+      "config": "21ef3d2ff9a101694bc6b560d2f2cbc04635dce55a17f567cbb96ef12a19f182",
+      "refuted": "FuelSafety"
+    },
+    "trust": {
+      "config": "9d9181084f3e44f07e09c7c4069fe7a91e23822b8f504e5c9c5a05cac24f33de",
+      "refuted": "FuelSafety"
+    },
+    "terms": {
+      "config": "de8224129d0845b3b325088ec6070aa74f9c38cc04b64359a5e9be04aee130b4",
+      "refuted": "FuelSafety"
+    },
+    "absent": {
+      "config": "8b612aee17a1d067120504222d56dafb923cbbab533cefbecdf91f6791823fcf",
+      "refuted": "FuelSafety"
+    },
+    "reroute": {
+      "config": "112214627d96aded32739433de9ee5ff15ce7906069a82d8479547acae894d3a",
+      "refuted": "FuelSafety"
+    },
+    "reblock": {
+      "config": "bef70d012e34f1991f8ac44450a33e952adb709cedc6b6936e322dee7472f08b",
+      "refuted": "FuelSafety"
+    },
+    "premature": {
+      "config": "654823188d7a6653686d49e11ebd8ef890491cf901bf80f787115e2b0fca3749",
+      "refuted": "FuelSafety"
+    }
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "folder": "growth-1B8uw5r6",
+  "inputs": {
+    "binaryHash": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "scenario": "239fbe5c9b1b93dc7537cfe0ab580ea5e8440665ffde1e5b1158417c94595769",
+    "runner": "74a9fd81e4e146c51072dcfb915d692dab7de5d0a177e601fa4fd470916d2322",
+    "poolHash": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "registryHash": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "ledgerHash": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"
+  },
+  "configuration": {
+    "env": {
+      "platform": "linux",
+      "release": "6.12.119",
+      "arch": "x64",
+      "cpu": "AMD Ryzen Threadripper PRO 3975WX 32-Cores",
+      "node": "v24.22.3"
+    },
+    "server": "16.1.0",
+    "receiver": "xp3jw-ot777-77777-aaaaa-cai",
+    "registry": "xi2pc-dl777-77777-aaaaq-cai",
+    "payment": {
+      "paid": 8,
+      "gross": 10,
+      "block": "10",
+      "replay": false
+    },
+    "payloads": {
+      "start": 2,
+      "advance": 1,
+      "transfer_all": 34
+    },
+    "startMs": 1620328630000,
+    "listing": [
+      "16792c0d58f5d0d6c8711ee4279f4530156a514bd874d99fe94ba86c8ae8d13c",
+      "374d1bff2c74fd61f257de1a79fdd53fc88cc403e8bf55d9f2d8d814a9ab8216"
+    ]
+  },
+  "v4": {
+    "manifest": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d",
+    "wasmSha256": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89",
+    "client": "532b3aaf5585c2bda4bf149170a6ed86c6c194722c950a40254811c6e0c9c19c",
+    "reports": {
+      "a": {
+        "sha256": "ecd723c51ae8c93af54a2aaffec936e4e97e6d430cee52a06ecc053fa47169f1",
+        "ticks": 932,
+        "memory": {
+          "heap": 31522816,
+          "stable": 0
+        }
+      },
+      "b": {
+        "sha256": "133421c516f7fbb4ba8d0a396966c1758c6be105838593cd86e702df286036a5",
+        "ticks": 932,
+        "memory": {
+          "heap": 31522816,
+          "stable": 0
+        }
+      },
+      "profile": {
+        "sha256": "b13d8fd1f5ef77df2b12d61dd8d0fa5abc998526fd14d13e11d31a22d99e3a0b",
+        "ticks": 818,
+        "memory": {
+          "heap": 31522816,
+          "stable": 0
+        }
+      }
+    },
+    "measurements": {
+      "expanded1": {
+        "n": 2,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 18.633,
+        "p95ms": 30.11,
+        "completedPerSecond": 41.032,
+        "cycles": 23484298
+      },
+      "sync1": {
+        "n": 20,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 22.273,
+        "p95ms": 59.642,
+        "completedPerSecond": 33.424,
+        "cycles": 23481478
+      },
+      "burst1": {
+        "n": 10,
+        "width": 4,
+        "refused": 30,
+        "p50ms": 38.186,
+        "p95ms": 108.981,
+        "completedPerSecond": 15.25,
+        "cycles": 46925368
+      },
+      "expanded32": {
+        "n": 2,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 27.578,
+        "p95ms": 59.96,
+        "completedPerSecond": 22.847,
+        "cycles": 59471872
+      },
+      "sync32": {
+        "n": 20,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 29.012,
+        "p95ms": 40.701,
+        "completedPerSecond": 32.93,
+        "cycles": 59465486
+      },
+      "burst32": {
+        "n": 10,
+        "width": 4,
+        "refused": 30,
+        "p50ms": 57.979,
+        "p95ms": 124.492,
+        "completedPerSecond": 13.023,
+        "cycles": 82909376
+      },
+      "payment32": {
+        "n": 2,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 20.167,
+        "p95ms": 66.862,
+        "completedPerSecond": 22.981,
+        "cycles": 37977920
+      }
+    },
+    "traces": {
+      "sync1": {
+        "executions": 3,
+        "instructions": 2539739,
+        "pageInstructions": 2400000,
+        "accessed": 7,
+        "written": 5,
+        "charges": {
+          "ic.cycles.execution.v1": 20079478,
+          "ic.cycles.ingress.v1": 3030000,
+          "ic.cycles.response_transmission.v1": 103000,
+          "ic.cycles.transmission.v1": 269000
+        },
+        "summary": "8e14df7529c15a5e02b17aec0c8816fab2f91e212c6f72409b4d138cf2d84778",
+        "raw": "4b0e2d3ca5fb20a1375700181450e88e23d67ac77b47252f5e3df32674760077"
+      },
+      "sync32": {
+        "executions": 7,
+        "instructions": 6781243,
+        "pageInstructions": 4640000,
+        "accessed": 7,
+        "written": 5,
+        "charges": {
+          "ic.cycles.execution.v1": 48562486,
+          "ic.cycles.ingress.v1": 3030000,
+          "ic.cycles.response_transmission.v1": 6514000,
+          "ic.cycles.transmission.v1": 1359000
+        },
+        "summary": "5dc90e81a0b5e7e833d58e5bd0ad8fbb66bae9c0bf4d91aea3431f6179d6cd3b",
+        "raw": "65e291d7abf60f0fac80825af96e819d73c0e32ae644453b7c4dd57b93eafe6a"
+      },
+      "payment32": {
+        "executions": 5,
+        "instructions": 4365460,
+        "pageInstructions": 3760000,
+        "accessed": 7,
+        "written": 5,
+        "charges": {
+          "ic.cycles.execution.v1": 33730920,
+          "ic.cycles.ingress.v1": 3110000,
+          "ic.cycles.response_transmission.v1": 139000,
+          "ic.cycles.transmission.v1": 998000
+        },
+        "summary": "59a72bc1d9a8c0c9cbf4a2b1527facbdc3d3892c3933f2eed29ea466972b6fdc",
+        "raw": "30014dcd15150e5973e09bb5d3ee21ad8d140efc5758b7d6a27b35eee9acfa70"
+      }
+    }
+  },
+  "v5": {
+    "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+    "wasmSha256": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+    "client": "532b3aaf5585c2bda4bf149170a6ed86c6c194722c950a40254811c6e0c9c19c",
+    "reports": {
+      "a": {
+        "sha256": "c536e9dcedde4023fb7bd279112b8283e3a791df6e0ba9668a14aebc175ac74a",
+        "ticks": 932,
+        "memory": {
+          "heap": 31522816,
+          "stable": 0
+        }
+      },
+      "b": {
+        "sha256": "a412f8ad87d4258f65193e1bdaf81afa5f2c1e05f6be74168f3cd16aa1481e5d",
+        "ticks": 932,
+        "memory": {
+          "heap": 31522816,
+          "stable": 0
+        }
+      },
+      "profile": {
+        "sha256": "c928de399c57d9f854c4ec484d9763a897539464b8bdfb152cada0bac8e6366a",
+        "ticks": 818,
+        "memory": {
+          "heap": 31522816,
+          "stable": 0
+        }
+      }
+    },
+    "measurements": {
+      "expanded1": {
+        "n": 2,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 19.212,
+        "p95ms": 27.635,
+        "completedPerSecond": 42.693,
+        "cycles": 23489186
+      },
+      "sync1": {
+        "n": 20,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 18.052,
+        "p95ms": 24.021,
+        "completedPerSecond": 56.252,
+        "cycles": 23485188
+      },
+      "burst1": {
+        "n": 10,
+        "width": 4,
+        "refused": 30,
+        "p50ms": 29.825,
+        "p95ms": 69.499,
+        "completedPerSecond": 24.406,
+        "cycles": 46929114
+      },
+      "expanded32": {
+        "n": 2,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 25.451,
+        "p95ms": 26.02,
+        "completedPerSecond": 38.857,
+        "cycles": 59387558
+      },
+      "sync32": {
+        "n": 20,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 30.664,
+        "p95ms": 39.686,
+        "completedPerSecond": 31.655,
+        "cycles": 59381172
+      },
+      "burst32": {
+        "n": 10,
+        "width": 4,
+        "refused": 30,
+        "p50ms": 55.463,
+        "p95ms": 58.338,
+        "completedPerSecond": 18.577,
+        "cycles": 82825098
+      },
+      "payment32": {
+        "n": 2,
+        "width": 1,
+        "refused": 0,
+        "p50ms": 22.22,
+        "p95ms": 22.747,
+        "completedPerSecond": 44.477,
+        "cycles": 37974354
+      }
+    },
+    "traces": {
+      "sync1": {
+        "executions": 3,
+        "instructions": 2541594,
+        "pageInstructions": 2400000,
+        "accessed": 7,
+        "written": 5,
+        "charges": {
+          "ic.cycles.execution.v1": 20083188,
+          "ic.cycles.ingress.v1": 3030000,
+          "ic.cycles.response_transmission.v1": 103000,
+          "ic.cycles.transmission.v1": 269000
+        },
+        "summary": "cdd8b692a728654c4e7805245911336c2ee5556065cf2a3e165c57986adb33dd",
+        "raw": "077e52e3fd0f13db1261ea5010a868131379e81850ce6f25a79b175fc658fb40"
+      },
+      "sync32": {
+        "executions": 7,
+        "instructions": 6739086,
+        "pageInstructions": 4640000,
+        "accessed": 7,
+        "written": 5,
+        "charges": {
+          "ic.cycles.execution.v1": 48478172,
+          "ic.cycles.ingress.v1": 3030000,
+          "ic.cycles.response_transmission.v1": 6514000,
+          "ic.cycles.transmission.v1": 1359000
+        },
+        "summary": "5c41942fe6733f7c5e48abdaebefcbb7b2a49793bdfbbddd358ee2b1f54473c5",
+        "raw": "5de5ffd67968bda99d026d2ad18d63234a13b55eba24ae5138301070719718d9"
+      },
+      "payment32": {
+        "executions": 5,
+        "instructions": 4363677,
+        "pageInstructions": 3760000,
+        "accessed": 7,
+        "written": 5,
+        "charges": {
+          "ic.cycles.execution.v1": 33727354,
+          "ic.cycles.ingress.v1": 3110000,
+          "ic.cycles.response_transmission.v1": 139000,
+          "ic.cycles.transmission.v1": 998000
+        },
+        "summary": "16131da6b96a1706666b57eeb89a946d2bba023506ba076f5f4eb77a50af8e66",
+        "raw": "04d58106a618c83da9f6d0e3b5b44402bd98faf94d476da058fb5a7d1dbcbc76"
+      }
+    }
+  },
+  "receiverCycleChange": {
+    "expanded1": 4888,
+    "sync1": 3710,
+    "burst1": 3746,
+    "expanded32": -84314,
+    "sync32": -84314,
+    "burst32": -84278,
+    "payment32": -3566
+  }
+}

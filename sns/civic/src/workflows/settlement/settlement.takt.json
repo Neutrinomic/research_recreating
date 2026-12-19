@@ -1,0 +1,40 @@
+{
+  "FormatVersion": 1,
+  "Workflow": {"Id": "civic.settlement", "Version": 1},
+  "Modules": {"M": "./memory/v1", "O": "./Operations", "R": "./Rules"},
+  "Types": {"Memory": "M.Memory", "Data": "M.Progress", "Error": "M.Error", "Operations": "O.Operations"},
+  "Progress": ["Bid", "Allocation", "Funded", "Stake", "Registered", "Sweep", "Swept", "Settled"],
+  "Defaults": {"OnExhausted": "Pause", "TimeoutMillis": 60000},
+  "StartAt": "Allocate",
+  "States": {
+    "Allocate": {
+      "Type": "Local", "Handler": "ops.allocate", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Bid", "Output": "Allocation", "Next": "Fund"
+    },
+    "Fund": {
+      "Type": "Remote", "Handler": "ops.fund", "Contract": "R.CIV",
+      "Input": "Allocation", "Output": "Funded", "Next": "RecordFunding"
+    },
+    "RecordFunding": {
+      "Type": "Local", "Handler": "ops.record_funding", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Funded", "Output": "Stake", "Next": "Register"
+    },
+    "Register": {
+      "Type": "Remote", "Handler": "ops.register", "Contract": "R.GOVERNANCE",
+      "Input": "Stake", "Output": "Registered", "Next": "AuthorizeSweep"
+    },
+    "AuthorizeSweep": {
+      "Type": "Local", "Handler": "ops.authorize_sweep", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Registered", "Output": "Sweep", "Next": "Collect"
+    },
+    "Collect": {
+      "Type": "Remote", "Handler": "ops.collect", "Contract": "R.ICP",
+      "Input": "Sweep", "Output": "Swept", "Next": "Finish"
+    },
+    "Finish": {
+      "Type": "Local", "Handler": "ops.finish", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Swept", "Output": "Settled", "Next": "Done"
+    },
+    "Done": {"Type": "Succeed", "Input": "Settled"}
+  }
+}

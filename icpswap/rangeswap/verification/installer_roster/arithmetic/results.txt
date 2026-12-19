@@ -1,0 +1,108 @@
+P01 Constructors agree at the two shared boundaries
+unsat
+P02 Each of 16 one-page uploads can start in order
+unsat
+P03 Its owner can seal that same session
+unsat
+P04 The approver can release it at precisely the next version
+unsat
+P05 Then all 65536 rotations can commit under alternating valid rosters
+unsat
+P06 Every occupied slot of the resulting store satisfies its history conditions
+unsat
+P07 Every original request gets a historical retry after both stores fill
+unsat
+P08 Separate run of exact clears can open every positive u64 session
+unsat
+P09 Its approver clears exactly that session without using a release slot
+unsat
+S01 Empty configured V1 starts at revision zero
+unsat
+S02 A valid V1 image store needs no new receipt to migrate
+unsat
+S03 Induction preserves counter bounds and the occupied slot invariant
+unsat
+S04 Arbitrary receipt valid before the step or created by it
+unsat
+S05 Linked revision chain preserves prior roster and monotone observations
+unsat
+S06 Any approved session remains in increasing order and distinct from clears
+unsat
+S07 Every previous audit slot and every retained approved ID remains identical
+unsat
+S08 Counters never decrease or advance together
+unsat
+S09 One authorized fresh rotation writes one receipt with no session effects
+unsat
+S10 No stale expected revision can commit even after the roster cycles back
+unsat
+S11 No changed release evidence can pass a current revision compare-and-set
+unsat
+S12 Exact historical retry cannot apply or consume a second slot
+unsat
+S13 Changing identity or desired principals cannot match an old receipt
+unsat
+S14 Rotating to a pending orphan never grants back the revoked upload
+unsat
+S15 Orphaned sessions cannot advance or close except for an exact approver clear
+unsat
+S16 Approver can clear a revoked session even at full revision capacity
+unsat
+S17 A full revision history rejects new changes while retaining exact retries
+unsat
+S18 Approval capacity leaves no pending image or new upload
+unsat
+S19 A maximum session cannot wrap or advance again
+unsat
+S20 A start cannot reuse an old session even after clear and reauthorization
+unsat
+S21 No slot number truncates at 32 bits and the image budget is at most 64 MiB
+unsat
+S22 No out-of-range previous revision can match a historical retry
+unsat
+S23 Dispatch pause prevents every write
+unsat
+S24 Receipt zero and out-of-range public revisions cannot index retained rows
+unsat
+S25 Swapping the two names consumes no capacity
+unsat
+W01 Final revision accepts a fresh change with no image history
+sat
+W02 Final revision and last retained approval can coexist
+sat
+W03 Maximum session ID accepted exactly once and occupies one image slot
+sat
+W04 Full history still permits the final image approval on the maximum session
+sat
+W05 Full history still recognizes its oldest exact receipt as a retry
+sat
+W06 Final accepted rotation can revoke a sealed owner
+sat
+W07 Full history permits approver clear at maximum session ID
+sat
+W08 The next uploader may start after a clear despite exhausted revisions
+sat
+W09 The rotation that changes only the second slot can preserve an unfinished upload
+sat
+W10 A competing stale revision can see the same roster yet fail to commit
+sat
+C01 A less-than-or-equal revision admission guard overflows the log
+sat
+C02 A 16-bit revision would alias the first and last observed state
+sat
+C03 Truncating a successor session to u64 can revive session zero
+sat
+C04 Missing the image-capacity guard can exceed 64 MiB in reserved images
+sat
+C05 An unguarded approval closes a revoked and sealed session
+sat
+C06 Missing the orphan check can grant a revoked uploader the same session back
+sat
+C07 Writing to the previous index corrupts a protected prefix
+sat
+C08 A roster-only guard accepts a stale request after two rotations
+sat
+C09 An absent seal pin lets an old observation change a newly sealed session
+sat
+C10 A reply keyed only by revision mistakes a different controller for the author
+sat

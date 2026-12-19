@@ -1,0 +1,48 @@
+{
+  "status": "checks-passed",
+  "implementation": "unresolved",
+  "scope": "Disposable local review and funding path",
+  "model": {
+    "distinct": 273,
+    "witnesses": 9,
+    "controls": [
+      "fault-IgnorePrior",
+      "fault-AssumeSupport",
+      "fault-Rewrite",
+      "fault-SkipGrant",
+      "fault-Implicit",
+      "fault-Stale",
+      "fault-Retry"
+    ]
+  },
+  "nodeTests": 7,
+  "installed": {
+    "status": "PASS",
+    "scenario": "e3f8ace7e370a5191def5c6c003759063d7945b484a630a810d449a5cb2c3f8b",
+    "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "pool": "562c6c26d8b8078307ddc8eca834abe6393da25e9e5f45edd99f402e8a924ba1",
+    "registry": "2257de52b3385595f930ad2695b177d18b7c224b3963c372b5a099e4696c01e1",
+    "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+    "creation": "9",
+    "stagingCredit": 98,
+    "pullCredit": 100,
+    "newAllowance": 102,
+    "wallet": 9794,
+    "vault": 198,
+    "reservedOther": 70,
+    "admissionCalls": 3,
+    "retries": 0
+  },
+  "sourceAndReportDigests": {
+    "review.mjs": "7983a037bdac6b8c6906d7fbe1b2f721b87132c2e4172bc7be0fec0e5067814e",
+    "review.test.mjs": "576eeadf244c1dcbc8b6ed17c5476b89397c60c7fa8bc149baa2a9b9f602cfc9",
+    "scenario.mjs": "e3f8ace7e370a5191def5c6c003759063d7945b484a630a810d449a5cb2c3f8b",
+    "proof/StandardReview.tla": "5a2f44574ae1bf2344e3424f00c05ab3f4fe5889e959a4359943b06422965835",
+    "proof/verification.toml": "a03cb9e8f9fa53a0954ccc6aa9e1567f4d6d20110f68a4796083de33d3425969",
+    "proof/dependencies.sha256": "07e19c601f181839f0f116ec1d164b5befacaf467015db549104909d9b3b892a",
+    "target/checked/report.json": "205029318094367dd8e9405adfd4e262e26350c22323d143dd32a22cf0043775",
+    "target/checked/installed.json": "0f38a0b8bdbc8077bfe75e1e38d098df64e0e9624d5496e1905ce803168653af",
+    "target/checked/installed.log": "deef627554ee0d442224f7a09a786410856bda3e812b684c2229028a224443c2",
+    "target/checked/wallet.log": "b169b210d2a8dfbf2b19408a173a4fe838b1784c5daaaf1e1846fd6c12a800a2"
+  }
+}

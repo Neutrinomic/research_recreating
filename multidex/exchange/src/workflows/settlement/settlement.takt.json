@@ -1,0 +1,16 @@
+{
+  "FormatVersion": 1,
+  "Workflow": {"Id": "exchange.settlement", "Version": 1},
+  "Modules": {"M": "./memory/v1", "O": "./Operations"},
+  "Types": {"Memory": "M.Memory", "Data": "M.Progress", "Error": "M.Error", "Operations": "O.Operations"},
+  "Progress": ["Evidence"],
+  "StartAt": "Post",
+  "States": {
+    "Post": {
+      "Type": "Local", "Handler": "ops.post",
+      "Input": "Evidence", "Output": "Evidence",
+      "Capabilities": ["Dispatch"], "Next": "Posted"
+    },
+    "Posted": {"Type": "Succeed", "Input": "Evidence"}
+  }
+}

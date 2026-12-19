@@ -1,0 +1,94 @@
+version = 1
+inputs = ["proof", "book.mjs", "stream.mjs", "stream.test.mjs", "fixture.mjs", "scale.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeRetirementStream"
+property = "Expose book totals only after authenticated pages, an unbroken resume, matching obligations and conserved token claims. Dust stays available. A lost reply leaves the payout reserved. No result authorizes clearance."
+assumptions = ["One owner, one token, two abstract pages, one optional interruption. Changes are observed on resume. The operator owns the checkpoint key. Page and index transport is trusted. The independent ledger effect is not an authoritative book verdict."]
+
+[[check]]
+name = "stream"
+kind = "model"
+claims = ["SafeRetirementStream"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--tlc-jar", "{tlc}",
+  "--witness","NeverResumed","--witness","NeverSingleRun","--witness","NeverDrift","--witness","NeverRevoked",
+  "--witness","NeverCut","--witness","NeverIndex","--witness","NeverTotal","--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipResume"
+kind = "control"
+claims = ["SafeRetirementStream"]
+violation = "SafeRetirementStream"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--config", "proof/SkipResume.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-SkipTail"
+kind = "control"
+claims = ["SafeRetirementStream"]
+violation = "SafeRetirementStream"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--config", "proof/SkipTail.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-DropHeld"
+kind = "control"
+claims = ["SafeRetirementStream"]
+violation = "SafeRetirementStream"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--config", "proof/DropHeld.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-DustAgain"
+kind = "control"
+claims = ["SafeRetirementStream"]
+violation = "SafeRetirementStream"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--config", "proof/DustAgain.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-IgnoreIndex"
+kind = "control"
+claims = ["SafeRetirementStream"]
+violation = "SafeRetirementStream"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--config", "proof/IgnoreIndex.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-IgnoreTotals"
+kind = "control"
+claims = ["SafeRetirementStream"]
+violation = "SafeRetirementStream"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--config", "proof/IgnoreTotals.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-Clear"
+kind = "control"
+claims = ["SafeRetirementStream"]
+violation = "SafeRetirementStream"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/RetirementStream.tla", "--config", "proof/Clear.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafeRetirementStream"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "units"
+kind = "custom"
+claims = ["SafeRetirementStream"]
+command = ["node", "--test", "stream.test.mjs"]
+
+[[check]]
+name = "scale"
+kind = "custom"
+claims = ["SafeRetirementStream"]
+command = ["node", "--max-old-space-size=32", "--max-semi-space-size=2", "scale.mjs"]
+
+[[check]]
+name = "candidate10"
+kind = "custom"
+claims = ["SafeRetirementStream"]
+command = ["{cli}", "test", "--artifact", "../../target/candidate10/rangeswap.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "candidate11"
+kind = "custom"
+claims = ["SafeRetirementStream"]
+command = ["{cli}", "test", "--artifact", "../../target/candidate11/rangeswap.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

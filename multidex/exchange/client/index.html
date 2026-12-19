@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>MULTI/DEX · Local exchange</title>
+  <link rel="stylesheet" href="/desk.css">
+  <script type="module" src="/desk.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to exchange</a>
+<header>
+  <div class="bar">
+    <strong class="logo"><svg width="26" height="23" viewBox="0 0 26 23" aria-hidden="true"><path fill="currentColor" d="M0 22 8 1h5L5 22zm8 0L16 1h5l-8 21zm8 0L24 1h2l-5 21z"/></svg> MULTI<span>/</span>DEX</strong>
+    <div class="network">PocketIC · Test tokens only</div>
+    <div class="toolbar" role="group" aria-label="Local session">
+      <label for="user">Local identity</label>
+      <select id="user" autocomplete="off" disabled><option value="">Signed out</option><option>Alice</option><option>Bo</option><option>Cy</option></select>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="account" type="button" aria-haspopup="dialog" aria-controls="accountPanel">Account</button>
+      <button id="guide" type="button" aria-haspopup="dialog">Guide</button>
+    </div>
+  </div>
+</header>
+<dialog id="accountPanel" aria-labelledby="accountHeading">
+  <div class="accountDetails" role="region" aria-label="Account details" tabindex="0">
+    <h2 id="accountHeading" tabindex="-1" autofocus>Account</h2>
+    <div id="profile" hidden>
+      <div id="profileInfo" hidden>
+        <div class="profileIdentity">
+          <svg id="profileAvatar" aria-hidden="true" width="56" height="56" viewBox="0 0 7 7"><path/></svg>
+          <div>
+            <h3 id="profileName"></h3>
+            <p class="sub">ID <span id="profileId"></span> · Joined <time id="profileCreated"></time></p>
+          </div>
+        </div>
+        <div class="profileActions">
+          <button type="button" id="rename" aria-haspopup="dialog" aria-controls="renameDialog" aria-describedby="profileQuota" disabled>Generate new name</button>
+          <span class="sub" id="profileQuota"></span>
+        </div>
+      </div>
+      <p class="sub">A confirmed deposit keeps your profile. Until then it can expire after seven idle days or when space runs out.</p>
+      <p id="profileStatus" role="status"></p>
+      <button id="profileCheck" type="button" hidden>Check profile</button>
+      <div id="principalLine" hidden>
+        <p class="sub">Your principal</p>
+        <code id="profilePrincipal"></code>
+        <button id="copyPrincipal" type="button">Copy principal</button>
+        <span class="sub" id="copyResult" role="status"></span>
+      </div>
+    </div>
+    <p id="accountNotice"></p>
+    <p class="summary">These are local test identities. Anyone using this desk can select them.</p>
+    <button id="chooseIdentity" class="primary" type="button">Choose a local identity</button>
+    <nav id="accountLinks" aria-label="Account sections" hidden>
+      <a href="#portfolio">Exchange balances</a><a href="#orders">My orders</a><a href="#history">Transfers</a>
+    </nav>
+  </div>
+  <div class="accountActions">
+    <button id="signOut" type="button" hidden>Sign out</button>
+    <button id="closeAccount" type="button">Close</button>
+  </div>
+</dialog>
+<dialog id="renameDialog" aria-labelledby="renameHeading" aria-describedby="renameInfo">
+  <div class="renameDetails">
+    <h2 id="renameHeading">Change your display name?</h2>
+    <p id="renameInfo"></p>
+  </div>
+  <div class="dialogActions">
+    <button id="renameBack" type="button" autofocus>Go back</button>
+    <button id="renameConfirm" type="button" class="primary">Change name</button>
+  </div>
+</dialog>
+<main id="main" tabindex="-1">
+  <div class="intro">
+    <div><h1>Spot exchange</h1><p>Four order books settle against ckUSDC. Each asset uses its own local ICRC ledger.</p></div>
+    <nav id="sections" aria-label="Exchange sections" hidden><a href="#funds">Transfer funds</a><a href="#swapPanel">Swap</a><a id="poolLink" href="#poolPanel" hidden>Pools</a><a href="#orders">My orders</a><a href="#history">Transfers</a></nav>
+  </div>
+  <div id="status" role="status" aria-live="polite">Connecting to the local exchange…</div>
+  <p id="pauseBanner" role="alert" class="notice" hidden></p>
+  <div id="recovery" role="region" aria-label="Request recovery" hidden>
+    <strong id="pending"></strong>
+    <button id="check">Check status</button>
+    <button id="reviewCloseOrder" hidden>Review closing unused key</button>
+    <button id="reviewClosePool" hidden>Review closing unused pool key</button>
+    <div id="otherCancellations" hidden></div>
+    <button id="reconcile" hidden>Verify ledger block</button>
+    <button id="abort" hidden>Cancel unsent transfer</button>
+    <button id="retryTransfer" hidden>Retry once</button>
+    <button id="recover" hidden>Scan history</button>
+    <p id="scanInfo" aria-live="polite" hidden></p>
+  </div>
+  <section class="pair">
+    <label for="market">Market</label><select id="market" aria-describedby="rules" disabled></select>
+    <div id="recentGroup" hidden>
+      <span class="sub" id="recentHeading">Recent</span>
+      <div id="recentMarkets" role="group" aria-labelledby="recentHeading"></div>
+    </div>
+    <span class="sub" id="recentNotice" role="status" hidden></span>
+    <span class="sub" id="rules">Maker 0.05% · Taker 0.10% · Price then time</span>
+  </section>
+  <section id="marketTools" aria-label="Market data" hidden>
+    <div class="depthTools">
+      <label for="groupDepth">Group prices</label>
+      <select id="groupDepth"><option value="0">Exact</option></select>
+      <label class="volumeToggle"><input type="checkbox" id="cumulative" checked>Cumulative size</label>
+    </div>
+    <details id="activity">
+      <summary id="tradesHeading">Chart and recent trades</summary>
+      <div class="chartHead">
+        <label for="interval">Interval</label>
+        <select id="interval">
+          <option value="60">1m</option><option value="300">5m</option><option value="900">15m</option>
+          <option value="3600" selected>1h</option><option value="14400">4h</option>
+          <option value="86400">1D</option><option value="604800">1W</option>
+        </select>
+        <p id="marketSummary" class="summary"></p>
+      </div>
+      <div id="chart"></div>
+      <h3 id="tradesHeader">Settled trades</h3>
+      <div id="trades" tabindex="0" aria-labelledby="tradesHeading"></div>
+      <button type="button" id="olderTrades" hidden>Show older trades</button>
+    </details>
+    <div id="pricePanel" role="region" aria-label="Local USD reference">
+      <div class="priceBar">
+        <button id="priceRead" type="button" aria-controls="priceData" aria-describedby="priceLimits">Check USD reference</button>
+        <span class="sub" id="priceLimits">Local test data · USD is an indication only. Orders execute in ckUSDC. No conversion is implied. The optional local price guard checks limits using an explicit test rate.</span>
+        <button type="button" id="priceClose" hidden>Close reference</button>
+      </div>
+      <p class="sub" id="priceNotice" role="status"></p>
+      <div id="priceData" hidden>
+        <div class="priceBar priceLead">
+          <strong id="priceAsset"></strong><strong id="priceValue"></strong>
+          <span id="priceSource"></span><span id="priceAge"></span>
+        </div>
+        <p id="priceWarning" hidden></p>
+        <p id="pricePending" hidden></p>
+        <dl id="priceSummary"></dl>
+        <h3>Latest collection</h3>
+        <p class="sub" id="priceRoundNote" hidden></p>
+        <div id="priceDiagnostics">
+          <p class="sub">Decision uses the readings present at close. Latest also includes later replies. Primary quality needs at least three survivors and dispersion at or below 50 bps before rounding. A missing currency group makes the gap unavailable. Gaps above 100 bps are flagged.</p>
+          <dl id="priceDecision"></dl>
+          <h3 id="priceSourcesHeading">Source readings</h3>
+          <p id="priceNote" class="sub">Kraken used USD pairs in the original feed despite its USDT label. Late readings affect diagnostics only.</p>
+          <div id="priceSources"></div>
+        </div>
+        <details id="priceIdentities">
+          <summary>Local publisher identities</summary>
+          <p class="sub">These test principals simulate separate sources. They provide no evidence of independent ownership or live market data.</p>
+          <dl id="pricePublishers"></dl>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="public" hidden aria-labelledby="publicHeading">
+    <h2 id="publicHeading">Market depth</h2>
+    <div id="guestSpread" class="mid"></div>
+    <div id="publicDepth">
+      <div><h3>Buy orders</h3><div id="guestBids"></div></div>
+      <div><h3>Sell orders</h3><div id="guestAsks"></div></div>
+    </div>
+    <p class="sub">Prices are in ckUSDC. <span class="base"></span> appears beside each price. Select a price or size to estimate a buy. Buy orders show competing bids.</p>
+    <form id="previewTicket" aria-label="Estimate a buy">
+      <label>Limit price · ckUSDC<input id="publicPrice" inputmode="decimal" autocomplete="off"></label>
+      <label>Quantity · <span id="publicUnit"></span><input id="publicQuantity" inputmode="decimal" autocomplete="off"></label>
+      <p class="summary" id="publicEstimate"></p>
+    </form>
+    <p class="summary">Sign in with a local identity to fund an account, place orders or check an earlier request.</p>
+    <button class="primary" id="signIn" type="button">Sign in</button>
+    <button id="fundingGuide" type="button">How funding works</button>
+    <details><summary>Test ledgers and transfer fees</summary><dl id="publicLedgers"></dl></details>
+  </section>
+  <div id="desk" hidden>
+    <p id="priceGuard" class="summary" hidden></p>
+    <div class="grid">
+      <section id="ticket">
+        <h2 id="ticketHeading">Trade <span id="pair"></span></h2>
+        <form id="order" aria-labelledby="ticketHeading">
+          <div class="switch" id="sides" role="group" aria-label="Order side">
+            <button type="button" aria-pressed="true" id="buy">Buy</button>
+            <button type="button" aria-pressed="false" id="sell">Sell</button>
+          </div>
+          <div class="availability"><span>Available</span><strong id="available"></strong></div>
+          <label for="kind">Execution</label>
+          <select id="kind">
+            <option value="0">Limit</option><option value="1">Immediate or cancel</option>
+            <option value="2">Fill or kill</option><option value="3">Post only</option>
+          </select>
+          <label for="price">Limit price · ckUSDC</label>
+          <input id="price" placeholder="0.00" inputmode="decimal" required autocomplete="off">
+          <label for="quantity" id="quantityLabel">Quantity</label>
+          <input id="quantity" placeholder="0" inputmode="decimal" required autocomplete="off">
+          <label for="duration">Expiry</label>
+          <select id="duration"><option value="0">Until cancelled</option><option value="5">5 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option></select>
+          <p id="estimate" class="summary"></p>
+          <button type="submit" class="primary" id="reviewOrder" aria-describedby="estimate priceGuard">Review buy</button>
+        </form>
+      </section>
+      <section class="book">
+        <h2>Order book</h2>
+        <div class="depthTitle"><span>Ask · ckUSDC</span><span class="base"></span></div>
+        <div id="asks" role="group" aria-label="Asks"></div>
+        <div class="mid" id="spread"></div>
+        <div class="depthTitle"><span>Bid · ckUSDC</span><span class="base"></span></div>
+        <div id="bids" role="group" aria-label="Bids"></div>
+        <p class="sub">Select a price to copy the best price in that row. Select a size to copy it and the last price included. Check the side and review the limit before submitting.</p>
+      </section>
+      <section id="funds" tabindex="-1">
+        <h2 id="fundsHeading">Transfer funds</h2>
+        <form id="transfer" aria-labelledby="fundsHeading">
+          <div class="switch" role="group" aria-label="Transfer direction">
+            <button type="button" id="deposit" aria-pressed="true">Deposit</button>
+            <button type="button" id="withdraw" aria-pressed="false">Withdraw</button>
+          </div>
+          <div id="methodGroup">
+            <label for="method">Deposit method</label>
+            <select id="method"><option value="pull">ICRC-2 · Approve and pull</option><option value="push">ICRC-1 · Send directly</option></select>
+          </div>
+          <label for="token">Asset</label><select id="token"></select>
+          <div id="cash"></div>
+          <p id="ledgerIssue" class="notice" role="status" hidden></p>
+          <label for="amount">Amount to receive</label>
+          <button type="button" id="maximum" hidden>Use maximum after fee</button>
+          <input id="amount" required inputmode="decimal" placeholder="0" autocomplete="off">
+          <p id="charges" class="summary"></p>
+          <button type="submit" class="primary" id="reviewTransfer" aria-describedby="charges">Review deposit</button>
+        </form>
+        <details><summary>Accounts and ledger</summary><dl id="accounts"></dl></details>
+      </section>
+    </div>
+    <section id="stagePanel" aria-labelledby="stageHeading">
+      <details id="stageDetail">
+        <summary id="stageHeading">Wait for the next price round</summary>
+        <p id="stageHelp" class="summary">Reserve funds now and wait for a round dispatched after acceptance. A local price guard, when enabled, checks the submitted limit once. The optional 30-second stall policy allows a prior reference to tighten a limit. Orders trade in ckUSDC.</p>
+        <div class="directActions">
+          <button type="button" id="stageRefresh">Refresh staged orders</button>
+          <strong id="stageEpoch">Refresh to check the pricing epoch.</strong>
+        </div>
+        <p id="stageNotice" role="status"></p>
+        <form id="stageForm" aria-labelledby="stageHeading" aria-describedby="stageHelp stageCommitment" novalidate>
+          <div class="directFields">
+            <div>
+              <label for="stageSide">Side · <span class="marketName"></span></label>
+              <select id="stageSide"><option value="0">Buy</option><option value="1">Sell</option></select>
+              <p class="sub" id="stageAvailable"></p>
+              <label for="stagePolicy">Execution policy</label>
+              <select id="stagePolicy" aria-describedby="stagePolicyHelp">
+                <option value="fok">Fill or kill · Full size only</option>
+                <option value="limit">Limit · Allow partial fills</option>
+              </select>
+            </div>
+            <div>
+              <label for="stageAmount"><span id="stageQuantityLabel">Exact quantity</span> · <span class="base"></span></label>
+              <input id="stageAmount" inputmode="decimal" placeholder="0" autocomplete="off" required aria-describedby="stageAvailable">
+              <label for="stageLimit" id="stageLimitLabel">Maximum price · ckUSDC</label>
+              <input id="stageLimit" inputmode="decimal" placeholder="0.00" autocomplete="off" required>
+            </div>
+            <div>
+              <label for="stageDuration">Deadline from review</label>
+              <select id="stageDuration" aria-describedby="stagePolicyHelp stageCommitment">
+                <option value="5">5 seconds</option>
+                <option value="10">10 seconds</option>
+                <option value="15" selected>15 seconds</option>
+                <option id="stageStall" value="30" hidden disabled>30 seconds · Allow stall policy</option>
+              </select>
+              <p id="stageEstimate" class="summary" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="summary" id="stagePolicyHelp" aria-live="polite">Only the full amount can execute. No remainder rests.</p>
+          <p class="summary" id="stageCommitment">While waiting, cancellation is blocked for the first 3 seconds and while a later round is active. The controller or publishers can delay a round. A late cleanup can keep funds reserved beyond the deadline, but execution stops at expiry.</p>
+          <div class="directActions"><button type="submit" class="primary" id="reviewStage" disabled>Review staged FOK</button></div>
+        </form>
+        <h3 id="stageRowsHeading">My staged orders</h3>
+        <p class="sub" id="stageListNotice">Refresh for private staged orders across all markets.</p>
+        <div id="stageRows"></div>
+        <button type="button" id="stageMore" hidden>Show older staged orders</button>
+        <form id="stageHistory" aria-label="Find a staged order">
+          <label for="stageKey">Request key</label>
+          <input id="stageKey" inputmode="numeric" autocomplete="off" maxlength="20" required>
+          <button id="stageLookup" type="submit">Check staged order</button>
+        </form>
+        <div id="stageResult" hidden>
+          <p id="stageMessage" role="status"></p>
+          <dl class="directNumbers" id="stageReceipt"></dl>
+          <button id="stageCancel" type="button" hidden>Review cancellation</button>
+          <button id="stageCancelReleased" type="button" hidden>Review cancellation by order ID</button>
+          <button id="stageReplaceParent" type="button" hidden>Replace with a staged limit</button>
+        </div>
+        <form id="stageReplace" aria-labelledby="stageReplaceHeading" aria-describedby="stageOriginal stageReplaceHelp" hidden novalidate>
+          <h3 id="stageReplaceHeading">Cancel and wait for a new price round</h3>
+          <p class="summary" id="stageOriginal"></p>
+          <p id="stageReplaceHelp">Cancellation is final even if the new limit fails. Earlier fills stand. The full new quantity starts at the back of the queue, can fill partially and may rest until expiry.</p>
+          <div class="directFields">
+            <div>
+              <label for="stageNewQuantity">Full new quantity · <span class="base"></span></label>
+              <input id="stageNewQuantity" inputmode="decimal" placeholder="0" autocomplete="off" required>
+            </div>
+            <div>
+              <label for="stageNewPrice" id="stageNewPriceLabel">New limit · ckUSDC</label>
+              <input id="stageNewPrice" inputmode="decimal" placeholder="0.00" autocomplete="off" required>
+            </div>
+            <div>
+              <label for="stageNewDuration">Deadline from review</label>
+              <select id="stageNewDuration" required aria-describedby="stageNewPolicy">
+                <option value="">Choose a deadline</option>
+                <option value="5">5 seconds</option>
+                <option value="10">10 seconds</option>
+                <option value="15">15 seconds</option>
+                <option value="30">30 seconds · Allow stall policy</option>
+              </select>
+            </div>
+          </div>
+          <p class="summary" id="stageNewPolicy" aria-live="polite"></p>
+          <p id="stageReplaceNotice" role="status"></p>
+          <div class="directActions">
+            <button type="submit" class="primary" id="reviewStageReplace">Review staged replacement</button>
+            <button type="button" id="leaveStageReplace">Back to original</button>
+          </div>
+        </form>
+      </details>
+    </section>
+    <section id="swapPanel" tabindex="-1">
+      <details id="directDetail">
+        <summary id="directHeading">Direct swap · <span id="directBase"></span> and ckUSDC</summary>
+        <form id="directSwap" aria-labelledby="directHeading" aria-describedby="directHelp" novalidate>
+          <div class="directFields">
+            <div>
+              <label for="directSide">Direction</label>
+              <select id="directSide"><option value="0">Buy</option><option value="1">Sell</option></select>
+              <label for="directInput" id="directInputLabel">Maximum debit · ckUSDC</label>
+              <input id="directInput" required inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="directAvailable">
+              <p class="sub" id="directAvailable"></p>
+            </div>
+            <div>
+              <label for="directMode">Execution</label>
+              <select id="directMode">
+                <option value="exact">Exact · Fill or kill</option>
+                <option value="partial">Allow partial fill</option>
+              </select>
+              <label for="directLimit" id="directLimitLabel">Maximum price · ckUSDC</label>
+              <input id="directLimit" required inputmode="decimal" autocomplete="off" placeholder="0.00">
+            </div>
+            <div>
+              <label for="directExpiry">Expiry from preview</label>
+              <select id="directExpiry"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select>
+              <label for="directMinimum" id="directMinimumLabel">Minimum output</label>
+              <input id="directMinimum" required inputmode="decimal" autocomplete="off" placeholder="0">
+            </div>
+          </div>
+          <p class="summary" id="directHelp"></p>
+          <div id="directPreview" role="status" aria-atomic="true">
+            <p id="directNotice"></p>
+            <dl class="directNumbers" id="directEstimate" hidden></dl>
+          </div>
+          <div class="directActions">
+            <button type="submit" id="directQuote">Preview swap</button>
+            <button type="button" class="primary" id="reviewDirect" disabled>Review direct swap</button>
+          </div>
+        </form>
+      </details>
+      <details id="swapDetail">
+        <summary id="swapHeading">Swap <span class="base"></span> for another asset</summary>
+        <p class="summary" id="swapInstructions">Both orders must fill in full. Only sale proceeds can fund the purchase. Any surplus stays in ckUSDC.</p>
+        <form id="swap" aria-labelledby="swapHeading" aria-describedby="swapInstructions">
+          <div>
+            <label for="sellAmount">Sell exactly · <span class="base"></span></label>
+            <input id="sellAmount" required inputmode="decimal" placeholder="0" autocomplete="off">
+            <label for="floor">Minimum sale price · ckUSDC</label>
+            <input id="floor" required inputmode="decimal" placeholder="0.00" autocomplete="off">
+          </div>
+          <div>
+            <label for="buyAmount">Buy exactly · <span id="targetSymbol"></span></label>
+            <input id="buyAmount" required inputmode="decimal" placeholder="0" autocomplete="off">
+            <label for="ceiling">Maximum purchase price · ckUSDC</label>
+            <input id="ceiling" required inputmode="decimal" placeholder="0.00" autocomplete="off">
+          </div>
+          <div>
+            <label for="target">Asset to receive</label>
+            <select id="target"></select>
+            <p class="summary" id="swapFunds"></p>
+            <p class="summary" id="swapEstimate" aria-live="polite"></p>
+            <p class="summary" id="targetDepth"></p>
+            <button type="submit" class="primary" id="reviewSwap">Review swap</button>
+          </div>
+        </form>
+      </details>
+      <details id="partialDetail">
+        <summary id="partialHeading">Allow a partial swap from <span class="base"></span></summary>
+        <p id="partialHelp" class="summary">Both legs must settle together. Buy as much as the sale can fund and sell only what is needed. Your existing ckUSDC stays untouched. Any unused tokens and surplus ckUSDC stay free.</p>
+        <form id="partialSwap" aria-labelledby="partialHeading" aria-describedby="partialHelp partialBounds" novalidate>
+          <div class="directFields">
+            <div>
+              <label for="partialRequested">Sell up to · <span class="base"></span></label>
+              <input id="partialRequested" required inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="partialAvailable">
+              <p class="sub" id="partialAvailable"></p>
+              <label for="partialFloor">Minimum sale price · ckUSDC</label>
+              <input id="partialFloor" required inputmode="decimal" autocomplete="off" placeholder="0.00">
+            </div>
+            <div>
+              <label for="partialTarget">Asset to receive</label>
+              <select id="partialTarget"></select>
+              <label for="partialCap">Maximum purchase price · ckUSDC</label>
+              <input id="partialCap" required inputmode="decimal" autocomplete="off" placeholder="0.00">
+              <label for="partialExpiry">Expiry from preview</label>
+              <select id="partialExpiry"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select>
+            </div>
+            <div>
+              <label for="partialAbsolute" id="partialAbsoluteLabel">Absolute minimum</label>
+              <input id="partialAbsolute" required inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="partialAbsoluteHelp">
+              <p class="sub" id="partialAbsoluteHelp">Receive at least this much, even on a small sale.</p>
+              <label for="partialFull" id="partialFullLabel">Minimum for full sale</label>
+              <input id="partialFull" required inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="partialFullHelp">
+              <p class="sub" id="partialFullHelp">This minimum scales with the fraction sold. Selling half requires at least half this amount.</p>
+            </div>
+          </div>
+          <p class="summary" id="partialBounds">Both minimums must be positive and apply after fees. If the largest affordable purchase misses either, both legs cancel. The exchange does not search for a smaller swap. Each fill costs 0.10% rounded down.</p>
+          <div id="partialPreview" role="status" aria-atomic="true">
+            <p id="partialNotice"></p>
+            <dl class="directNumbers" id="partialEstimate" hidden></dl>
+          </div>
+          <div class="directActions">
+            <button type="submit" id="partialQuote">Preview partial swap</button>
+            <button type="button" class="primary" id="reviewPartial" disabled>Review partial swap</button>
+          </div>
+        </form>
+        <p class="sub" id="partialSaleHelp">Selling for ckUSDC alone needs new terms and a separate confirmation.</p>
+        <button type="button" id="partialSale" aria-describedby="partialSaleHelp">Open a separate direct sale</button>
+      </details>
+    </section>
+    <section id="portfolio"><h2 id="positionsHeading">Exchange balances</h2><div id="positions"></div></section>
+    <section id="poolPanel" tabindex="-1" hidden>
+      <details id="poolDetail">
+        <summary id="poolHeading">Collateral pools · ckUSDC</summary>
+        <p class="summary">Set aside exchange cash in a private pool. Pool cash stays separate from spot orders and wallet withdrawals. No ledger fees, borrowing or position trading. Cross and isolated modes label future collateral rules.</p>
+        <p id="poolNotice" role="status"></p>
+        <dl id="poolSummary" class="directNumbers" hidden></dl>
+        <div class="poolTools">
+          <form id="poolCreate" aria-labelledby="createHeading" novalidate>
+            <h3 id="createHeading">New pool</h3>
+            <label for="poolName">Name</label>
+            <input id="poolName" autocomplete="off" placeholder="Pool" aria-describedby="poolNameHelp">
+            <p class="sub" id="poolNameHelp">Up to 64 characters. Leave blank for “Pool”. Once created, a pool stays in your account.</p>
+            <label for="poolMode">Mode</label>
+            <select id="poolMode"><option value="cross">Cross</option><option value="isolated">Isolated</option></select>
+            <button type="submit" id="createPool" disabled>Review new pool</button>
+          </form>
+          <form id="poolMove" aria-labelledby="moveHeading" novalidate>
+            <h3 id="moveHeading">Move cash</h3>
+            <label for="poolSelect">Pool ID and name</label>
+            <select id="poolSelect" disabled></select>
+            <label for="poolAmount">Amount · ckUSDC</label>
+            <input id="poolAmount" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-describedby="poolAmountHelp">
+            <p class="sub" id="poolAmountHelp">Fund at least 10 ckUSDC or all remaining free cash. Any positive amount can return to your exchange wallet.</p>
+            <div class="poolActions">
+              <button type="button" class="primary" id="fundPool" disabled>Review funding</button>
+              <button type="button" id="returnPoolCash" disabled>Review return</button>
+            </div>
+          </form>
+        </div>
+        <div id="poolResult" hidden>
+          <h3>Last confirmed pool request</h3>
+          <dl id="poolReceipt" class="directNumbers"></dl>
+        </div>
+        <h3 id="poolRowsHeading">My pools</h3>
+        <div id="poolRows"></div>
+      </details>
+    </section>
+    <section id="orders" tabindex="-1">
+      <h2 id="rowsHeading">My orders <span class="marketName"></span></h2>
+      <p class="summary" id="timerStatus"></p>
+      <details id="maker">
+        <summary>Cancel timer, bulk cancellation and replacement</summary>
+        <div id="makerTools">
+          <form id="timer" aria-labelledby="timerHeading" aria-describedby="timerHelp">
+            <h3 id="timerHeading">Cancel after inactivity</h3>
+            <p class="sub" id="timerHelp">Applies to all markets. A committed order, cancellation or swap restarts the timer. Refresh and status checks never restart it.</p>
+            <label for="seconds">Seconds · 5 to 86,400</label>
+            <input id="seconds" inputmode="numeric" required value="60" maxlength="10" autocomplete="off">
+            <button type="submit" id="arm">Review timer</button>
+            <button type="button" id="disarm">Review turning off</button>
+          </form>
+          <form id="bulk" aria-labelledby="bulkHeading">
+            <h3 id="bulkHeading">Cancel resting orders</h3>
+            <p class="sub">Cancels your open quantities. Fills that settle first are final. Later order IDs stay open.</p>
+            <label for="scopeMarket">Markets to cancel</label>
+            <select id="scopeMarket"><option value="one">Current market</option><option value="all">All markets</option></select>
+            <p class="summary" id="cancelThrough"></p>
+            <button type="submit" id="reviewBulk">Review cancellation</button>
+          </form>
+          <form id="replace" aria-labelledby="replaceHeading" aria-describedby="replaceHelp">
+            <h3 id="replaceHeading">Replace a resting order</h3>
+            <p class="sub" id="replaceHelp">The original cancellation is final even if placement fails. The new limit loses queue priority and may fill immediately.</p>
+            <label for="original">Order · <span class="marketName"></span></label>
+            <select id="original" required></select>
+            <label for="newPrice">New limit price · ckUSDC</label>
+            <input id="newPrice" inputmode="decimal" placeholder="0.00" required autocomplete="off">
+            <label for="newQuantity">New quantity · <span class="base"></span></label>
+            <input id="newQuantity" inputmode="decimal" placeholder="0" required autocomplete="off">
+            <label for="newDuration">New expiry</label>
+            <select id="newDuration"><option value="0">Until cancelled</option><option value="5">5 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option></select>
+            <button type="submit" id="reviewReplace">Review replacement</button>
+            <button type="button" id="stageReplaceResting" hidden>Replace with a staged limit</button>
+          </form>
+        </div>
+      </details>
+      <div id="rows"></div>
+    </section>
+    <section><h2 id="fillsHeading">My fills <span class="marketName"></span></h2><div id="fills"></div></section>
+    <section id="history" tabindex="-1">
+      <h2 id="receiptsHeading">Transfer history</h2>
+      <p class="sub">This list shows current and recent receipts. Use the original key to check older transfers. Transfer fees exclude any approval fee.</p>
+      <form id="lookup" aria-label="Find a transfer">
+        <label for="requestKey">Request key</label>
+        <input id="requestKey" required inputmode="numeric" autocomplete="off" maxlength="20">
+        <button id="findReceipt" type="submit">Check by key</button>
+      </form>
+      <div id="allowances" hidden>
+        <p id="allowanceInfo" role="status"></p>
+        <button id="checkAllowance">Check remaining allowance</button>
+        <button id="revokeAllowance" hidden>Review revocation</button>
+      </div>
+      <div id="receipts"></div>
+      <h2 id="directHistoryHeading">Direct swap receipts</h2>
+      <p class="sub">Check a direct swap by its original key on any market. Checking never resubmits the swap.</p>
+      <form id="directHistory" aria-labelledby="directHistoryHeading">
+        <label for="directKey">Swap key</label>
+        <input id="directKey" required inputmode="numeric" autocomplete="off" maxlength="20">
+        <button id="directLookup" type="submit">Check swap</button>
+      </form>
+      <div id="directResult" role="status" aria-atomic="true" hidden>
+        <p id="directMessage"></p>
+        <dl class="directNumbers" id="directReceipt"></dl>
+      </div>
+      <h2 id="partialHistoryHeading">Partial swap receipts</h2>
+      <p class="sub">Use the original sale key to check both legs together. Checking never resubmits the swap.</p>
+      <form id="partialHistory" aria-labelledby="partialHistoryHeading">
+        <label for="partialKey">Sale key</label>
+        <input id="partialKey" required inputmode="numeric" autocomplete="off" maxlength="20">
+        <button id="partialLookup" type="submit">Check partial swap</button>
+      </form>
+      <div id="partialResult" role="status" aria-atomic="true" hidden>
+        <p id="partialMessage"></p>
+        <dl class="directNumbers" id="partialReceipt"></dl>
+      </div>
+      <h2>Private account export</h2>
+      <p class="sub" id="scope">Download exchange balances, the current transfer list, orders and fills across all four markets as JSON. The export includes older withdrawals. External wallet activity and approval fees are excluded.<span id="poolExportNote" hidden> Pool balances and internal pool transfers are separate from this export.</span></p>
+      <button id="export" type="button" aria-describedby="scope">Download my history</button>
+      <details id="accountHistory">
+        <summary>Account activity and changes</summary>
+        <div id="accountViews"></div>
+      </details>
+    </section>
+  </div>
+  <footer>Disposable local installation. Stopping the runner deletes balances, orders and receipts. Never send real funds to these addresses.</footer>
+</main>
+<dialog id="review" aria-labelledby="heading" aria-describedby="explain">
+  <div class="reviewDetails" role="region" aria-label="Review details" tabindex="0">
+    <h2 id="heading" tabindex="-1" autofocus>Review</h2>
+    <p id="explain"></p><label id="blockLabel" hidden>Ledger block index <input id="block" inputmode="numeric" autocomplete="off"></label>
+    <dl id="terms"></dl>
+  </div>
+  <div class="dialogActions"><button id="back">Go back</button><button id="confirm" class="primary">Confirm</button></div>
+</dialog>
+</body>
+</html>

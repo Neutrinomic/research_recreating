@@ -1,0 +1,161 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "PoolSafety",
+  "runner": "4025a58df5e30aaad68ecc60334c65bc8ca9e7caf62f59b1cc733d4a62b78f86",
+  "model": {
+    "config": "8080c550097794935d2bc4492352a9dcc4c6f2be667236d93c1816a7991c17bd",
+    "distinctStates": 305,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverRecovered",
+      "NeverChangedOwner",
+      "NeverChangedAsset",
+      "NeverCacheMiss",
+      "NeverStale",
+      "NeverTrap",
+      "NeverDust",
+      "NeverAliceFirst",
+      "NeverBoFirst"
+    ],
+    "modules": {
+      "PoolFunding": "de827b0c403dde98bcc6677096084074f3523446b77e6a089f6bba6dba382aa2",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "repeat": {
+      "config": "bf95cfbf73c55e74e61d47bb005a7ffe402934b1ac220192ff1128edcafb61e9",
+      "refuted": "PoolSafety",
+      "at": "Lookup"
+    },
+    "terms": {
+      "config": "3b7792fd7cd4b1a577abafad4c5c74c3601a6b650c5c82d4e8cde35a83fb364a",
+      "refuted": "PoolSafety",
+      "at": "Review"
+    },
+    "reuse": {
+      "config": "a3cb7f1ab36f90bc010b34eba84deb8cc1218fa40aa556dc7ab60ebe7db837ab",
+      "refuted": "PoolSafety",
+      "at": "Register"
+    },
+    "foreign": {
+      "config": "200a37292eac702e25bbcc7416a6ed11ac8581c67051c82b26dc3fe633e24cbb",
+      "refuted": "PoolSafety",
+      "at": "EntryRefused"
+    },
+    "holds": {
+      "config": "aeb0933603ace8ada86747283bd5d82c2bbd0f37405433cd6070c3034096b3d8",
+      "refuted": "PoolSafety",
+      "at": "EntryRefused"
+    },
+    "all": {
+      "config": "6250036229959f35ff1128bc7ec9cb56db2c0bad08b4fb48e771091582f24a9e",
+      "refuted": "PoolSafety",
+      "at": "BoFunds"
+    },
+    "floor": {
+      "config": "a28db9f943b820a8357aa07a67620e1ea0fbb45a28a5c94987f0124f59b30ff6",
+      "refuted": "PoolSafety",
+      "at": "EntryRefused"
+    },
+    "credit": {
+      "config": "feb6d74ddbb6b3879903c7e0d2cf52e7f4e43d482bd56f925cb61f5acc210771",
+      "refuted": "PoolSafety",
+      "at": "TopUp"
+    },
+    "payout": {
+      "config": "ba1f833139aa8e30b023ba49f1e50b7b0d9504af5e43ea9294462e8d90e81a8b",
+      "refuted": "PoolSafety",
+      "at": "TopUp"
+    },
+    "dust": {
+      "config": "9777adf8a4006a4f59fccee2bfde08e92c2317ac21633c92d31f598abd65e109",
+      "refuted": "PoolSafety",
+      "at": "Drain"
+    },
+    "recipient": {
+      "config": "c95796bf5d1192e469ee74372bc4612fe90283da99f3601c63994d0c1f4fa424",
+      "refuted": "PoolSafety",
+      "at": "TopUp"
+    },
+    "maker": {
+      "config": "dd1dddfb6ef9ebbf02636747f5623667c914c07df4973b025c137f5dfe0a320c",
+      "refuted": "PoolSafety",
+      "at": "Register"
+    },
+    "spend": {
+      "config": "d8d7f7b49a8d640515551e4f41d214053ed7d1916742880e52731ec857fdcf3e",
+      "refuted": "PoolSafety",
+      "at": "AtLimit"
+    },
+    "reserve": {
+      "config": "826896e79ee8fd65c4ca005a58f5b3aa344c663cdcac825356d43d0496201bc3",
+      "refuted": "PoolSafety",
+      "at": "Ordinary"
+    },
+    "trap": {
+      "config": "75da8c6b33eda0fce9be7630b2f27cd7ec36ee38d5beaea460ea0a424accb137",
+      "refuted": "PoolSafety",
+      "at": "Trap"
+    },
+    "retry": {
+      "config": "020fd4e07a4f828449b1131e8a04dee97bec6046aeee0f9263e271c96d305f70",
+      "refuted": "PoolSafety",
+      "at": "Early"
+    },
+    "exitTrap": {
+      "config": "c533692f425782715754bd2a60e2fb8128432abfd972484bc6eb6a66b0cbd5a5",
+      "refuted": "PoolSafety",
+      "at": "TopUp"
+    },
+    "freeze": {
+      "config": "99824b117ba917eba18e25015073e8e58b7aef09e1ad1d4a82109d3b9f2e94aa",
+      "refuted": "PoolSafety",
+      "at": "TopUp"
+    },
+    "cache": {
+      "config": "8b9ba8bb1b449e26916db18e2ed22fb127b1c5f39158584d3910ed9484e95405",
+      "refuted": "PoolSafety",
+      "at": "Switch"
+    },
+    "leak": {
+      "config": "ecfef1188695aae7a54fcf8f1a5de469a2d5c83f6fbbd36ce6b5a12d2d86ccd9",
+      "refuted": "PoolSafety",
+      "at": "Switch"
+    },
+    "asset": {
+      "config": "68dfe47e2500a3a2ed0ff4b6fae44219e95f17f9f6f281489394a9a529e945ce",
+      "refuted": "PoolSafety",
+      "at": "Switch"
+    },
+    "restart": {
+      "config": "d7e63ee2e87758de766bb79eb95a55335fb59867b66993977c375ff93dbdc59a",
+      "refuted": "PoolSafety",
+      "at": "ReturnToDesk"
+    },
+    "stale": {
+      "config": "fc274c9af2c1ea8251639ccb8fbf7737c9782da89e90cb6a523d08cc97face71",
+      "refuted": "PoolSafety",
+      "at": "Late"
+    },
+    "symbol": {
+      "config": "1d7a8fa50642f1884f7b160335d3b6c66db065af3dded6f783a75ae4703ff4b4",
+      "refuted": "PoolSafety",
+      "at": "ConfirmOpen"
+    },
+    "generation": {
+      "config": "b7f15f263b7a3526cf26441a8e3d517f15b3a865497d150987a7d33e3a1f1cfe",
+      "refuted": "PoolSafety",
+      "at": "ConfirmOpen"
+    },
+    "again": {
+      "config": "e9dbfed707f48b88b99abbed028d653eccde19458ee15f2f77274a2df7323e16",
+      "refuted": "PoolSafety",
+      "at": "EntryRefused"
+    }
+  }
+}

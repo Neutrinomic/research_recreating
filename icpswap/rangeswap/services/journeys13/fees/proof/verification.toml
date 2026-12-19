@@ -1,0 +1,179 @@
+version = 1
+inputs = ["proof","settlement.mjs","trace.mjs","run.sh","recheck.py"]
+
+[[claim]]
+id = "SafePrice"
+property = "Automatic conversion respects timing, excluded tokens, deviation checks and the post-scale minimum."
+assumptions = ["One same-time quote, one claim timestamp, spot output 100, quoted input 96, direct 3000 ppm pair and default protection. No controller override."]
+[[check]]
+name = "price"
+kind = "model"
+claims = ["SafePrice"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/Protection.tla", "--tlc-jar", "{tlc}", "--witness", "NeverBoundary", "--witness", "NeverSmall", "--witness", "NeverDeviation", "--witness", "NeverExcluded", "--witness", "NeverStale", "--out-dir", "{out}"]
+[[check]]
+name = "zero"
+kind = "control"
+claims = ["SafePrice"]
+violation = "SafePrice"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/Protection.tla", "--config", "../../fees/proof/ProtectionFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeReceipt"
+property = "A lost reply cannot authorize another stage transfer. Only confirmed funds enter the pool and each fee is paid once."
+assumptions = ["One ICRC-1 token. Receiver spends 100 with fee 2. Staging starts with zero or two residual atoms. A trusted peer may refuse due to a fee change. A successful sweep credits 94. An unknown transfer need never resolve."]
+[[check]]
+name = "receipt"
+kind = "model"
+claims = ["SafeReceipt"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/Receipt.tla", "--tlc-jar", "{tlc}", "--witness", "NeverRefused", "--witness", "NeverUnknown", "--witness", "NeverRecovered", "--witness", "NeverDeposit", "--out-dir", "{out}"]
+[[check]]
+name = "resend"
+kind = "control"
+claims = ["SafeReceipt"]
+violation = "SafeReceipt"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/Receipt.tla", "--config", "../../fees/proof/ReceiptFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeRecovery"
+property = "A stale helper may be replaced without clearing pending work. A lost pool or wallet reply still requires authenticated evidence before recording the net payment."
+assumptions = ["One command and one expired lease, fixed gross 100 with fee 2 or protected credit swap paying 90 net. An invalid hint or lock cancellation while busy leaves payment unresolved. Eligibility abstracts the timing and minimum checks."]
+[[check]]
+name = "recovery"
+kind = "model"
+claims = ["SafeRecovery"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/FeeRecovery.tla", "--tlc-jar", "{tlc}", "--witness", "NeverStale", "--witness", "NeverPaid", "--witness", "NeverTransfer", "--witness", "NeverSkipped", "--witness", "NeverCancel", "--out-dir", "{out}"]
+[[check]]
+name = "release"
+kind = "control"
+claims = ["SafeRecovery"]
+violation = "SafeRecovery"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/FeeRecovery.tla", "--config", "../../fees/proof/FeeRecoveryFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeOperatorRead"
+property = "Only controllers can read a bounded, redacted audit. Rebinding the live registry preserves the first factory identity."
+assumptions = ["Up to four typed events. Ring and page capacity two. The IC supplies the caller role. A receipt can contain private fields before projection."]
+[[check]]
+name = "operator"
+kind = "model"
+claims = ["SafeOperatorRead"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/OperatorReads.tla", "--tlc-jar", "{tlc}", "--witness", "NeverWrap", "--witness", "NeverDenied", "--witness", "NeverRebind", "--witness", "NeverCursor", "--out-dir", "{out}"]
+[[check]]
+name = "disclosure"
+kind = "control"
+claims = ["SafeOperatorRead"]
+violation = "SafeOperatorRead"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/OperatorReads.tla", "--config", "../../fees/proof/OperatorReadsFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeRoutes"
+property = "Overflow rejects the entire discovery snapshot, preserves existing exits and blocks trading until a complete refresh."
+assumptions = ["Two receiver slots, three pool identities and a trusted registry snapshot. A previously known pool can still honor an authenticated withdrawal. A later smaller snapshot may fit."]
+[[check]]
+name = "route_budget"
+kind = "model"
+claims = ["SafeRoutes"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/RouteBudget.tla", "--tlc-jar", "{tlc}", "--witness", "NeverOverflow", "--witness", "NeverFull", "--witness", "NeverRecovery", "--witness", "NeverRetired", "--out-dir", "{out}"]
+[[check]]
+name = "partial_import"
+kind = "control"
+claims = ["SafeRoutes"]
+violation = "SafeRoutes"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../fees/proof/RouteBudget.tla", "--config", "../../fees/proof/RouteBudgetFault.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "Backed"
+property = "Treasury spending preserves backing for every spendable wallet and every refundable or held passcode, even with ambiguous payment evidence."
+assumptions = ["One initial committed purchase and one refundable purchase. A trusted ledger reports physical funds. Pending wallet or treasury transfers block spending. One treasury command with a completed physical debit."]
+
+[[check]]
+name = "treasury"
+kind = "model"
+claims = ["Backed"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Treasury.tla", "--tlc-jar", "{tlc}", "--witness", "NeverReturned", "--witness", "NeverStale", "--witness", "NeverUnknown", "--out-dir", "{out}"]
+
+[[check]]
+name = "treasury-omitrights-fault"
+kind = "control"
+claims = ["Backed"]
+violation = "Backed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Treasury.tla", "--tlc-jar", "{tlc}", "--config", "../../registry/proof/TreasuryOmitrights.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "treasury-retry-fault"
+kind = "control"
+claims = ["Backed"]
+violation = "Backed"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "../../registry/proof/Treasury.tla", "--tlc-jar", "{tlc}", "--config", "../../registry/proof/TreasuryRetry.cfg", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery", "SafeOperatorRead", "SafeRoutes", "Backed"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "rehearse"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/rehearse.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "protocol"
+kind = "custom"
+claims = ["SafeReceipt"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/protocol.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "market"
+kind = "custom"
+claims = ["SafeReceipt", "SafeOperatorRead"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/market.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "registry"
+kind = "custom"
+claims = ["SafeRoutes", "SafePrice"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/registry.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "overflow"
+kind = "custom"
+claims = ["SafeRoutes", "SafeOperatorRead", "SafeReceipt"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/overflow.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "operations"
+kind = "custom"
+claims = ["SafePrice", "SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/operations.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "operator_reads"
+kind = "custom"
+claims = ["SafeOperatorRead"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/operator.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "keep"
+kind = "custom"
+claims = ["SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "upgrade", "rehearse", "--baseline", "../../../target/fees/joined9/build/fees.manifest.json", "--candidate", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "../../fees/test/keep.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "settlement"
+kind = "custom"
+claims = ["Backed", "SafePrice", "SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "settlement.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "repeat"
+kind = "custom"
+claims = ["Backed", "SafePrice", "SafeReceipt", "SafeRecovery"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "settlement.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "trace"
+kind = "custom"
+claims = ["SafeOperatorRead", "SafeRecovery", "SafeReceipt", "SafePrice"]
+command = ["{cli}", "test", "--artifact", "../../../target/fees/joined9/build/fees.manifest.json", "--scenario", "trace.mjs", "--output", "{out}.json"]

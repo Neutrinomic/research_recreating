@@ -1,0 +1,171 @@
+{
+  "report": "c4f4debe62d792a3cc08a1bb325e632cd8dd1400a29f1f2f50d30a67208c658e",
+  "inputs": 57,
+  "checks": 48,
+  "design": {
+    "states": 553,
+    "witnesses": 29,
+    "controls": 40,
+    "traces": 70
+  },
+  "accounting": {
+    "proof": 23,
+    "witness": 9,
+    "control": 10
+  },
+  "native": 22,
+  "installed": {
+    "checkpoint": {
+      "mode": "checkpoint",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "receiver": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "manager": 1,
+      "treasury": {
+        "method": "reconcile_surplus",
+        "id": "1",
+        "gross": "60",
+        "fee": "3",
+        "net": "57",
+        "block": "5",
+        "reply": true,
+        "tips": [
+          4,
+          14
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 2,
+          "archives": 1
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "payment": {
+        "method": "confirm_transfer",
+        "id": "1",
+        "gross": "57",
+        "fee": "3",
+        "net": "54",
+        "block": "15",
+        "reply": null,
+        "tips": [
+          14,
+          20
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 2,
+          "archives": 2
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "balances": {
+        "wallet": "12860",
+        "vault": "28",
+        "receiver": "0",
+        "governance": "54",
+        "height": "21",
+        "supply": "12942",
+        "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+      },
+      "refunded": "12",
+      "free": "28",
+      "earned": "60",
+      "paid": "60"
+    },
+    "genesis": {
+      "mode": "genesis",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "receiver": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89",
+      "ledgers": [
+        "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+        "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+      ],
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "manager": 1,
+      "treasury": {
+        "method": "reconcile_surplus",
+        "id": "1",
+        "gross": "60",
+        "fee": "3",
+        "net": "57",
+        "block": "5",
+        "reply": null,
+        "tips": [
+          null,
+          14
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 3,
+          "archives": 2
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "payment": {
+        "method": "confirm_transfer",
+        "id": "1",
+        "gross": "57",
+        "fee": "3",
+        "net": "54",
+        "block": "15",
+        "reply": true,
+        "tips": [
+          null,
+          20
+        ],
+        "cold": {
+          "tips": 1,
+          "pages": 5,
+          "archives": 6
+        },
+        "resumed": {
+          "tips": 1,
+          "pages": 0,
+          "archives": 0
+        },
+        "approvals": 1,
+        "updates": 1
+      },
+      "balances": {
+        "wallet": "12860",
+        "vault": "28",
+        "receiver": "0",
+        "governance": "54",
+        "height": "21",
+        "supply": "12942",
+        "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+      },
+      "refunded": "12",
+      "free": "28",
+      "earned": "60",
+      "paid": "60"
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

@@ -1,0 +1,73 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id="Guarded"
+property="Restrict creator access to the initial seeding period. A maintenance fence must permit the original mode to be restored."
+assumptions=["One activated pool with six allowed mode transitions, with the final two reserved for safety. Role Allow represents explicit admin or allowlist membership. No concurrent policy changes during a planned maintenance fence."]
+
+[[check]]
+name="Continuity"
+claims=["Guarded"]
+kind="model"
+command=["{cli}","model","check","--target","ic","--model","proof/Continuity.tla","--config","proof/Continuity.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverSeed","--witness","NeverRestricted","--witness","NeverAllow","--witness","NeverStop"]
+
+[[check]]
+name="Permanent"
+claims=["Guarded"]
+kind="control"
+violation="Guarded"
+command=["{cli}","model","check","--target","ic","--model","proof/Continuity.tla","--config","proof/Permanent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Fence"
+claims=["Guarded"]
+kind="control"
+violation="Guarded"
+command=["{cli}","model","check","--target","ic","--model","proof/Continuity.tla","--config","proof/Fence.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id="OneEffect"
+property="Only an authorized recipient of exact evidence can apply a block to a still-unresolved payment once."
+assumptions=["One blocked Takt leg after dispatch. The pinned ledger verifies the full transfer tuple. A competing matching result may settle first. Revocation is sampled before settlement. No negative verdict or liveness assumption."]
+
+[[check]]
+name="Assist"
+claims=["OneEffect"]
+kind="model"
+command=["{cli}","model","check","--target","ic","--model","proof/Assist.tla","--config","proof/Assist.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverOwner","--witness","NeverAssisted","--witness","NeverNoProof","--witness","NeverRaced"]
+
+[[check]]
+name="Scope"
+claims=["OneEffect"]
+kind="control"
+violation="OneEffect"
+command=["{cli}","model","check","--target","ic","--model","proof/Assist.tla","--config","proof/Scope.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Revoked"
+claims=["OneEffect"]
+kind="control"
+violation="OneEffect"
+command=["{cli}","model","check","--target","ic","--model","proof/Assist.tla","--config","proof/Revoked.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Late"
+claims=["OneEffect"]
+kind="control"
+violation="OneEffect"
+command=["{cli}","model","check","--target","ic","--model","proof/Assist.tla","--config","proof/Late.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Absent"
+claims=["OneEffect"]
+kind="control"
+violation="OneEffect"
+command=["{cli}","model","check","--target","ic","--model","proof/Assist.tla","--config","proof/Absent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Resend"
+claims=["OneEffect"]
+kind="control"
+violation="OneEffect"
+command=["{cli}","model","check","--target","ic","--model","proof/Assist.tla","--config","proof/Resend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

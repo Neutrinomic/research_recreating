@@ -1,0 +1,175 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "sources": {
+    "rules.smt2": "a43742005003ad9fe539273bfc2f76a0773fbb7b20c24977c0dab6e1f7cc197d",
+    "reference.rs": "b8cc3bb1ebdcf1c2a4f658ffea45c5bee56bb05eec7426bd05ff87b2d668e24d",
+    "check.py": "9a6d19529e798093491d245b814a5836946943936c637b9d99683d9a087661ab",
+    "MULTIDEX.md#T-09": "7cce653cd74737dc5c25d0f4dac93ef484939fb9fe780f474105a16e18324a43",
+    "MULTIDEX.md#C4-paired-consent": "bce6f1b280189944c37cf22f48c66655a7e0154e58e7fe76e28e13939b4e0858",
+    "SAFETY_AND_FAIRNESS.md#price-example": "f21665e913e9bb1d369f0e35e9a775fe1e87d7169422fa65d589d1156a5143d9",
+    "SAFETY_AND_FAIRNESS.md#floors": "824c68b43e9df309146fb75dc8c9cd6751bf6bd70cc3fe450821dcb519be2ab8",
+    "SAFETY_AND_FAIRNESS.md#cash-subsidy": "0237cf9e88bcb6c6c8a7b2bcebaa3bd7fb71dfb5fcc4004ec673db7af10c314b"
+  },
+  "counts": {
+    "proof": 12,
+    "witness": 12,
+    "control": 10
+  },
+  "differential": {
+    "rust": "rustc 1.91.1 (ed61e7d7e 2025-11-07)",
+    "seed": 1409876207,
+    "markets": {
+      "ckBTC": 8,
+      "ckETH": 18,
+      "ICP": 8,
+      "ckSOL": 9
+    },
+    "directed_pairs": 12,
+    "counts": {
+      "accepted": 11009,
+      "rejected": 6969,
+      "range": 10,
+      "both_over_u128": 4118
+    },
+    "vectors_sha256": "ff2a62468bf1b547f50aa9524bc5881a6581bcc58ee58ed9679e6b06513ed0a1",
+    "output_sha256": "fab2ac38ead2a2bd61081857bcb6787e986e4e310cda312e2c718aeeae32006a"
+  },
+  "cases": {
+    "proof-split": {
+      "result": "unsat",
+      "query_sha256": "63ed29a35459ee01cfbe8691aeea7809cd1f92ef82b06feb3d0f77c2b4565041"
+    },
+    "witness-split": {
+      "result": "sat",
+      "query_sha256": "9606269eea7b87071130200c5097224ef00a98d6f541663db02d0218bd913d7a"
+    },
+    "proof-partial_products": {
+      "result": "unsat",
+      "query_sha256": "1843371ba3dfc2434c202ec291ab5b035e6cad94b8fa669ae252ee6c48fc44d5"
+    },
+    "witness-partial_products": {
+      "result": "sat",
+      "query_sha256": "7fdaf62ff436f68d73141c5851590b856ff44c5be359007cf9bfaa70ff1c0bc6"
+    },
+    "proof-carry_bounds": {
+      "result": "unsat",
+      "query_sha256": "f467bb6c1d8d73ba1122c5754a1571f8d99b4f1a4cac24ab3a8bc6d98fa698c6"
+    },
+    "witness-carry_bounds": {
+      "result": "sat",
+      "query_sha256": "42e160a4e7d27a94be22f1fb0abb620e86a2ef12eea262e8f0945c3f9577b446"
+    },
+    "proof-reconstruction": {
+      "result": "unsat",
+      "query_sha256": "65ebcf454cca96586ffe1cb0d0f0be2aa9d0650b5370a3e9ffa7149d1da22f1e"
+    },
+    "witness-reconstruction": {
+      "result": "sat",
+      "query_sha256": "95522a3c4badf250ae8fcad0c48de47b6b3846ac261d0a8ff71b35027d6ff24e"
+    },
+    "proof-lexicographic_order": {
+      "result": "unsat",
+      "query_sha256": "1960ca4fdfec5373be0f41d879ded9feeb860101390254e9b3c30c1efd35e6fd"
+    },
+    "witness-lexicographic_order": {
+      "result": "sat",
+      "query_sha256": "a688a39b3eea6822b67054bec8e6b15048c8681a4550943e0490203d06dbfefe"
+    },
+    "proof-proportional_ceiling": {
+      "result": "unsat",
+      "query_sha256": "5f4ee659e04b5b6a3c193100716c7c89a7a469703fff5812122a96a6c5969060"
+    },
+    "witness-proportional_ceiling": {
+      "result": "sat",
+      "query_sha256": "29e7cbbe0d5ebcc22a115c3e2179cc58fa050c0eb56711cf78d4042b103da3d5"
+    },
+    "proof-independent_minima": {
+      "result": "unsat",
+      "query_sha256": "6eeff4234289c62545d248450b510db04edcdf1d361cf4e607f56b9b290d1d4d"
+    },
+    "witness-independent_minima": {
+      "result": "sat",
+      "query_sha256": "9795cdc0ddbaf4824c4e1dc963c5439d430d3d0db53d8f21c20cba141960af5f"
+    },
+    "proof-full_size": {
+      "result": "unsat",
+      "query_sha256": "d29971cb74bbc279fe7e2ed503e107e7c965118bcada13af2058e74ce5fc27a2"
+    },
+    "witness-full_size": {
+      "result": "sat",
+      "query_sha256": "8317d39bf75d956bf2c78e613ed716cc6add8443576074e8dc4e19a0cfe53ac6"
+    },
+    "proof-invalid_or_empty": {
+      "result": "unsat",
+      "query_sha256": "3d661c55635e1b6d02b0a2b0cd0b8192920158c63717c28653eb15d7a295cdef"
+    },
+    "witness-invalid_or_empty": {
+      "result": "sat",
+      "query_sha256": "efed6440e00f81423fa18649ace4b4772588e42dc370c5dca7b248e936425db6"
+    },
+    "proof-scale_cancellation": {
+      "result": "unsat",
+      "query_sha256": "a23b5598378d1e4feeec7cf9bbddee179058b1fac8d578ad24d4e97394486fd5"
+    },
+    "witness-scale_cancellation": {
+      "result": "sat",
+      "query_sha256": "167c1501c7f40356a25bbc04d5dfe571a0a6b9b887106986ffaeaf9f96b8abd0"
+    },
+    "proof-no_cash_subsidy": {
+      "result": "unsat",
+      "query_sha256": "b8630a47dae310eaa9a8df88f508ae6967ceae0331f1bcd2ecc8466e2e1cfce5"
+    },
+    "witness-no_cash_subsidy": {
+      "result": "sat",
+      "query_sha256": "fffbfcd139bfa639e2baa7deb6819d570d44209e4187520b0e92ff58ab9efdf6"
+    },
+    "proof-price_limits_do_not_guarantee_output": {
+      "result": "unsat",
+      "query_sha256": "6334cff86eb3b9275170b466f1599ba06d7adc758110ac85b59965cf60729b93"
+    },
+    "witness-price_limits_do_not_guarantee_output": {
+      "result": "sat",
+      "query_sha256": "b052906b89cba66779b3c76ad8e8e36c97d788a388f9b7937ae2a86de50e5d92"
+    },
+    "control-price_only": {
+      "result": "sat",
+      "query_sha256": "afaa0e8dd8c03866f9cbc3c04e4d6a2314f3874599dc7aab4eda775a8b21dd08"
+    },
+    "control-skip_absolute": {
+      "result": "sat",
+      "query_sha256": "d5e954d6a06ff0485109f467abe4653ae62928021f5b2b1444a84215d0db858f"
+    },
+    "control-skip_proportional": {
+      "result": "sat",
+      "query_sha256": "04da9b3ac48f4cc8ea28f2f428b3da99be92166cc4df4b0d2b8a8b85d6fff49f"
+    },
+    "control-floor_fraction": {
+      "result": "sat",
+      "query_sha256": "dc17e983c7b14339b4f55b3c577533869a2454541e9ac70414388bd1a06d074d"
+    },
+    "control-scale_absolute": {
+      "result": "sat",
+      "query_sha256": "694bb14f951f8536d53d14f54e5c09789fac71e628580fd59edfeac521cc5143"
+    },
+    "control-strict_comparison": {
+      "result": "sat",
+      "query_sha256": "719fd02a0106d7dc6b17c856c03fe4a70b8809b0b58062eb7a956b88814773e7"
+    },
+    "control-saturate_product": {
+      "result": "sat",
+      "query_sha256": "4f607d1c1c2a27c50dff2468f4bfd9f3fd0ed4602a8e19a21d9a6fcd7f7759b3"
+    },
+    "control-truncate_product": {
+      "result": "sat",
+      "query_sha256": "51638f54f120c18ee91b44e1ff40eb8e517f246e6710f2626d5fe17a1d9bb9d4"
+    },
+    "control-gross_subsidy": {
+      "result": "sat",
+      "query_sha256": "de925d0cf684e736d002f575baabc91ef519a5152acfe237923d9302bf9101b4"
+    },
+    "control-omit_buy_fee": {
+      "result": "sat",
+      "query_sha256": "705713d2459c4fd3fe88acaeef613eb8d30da2490566baa89981102f366dad83"
+    }
+  }
+}

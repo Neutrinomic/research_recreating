@@ -1,0 +1,440 @@
+{
+  "id": "DEX.credit.direct.closed",
+  "method": "3 paired repeats per cell, 32 direct-credit updates per side per repeat. Four owners. Width is the number of ingress tickets outstanding before pumping the next round. History is prior direct trades per pool. Medians of run rates (completions/s), nearest-rank p50 and p95 (ms), adjusted cycles per successful trade. Separate drain in ms. Paired differences are median B minus A over paired runs. Time and rates are local, closed loop and include simulator overhead.",
+  "A": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+  "B": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+  "completionsPerSide": 384,
+  "backlogPerSide": 0,
+  "rows": [
+    {
+      "width": 1,
+      "history": 8,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 20.766,
+        "rateRange": [
+          20.702,
+          21.057
+        ],
+        "p50": 47.098,
+        "p50Range": [
+          46.512,
+          47.409
+        ],
+        "p95": 52.182,
+        "p95Range": [
+          51.541,
+          52.795
+        ],
+        "cyclesPer": 266941860.781,
+        "cyclesPerRange": [
+          266941860.781,
+          266941860.781
+        ],
+        "memoryAfter": 12116295.0,
+        "memoryAfterRange": [
+          12116295.0,
+          12116295.0
+        ],
+        "heapAfter": 10223616.0,
+        "heapAfterRange": [
+          10223616.0,
+          10223616.0
+        ],
+        "drainMs": 68.914,
+        "drainMsRange": [
+          68.548,
+          71.52
+        ]
+      },
+      "B": {
+        "rate": 202.296,
+        "rateRange": [
+          186.867,
+          213.517
+        ],
+        "p50": 4.793,
+        "p50Range": [
+          4.313,
+          4.893
+        ],
+        "p95": 6.346,
+        "p95Range": [
+          6.189,
+          6.745
+        ],
+        "cyclesPer": 19432269.812,
+        "cyclesPerRange": [
+          19432269.812,
+          19432269.812
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 36.27,
+        "drainMsRange": [
+          32.225,
+          44.622
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 181.239,
+          "pct": 860.703,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -42.205,
+          "pct": -89.694,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -45.438,
+          "pct": -87.688,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -247509590.969,
+          "pct": -92.72,
+          "consistent": true
+        }
+      }
+    },
+    {
+      "width": 1,
+      "history": 104,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 20.299,
+        "rateRange": [
+          20.226,
+          20.572
+        ],
+        "p50": 48.475,
+        "p50Range": [
+          47.737,
+          48.499
+        ],
+        "p95": 53.65,
+        "p95Range": [
+          52.505,
+          54.722
+        ],
+        "cyclesPer": 267524135.938,
+        "cyclesPerRange": [
+          267518185.031,
+          267524135.938
+        ],
+        "memoryAfter": 12181831.0,
+        "memoryAfterRange": [
+          12181831.0,
+          12181831.0
+        ],
+        "heapAfter": 10289152.0,
+        "heapAfterRange": [
+          10289152.0,
+          10289152.0
+        ],
+        "drainMs": 70.189,
+        "drainMsRange": [
+          67.771,
+          74.615
+        ]
+      },
+      "B": {
+        "rate": 187.534,
+        "rateRange": [
+          175.312,
+          194.142
+        ],
+        "p50": 4.918,
+        "p50Range": [
+          4.895,
+          5.143
+        ],
+        "p95": 7.025,
+        "p95Range": [
+          6.736,
+          7.439
+        ],
+        "cyclesPer": 20285702.938,
+        "cyclesPerRange": [
+          20285702.938,
+          20294669.75
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 36.652,
+        "drainMsRange": [
+          35.27,
+          38.453
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 166.961,
+          "pct": 811.583,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -43.356,
+          "pct": -89.745,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -46.211,
+          "pct": -87.163,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -247238433.0,
+          "pct": -92.417,
+          "consistent": true
+        }
+      }
+    },
+    {
+      "width": 4,
+      "history": 8,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 21.368,
+        "rateRange": [
+          21.352,
+          21.84
+        ],
+        "p50": 179.934,
+        "p50Range": [
+          175.883,
+          180.128
+        ],
+        "p95": 186.762,
+        "p95Range": [
+          182.013,
+          188.407
+        ],
+        "cyclesPer": 265896611.219,
+        "cyclesPerRange": [
+          265896611.219,
+          265896617.125
+        ],
+        "memoryAfter": 12116295.0,
+        "memoryAfterRange": [
+          12116295.0,
+          12116295.0
+        ],
+        "heapAfter": 10223616.0,
+        "heapAfterRange": [
+          10223616.0,
+          10223616.0
+        ],
+        "drainMs": 66.937,
+        "drainMsRange": [
+          65.508,
+          69.162
+        ]
+      },
+      "B": {
+        "rate": 208.177,
+        "rateRange": [
+          191.604,
+          214.663
+        ],
+        "p50": 13.856,
+        "p50Range": [
+          13.838,
+          15.538
+        ],
+        "p95": 19.182,
+        "p95Range": [
+          17.53,
+          23.608
+        ],
+        "cyclesPer": 17807544.125,
+        "cyclesPerRange": [
+          17807543.0,
+          17807544.125
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 30.524,
+        "drainMsRange": [
+          28.678,
+          34.781
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 186.825,
+          "pct": 874.965,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -164.396,
+          "pct": -92.132,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -164.482,
+          "pct": -89.819,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -248089067.094,
+          "pct": -93.303,
+          "consistent": true
+        }
+      }
+    },
+    {
+      "width": 4,
+      "history": 104,
+      "nPerSide": 96,
+      "repeats": 3,
+      "A": {
+        "rate": 20.463,
+        "rateRange": [
+          20.17,
+          20.53
+        ],
+        "p50": 187.477,
+        "p50Range": [
+          187.131,
+          188.775
+        ],
+        "p95": 197.982,
+        "p95Range": [
+          196.882,
+          202.304
+        ],
+        "cyclesPer": 266461386.375,
+        "cyclesPerRange": [
+          266455441.375,
+          266461386.375
+        ],
+        "memoryAfter": 12181831.0,
+        "memoryAfterRange": [
+          12181831.0,
+          12181831.0
+        ],
+        "heapAfter": 10289152.0,
+        "heapAfterRange": [
+          10289152.0,
+          10289152.0
+        ],
+        "drainMs": 70.263,
+        "drainMsRange": [
+          59.55,
+          73.385
+        ]
+      },
+      "B": {
+        "rate": 177.046,
+        "rateRange": [
+          154.77,
+          219.479
+        ],
+        "p50": 17.108,
+        "p50Range": [
+          13.484,
+          18.97
+        ],
+        "p95": 22.343,
+        "p95Range": [
+          17.0,
+          24.292
+        ],
+        "cyclesPer": 18656296.438,
+        "cyclesPerRange": [
+          18656296.438,
+          18670263.25
+        ],
+        "memoryAfter": 35494669.0,
+        "memoryAfterRange": [
+          35494669.0,
+          35494669.0
+        ],
+        "heapAfter": 31522816.0,
+        "heapAfterRange": [
+          31522816.0,
+          31522816.0
+        ],
+        "drainMs": 37.107,
+        "drainMsRange": [
+          36.818,
+          39.846
+        ]
+      },
+      "paired": {
+        "rate": {
+          "delta": 156.583,
+          "pct": 765.202,
+          "consistent": true
+        },
+        "p50": {
+          "delta": -170.37,
+          "pct": -90.875,
+          "consistent": true
+        },
+        "p95": {
+          "delta": -175.638,
+          "pct": -88.715,
+          "consistent": true
+        },
+        "cyclesPer": {
+          "delta": -247805089.938,
+          "pct": -92.998,
+          "consistent": true
+        }
+      }
+    }
+  ],
+  "plan": "349a1e0c5b24d74e200617260122bab5af0544d566d79ae1e89d2c21fda11632",
+  "adapter": "978a49e1bd85af5290504fa6cd2a1a68014f3152e27e0ebeef257d8d3117c08e",
+  "files": {
+    "measure-b/width1-r1/report.json": "6551533c7684faa2e8afb5282d45eec0d34ad8d63571d3006c7458eaaf38e801",
+    "measure-b/width1-r1/data.json": "be61f0e0224f7e4349b5817c3d619e60dac64e50372406a8dc6094a1a63b86d8",
+    "measure-b/width1-r1/cli.log": "7f61974fe35bcbe588a2488add0694d9afce3410ebacd27636eb87e0834f7f37",
+    "measure-b/width1-r2/report.json": "6551533c7684faa2e8afb5282d45eec0d34ad8d63571d3006c7458eaaf38e801",
+    "measure-b/width1-r2/data.json": "a449b58f9a2a914e5036d87eab4891107feec2b6fcea6c82b876702616c0773c",
+    "measure-b/width1-r2/cli.log": "9643adbdadcc7b8ee74e5061b76210e63c05237d80ba6009df8c4c9096a6fe5a",
+    "measure-b/width1-r3/report.json": "6551533c7684faa2e8afb5282d45eec0d34ad8d63571d3006c7458eaaf38e801",
+    "measure-b/width1-r3/data.json": "a4ac57871ebd4e3b49c4b874d16d8f83a03e7c3a947622e6398925f27b1e8cdf",
+    "measure-b/width1-r3/cli.log": "4b5c67e0a788988dd59e73481fc6a7000b33c5adafcf0dff78646eeb16fe1112",
+    "measure-b/width4-r1/report.json": "6551533c7684faa2e8afb5282d45eec0d34ad8d63571d3006c7458eaaf38e801",
+    "measure-b/width4-r1/data.json": "446e3dddfa4605734e815247338e2c2db0c7a3e35b1528b339c0d9300a8da072",
+    "measure-b/width4-r1/cli.log": "c047c29d23e882ecd4eb58ca3c132b78f49ac42c82041e2b6014953a4c06a190",
+    "measure-b/width4-r2/report.json": "6551533c7684faa2e8afb5282d45eec0d34ad8d63571d3006c7458eaaf38e801",
+    "measure-b/width4-r2/data.json": "7515b31987670182f7127d74c07c96279f52b08c7a6e22fbe3c65501403ee550",
+    "measure-b/width4-r2/cli.log": "68fb9bc51541259a8e431bfca5d3b580fb0c1444f0171204c553db539ae721e3",
+    "measure-b/width4-r3/report.json": "6551533c7684faa2e8afb5282d45eec0d34ad8d63571d3006c7458eaaf38e801",
+    "measure-b/width4-r3/data.json": "a0681e32985e239ccefac6144c46e8a68ac56b6d5913c78de32d782a89df8477",
+    "measure-b/width4-r3/cli.log": "9ffbf8137c545d0797e4aa10bc0acba15bd5584ffd5d1b44cf61879a12e20dc3"
+  }
+}

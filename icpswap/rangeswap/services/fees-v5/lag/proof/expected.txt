@@ -1,0 +1,24 @@
+S01 nominal manual turns and age
+unsat
+S02 arbitrary total delay up to 300s remains within the age bound
+unsat
+S03 no delivery more than 213ms late suffices for the manual schedule
+unsat
+S04 registry schedule with 126 other routes and 250ms overshoot
+unsat
+S05 at 250ms per wake even a 1s sample offset leaves stale review
+unsat
+S06 exclusive expiry prevents late admission of an initially eligible quote
+unsat
+W01 bridge still fresh on preparation, stale on submission
+sat
+W02 exact age limit still eligible before exclusive expiry
+sat
+W03 at 214ms per delivery a stale review is possible
+sat
+F01 treating the timer as drift free permits an expired trade
+sat
+F02 using only the initial check misses post-deposit expiry
+sat
+F03 reusing the 126-input bound ignores a manual route
+sat

@@ -1,0 +1,95 @@
+{
+  "scope": "Repeated local fee scenarios. Business log lines matched except for report destinations.",
+  "run": "target/successor.VOk9iRTo",
+  "receiver": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7",
+  "manifest": "c517354fd04a3d4c0f063b0307700e19cfcee451e052bde1fa95017b49f04dd7",
+  "wire": "dbe6f7b7f90d03967d12d855432b8a243f28f2570e8cb20f46ee8f2a1f7f5acf",
+  "prior": "7ced758dcacd8a6205ecd3bba73f4070631eab7ce3af52041a54789d3dfc3cbb",
+  "host": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+  "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+  "outcome": {
+    "treasuryGross": "3",
+    "treasuryNet": "1",
+    "protocolGross": "1199",
+    "protocolNet": "1197",
+    "input": "1198",
+    "deposit": "1192",
+    "staged": "2",
+    "minimum": "1123",
+    "output": "1183",
+    "governanceNet": "1177",
+    "refunded": "3",
+    "backedWallets": "21"
+  },
+  "driver": "4382a9a391918b5dba0a6596fc1b59f48c959b6bf888f85289e03edb6678e13a",
+  "checker": "bdf37093e64bf734bf715040457830eef01c5df045088ef4144d8ddf1f2050f5",
+  "trials": {
+    "rehearse": {
+      "report": "b9b27d1c09a3256695bf23d5e840a3c7a843eb5bb50f685a034841a27fe20382",
+      "log": "f2d882b6b7a0994868e2824a27714432ed4f845ec7d84ad9812dc163691ef35f",
+      "beforeTicks": 249,
+      "afterTicks": 249
+    },
+    "protocol": {
+      "report": "04c58d948ce4bfe1d81d519f705c66f117e8f98aa481ecffc8ef9fddffc9fc6a",
+      "log": "badd73d69fd1452858c7fcadc68b1d36614f83bc69e9a7ef4fb2b6711ede2942",
+      "beforeTicks": 193,
+      "afterTicks": 193
+    },
+    "market": {
+      "report": "07e239e759fc564969fa7e9f4299ae500dd5668cd3d946de80ca0cef4eb0e368",
+      "log": "ba8a43adeb88361df7550a5867b7970af4d019efc1cb9b18bc4e24ef2f29d2fc",
+      "beforeTicks": 235,
+      "afterTicks": 235
+    },
+    "registry": {
+      "report": "389f659430d75cad19245afbb20a6fbc324873ec5f975630f3a055615b63727b",
+      "log": "531d80dfd101513ab7f8812e8490c2684b5107b098f9aa7bb289b4a664ee9213",
+      "beforeTicks": 124,
+      "afterTicks": 124
+    },
+    "overflow": {
+      "report": "0a0be510b1d5872eff89cf8914f267ee8c469507c96927f3b41d964b3417e859",
+      "log": "82598cd7061e47fdac6ee36b40e9930d660f8fcd4a01bef9c9b5b1bc69cae38b",
+      "beforeTicks": 202,
+      "afterTicks": 202
+    },
+    "operations": {
+      "report": "69503aa52423f025ee558129d89b23f262df95194dbcd33314ba1402a8582477",
+      "log": "d567505b4accb7fb870dbe0924467cbf4bb023e1cfefcdc66f04c5baa37014e1",
+      "beforeTicks": 443,
+      "afterTicks": 443
+    },
+    "operator_reads": {
+      "report": "e10ff359a818478dc0aa8314ba5d803b7ac9192b5523a7bdc0e1b3d75f62cd4d",
+      "log": "38f76a51fe10c32c998cf305cc81c53419f204d94d1362339da0e62c6b186b5e",
+      "beforeTicks": 46,
+      "afterTicks": 46
+    },
+    "keep": {
+      "report": "71d64312803765494126026ffbd80b071d33cf19feb84c892d79916299373d15",
+      "log": "9b35ad98c4813b66af0fe84fec59553b2b5fe06c8bd58700912e3b645c601ca9",
+      "beforeTicks": 256,
+      "afterTicks": 256
+    },
+    "settlement": {
+      "report": "7d04a1f4595d675a72a7224000910fccdfdb3764ef10af48ef532611d2709251",
+      "log": "63c741d8372ea1f6f3b3a22e50dcb8621f6b5dc2c5af31f629d40e112fca725a",
+      "beforeTicks": 229,
+      "afterTicks": 229
+    },
+    "repeat": {
+      "report": "7d04a1f4595d675a72a7224000910fccdfdb3764ef10af48ef532611d2709251",
+      "log": "e56d3dc82dea642d7de124009dc071f19208cdff15ed8d3fc03f9758bc160ee2",
+      "beforeTicks": 229,
+      "afterTicks": 229
+    },
+    "trace": {
+      "report": "f6b749b02cf0b85209b6cbab7c3d757b62a425d8c91cb2cdc601085ba1f071ad",
+      "log": "34b5dbb1286ddbdd4b9d28a4ede3dd9cdd910d06c1506c3dc60e7be1ee19fd19",
+      "beforeTicks": 451,
+      "afterTicks": 451
+    }
+  }
+}

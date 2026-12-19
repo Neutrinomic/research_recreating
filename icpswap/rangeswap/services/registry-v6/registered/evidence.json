@@ -1,0 +1,381 @@
+{
+  "adapters": {
+    "final-managed/history.mjs": "facb04d4dc806ad7c99217364406b9e9af2a4b94d615dd2af80a23547c457041",
+    "final-managed/official.mjs": "bf9bf8cc63f3c582d8ab388a8d43d3f2c3b1b7b735cdee0549063b09952dfb63",
+    "final-managed/provisioned.mjs": "970c0b075e0d250eb9b4f7bf29aa74cbf4a4181255d30a76a850303ab9505817",
+    "final-managed/receipts.mjs": "cc07610fb82e4023b77d56ff00fc81ff177eb140ccd24eab803c34aaf93051da",
+    "final-managed/route.mjs": "182844cd7c56e165d80bf4cb5bc1bf608d0371dfe4a6d6d7c19ede6c514a41de",
+    "owner/history.mjs": "271b8e7bf383cd479be74290a8660c7eaf2373b53eec85f9b14b266d52f3ab6e"
+  },
+  "fixture": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "ledgerHashes": [
+    {
+      "archiveHash": "f7f48f402a128cbd18dc7734c7f149f2814c8181766f39897a66d514d47ccf11",
+      "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+      "tag": "2026-03-09"
+    },
+    {
+      "archiveHash": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93",
+      "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+      "tag": "2026-02-02"
+    }
+  ],
+  "manifest": {
+    "bytes": 302564,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/registry-v6/target/exact/build/registry.manifest.json",
+    "sha256": "151dc0c0f2473a528e18443b6a0cb8db073e620a0f0520ea87c174b3e943861a"
+  },
+  "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+  "poolManifest": {
+    "bytes": 508169,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/target/candidate14/rangeswap.manifest.json",
+    "sha256": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a"
+  },
+  "previousEvidence": "1af6711e833817fb76d888af4a795508c26a603ff8bf2f31af263bfbd6cdb481",
+  "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+  "repeatLogs": {
+    "history": "2bd27465c7dac217ba7ae125c2ff9bfafb60dfab9e941c287d0578c4aa17da30",
+    "official": "a3b3459b10e94a9d402cb68356baa9d1099158e17dbf1641de718957336a265e",
+    "owner": "76b6e09639861f1652976d468679d8ee20e9ecfeb7dd6a124046820bc95627eb",
+    "receipts": "bd8162d7dd4ab03e9169226ae8c97f1a931435937e76feda93c4c6464b4a11a3",
+    "route": "b8101912d00de80b2f4f83901e5c39e3f517335bb4e424d949d4b53cfcd2af56"
+  },
+  "runs": [
+    "run-ehpu9a3m",
+    "run-dj3l0s3t"
+  ],
+  "stageReceipt": "179bae3783bf7420add63c3cc917acc2a1fedc9424e6dd92b0f7a036a882483d",
+  "tests": {
+    "history": {
+      "log": "4becef3476f16a7e5707e6335b41ed4b2f6e7813cc75a0a2099a70dea5f3df3f",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Certified recovery": {
+          "archivedA": 10,
+          "controls": 22,
+          "credit": 100,
+          "index": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "replay": false
+        },
+        "ICRC_EXPORT": {
+          "acknowledged": 8,
+          "certifiedLegs": 9,
+          "held": 198,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "sequence": 8,
+          "transaction": 9
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3781589,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2"
+        }
+      },
+      "report": "30cf92e27ea65d21d15446e526a8477d4561dba6e830e7d9bba557b1b22b0e24",
+      "submittedTicks": 366
+    },
+    "official": {
+      "log": "286c8aea1ec70360a7a84856e0843261e91d0611f791c2446a241bc572aae8c9",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3781589,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2"
+        }
+      },
+      "report": "978030ba355bc49ee8e4dbd05695ddecd45934fc571ec6942c04f5c5d4751417",
+      "submittedTicks": 291
+    },
+    "owner": {
+      "log": "5507ddd15ff40551658e9d13e994cc65cfa98bdfd3cf4e569e4d92854cace0d0",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Certified recovery": {
+          "archivedA": 10,
+          "controls": 22,
+          "credit": 100,
+          "index": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "replay": false
+        },
+        "ICRC_EXPORT": {
+          "acknowledged": 8,
+          "certifiedLegs": 9,
+          "held": 198,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "sequence": 8,
+          "transaction": 9
+        },
+        "ICRC_OWNER": {
+          "archivedBlock": 5,
+          "credit": 100,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "privateAcks": 8,
+          "queries": 30,
+          "recovered": 8,
+          "requests": 7,
+          "reserved": 198,
+          "unresolved": 7
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3781589,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2"
+        }
+      },
+      "rejectedControls": [
+        "changedAck",
+        "doubledCredit",
+        "missingExport",
+        "nonBoolean",
+        "releasedHold",
+        "retried",
+        "wrongBlock",
+        "wrongImage"
+      ],
+      "report": "e0c07031b37b035c16925ede60ec1b766e991b4f898277bcc63209c192ae5905",
+      "submittedTicks": 366
+    },
+    "receipts": {
+      "log": "289df1f10452bd8a0589bb9c9ac59582bb945c1b3e665a4125e831005c3ddc37",
+      "observed": {
+        "Activated empty pool": {
+          "initialInventory": [
+            0,
+            0
+          ],
+          "initialVaults": [
+            0,
+            0
+          ],
+          "liquidity": 1000215,
+          "lpAmount": 2996,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "range": [
+            -60,
+            0
+          ],
+          "registry": "xp3jw-ot777-77777-aaaaa-cai"
+        },
+        "Certified recovery": {
+          "archivedA": 10,
+          "controls": 22,
+          "credit": 100,
+          "index": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "replay": false
+        },
+        "Official ICRC ledgers": {
+          "heldAfterForeignReceipt": 198,
+          "ledgerBlocks": [
+            14,
+            4
+          ],
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "releases": [
+            {
+              "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+              "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+              "tag": "2026-03-09"
+            },
+            {
+              "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+              "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+              "tag": "2026-02-02"
+            }
+          ]
+        },
+        "PROVISIONED": {
+          "bytes": 3781589,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+          "version": "1"
+        },
+        "REGISTERED_ICRC": {
+          "creation": "9",
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "priceLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2"
+        }
+      },
+      "report": "e2adddd29ecb6b3d3cee4e3bf5656c826d8b812633ba096c30b910225c98c502",
+      "submittedTicks": 350
+    },
+    "route": {
+      "log": "0daeb784d8633a532f67342a5165881e9a4141fc43660a4b29ce65f2f88a69d8",
+      "observed": {
+        "PROVISIONED": {
+          "bytes": 3781589,
+          "chunks": 8,
+          "phase": 5,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+          "version": "1"
+        },
+        "STANDARD": {
+          "admissionCalls": 3,
+          "creation": "9",
+          "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+          "newAllowance": 102,
+          "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+          "pullCredit": 100,
+          "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+          "reservedOther": 70,
+          "retries": 0,
+          "stagingCredit": 98,
+          "vault": 198,
+          "wallet": 9794
+        }
+      },
+      "report": "ded4c2a2cd5ffc7104d04bad0786f88708ca77406e32b2a387584bc0777d6230",
+      "submittedTicks": 165
+    }
+  },
+  "tools": {
+    "cdk-rsx": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c",
+    "pocket-ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  }
+}

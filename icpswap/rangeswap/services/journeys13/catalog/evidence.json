@@ -1,0 +1,62 @@
+{
+  "scope": "Local PocketIC. J1, J2, J12 and J20. Two test ledgers. Same-image catalog KEEP only.",
+  "status": "PASS",
+  "tools": {
+    "rsx": "0.1.5",
+    "node": "v24.22.3",
+    "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "artifacts": {
+    "pool": {
+      "path": "target/candidate13/rangeswap",
+      "manifest": "703069f83c1fe54da78e487a900b8d3fb3de026f1f59b18a3c9a51c4d9cb54e1",
+      "wasm": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711"
+    },
+    "registry": {
+      "path": "target/reg13-strict/final/build/registry",
+      "manifest": "3bdeadc650cc946ce6d86cad596cff18c1eef99aedfa316deb20df5bf9ff1915",
+      "wasm": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4"
+    },
+    "catalog": {
+      "path": "target/index/catalog-growth-v1/build/catalog",
+      "manifest": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62",
+      "wasm": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+    }
+  },
+  "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "inputs": "11a5ad65dd190db048e0d5fc7467dd8fbf911766130331a2b46796b2bb6b4b77",
+  "runs": {
+    "registry": {
+      "mode": "fresh",
+      "submitted": 118,
+      "report": "05204df2c2911883c3555679f13787c1fd8a8d97ce898003b86d47ea5a3269e4",
+      "log": "1768f839a69d751431ec85bd79bfe5bc9b4eaebe82a883fe0ff4ac8f2ee00834"
+    },
+    "discovery": {
+      "mode": "fresh",
+      "submitted": 150,
+      "report": "c397f6a81c8d0e1d814c200895938557b30dad202319d2f3089310bc876d348e",
+      "log": "417952af599d68d446324c44c29eefe9932b3bace72241797e3d22a29dbed0c5"
+    },
+    "consent": {
+      "mode": "fresh",
+      "submitted": 151,
+      "report": "a842502f360069878eea349ac6f72ca1860accaca166336be3d342bc01acd137",
+      "log": "7240bdc239fa6d8b3ab3644db8eee28a7bc328f2129c9b59c086b4e0ecb6a9f4"
+    },
+    "reactor": {
+      "mode": "KEEP",
+      "submitted": 192,
+      "report": "50a3676758d6529d875b0ea46f34b6a7aaa5aedf29274be7c1dfe2f00f0be65a",
+      "log": "8560db15e2437e5ccba1f989fd97bbaae29f8cd008f5dc4c917fbde845a74c32"
+    }
+  },
+  "result": {
+    "transactions": 9,
+    "positions": 2,
+    "fills": 4,
+    "partialResidual": 9031,
+    "catalogSaved": 4,
+    "reactorConfirmed": 4
+  }
+}

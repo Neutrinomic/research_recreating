@@ -1,0 +1,1720 @@
+{
+  "status": "design-checked",
+  "implementation": "unresolved",
+  "designOnly": true,
+  "qualified": false,
+  "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "inputs": {
+    "proof/deficit/Customer.cfg": "0df39faaa07a923344e48fc32844b71c49770c32aee1adc798eb16a45d85e57f",
+    "proof/deficit/Net.cfg": "e973448d4156f8930dcf9e2fed526b2d8a6c859386cc3b6393286ee99aa18fb7",
+    "proof/deficit/Prepared.cfg": "7dd4a514a5d696ff265c24b7200d99789e884ef49202b7e835403a647df1ace6",
+    "proof/deficit/README.md": "cafc03ae82e42dc8fd8a09ae844caecbff57ef751bbdba5f591b843f90a3b8bf",
+    "proof/deficit/ReserveAudit.cfg": "86230890fd95eef94170d8b8e9edf8773035d1e89cac68cf92fff326a19889e9",
+    "proof/deficit/ReserveAudit.tla": "79729c492dd5f3b19f36455ab5d54fd6b40b9e863ca042956d5d3b6315d69ffa",
+    "proof/deficit/Resume.cfg": "29e843feeb12cf643b2f8f1a8e9e1681289f690f2a462d9972f1f66026704be4",
+    "proof/deficit/Retry.cfg": "9e10cb864e511909222a1d6b28a9887372edb801b0dddff9190804ce1323fe20",
+    "proof/deficit/Risk.cfg": "a18b5863f0dfe2c1c5a3cd6656bd69c100bf7f25a0575700a4c907f3affad748",
+    "proof/deficit/Stale.cfg": "91f9b8b0b1f1db9081430f55eed0c5633a984d127df24b93889de5892b35f4b0",
+    "proof/deficit/Unknown.cfg": "9671a7a36adf959ce2cf0dddfd0dda2eacad12f883bee1de5b0bf1c95a660658",
+    "proof/deficit/Unlock.cfg": "5833afa828f951dfc86f709abf4d0b7bb876edfd3cbd86da112ff69e50b8229b",
+    "proof/desk/Automatic.cfg": "10941a3f44a588e615f2e8bbf05b07a83806c692824e5636a4e11148022893b4",
+    "proof/desk/Cache.cfg": "a36f9fc030589e853157612f4e083ceec90bfe02fff91698d532ed20e34c2375",
+    "proof/desk/Desk.cfg": "65c9efa29118d068ab9aa6d5d1ee03150c0ff715762fb395c2771125d5e60c9e",
+    "proof/desk/Desk.tla": "984251018e47d7cd2d3756bc7168892828da9322c5d02236ce5bf2836d7fd783",
+    "proof/desk/Expired.cfg": "432e4d0b159f1404fd7e4fdf548f35edc64bf40c0fd2b337526021fda7ede1c9",
+    "proof/desk/Late.cfg": "2b7db1f7e60c03d21b95bd9321aefa6d55d31f9e4f49b3fa197b401b297ba2ea",
+    "proof/desk/Outage.cfg": "b4ea3cec87093ed58a89d642bfb99a2d045a36843ac6952e9a1b7f1df03dc372",
+    "proof/desk/README.md": "f7c6f1aa329966d19a9b7075d24e81d9a2b986523bcbf9d4e56f3b3d16d7e9a2",
+    "proof/desk/Resend.cfg": "88217af17f5fbcc86ddfd135c5539482ededd2cd825d04d1019386bca0ade17f",
+    "proof/desk/Scope.cfg": "d9b0094f1f9cc1739c03a207905928ca90ec976b6100bcfa0fc89dc69c70f03b",
+    "proof/desk/Stale.cfg": "3f7eceadc1ffe583856326aab30923df8dad0ef3aee3533d3020a5fd9eb17cdf",
+    "proof/desk/Token.cfg": "ce3fa930096f37a76872b1d44fbd90dea10dab8f3aa0c421b433b1f7863117b3",
+    "proof/desk/Unlock.cfg": "5e2230973b503d5d69a136eb62184353f5e28d4fb447f16ac8a02d133fd3a2a6",
+    "proof/desk/Zero.cfg": "d856e5522328b07109ee0f22bd20e9ef4e6a4c5baeb2501a71c9aa6ea84d5e0b",
+    "proof/push/PreparedPush.cfg": "6c439ba8af2f7489d18dc2ba1328e02b7b0c0c5345f197c9736e9165d233cb3d",
+    "proof/push/PreparedPush.tla": "ec972f2ed22c363e842eba3f775908d37ba596e1c81dcb3a531c5fcfe0bdc6ec",
+    "proof/push/README.md": "6dacf2b0be5c8d5c033634e6bfc383bfb7dc0ce12a69c892bc3d1f89107d1d57",
+    "proof/push/cancel.cfg": "d4d19e2444fda076107317e02db04d5ccb1ea33b3d67a64bc2950ff4c00cad6c",
+    "proof/push/date.cfg": "62d669621be87c77101817310a64e3ede4fa2564db21cb62a7daa746d6073e30",
+    "proof/push/double.cfg": "08bb0a97ed19bac55fe5672d1039c1b170b8cfaf061798190f55a17ff36d9579",
+    "proof/push/fallback.cfg": "c713223412d5c0d7b67815f3fea79e1dc3befc72278e7416973f85e161565b21",
+    "proof/push/fee.cfg": "3afe161320a891fb1af2f02aab366aa398e50de663076117467648c42542c44c",
+    "proof/push/full.cfg": "dccf605c621efa90821e7f19e1a06a18b6dc211b142b164cd9ccd768f891d113",
+    "proof/push/gate.cfg": "72ce6950b625dcfda11c1b9c8305dcb1268497112398d188f6f3f686f41c0ffb",
+    "proof/push/late.cfg": "7f3afb461cf087019e29ae0ab04ca8b8090720cc9b70fe5e87864a1efbbd39a6",
+    "proof/push/latePay.cfg": "ad8de9af88476968ef67b910758447c2db3990b5b58c9accba1f9bdd97e39ed7",
+    "proof/push/permission.cfg": "ca553dee4dbe6f549d357cee083922c66c5d9139087e7a61a468d2745293925a",
+    "proof/push/repeatExit.cfg": "a76d289a13dbe04ea4c4ddee93837e5476bc0cbbccecc4cd2d39f0caebbe08d6",
+    "proof/push/reuse.cfg": "1f70f63773c028b02eb617c7570cb46bedf688aa46b65849ee9359e568e00c10",
+    "proof/push/spender.cfg": "b714fc0f13472ce43b45134ac0692307e4aa04295ae4cca085374832c6bb3827",
+    "proof/push/stale.cfg": "e1d0671f344cb1982f0c1fc2d8952fa15d14b05323be91ff174d3548f3f6aac0",
+    "proof/push/trap.cfg": "957cbe279c5a94461d657454e3d8cb252725ba9bcf07e9044ae12393131fc03c",
+    "proof/recovery/ExitRecovery.cfg": "1cf93b26935ca67df0ae7dcc27788a86b1dc04966fee37e98a8c3988abf0e635",
+    "proof/recovery/ExitRecovery.tla": "381b2a5c23db1ff74b7da69f73cfbba923cfac33d9621b58b44b2cc527797952",
+    "proof/recovery/README.md": "5d66021e3eb23de16af492ae2c6494652fc56cfcc549ae5ca65d85ff3b99acc6",
+    "proof/recovery/archive.cfg": "2e8fc29d9e0280fd68f321718278f7a9969690011cb791d2b2a60fdbd588e57b",
+    "proof/recovery/double.cfg": "76c6bb79cdbe69b6f2b208b5b4d18d7f7afd69ced9869235be562cad08728f65",
+    "proof/recovery/early.cfg": "8d78d7c1491f8f1f8c7045789d15c2afe0d9a97fec2495c73cc73515dfa848d6",
+    "proof/recovery/gap.cfg": "4231a210ea1268153b825cf13a4ce66569ad06709d2f0ae52ade5256cc9840c0",
+    "proof/recovery/noFence.cfg": "f839b89a6f81c7a930ca4ec17f5c33bf18c8717e94ffd465169081309a4f835f",
+    "proof/recovery/repeat.cfg": "52c753a594b06b521ab3b7794cea0412617b1bb7456e7d1befa841de5294e05c",
+    "proof/recovery/retry.cfg": "95c75f8fccac24a377de9b13fa1562773d3ab551d8a53bba4db5aa36f0985a48",
+    "proof/rollover/ExitRollover.cfg": "a6a6f081d83361837fae6b615b7be4d21c6d460b58266622655c14a8dc542a5c",
+    "proof/rollover/ExitRollover.tla": "0fd9c5cc9150b304df79e61bd7d3b7439d14dc590ede8f125757ab1670a05593",
+    "proof/rollover/block.cfg": "e3b3649c1c8d44b92950700396a65451537a3e069bad42ab44935a0a9b903ef9",
+    "proof/rollover/capacity.cfg": "6685ca0abb090841d12a9a121908d85a379bfcbe81aca7bd7ea5ed36650abd1e",
+    "proof/rollover/early.cfg": "19fcadae89aa9456b8dfb676c71d209cabf1499c37f4d314144474f73a4d2467",
+    "proof/rollover/fee.cfg": "4b744b18a55db39109d09314ec60be93c3e16b343061f33c20acfccb2162a8b4",
+    "proof/rollover/forget.cfg": "4fa7bd86653d6559e45dc41d22e6dfe268690c670183fca4d64f0ae7ca1bb29e",
+    "proof/rollover/isolation.cfg": "bbc66bbacd43d1b4a29efab9f955307b11597b80a85708c742c04f0009f87540",
+    "proof/rollover/late.cfg": "c937d989f7fe3bff750ea927c39778c29e765c470ab771a289cea2cb2f5d6e8a",
+    "proof/rollover/owner.cfg": "6f5215e524f553b3c3d77399ac996003000c60d2871a26c6fecd932168056043",
+    "proof/rollover/pending.cfg": "2f5661190ca6d99d5dd9f838b7b771c12d698fe3d5e572ecb8aec55a37d2eff0",
+    "proof/rollover/replay.cfg": "d8c27644de0c40ceec93431a3c9eed3e201edd113866d4dca95a3f117c26a800",
+    "proof/rollover/trap.cfg": "3ec551cb25a6deb4b8a84f1587a2683d380c2b2755c237550b2c908bb59e29a6",
+    "proof/rollover/unfenced.cfg": "3300d8408fe450b160a772b86cf159c4f46c75049983b24f3e83b906464c4ddd",
+    "proof/scheduler/ExchangeScheduler.cfg": "a9843e00317f1ec4b292a0b2ab615f04f58b8452ba361f9b261c37584801156c",
+    "proof/scheduler/ExchangeScheduler.tla": "edaed0046cf92b6d109a3469e853d34c4640d0c880272007f32fee55abbf4e55",
+    "proof/scheduler/Expired.cfg": "0cc998f29a4d551dbbfff86f8f3aa409be95137f2aeed58f6ffa07027d8e20ea",
+    "proof/scheduler/External.cfg": "e550e1cd8d8712d0700c82ae13d63158c7445e9bf2a44ff004d6136c6e21aafe",
+    "proof/scheduler/Jump.cfg": "c319c820cb746bd54002c09a4511a3f4ca51ae7bbdcc483924915b9398822711",
+    "proof/scheduler/Late.cfg": "878fd4dafc0fbf2b824360009012d2fdc4074e00cb30583d4b9ec0b339637e4b",
+    "proof/scheduler/Logical.cfg": "17f6b2064fccf6353fe1d02a13302e7e455291d0bf0740e96752eea0cdb10583",
+    "proof/scheduler/Over.cfg": "c8d88e8e7eb28a46bc1eeb864723edd4037d05003ad5f033c93f37da6b93ebed",
+    "proof/scheduler/Progress.cfg": "7c20682752c977b83273ab1b0d96592093e6ccde4094b29fbbb6460b01fe981f",
+    "proof/scheduler/README.md": "48af56f48a07a3372d60ac0e8bba68a7da20dd3e7988c5b3b8ddf0fb11e0548e",
+    "proof/scheduler/Redate.cfg": "87107e96ec84b318cb5f32e9eb9f9887d8f121179aba02495e9dbea39de283b5",
+    "proof/scheduler/Release.cfg": "600f6ca2d48d29a8735d0b5ac6822f5c96fc13aeb224d42d89979a49be3ca264",
+    "proof/scheduler/Repeat.cfg": "910d790eb880ba048a29ed47f09181eff04ddeef987bc9b77001fc32860c0b57",
+    "proof/scheduler/Stall.cfg": "dddbc35317d82a862fcc2878097140a5a014e1320e514665d92f1cb75ef779f4",
+    "proof/scheduler/Tail.cfg": "ceaba541b0a3c61466fc68ddad62405ec6e80a9bfeada30f16b61a6cf81bc92c",
+    "proof/scheduler/Trap.cfg": "ed41b5c123937a1473e0c030a969e16f9a9759330ce81c82ab7d8396849fb813",
+    "proof/verification.toml": "c5f8a4ab76b43e8577ed49c09eb2e44da46d0800c615113d2702674707c72456"
+  },
+  "claims": [
+    {
+      "id": "SchedulerSafety",
+      "property": "Independent live-call and unresolved-work budgets protect local payment completion. An active key cannot send again. A retry after explicit uncertainty preserves the dated request. A trap or delayed callback cannot duplicate a debit. Admitted exits and ready work take precedence over new trading and payments. Spot fills issue no ledger calls.",
+      "assumptions": [
+        "Three prepared withdrawals, each for a distinct owner and ledger with the same numeric key, two physical send lanes, two unresolved slots, and nine remaining log records. Six records are reserved for recovery including three for confirmations.",
+        "One payment may return unknown, arrive late, trap during a callback or be reconciled by independently authenticated evidence. One explicit retry is possible within the original dated ledger window. Peer deduplication and evidence validity are assumed. Evidence reads are outside the payment call budget.",
+        "One independent spot fill and one resting-order cancellation. Strict local priority concerns already admitted work. The finite IC design is a proposed policy, not implementation or throughput evidence."
+      ],
+      "checks": [
+        "scheduler",
+        "scheduler-overload",
+        "scheduler-logical-only",
+        "scheduler-active-retry",
+        "scheduler-expired-retry",
+        "scheduler-redate",
+        "scheduler-release-unknown",
+        "scheduler-late-write",
+        "scheduler-trap-write",
+        "scheduler-jump-queue",
+        "scheduler-peer-on-fill",
+        "scheduler-spend-tail"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "scheduler",
+        "status": "bounded",
+        "target": "ic",
+        "module": "ExchangeScheduler",
+        "operator": "SchedulerSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "ExchangeScheduler",
+          "FiniteSets",
+          "ICCall",
+          "ICRules",
+          "Naturals",
+          "Sequences"
+        ],
+        "standards": [],
+        "configSha256": "a9843e00317f1ec4b292a0b2ab615f04f58b8452ba361f9b261c37584801156c",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 6448,
+        "witnesses": [
+          "NeverBackpressure",
+          "NeverPendingCap",
+          "NeverPhysicalCap",
+          "NeverBusy",
+          "NeverRetry",
+          "NeverTooLate",
+          "NeverLimit",
+          "NeverExit",
+          "NeverSpot",
+          "NeverSendRollback",
+          "NeverReplyRollback",
+          "NeverLate",
+          "NeverRecovery",
+          "NeverTail",
+          "NeverFullReady"
+        ]
+      }
+    },
+    {
+      "id": "DrainsReady",
+      "property": "A finite backlog of admitted exits, delivered callbacks and enqueued confirmation work eventually drains, even when both payment slots are occupied.",
+      "assumptions": [
+        "Weak fairness for the local Serve action. Each key has at most two attempts. One exit may be admitted. Every committed service turn removes an exit, consumes a callback or posts a queued confirmation.",
+        "A trapped callback may consume that callback yet leave the payment pending. No fairness is assumed for peer execution, evidence lookup, new admissions or the arrival of replies. There is no deadline or eventual payment guarantee."
+      ],
+      "checks": [
+        "scheduler-progress",
+        "scheduler-stall"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "scheduler-progress",
+        "status": "bounded",
+        "target": "ic",
+        "module": "ExchangeScheduler",
+        "operator": "DrainsReady",
+        "propertyKind": "temporal",
+        "loadedModules": [
+          "ExchangeScheduler",
+          "FiniteSets",
+          "ICCall",
+          "ICRules",
+          "Naturals",
+          "Sequences"
+        ],
+        "standards": [],
+        "configSha256": "7c20682752c977b83273ab1b0d96592093e6ccde4094b29fbbb6460b01fe981f",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 6448,
+        "witnesses": [
+          "NeverAll"
+        ]
+      },
+      "progress": "design-only"
+    },
+    {
+      "id": "PushSafety",
+      "property": "A reserved direct deposit can be credited exactly once from matching replicated payment evidence even after expiry, pause and exhaustion of ordinary rows. Credit and ledger-block consumption commit together. Historical fallback needs spare capacity. Each owner and asset retains a final exit row.",
+      "assumptions": [
+        "Two owners use the same key on two separate ledgers. Alice prepares an ICRC-1 transfer before paying. Bob already transferred on a separate ledger without preparation. Each first block is zero. The wallet respects the send deadline. The ledger recognizes an exact duplicate.",
+        "An authenticated replicated ledger response binds the configured ledger, exact transaction fields and block index. Single-field mismatch probes and a pre-consumed block test the acceptance predicate independently of the current receipt cache.",
+        "Two ordinary rows, four final exit rows and seven remaining log positions. One exit row per owner and asset. No archival availability, live token, receipt reclamation, actual wallet implementation or completion guarantee."
+      ],
+      "checks": [
+        "prepared-push",
+        "push-permission",
+        "push-cancel",
+        "push-send-at-expiry",
+        "push-stale",
+        "push-fee",
+        "push-spender",
+        "push-date",
+        "push-block-reuse",
+        "push-claim-deadline",
+        "push-claim-cap",
+        "push-fallback-cap",
+        "push-double-credit",
+        "push-delayed-reply",
+        "push-write-on-trap",
+        "push-duplicate-exit"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "prepared-push",
+        "status": "bounded",
+        "target": "ic",
+        "module": "PreparedPush",
+        "operator": "PushSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "PreparedPush",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "6c439ba8af2f7489d18dc2ba1328e02b7b0c0c5345f197c9736e9165d233cb3d",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 9545,
+        "witnesses": [
+          "NeverAfter",
+          "NeverBoth",
+          "NeverLateResponse",
+          "NeverTooLate",
+          "NeverPrepareRetry",
+          "NeverConflict",
+          "NeverZeroKey",
+          "NeverRetry",
+          "NeverUnsent",
+          "NeverNoCancel",
+          "NeverDenied",
+          "NeverForeign",
+          "NeverStale",
+          "NeverRepeated",
+          "NeverFallbackFull",
+          "NeverExit",
+          "NeverRollback"
+        ]
+      }
+    },
+    {
+      "id": "ExitRecoverySafety",
+      "property": "A transfer with an uncertain result stays unavailable until an exact block is queued and posted once or a complete absence proof ends at status 7. A queued confirmation bars retries. Absent payouts unlock principal plus fee once. Absent pulls never credit.",
+      "assumptions": [
+        "One uncertain ICRC-1 payout or ICRC-2 pull of 100 raw units with fee 1 and at most one identical retry. The exchange closes further sends and starts scanning only strictly after creation plus 24 hours and five minutes.",
+        "A replicated icrc3_get_blocks request uses the same ordered exchange-to-ledger queue as payment calls. The pinned ledger commits payment and appends its block in the first message before any await. The ledger may still accept old requests regardless of exchange time.",
+        "Authenticated immutable blocks, a fixed exclusive high-water length, an archived two-block prefix, one block per scan step, one unrelated later append and one local Takt posting. No assumptions of delivery, ledger clock progress, ongoing traffic or eventual recovery."
+      ],
+      "checks": [
+        "exit-recovery",
+        "recovery-early",
+        "recovery-unordered",
+        "recovery-gap",
+        "recovery-archive",
+        "recovery-retry-queued",
+        "recovery-double-post",
+        "recovery-repeat-release"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "exit-recovery",
+        "status": "bounded",
+        "target": "ic",
+        "module": "ExitRecovery",
+        "operator": "ExitRecoverySafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "ExitRecovery",
+          "FiniteSets",
+          "ICCall",
+          "ICRCHistory",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Sequences",
+          "TLC",
+          "TaktRemote"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "1cf93b26935ca67df0ae7dcc27788a86b1dc04966fee37e98a8c3988abf0e635",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 474,
+        "witnesses": [
+          "NeverPremature",
+          "NeverArchive",
+          "NeverGap",
+          "NeverPartial",
+          "NeverPayout",
+          "NeverPull",
+          "NeverReturn",
+          "NeverNoCredit",
+          "NeverLate",
+          "NeverQueued",
+          "NeverTrap",
+          "NeverStale",
+          "NeverDuplicate",
+          "NeverWrongPeer"
+        ]
+      }
+    },
+    {
+      "id": "ExitRolloverSafety",
+      "property": "After ordinary slots fill, a dedicated withdrawal row can be reused only after a final result. Retirement preserves owner keys and confirmed ledger blocks, rejects delayed callbacks and keeps each owner's balance exact including fees.",
+      "assumptions": [
+        "Two owners use the same numeric key on a fee-burning ledger. A second asset has two independent reserved holds. Alice can rotate once, Bob can settle independently. Their balances cover the complete principal and fee of each allowed payout.",
+        "One send per request. A negative result is either a definitive rejection of that single send or a complete authenticated absence proof with an ordering fence after the full acceptance window. ExitRecovery models the fence and retry separately.",
+        "Fresh history space is required for rotation. Missing space or an IC rollback preserves the old row. The model tests two consecutive withdrawals, retained keys, block zero and delayed replies. It assumes no pruning, no general availability and no live funds."
+      ],
+      "checks": [
+        "exit-rollover",
+        "rollover-missing-fee",
+        "rollover-early-absence",
+        "rollover-unfenced-absence",
+        "rollover-lost-key",
+        "rollover-lost-block",
+        "rollover-foreign-slot",
+        "rollover-replace-unresolved",
+        "rollover-trap",
+        "rollover-full-history",
+        "rollover-old-key",
+        "rollover-stale-callback",
+        "rollover-foreign-callback"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "exit-rollover",
+        "status": "bounded",
+        "target": "ic",
+        "module": "ExitRollover",
+        "operator": "ExitRolloverSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "ExitRollover",
+          "FiniteSets",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "a6a6f081d83361837fae6b615b7be4d21c6d460b58266622655c14a8dc542a5c",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 4514,
+        "witnesses": [
+          "NeverTwice",
+          "NeverBoth",
+          "NeverRefused",
+          "NeverCancelled",
+          "NeverAbsent",
+          "NeverBusy",
+          "NeverReplay",
+          "NeverLate",
+          "NeverForeign",
+          "NeverUnfenced",
+          "NeverFull",
+          "NeverRollback"
+        ]
+      }
+    },
+    {
+      "id": "ReserveSafety",
+      "property": "A current reserve audit pauses new risk only below liabilities less gross dispatched and unresolved payouts. A received exchange payout InsufficientFunds pauses immediately. Only the first definitive refusal unlocks a payout. Reconciliation and cancellation remain available.",
+      "assumptions": [
+        "One fee-burning ICRC ledger and 100 atoms of local liability. One prepared payout of 20 plus 1 fee, a resting order holding 9 and one optional new spot hold of 1. One payout retry and one independent customer pull probe.",
+        "An authenticated operator reads one balance asynchronously. Exchange revisions advance on each relevant local change. One uncredited incoming transfer can offset a shortfall. Balance comparison alone establishes neither ownership nor payment attribution.",
+        "No controller resume in this slice. Unknown responses do not prove failure. A paid payout can reconcile by authenticated evidence. This finite design does not establish monitoring frequency, detection of all deficits or runtime correspondence."
+      ],
+      "checks": [
+        "reserve-audit",
+        "reserve-deduct-prepared",
+        "reserve-omit-fee",
+        "reserve-omit-unknown",
+        "reserve-stale",
+        "reserve-resume",
+        "reserve-unlock",
+        "reserve-retry",
+        "reserve-customer",
+        "reserve-new-risk"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "reserve-audit",
+        "status": "bounded",
+        "target": "ic",
+        "module": "ReserveAudit",
+        "operator": "ReserveSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "FiniteSets",
+          "ICRCLedger",
+          "ICRules",
+          "Integers",
+          "Naturals",
+          "ReserveAudit",
+          "Sequences",
+          "TLC"
+        ],
+        "standards": [
+          "icrc"
+        ],
+        "configSha256": "86230890fd95eef94170d8b8e9edf8773035d1e89cac68cf92fff326a19889e9",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 17124,
+        "witnesses": [
+          "NeverPrepared",
+          "NeverPaidWaiting",
+          "NeverPaidUnknown",
+          "NeverStale",
+          "NeverFirst",
+          "NeverRetry",
+          "NeverCustomer",
+          "NeverOffset",
+          "NeverStillPaused",
+          "NeverCancel",
+          "NeverReconcile"
+        ]
+      }
+    },
+    {
+      "id": "DeskSafety",
+      "property": "Only a confirmed, fresh request for the active account and asset sends. A failed ledger balance read displays unavailable and blocks payment without inventing a zero. Status checks and spot cancellation preserve the unresolved withdrawal lock and never resend.",
+      "assumptions": [
+        "One desk, two principals and two ledgers. Alice can leave for Bo or asset B and return under a later epoch. One delayed wallet read. The exchange snapshot can separately go stale.",
+        "One approval or payout of 20 plus 1 payout fee and a separate resting hold of 9. Review age classes 0, 40 and 90 seconds, with a candidate deadline at 40 or 100. A fresh review on the available second asset can follow a failed balance read.",
+        "The exchange remains reachable in the wallet outage. A submitted call may become unknown. One unresolved key blocks fresh payments across assets for that caller. No delivery, eventual recovery, multi-tab, browser storage or implementation claim."
+      ],
+      "checks": [
+        "desk-session",
+        "desk-invent-zero",
+        "desk-reuse-cache",
+        "desk-late-balance",
+        "desk-scope",
+        "desk-expired",
+        "desk-stale",
+        "desk-outage",
+        "desk-no-consent",
+        "desk-unlock",
+        "desk-resend",
+        "desk-per-asset"
+      ],
+      "qualified": false,
+      "qualifiedEvidence": [],
+      "implementation": "unresolved",
+      "evidenceKinds": [
+        "control",
+        "model"
+      ],
+      "model": {
+        "name": "desk-session",
+        "status": "bounded",
+        "target": "ic",
+        "module": "Desk",
+        "operator": "DeskSafety",
+        "propertyKind": "invariant",
+        "loadedModules": [
+          "Desk",
+          "ICCall",
+          "ICRules",
+          "Integers",
+          "Naturals"
+        ],
+        "standards": [],
+        "configSha256": "65c9efa29118d068ab9aa6d5d1ee03150c0ff715762fb395c2771125d5e60c9e",
+        "scope": "finite TLA+ design only",
+        "distinctStates": 2445,
+        "witnesses": [
+          "NeverBack",
+          "NeverPrincipal",
+          "NeverAsset",
+          "NeverEpoch",
+          "NeverStale",
+          "NeverExpiry",
+          "NeverEarlier",
+          "NeverLocal",
+          "NeverSwitch",
+          "NeverApproval",
+          "NeverPayment",
+          "NeverCancel",
+          "NeverIndependent"
+        ]
+      }
+    }
+  ],
+  "jarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "sdkModules": {
+    "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+    "ICCall": "0e98d3359e1e7191dc5d9b3ed59c39fd74c8e486e015356fb557075e75dcc3f7",
+    "ICRCLedger": "d49bc9dcaf26b6b8de81e19e82ab838f450bc1fbe44d44abf9ebae5a2a0c8195",
+    "ICRCHistory": "c04148392169037ffd2a0b5e0f71d78df9cd22083baf61bc8ef8fce6da439815",
+    "TaktRemote": "399d3ff3885e8745c3249c0dde5efdc099ef794a8fddd999ada2f4912a25f975"
+  },
+  "examples": {
+    "scheduler": {
+      "NeverBackpressure": [
+        "Start",
+        "Start",
+        "Start"
+      ],
+      "NeverPendingCap": [
+        "Start",
+        "Start",
+        "Unknown",
+        "Start"
+      ],
+      "NeverPhysicalCap": [
+        "Start",
+        "Start",
+        "Unknown",
+        "Start",
+        "LatePeer",
+        "Evidence",
+        "Serve",
+        "Start"
+      ],
+      "NeverBusy": [
+        "Start",
+        "Start",
+        "Start"
+      ],
+      "NeverRetry": [
+        "Start",
+        "Unknown",
+        "Start"
+      ],
+      "NeverTooLate": [
+        "Start",
+        "Unknown",
+        "Expire",
+        "Start"
+      ],
+      "NeverLimit": [
+        "Start",
+        "Unknown",
+        "Start",
+        "Unknown",
+        "Start"
+      ],
+      "NeverExit": [
+        "Start",
+        "Start",
+        "Peer",
+        "RequestExit",
+        "Serve"
+      ],
+      "NeverSpot": [
+        "Start",
+        "Start",
+        "Spot"
+      ],
+      "NeverSendRollback": [
+        "Start"
+      ],
+      "NeverReplyRollback": [
+        "Start",
+        "Peer",
+        "Serve"
+      ],
+      "NeverLate": [
+        "Start",
+        "Unknown",
+        "Start",
+        "Peer",
+        "Evidence",
+        "Serve",
+        "Serve"
+      ],
+      "NeverRecovery": [
+        "Start",
+        "Unknown",
+        "LatePeer",
+        "Evidence",
+        "Serve"
+      ],
+      "NeverTail": [
+        "Start",
+        "Start",
+        "Spot",
+        "Unknown",
+        "Start",
+        "Peer",
+        "Unknown",
+        "Serve",
+        "Serve"
+      ],
+      "NeverFullReady": [
+        "Start",
+        "Start",
+        "Peer",
+        "Evidence"
+      ]
+    },
+    "scheduler-overload": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Start",
+        "Start"
+      ]
+    },
+    "scheduler-logical-only": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Start",
+        "Unknown",
+        "Start",
+        "LatePeer",
+        "Evidence",
+        "Serve",
+        "Start"
+      ]
+    },
+    "scheduler-active-retry": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Start"
+      ]
+    },
+    "scheduler-expired-retry": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Unknown",
+        "Expire",
+        "Start"
+      ]
+    },
+    "scheduler-redate": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Unknown",
+        "Start"
+      ]
+    },
+    "scheduler-release-unknown": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Unknown"
+      ]
+    },
+    "scheduler-late-write": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Peer",
+        "Evidence",
+        "Serve",
+        "Serve"
+      ]
+    },
+    "scheduler-trap-write": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Peer",
+        "Serve"
+      ]
+    },
+    "scheduler-jump-queue": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "RequestExit",
+        "Start"
+      ]
+    },
+    "scheduler-peer-on-fill": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Spot"
+      ]
+    },
+    "scheduler-spend-tail": {
+      "invariant": "SchedulerSafety",
+      "initial": false,
+      "actions": [
+        "Start",
+        "Start",
+        "Unknown",
+        "Spot"
+      ]
+    },
+    "scheduler-progress": {
+      "NeverAll": [
+        "Start",
+        "Peer",
+        "Serve",
+        "Serve",
+        "Spot",
+        "Start",
+        "Start",
+        "Peer",
+        "Peer",
+        "RequestExit",
+        "Serve",
+        "Serve",
+        "Serve",
+        "Serve",
+        "Serve"
+      ]
+    },
+    "scheduler-stall": {
+      "properties": [
+        "DrainsReady"
+      ],
+      "actions": [
+        "Start",
+        "RequestExit",
+        "Serve",
+        "Spot",
+        "Start",
+        "Peer",
+        "Peer"
+      ],
+      "cycleStart": 8,
+      "stutter": true
+    },
+    "prepared-push": {
+      "NeverAfter": [
+        "Prepare",
+        "WalletSend",
+        "Expire",
+        "Pause",
+        "Claim",
+        "Exit",
+        "Exit",
+        "Exit",
+        "Exit",
+        "Claim"
+      ],
+      "NeverBoth": [
+        "Prepare",
+        "WalletSend",
+        "Claim",
+        "Claim"
+      ],
+      "NeverLateResponse": [
+        "Prepare",
+        "WalletSend",
+        "BeginRead",
+        "Claim",
+        "Claim"
+      ],
+      "NeverTooLate": [
+        "Prepare",
+        "Expire",
+        "WalletSend"
+      ],
+      "NeverPrepareRetry": [
+        "Prepare",
+        "Prepare"
+      ],
+      "NeverConflict": [
+        "Prepare",
+        "Prepare"
+      ],
+      "NeverZeroKey": [
+        "Prepare"
+      ],
+      "NeverRetry": [
+        "Prepare",
+        "WalletSend",
+        "WalletSend"
+      ],
+      "NeverUnsent": [
+        "Prepare",
+        "Expire",
+        "Cancel"
+      ],
+      "NeverNoCancel": [
+        "Prepare",
+        "WalletSend",
+        "Cancel"
+      ],
+      "NeverDenied": [
+        "Prepare"
+      ],
+      "NeverForeign": [
+        "Prepare",
+        "WalletSend",
+        "Claim"
+      ],
+      "NeverStale": [
+        "Prepare",
+        "WalletSend",
+        "Claim"
+      ],
+      "NeverRepeated": [
+        "Prepare",
+        "WalletSend",
+        "Claim",
+        "Claim"
+      ],
+      "NeverFallbackFull": [
+        "Prepare",
+        "Crowd",
+        "Claim"
+      ],
+      "NeverExit": [
+        "Prepare",
+        "Crowd",
+        "Exit",
+        "Exit",
+        "Exit",
+        "Exit"
+      ],
+      "NeverRollback": [
+        "Prepare",
+        "WalletSend",
+        "Claim"
+      ]
+    },
+    "push-permission": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare"
+      ]
+    },
+    "push-cancel": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "Cancel"
+      ]
+    },
+    "push-send-at-expiry": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "Expire",
+        "WalletSend"
+      ]
+    },
+    "push-stale": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend"
+      ]
+    },
+    "push-fee": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend"
+      ]
+    },
+    "push-spender": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend"
+      ]
+    },
+    "push-date": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend"
+      ]
+    },
+    "push-block-reuse": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend"
+      ]
+    },
+    "push-claim-deadline": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend",
+        "Expire",
+        "Claim"
+      ]
+    },
+    "push-claim-cap": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend",
+        "Crowd",
+        "Claim"
+      ]
+    },
+    "push-fallback-cap": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "Crowd",
+        "Claim"
+      ]
+    },
+    "push-double-credit": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Claim",
+        "Claim"
+      ]
+    },
+    "push-delayed-reply": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "WalletSend",
+        "BeginRead",
+        "Claim",
+        "Claim"
+      ]
+    },
+    "push-write-on-trap": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Claim"
+      ]
+    },
+    "push-duplicate-exit": {
+      "invariant": "PushSafety",
+      "initial": false,
+      "actions": [
+        "Prepare",
+        "Crowd",
+        "Exit",
+        "Exit"
+      ]
+    },
+    "exit-recovery": {
+      "NeverPremature": [
+        "Tick",
+        "Begin"
+      ],
+      "NeverArchive": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read",
+        "Read"
+      ],
+      "NeverGap": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read",
+        "Read"
+      ],
+      "NeverPartial": [
+        "Tick",
+        "Tick",
+        "Late",
+        "Begin",
+        "Read",
+        "Read"
+      ],
+      "NeverPayout": [
+        "Tick",
+        "Tick",
+        "Late",
+        "Begin",
+        "Read",
+        "Read",
+        "Read",
+        "Post"
+      ],
+      "NeverPull": [
+        "Tick",
+        "Tick",
+        "Late",
+        "Begin",
+        "Read",
+        "Read",
+        "Read",
+        "Post"
+      ],
+      "NeverReturn": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read",
+        "AppendOther",
+        "Read",
+        "Stale"
+      ],
+      "NeverNoCredit": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read",
+        "Read"
+      ],
+      "NeverLate": [
+        "Tick",
+        "Tick",
+        "Late"
+      ],
+      "NeverQueued": [
+        "Late",
+        "KnownBlock",
+        "Retry"
+      ],
+      "NeverTrap": [
+        "Late",
+        "KnownBlock",
+        "Post"
+      ],
+      "NeverStale": [
+        "Tick",
+        "Tick",
+        "Late",
+        "Begin",
+        "Read",
+        "KnownBlock",
+        "Stale"
+      ],
+      "NeverDuplicate": [
+        "Late",
+        "Retry",
+        "KnownBlock",
+        "Post",
+        "Late"
+      ],
+      "NeverWrongPeer": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read",
+        "Read"
+      ]
+    },
+    "recovery-early": {
+      "invariant": "ExitRecoverySafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Begin"
+      ]
+    },
+    "recovery-unordered": {
+      "invariant": "ExitRecoverySafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read",
+        "Read",
+        "Late"
+      ]
+    },
+    "recovery-gap": {
+      "invariant": "ExitRecoverySafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read"
+      ]
+    },
+    "recovery-archive": {
+      "invariant": "ExitRecoverySafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read"
+      ]
+    },
+    "recovery-retry-queued": {
+      "invariant": "ExitRecoverySafety",
+      "initial": false,
+      "actions": [
+        "Late",
+        "KnownBlock",
+        "Retry"
+      ]
+    },
+    "recovery-double-post": {
+      "invariant": "ExitRecoverySafety",
+      "initial": false,
+      "actions": [
+        "Late",
+        "KnownBlock",
+        "Post",
+        "Post"
+      ]
+    },
+    "recovery-repeat-release": {
+      "invariant": "ExitRecoverySafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Tick",
+        "Begin",
+        "Read",
+        "Read",
+        "Stale"
+      ]
+    },
+    "exit-rollover": {
+      "NeverTwice": [
+        "Phase",
+        "Next",
+        "Next",
+        "Rotate",
+        "Phase",
+        "Next",
+        "Next"
+      ],
+      "NeverBoth": [
+        "Phase",
+        "Next",
+        "Next",
+        "Next",
+        "Next",
+        "Rotate",
+        "Phase",
+        "Next",
+        "Next"
+      ],
+      "NeverRefused": [
+        "Tick",
+        "Tick",
+        "Phase",
+        "Refuse",
+        "Rotate",
+        "Phase",
+        "Next",
+        "Next"
+      ],
+      "NeverCancelled": [
+        "Cancel",
+        "Rotate",
+        "Phase",
+        "Next",
+        "Next"
+      ],
+      "NeverAbsent": [
+        "Tick",
+        "Tick",
+        "Phase",
+        "Phase",
+        "ProveAbsent",
+        "Rotate",
+        "Phase",
+        "Next",
+        "Next"
+      ],
+      "NeverBusy": [
+        "Phase",
+        "Phase",
+        "Next",
+        "Rotate"
+      ],
+      "NeverReplay": [
+        "Cancel",
+        "Rotate",
+        "Replay"
+      ],
+      "NeverLate": [
+        "Phase",
+        "Next",
+        "Next",
+        "Rotate",
+        "Phase",
+        "Next"
+      ],
+      "NeverForeign": [
+        "Phase",
+        "Next",
+        "Next",
+        "Next"
+      ],
+      "NeverUnfenced": [
+        "Tick",
+        "Tick",
+        "Phase",
+        "Phase",
+        "ProveAbsent"
+      ],
+      "NeverFull": [
+        "Phase",
+        "Next",
+        "Next",
+        "Rotate"
+      ],
+      "NeverRollback": [
+        "Phase",
+        "Next",
+        "Next",
+        "Rotate"
+      ]
+    },
+    "rollover-missing-fee": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Cancel"
+      ]
+    },
+    "rollover-early-absence": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Phase",
+        "Phase",
+        "ProveAbsent"
+      ]
+    },
+    "rollover-unfenced-absence": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Tick",
+        "Phase",
+        "Phase",
+        "ProveAbsent"
+      ]
+    },
+    "rollover-lost-key": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Cancel",
+        "Rotate"
+      ]
+    },
+    "rollover-lost-block": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Phase",
+        "Next",
+        "Next",
+        "Rotate"
+      ]
+    },
+    "rollover-foreign-slot": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Cancel",
+        "Rotate"
+      ]
+    },
+    "rollover-replace-unresolved": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Phase",
+        "Phase",
+        "Rotate"
+      ]
+    },
+    "rollover-trap": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Cancel",
+        "Rotate"
+      ]
+    },
+    "rollover-full-history": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Cancel",
+        "Rotate"
+      ]
+    },
+    "rollover-old-key": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Cancel",
+        "Rotate",
+        "Replay"
+      ]
+    },
+    "rollover-stale-callback": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Phase",
+        "Next",
+        "Next",
+        "Rotate",
+        "Phase",
+        "Next"
+      ]
+    },
+    "rollover-foreign-callback": {
+      "invariant": "ExitRolloverSafety",
+      "initial": false,
+      "actions": [
+        "Phase",
+        "Next",
+        "Next",
+        "Next"
+      ]
+    },
+    "reserve-audit": {
+      "NeverPrepared": [
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit"
+      ],
+      "NeverPaidWaiting": [
+        "Send",
+        "StartAudit",
+        "Execute",
+        "ReadBalance",
+        "FinishAudit"
+      ],
+      "NeverPaidUnknown": [
+        "Send",
+        "Execute",
+        "Unknown",
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit"
+      ],
+      "NeverStale": [
+        "StartAudit",
+        "ReadBalance",
+        "Send",
+        "FinishAudit"
+      ],
+      "NeverFirst": [
+        "Send",
+        "Execute",
+        "Insufficient"
+      ],
+      "NeverRetry": [
+        "Send",
+        "Unknown",
+        "Send",
+        "Execute",
+        "Insufficient"
+      ],
+      "NeverCustomer": [
+        "CustomerPull"
+      ],
+      "NeverOffset": [
+        "StartAudit",
+        "Offset",
+        "ReadBalance",
+        "FinishAudit"
+      ],
+      "NeverStillPaused": [
+        "Send",
+        "Execute",
+        "Offset",
+        "Insufficient",
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit"
+      ],
+      "NeverCancel": [
+        "Send",
+        "Unknown",
+        "Send",
+        "Execute",
+        "Insufficient",
+        "Cancel",
+        "NewRisk"
+      ],
+      "NeverReconcile": [
+        "Send",
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit",
+        "Execute",
+        "Reconcile"
+      ]
+    },
+    "reserve-deduct-prepared": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit"
+      ]
+    },
+    "reserve-omit-fee": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit"
+      ]
+    },
+    "reserve-omit-unknown": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Unknown",
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit"
+      ]
+    },
+    "reserve-stale": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "StartAudit",
+        "ReadBalance",
+        "Send",
+        "FinishAudit"
+      ]
+    },
+    "reserve-resume": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Execute",
+        "Offset",
+        "Insufficient",
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit"
+      ]
+    },
+    "reserve-unlock": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Unknown",
+        "Send",
+        "Execute",
+        "Insufficient"
+      ]
+    },
+    "reserve-retry": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "Send",
+        "Unknown",
+        "Send",
+        "Execute",
+        "Insufficient"
+      ]
+    },
+    "reserve-customer": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "CustomerPull"
+      ]
+    },
+    "reserve-new-risk": {
+      "invariant": "ReserveSafety",
+      "initial": false,
+      "actions": [
+        "StartAudit",
+        "ReadBalance",
+        "FinishAudit",
+        "NewRisk"
+      ]
+    },
+    "desk-session": {
+      "NeverBack": [
+        "Decide"
+      ],
+      "NeverPrincipal": [
+        "Change",
+        "Decide"
+      ],
+      "NeverAsset": [
+        "Change",
+        "Decide"
+      ],
+      "NeverEpoch": [
+        "Change",
+        "Change",
+        "WalletReply",
+        "Decide"
+      ],
+      "NeverStale": [
+        "StaleExchange",
+        "Decide"
+      ],
+      "NeverExpiry": [
+        "Tick",
+        "Decide"
+      ],
+      "NeverEarlier": [
+        "Tick",
+        "Decide"
+      ],
+      "NeverLocal": [
+        "WalletReply",
+        "Decide",
+        "LocalOrder"
+      ],
+      "NeverSwitch": [
+        "WalletReply",
+        "Change",
+        "ReviewOther",
+        "Decide"
+      ],
+      "NeverApproval": [
+        "Decide",
+        "Change",
+        "Unknown",
+        "Another"
+      ],
+      "NeverPayment": [
+        "Decide",
+        "Change",
+        "Unknown",
+        "Another"
+      ],
+      "NeverCancel": [
+        "Decide",
+        "WalletReply",
+        "Unknown",
+        "Status",
+        "Cancel"
+      ],
+      "NeverIndependent": [
+        "Decide",
+        "Change",
+        "Unknown",
+        "Another"
+      ]
+    },
+    "desk-invent-zero": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "WalletReply"
+      ]
+    },
+    "desk-reuse-cache": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "WalletReply"
+      ]
+    },
+    "desk-late-balance": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "Change",
+        "WalletReply"
+      ]
+    },
+    "desk-scope": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "Change",
+        "Decide"
+      ]
+    },
+    "desk-expired": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "Tick",
+        "Decide"
+      ]
+    },
+    "desk-stale": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "StaleExchange",
+        "Decide"
+      ]
+    },
+    "desk-outage": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "WalletReply",
+        "Decide"
+      ]
+    },
+    "desk-no-consent": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "Decide"
+      ]
+    },
+    "desk-unlock": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "Decide",
+        "Unknown",
+        "Status"
+      ]
+    },
+    "desk-resend": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "Decide",
+        "Unknown",
+        "Status"
+      ]
+    },
+    "desk-per-asset": {
+      "invariant": "DeskSafety",
+      "initial": false,
+      "actions": [
+        "Decide",
+        "Change",
+        "Unknown",
+        "Another"
+      ]
+    }
+  }
+}

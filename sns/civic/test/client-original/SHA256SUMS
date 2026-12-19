@@ -1,0 +1,4 @@
+d117747ff6eebe864e7e14cbd02391b803451bbaf760d90081000afbecff33b7  test/client-original/civic.wire.codec.mjs
+d23b398318b394a9ab17a43d0516cc2143d9ea3b7058bd90dba14c9712aead21  test/client-original/civic.wire.json
+3535d048c5e532f4cc0860dfe007f058d9d0c5cc06783ddf4a507bcc75c6acda  test/client-original/civic.wire.runtime.mjs
+70be57f39ea74dfb702a84e488ff398fc28d35adf4ffedafebd7f99a648aaf2d  test/client-original/civic.wire.ts

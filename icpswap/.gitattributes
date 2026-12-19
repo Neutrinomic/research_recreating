@@ -1,0 +1,29 @@
+# Keep hashes for the contracts and retained verification records stable.
+* text=auto eol=lf
+*.wasm binary
+*.gz binary
+*.png binary
+*.pdf binary
+*.jar binary
+*.bin binary
+*.trace -text
+*.wat text eol=lf
+
+# Frozen inputs referenced by the comparison, proof or build manifests.
+# Keep the original byte sequence, including the final newline or space.
+comparison/icpswap-c15-r1/collect.py whitespace=-blank-at-eof
+comparison/icpswap-c15-r1/scale/run.py whitespace=-blank-at-eof
+comparison/icpswap-c15-r1/scale/summarize.py whitespace=-blank-at-eof
+comparison/icpswap-c15-r1/qa/offline.mjs whitespace=-blank-at-eol
+comparison/icpswap-c15-r1/review-brief.md whitespace=-blank-at-eol
+info/RSX-COMPARISON.md whitespace=-blank-at-eof
+rangeswap/services/fees-v4/proof/verification.toml whitespace=-blank-at-eof
+rangeswap/services/protocol-claims/registry/proof/verification.toml whitespace=-blank-at-eof
+rangeswap/services/protocol-claims/regressions/run.py whitespace=-blank-at-eof
+rangeswap/services/receipts/finder/proof/README.md whitespace=-blank-at-eof
+rangeswap/services/refunds/proof/verification.toml whitespace=-blank-at-eof
+rangeswap/services/registry/BUILD10.md whitespace=-blank-at-eof
+rangeswap/services/registry/BUILD11.md whitespace=-blank-at-eof
+rangeswap/services/release-images-v2/proof/Images.tla whitespace=-blank-at-eol
+rangeswap/services/release-images/proof/Images.tla whitespace=-blank-at-eol
+rangeswap/services/release-images/steps/proof/Images.tla whitespace=-blank-at-eol

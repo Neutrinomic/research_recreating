@@ -1,0 +1,101 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "StallPolicySafety",
+  "runner": "dafcc8031ec3fb154264e192263958658483745ee16254dc02441075fad8ce61",
+  "model": {
+    "config": "d3c30374a048e56cd2ead920be3bc980e968f80487db154d8fdb3ce097320f96",
+    "distinctStates": 150,
+    "outcome": "bounded",
+    "schedules": 36,
+    "witnesses": [
+      "NeverFresh",
+      "NeverStall",
+      "NeverCancel",
+      "NeverRefusal",
+      "NeverDeadline",
+      "NeverLease",
+      "NeverStale",
+      "NeverTail",
+      "NeverTimer",
+      "NeverFok",
+      "NeverFokKill",
+      "NeverTrapRetry"
+    ],
+    "modules": {
+      "StallPolicy": "97ad901cf10a07418da36e2d7531322a2d02f7f4914955d1254262fc901ccae9",
+      "ICSystemTasks": "d82e9a9030e627b5ba0c360aa33a4df6c7af6eb6c9e07816741d06db4c60cd05",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "age": {
+      "config": "da8ecc9172c00a2626c34b326fb889b0a99ba0777e7f84ed5c4f945051333d93",
+      "refuted": "StallPolicySafety"
+    },
+    "barrier": {
+      "config": "78979c7ed3704e61a99367a2a8ae41325a8c51e1990c0ac263f6cbae36fedd1e",
+      "refuted": "StallPolicySafety"
+    },
+    "early": {
+      "config": "0c7aca35eee51002525ad06d5338549fb518e8ebbd9b19d2b06366b42645de57",
+      "refuted": "StallPolicySafety"
+    },
+    "epoch": {
+      "config": "0850e460597cc3a014d84a6037afd4bce814eefd39c5f6742d4352af6942766a",
+      "refuted": "StallPolicySafety"
+    },
+    "fee": {
+      "config": "149299908f31d2d527de32600f4269003bf8067144f8ef4985216636748158d1",
+      "refuted": "StallPolicySafety"
+    },
+    "fok": {
+      "config": "a5c01a5edd71b7ad4ef09819cd5631e2962d06c1ac76c81017c53f87c0e1efd1",
+      "refuted": "StallPolicySafety"
+    },
+    "fresh": {
+      "config": "c80271d154a4202ea05130377c0dc78788148838afc924872c3906cfc06ea180",
+      "refuted": "StallPolicySafety"
+    },
+    "late": {
+      "config": "eff51093e53c23a80bd1692f1dcb043210ae80ea116a77bb9a870760e2568b86",
+      "refuted": "StallPolicySafety"
+    },
+    "lease": {
+      "config": "0a17bc91187fdaebfee9e1ccf56c2ca92a0ca1747acb81523ea5c1c2f996688d",
+      "refuted": "StallPolicySafety"
+    },
+    "seal": {
+      "config": "e14f620feddd490d8cd33deb4d6b95c2e32094dd3a42151f4767d5bc0017fee3",
+      "refuted": "StallPolicySafety"
+    },
+    "stamp": {
+      "config": "47d02b2436284a85b23f1d8abd80bbcc4a28676bb721300e8a1b3551f821999a",
+      "refuted": "StallPolicySafety"
+    },
+    "sweep": {
+      "config": "0aed56540452f22f08777e89e60bc0770e7e0ed22fdfa034f730571a196a7e76",
+      "refuted": "StallPolicySafety"
+    },
+    "tail": {
+      "config": "ff1f90c01defea900495e86a2d253d582114ac2a96d87a45d68dedbb1b7dbebc",
+      "refuted": "StallPolicySafety"
+    },
+    "timer": {
+      "config": "496d53e0d18b745982258e9bbe58be605cbf6217ee3f1b964ad9cd590e8dfa55",
+      "refuted": "StallPolicySafety"
+    },
+    "trap": {
+      "config": "8f9680c6db3fa34d58983ac61bf8e9d783ebab282f9875156f554b77a319b0c0",
+      "refuted": "StallPolicySafety"
+    },
+    "wide": {
+      "config": "318330c97f474c521ecaeaca0c3bc4df493ce29723c6262f6507042c56cff5cb",
+      "refuted": "StallPolicySafety"
+    }
+  }
+}

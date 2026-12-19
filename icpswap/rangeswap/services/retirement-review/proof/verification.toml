@@ -1,0 +1,76 @@
+version = 1
+inputs = ["proof", "review.mts", "report.mts", "review.test.mjs", "scenario.mjs", "package.json", "package-lock.json", "tsconfig.json"]
+
+[[claim]]
+id = "SafeRetirementReview"
+property = "Review every original retired creation for governance. Downgrade incomplete evidence or observed drift. Even a verified empty inventory never enables clearance."
+assumptions = ["Two targets, trusted scoped adapters and versioned snapshots. A second target may invalidate membership. Samples abstract bounded scans, verified backups and resource readings. Changes after observation are outside the model."]
+
+[[check]]
+name = "retirement"
+kind = "model"
+claims = ["SafeRetirementReview"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RetirementReview.tla", "--tlc-jar", "{tlc}",
+           "--witness","NeverEmpty","--witness","NeverHolds","--witness","NeverShort","--witness","NeverMissing",
+           "--witness","NeverTruncated","--witness","NeverChanged","--witness","NeverReplaced","--witness","NeverUnauthorized","--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipCaller"
+kind = "control"
+claims = ["SafeRetirementReview"]
+violation = "SafeRetirementReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RetirementReview.tla", "--config", "proof/SkipCaller.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-FirstOnly"
+kind = "control"
+claims = ["SafeRetirementReview"]
+violation = "SafeRetirementReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RetirementReview.tla", "--config", "proof/FirstOnly.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-BlindSpot"
+kind = "control"
+claims = ["SafeRetirementReview"]
+violation = "SafeRetirementReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RetirementReview.tla", "--config", "proof/BlindSpot.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-Stale"
+kind = "control"
+claims = ["SafeRetirementReview"]
+violation = "SafeRetirementReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RetirementReview.tla", "--config", "proof/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-EmptyClears"
+kind = "control"
+claims = ["SafeRetirementReview"]
+violation = "SafeRetirementReview"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/RetirementReview.tla", "--config", "proof/EmptyClears.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafeRetirementReview"]
+command = ["sha256sum", "--check", "proof/dependencies.sha256"]
+
+[[check]]
+name = "types"
+kind = "custom"
+claims = ["SafeRetirementReview"]
+command = ["node", "node_modules/typescript/bin/tsc"]
+
+[[check]]
+name = "units"
+kind = "custom"
+claims = ["SafeRetirementReview"]
+command = ["node", "--test", "review.test.mjs"]
+
+# The primary registry and both pools are the verified original releases.
+# This external reader does not build or change either canister.
+[[check]]
+name = "installed"
+kind = "custom"
+claims = ["SafeRetirementReview"]
+command = ["{cli}", "test", "--artifact", "../../target/registry/guarded9-main/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

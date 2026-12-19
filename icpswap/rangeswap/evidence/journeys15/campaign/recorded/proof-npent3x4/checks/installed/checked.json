@@ -1,0 +1,36 @@
+{
+  "checkedMessages": [
+    "Protocol principal, LP fee split and timed withdrawal verified 11n 9n"
+  ],
+  "installed": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f",
+  "observed": {
+    "DELIVERY15": {
+      "acknowledged": 6,
+      "catalog": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+      "catalogSaved": 1,
+      "confirmed": [
+        1,
+        0,
+        1
+      ],
+      "effective": 20000,
+      "gross": 11,
+      "mirror": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+      "net": 9,
+      "paused": [
+        0,
+        1,
+        0
+      ]
+    },
+    "FEE_RECEIVER_PEERS": {
+      "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+      "localFixtures": false,
+      "pool": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+      "registry": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+    }
+  },
+  "scenario": "c78396adab52d1a80b07892f931d0a53d30d421b5a4385ed3513a11be6d949cf",
+  "ticks": 261,
+  "transcript": "e883ce8d2998933731567fd1061015a0caa055adc2307704d529e45da88f865b"
+}

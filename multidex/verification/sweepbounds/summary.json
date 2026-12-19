@@ -1,0 +1,73 @@
+{
+  "controls": 15,
+  "inputs": {
+    "exchange/src/spot.rs": "f7009e02b57fe52a3d4530b44debb0cae1c4c8f545c3db3f03924b24f6353d1d",
+    "exchange/src/spot/query/maker.rs": "853c8af0925ba27bcd810d0075858f7fa24b75a464c1acb0e1aec55479ff4168",
+    "exchange/src/spot/query/rollover.rs": "49d26e557b3bb8a5cfcc22f7348e46c4bf9894597491bfbe19f83dc9fbbe10ce",
+    "exchange/src/spot/query/stages.rs": "90116a2d3fde1717a108bb1b92b0a8c44e81217dd1dce9aa861c0cdd8284bfad",
+    "exchange/src/spot/route.rs": "9154512806221b25f95ad7bbbb5ccebaa617c1d5843f3a76c8a08e6dfeb0c931",
+    "exchange/src/spot/route/direct.rs": "d67db37901bc1d53cae237e7c22f6008f7511d13b7c8f9081f84239424b6aea0",
+    "exchange/src/spot/route/partial.rs": "3dbb57b19f2546ec85502e7fdc1325eecf38a118413df86ae7137d974e004563",
+    "exchange/src/spot/units.rs": "ca4572456b8438e23fd3f048b9127b13ae9cca2824ffc8fd02fe9c464e6a5985",
+    "exchange/src/state.rs": "332acc867ec4c46736668c0540941385c6624496013859497ede2ecba08cf0e3",
+    "exchange/src/venue/mod.rs": "d0af4a048fb339275700faa41b8f40bfe39f29a073ae4cf6eeeb8654ade9cbda",
+    "exchange/src/venue/reducer.rs": "4d3e962ddeb15ca2c1b78035ab2d63eba68437f4380acdccc6c347f3335e3ec7",
+    "exchange/src/venue/release.rs": "34d259c7ef535b5522bb1b7a2c4c471b9a0dc88b00e1f9e29bab865c1108ca84",
+    "exchange/src/venue/staging.rs": "c93ad7c46dc49245470b0aa61a1af169e037b1c98ffddcefd324e044889b0965",
+    "exchange/src/venue/stall.rs": "13a63cd227b88fbeb231cfa75698bbcde03d164bb606dcbba2261604401f26bb",
+    "exchange/src/venue/timer.rs": "f0669d42827395b54b8a7d876d53402bce20eaf43ff0a8e96e304c48fecf65f2",
+    "verification/staging/holds.py": "861374669b77bdddf318b79b2a6405667a22dcfcaccec685260d8ecb441d06f0",
+    "verification/sweepbounds/check.py": "5a24f48d61b9c6be9bf5c58d98136d7e42506f621e6ab6bbedddc31f4fa707e5",
+    "verification/sweepbounds/native.py": "920855075d39976d40eac802f58946bbb1d94de5151c0fb0db9d5ac0440620c2",
+    "verification/sweepbounds/probe.rs": "fb48d0ca83391611dc817b68fbd371c4484df7601531e46f316bfb0d36239a3f"
+  },
+  "native": {
+    "dust": 2,
+    "fullBooks": 128,
+    "killedFok": 1,
+    "makerFills": 8128,
+    "packedPriority": 1,
+    "peakFills": 127,
+    "selfBands": 2
+  },
+  "obligations": {
+    "batchRank": "2d6e56f98369b9c1edbdcfe0589488798935947e2fdbc95f557b32ff5e9ea9e8",
+    "buy18": "147a85247b64190e3270e7bad55f6edc703cddfb1a5cfee3ae7fe329bf0192b3",
+    "buy8": "c92f653127889762e062d9d3974a82040e1057da3acbea97a53234174dadad76",
+    "buy9": "d060426f1ea214009733a8e41651ab617c134d08130a68453860c6d2f47b84a9",
+    "clockOrder": "f349aa2baea5373e8e92bd416c83f2de4d1b9f8ad46ab08505ee1caed6b02711",
+    "cohortFills": "1d10b5eb526e4cdd6a74d67a9e27586badbc6b94eabf09ed7979167858f421e3",
+    "fundedTail": "c75245a56c350ee0784f44041777937d443f4a41e01eff45ba59f8516c2f47b6",
+    "makerBuys": "ce805696ea285ae9f749f5920ca6fb991ea55cc5c069f545895578d2ee06a393",
+    "packStable": "fc36010c14f5cdd05e794f2d5a0624b6a43e52070dfa1519efba0058a5b6a8a3",
+    "releaseSlot": "1db1e0c91a1b1bcacc2a640c6384c95c8a73493def85546c994ab34ba42977d3",
+    "remainder": "f1984586e748eef08474a3356e6a2232650a0db3245c6ab64ddd4d7012793571",
+    "spotFill": "bcb22b606bd1b8bfaa6b4acdcdda517a289ff2aa3434d590d8073935d8d8a78a",
+    "takerBuys": "f9cc8247b2520e8f208a05a79074f25bf54e84538bc88b0ce2e1ceee0693e1ea",
+    "terminalLegs": "1936d3b32da68d3d4293ecd913779880cb809af10341a3ef24918990f66ce82c",
+    "walk": "23a1f5f7464f23e62f5657801d67e3bc867590adbf9467287bbfbf3afdbb3d1e"
+  },
+  "reference": {
+    "budgets": {
+      "DEFERRED_EXPIRY_NS": 15000000000,
+      "EXPIRY_PASS_FILL_BUDGET": 1024,
+      "MAX_EXPIRY_RELEASES_PER_PASS": 256,
+      "MAX_MATCH_ITERATIONS_PER_CALL": 256,
+      "MAX_RELEASES_PER_PASS": 256,
+      "RELEASE_PASS_FILL_BUDGET": 1024,
+      "SWEEP_SCAN_MAX_PER_SIDE": 512,
+      "WALK_SCAN_MAX": 512
+    },
+    "fixtures": {
+      "test_self_trade_prevention": "2f07d4c842637e79c91366789df216c4c7437108b924887eda20707620dcfd97",
+      "test_sweep_expired_order": "ce60b8af7b8aa7e5a8950882ed015f2a8a69ce68f2c92904d784561767b4e09d",
+      "test_unfunded_maker_notice": "c29389e6614e5a03084983e34655386666ba8cbfa3063dbca1df8343d7bb4f1f",
+      "test_walk_scan_budget": "41e06fade304417903ba4090edf8bbf9559ce8ce25d9b046518edc0074620c0f",
+      "test_zombie_free": "3566577442ba9aca7a60c823540f2b628c2154d628cb8bb86851d716efd41323"
+    },
+    "revision": "087d668bfece20ccdc0646e284c55848b8d407ec"
+  },
+  "scope": "T-03 funded spot, local arithmetic and extracted matcher",
+  "slots": 128,
+  "witnesses": 15
+}

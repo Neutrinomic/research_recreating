@@ -1,0 +1,382 @@
+{
+  "scope": "Local PocketIC and finite models. Implementation correspondence unresolved.",
+  "images": {
+    "baseline": {
+      "manifest": "c517354fd04a3d4c0f063b0307700e19cfcee451e052bde1fa95017b49f04dd7",
+      "wasm": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7",
+      "archive": "0847198b36fce81f18d7821d0b4817fd0e4cb8962d131c8c2cb3176d75b43519",
+      "sources": 401,
+      "outputs": 19
+    },
+    "candidate": {
+      "manifest": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d",
+      "wasm": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89",
+      "archive": "85de817498c27e977d2a1ad698bc1e654b529d6d2347fe2ff9ca998cbfce80fc",
+      "sources": 434,
+      "outputs": 19
+    },
+    "changedSources": [
+      "proof/RegistryPages.tla",
+      "proof/dependencies.sha256",
+      "proof/verification.toml",
+      "src/desk/memory/mod.rs",
+      "src/desk/mod.rs",
+      "src/lib.rs",
+      "src/peers.rs",
+      "src/root/memory/mod.rs",
+      "src/root/mod.rs",
+      "test/capacity-keep.mjs",
+      "test/capacity.mjs",
+      "test/operations.mjs",
+      "test/overflow.mjs",
+      "test/trace.mjs"
+    ],
+    "addedSources": [
+      "proof/DeskGrowth.cfg",
+      "proof/DeskGrowth.tla",
+      "proof/DeskGrowthCursor.cfg",
+      "proof/DeskGrowthHistory.cfg",
+      "proof/DeskGrowthJournal.cfg",
+      "proof/DeskGrowthOverflow.cfg",
+      "proof/DeskGrowthPending.cfg",
+      "proof/DeskGrowthReindex.cfg",
+      "proof/DeskGrowthReopen.cfg",
+      "proof/DeskGrowthReset.cfg",
+      "proof/DeskGrowthWrap.cfg",
+      "proof/ReceiptGrowth.cfg",
+      "proof/ReceiptGrowth.tla",
+      "proof/ReceiptGrowthEarly.cfg",
+      "proof/ReceiptGrowthFirst.cfg",
+      "proof/ReceiptGrowthFloor.cfg",
+      "proof/ReceiptGrowthIndex.cfg",
+      "proof/ReceiptGrowthRetry.cfg",
+      "proof/Snapshot.tla",
+      "proof/snapshot_good.cfg",
+      "proof/snapshot_prefix.cfg",
+      "proof/snapshot_read.cfg",
+      "proof/snapshot_revision.cfg",
+      "proof/snapshot_stale.cfg",
+      "src/desk/memory/v2.rs",
+      "src/desk/upgrade.rs",
+      "src/peers/listing.rs",
+      "src/root/growth.rs",
+      "src/root/memory/v3.rs",
+      "test/large.mjs",
+      "test/race.mjs",
+      "test/reject.mjs",
+      "test/ring.mjs"
+    ],
+    "removedSources": [],
+    "predecessorFiles": 21,
+    "supersededPredecessorFiles": 21,
+    "compiler": "37cba0df20c88f836cc6a3efa80dc3504a7aa2bdcd64358c5dc1e3bc646d4619",
+    "policySha256": "ec58d9216d2fca47a34beecb7ad33fbf5a6b83208e3546406b7e1e0434b081ed",
+    "wireSha256": "319b0cd6b93f57ba34ee6c3f37d5d9a2993a0ed24d23ec7bc73f9cd786628974",
+    "methods": 28,
+    "retainedMethods": 27,
+    "addedQuery": "route_cursor() -> u16",
+    "ledgerSourceSha256": "65de6972dd26dd6c1698e0d9815e8e27e829ecdac4a7e8521ae10f6d73d8a9cd",
+    "siblingFiles": 99
+  },
+  "peers": {
+    "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "localFixtures": false
+  },
+  "reports": {
+    "design": "9859f76a22fc183921af80138e0c156dc8fec5bcf53418b596126308614f6cab",
+    "checked": "abcc6801417562838d005fbb2923db3d274379c1b08c2e8830f810be836416a4"
+  },
+  "checks": 55,
+  "models": {
+    "states": {
+      "SafePrice": 270,
+      "SafeReceipt": 22,
+      "SafeRecovery": 63,
+      "SafeOperatorRead": 8833,
+      "SafeRoutes": 64,
+      "CompletePage": 1572,
+      "SafeSnapshot": 328,
+      "GrowthSafe": 1074,
+      "ReceiptWindow": 11845
+    },
+    "witnesses": 44,
+    "controls": [
+      "zero",
+      "resend",
+      "release",
+      "disclosure",
+      "partial_import",
+      "pagesOldBudget",
+      "pagesIgnoreTail",
+      "snapshot_prefix",
+      "snapshot_revision",
+      "snapshot_read",
+      "snapshot_stale",
+      "deskGrowthCursor",
+      "deskGrowthReindex",
+      "deskGrowthHistory",
+      "deskGrowthJournal",
+      "deskGrowthPending",
+      "deskGrowthOverflow",
+      "deskGrowthWrap",
+      "deskGrowthReopen",
+      "deskGrowthReset",
+      "receiptGrowthFloor",
+      "receiptGrowthFirst",
+      "receiptGrowthIndex",
+      "receiptGrowthEarly",
+      "receiptGrowthRetry"
+    ]
+  },
+  "nativeTests": 32,
+  "nativePages": 3960,
+  "installed": 16,
+  "fresh": {
+    "syncedThrough": 33,
+    "bytes": 3234,
+    "retained": 33,
+    "listed": 32,
+    "earned": "99"
+  },
+  "beforeKeep": {
+    "saved": 32,
+    "refused": 33,
+    "code": 7,
+    "stagedCredit": 98,
+    "paused": true
+  },
+  "priorRuns": {
+    "installed": "bc281847ec35c907395362a69e3fa7662ead9c1d01613eea13e3023c2c0bc683",
+    "protocol": "c87866920b3bcda137bfc26134d0677873eb48f15e4c86dcd04ec96eb3af55d6",
+    "discovery": "df1e355e18d8997c4020ed601468350cdaceec15351588e9796f21c2dd29c393",
+    "market": "dea8c03de386f99b79f3b4d89b5d7db2b14d7c5a5b7de6d5aa7fe337a029e3c1",
+    "operations": "37893beb9836a742818e087b070d09a65645290f73e298396fdc44f859d8cafe",
+    "operator_reads": "e4e3b1582d2f087a64237419e688741821bda29a8d830c6678983e0ef4e310df",
+    "overflow": "d80f7251869497b0893bcebf8c66a5460d8112490ecac0cfd5fa768df4f99ea1",
+    "settlement": "0159f1b80d2cdda892d65159d98a3ce7620127ab1b78f0f686656323aa10230e",
+    "trace": "e0a42574a80b5ce97a24c7a50abbcd5e0acc8c763ae3e2db43c9056f6eb66720",
+    "retained": "736a5fe1d7bc5ad0dfe9054d1eb1e4ddbdcd16a48bd1574f1c6b509ff46995bf",
+    "upgrade_payment": "37f2c7544f1c09bf9c6d63a904ad7d5230a547366ef5e4ad5e4b3526a1376462"
+  },
+  "paidScan": {
+    "pages": [
+      {
+        "limit": 32,
+        "used": 32,
+        "listed": 32,
+        "pages": [
+          32,
+          0
+        ],
+        "tokens": 33,
+        "receiverBefore": "99912411141452",
+        "receiverAfter": "99912370299466",
+        "receiverDelta": "40841986"
+      },
+      {
+        "limit": 128,
+        "used": 33,
+        "listed": 33,
+        "pages": [
+          32,
+          1
+        ],
+        "tokens": 34,
+        "receiverBefore": "99904355386448",
+        "receiverAfter": "99904289405346",
+        "receiverDelta": "65981102"
+      },
+      {
+        "limit": 128,
+        "used": 64,
+        "listed": 64,
+        "pages": [
+          32,
+          32,
+          0
+        ],
+        "tokens": 65,
+        "receiverBefore": "99904274707782",
+        "receiverAfter": "99904194238492",
+        "receiverDelta": "80469290"
+      },
+      {
+        "limit": 128,
+        "used": 65,
+        "listed": 65,
+        "pages": [
+          32,
+          32,
+          1
+        ],
+        "tokens": 66,
+        "receiverBefore": "99904179540528",
+        "receiverAfter": "99904098010714",
+        "receiverDelta": "81529814"
+      },
+      {
+        "limit": 128,
+        "used": 96,
+        "listed": 96,
+        "pages": [
+          32,
+          32,
+          32,
+          0
+        ],
+        "tokens": 97,
+        "receiverBefore": "99904083312702",
+        "receiverAfter": "99903987420770",
+        "receiverDelta": "95891932"
+      },
+      {
+        "limit": 128,
+        "used": 97,
+        "listed": 97,
+        "pages": [
+          32,
+          32,
+          32,
+          1
+        ],
+        "tokens": 98,
+        "receiverBefore": "99903972722358",
+        "receiverAfter": "99903876238192",
+        "receiverDelta": "96484166"
+      },
+      {
+        "limit": 128,
+        "used": 127,
+        "listed": 127,
+        "pages": [
+          32,
+          32,
+          32,
+          31
+        ],
+        "tokens": 128,
+        "receiverBefore": "99903861539732",
+        "receiverAfter": "99903756307332",
+        "receiverDelta": "105232400"
+      },
+      {
+        "limit": 128,
+        "used": 128,
+        "listed": 128,
+        "pages": [
+          32,
+          32,
+          32,
+          32,
+          0
+        ],
+        "tokens": 128,
+        "receiverBefore": "99903741608344",
+        "receiverAfter": "99903629632896",
+        "receiverDelta": "111975448"
+      },
+      {
+        "limit": 128,
+        "used": 128,
+        "listed": 126,
+        "pages": [
+          32,
+          32,
+          32,
+          30
+        ],
+        "tokens": 127,
+        "receiverBefore": "99890245750476",
+        "receiverAfter": "99890141773384",
+        "receiverDelta": "103977092"
+      }
+    ],
+    "keep": {
+      "baseline": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7",
+      "candidate": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89",
+      "originalMethods": 27,
+      "methods": 28,
+      "before": "99912166726024",
+      "after": "99904438506828",
+      "receiverDelta": "7728219196"
+    },
+    "work": {
+      "claims": 256,
+      "emptyClaims": 255,
+      "paid": 96,
+      "emptyConversions": 126,
+      "claimReceiverBefore": "99903622775926",
+      "claimReceiverAfter": "99896167339956",
+      "claimReceiverDelta": "7455435970",
+      "conversionReceiverBefore": "99895718252196",
+      "conversionReceiverAfter": "99890392857302",
+      "conversionReceiverDelta": "5325394894"
+    },
+    "exit": {
+      "route": 127,
+      "listed": 126,
+      "used": 128,
+      "paid": 96,
+      "wallet": 192,
+      "commands": 385
+    },
+    "result": {
+      "routes": 128,
+      "tokens": 128,
+      "claims": 256,
+      "conversions": 126,
+      "commands": 385,
+      "retired": [
+        0,
+        127
+      ],
+      "wallet": 192,
+      "receiverCycles": "99890001953762"
+    }
+  },
+  "retry": {
+    "paid": 33,
+    "used": 33,
+    "listed": 32,
+    "earned": "99"
+  },
+  "ring": {
+    "ledgerTransfers": 615,
+    "gross": "8592",
+    "governance": "5783",
+    "other": "964"
+  },
+  "afterKeep": {
+    "routes": 128,
+    "tokens": 128,
+    "claims": 256,
+    "conversions": 126,
+    "commands": 385,
+    "retired": [
+      0,
+      127
+    ],
+    "wallet": 192
+  },
+  "receiptAndLogSha256": {
+    "installed": "945bcd70a73ccb63c4d9e96177272025072bdbeec9e61c59f6e22004db066f2e",
+    "protocol": "60d9122034639f338625510ef575c70b78e001c3085dc405eea192c3c26ab889",
+    "discovery": "2a24d8ee27f008393d8b349cae446db48aa10083984f141653ed4ee7b865fb91",
+    "market": "b9b8090a447550138e1073f34b35162a960cc0e51f06e0da218a546186a215ea",
+    "operations": "8d14ba1a58010975fc0fb2d71fe4598379885e669a33b973c0f72b1f863f484f",
+    "operator_reads": "ce9a4c64617ec54629c622209e057511c9bada66713500f69ed3d3555a119fc0",
+    "overflow": "17a65ced7f94014fba0d76188500ab5b094f3eae8695cc07e377e0b9e303d4b7",
+    "settlement": "900fee03f990f90450e94c1227d45066ce0965de4d0fffa19d0d56ae2953409b",
+    "trace": "ed1b499028b1c7586da34618fe58419c705c996c3e659e5647dd50209046d9bb",
+    "capacity": "5ef28b4389fe20dcdc1645f147c2a5fbc6e9e3df8bd4824439996aa742f5cd8f",
+    "retained": "f18e5da0a165ad6f9529f3837fbea64278e2f94d22966bb4ebffe033cc5cb3e9",
+    "upgrade_payment": "2dd561cd773641ccf48872c2992d03997bc77587133aed2e17c4b7c47a4fa7f0",
+    "scan_race": "9a8e7d683f326c1da1d26877776d9d72fda4551ea157589f320087e61388a795",
+    "upgrade_large": "9120dfd79195b6d802a70bd6e145aa91c12abf55a9b40bbaa58153baf2b16fc0",
+    "upgrade_ring": "6982c9ec6035034b48037531b92740b9a2e87864d84582ad91cc645a79fef0d7",
+    "upgrade_reject": "c9b341c2d491ecc8a2769e40d71351c28694d5d491c49b8b2418f0422cd02d08",
+    "secondKeep": "4d1e3d80fb3259359c499ab4668575d8cda081b39e34735859266894fe091e6f"
+  }
+}

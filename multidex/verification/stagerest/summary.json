@@ -1,0 +1,224 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "StageRestSafety",
+  "runner": "a1ac494a9d13dcd8aa391535ee863cbe5c22810b90a1ff5110b77e0e7e0524b2",
+  "model": {
+    "config": "23d5a95bb84248cc247d098aaf0a1a555b95fcadb59313d5fa78956664cf7163",
+    "distinctStates": 243,
+    "outcome": "bounded",
+    "schedules": 51,
+    "witnesses": [
+      "NeverWorked",
+      "NeverRest",
+      "NeverMark",
+      "NeverProof",
+      "NeverOwner",
+      "NeverExpiry",
+      "NeverKeep",
+      "NeverTail",
+      "NeverSurplus",
+      "NeverCutoff",
+      "NeverPrepare",
+      "NeverDispatch",
+      "NeverRetrySend",
+      "NeverSpend",
+      "NeverPause",
+      "NeverDisconnect",
+      "NeverReset",
+      "NeverRestDetach",
+      "NeverDry",
+      "NeverPrice",
+      "NeverTime",
+      "NeverId",
+      "NeverSealed",
+      "NeverFlight",
+      "NeverBefore",
+      "NeverAfter",
+      "NeverStagedExpiry",
+      "NeverLaterFill",
+      "NeverCancelFirst",
+      "NeverRestingExpiry"
+    ],
+    "modules": {
+      "StageRest": "00cba6c63118c5aa12f71cc4453f0bedbbe854d2cea40cc8448524d5d138045c",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f",
+      "ICInstall": "0b98d97cc0ab2aa44eaae357b5c63f18492ee96594a03af3ee47d6d5fc5b08ed",
+      "ICManagement": "60f964993ed77f2413c5be87ae5d3e2e02f6bd94d5a6970bbc467d0d8fdd3933"
+    }
+  },
+  "controls": {
+    "alias": {
+      "config": "cad2fa99cd3219b5edc8b3623aa7a3a576ae1b2287a35a90e9309c6b8d7c8b1f",
+      "refuted": "StageRestSafety"
+    },
+    "arrival": {
+      "config": "d11d32a93f07cc91a591eb88d337df1a5141c1b621570b0f45ed1072b797ae12",
+      "refuted": "StageRestSafety"
+    },
+    "capPrice": {
+      "config": "323d7fe94dbeddbe14c5844f4d18ed894dc656df715a9be209e57d2f903a1e35",
+      "refuted": "StageRestSafety"
+    },
+    "ceiling": {
+      "config": "b85027ddfe6260af2f78d24015dc3cbd45417a478b3623f729191ad7a0628e4b",
+      "refuted": "StageRestSafety"
+    },
+    "commit": {
+      "config": "fc989880c9edfbf8e840426f872cd5b22a106447d40f9ff04a51d7c97aff4b45",
+      "refuted": "StageRestSafety"
+    },
+    "cutoff": {
+      "config": "d7187b3a6dafd240983a47b8e3ad6520109db01eb21b8266c47b06b693cc0e4d",
+      "refuted": "StageRestSafety"
+    },
+    "diagnostic": {
+      "config": "d06daa131bcfba7efb7d5e4946408abc0d764febe400569d54fe972ea3188814",
+      "refuted": "StageRestSafety"
+    },
+    "disconnect": {
+      "config": "234014a1a0455272f1f09868fc76d258149846af564330113f84275ded276e1a",
+      "refuted": "StageRestSafety"
+    },
+    "drop": {
+      "config": "1cd464f6555cadea6bd9780d432a00000a956205e84c3d8844277166d36dee8f",
+      "refuted": "StageRestSafety"
+    },
+    "earlyId": {
+      "config": "695aecaec7396ed26924d0f6ce67a7b8e28a8a5a7e8274108ce77552fbb81474",
+      "refuted": "StageRestSafety"
+    },
+    "epoch": {
+      "config": "93c3cefb53fe9edd3093a447b09474bca00bf774a564f501cf85ca28d40da2c9",
+      "refuted": "StageRestSafety"
+    },
+    "equal": {
+      "config": "974f2d6dae73cc9bb153e532490b6f05979a313e39eb37e728b1a08f4b4972e6",
+      "refuted": "StageRestSafety"
+    },
+    "extend": {
+      "config": "ff4b9721e4a465ce28ab76939bd2bde0e562f9445e88ae609f81c9842480a07c",
+      "refuted": "StageRestSafety"
+    },
+    "fee": {
+      "config": "caf3465661a68660d28b1d7f76cd6be1a75dda7213dd6240c020e83358c87b96",
+      "refuted": "StageRestSafety"
+    },
+    "flight": {
+      "config": "82d936e455ed3bd8602527d6475e1f75b390432760c3ce9d11b8570c58bd193e",
+      "refuted": "StageRestSafety"
+    },
+    "foreign": {
+      "config": "8a10b8a0eb7390f7907ebf32b51b0323c29975d4198e95aa342158871439d2db",
+      "refuted": "StageRestSafety"
+    },
+    "hold": {
+      "config": "068369903606a779e57a685fdbead5416a6d6adcda26ed27b0abcbd63777bd7e",
+      "refuted": "StageRestSafety"
+    },
+    "id": {
+      "config": "416e90bb13a4dd11bbace4aaf86d798e8c02a152281ed947d087b7901758e552",
+      "refuted": "StageRestSafety"
+    },
+    "key": {
+      "config": "9da016ed52ba12d9597c2fa032cf7dfcc3dcf0c13f18f32736a27647d5ad8f63",
+      "refuted": "StageRestSafety"
+    },
+    "ledger": {
+      "config": "3f4d11bebed055eb4b2c8e8fad12bd6f46c33dc1fdab0cef9fcaf98e1a94aa10",
+      "refuted": "StageRestSafety"
+    },
+    "legacy": {
+      "config": "119a6b442d65cb47ebe3bd92e67814a4bf3ed79df9f8c5a1bb7fd27ac781034c",
+      "refuted": "StageRestSafety"
+    },
+    "limit": {
+      "config": "1c30190451c43b2d272ba17ccb4d8313c97097135ab596862eceb786b4234a06",
+      "refuted": "StageRestSafety"
+    },
+    "mark": {
+      "config": "f92364b1ab5420482cc5f63a51746419a9c5d4fec832457a9ed0d259a836feee",
+      "refuted": "StageRestSafety"
+    },
+    "market": {
+      "config": "ab718e211a4102a65ff2814865357b42d5314aa0390f4e17ae5ebe356fb1159a",
+      "refuted": "StageRestSafety"
+    },
+    "naked": {
+      "config": "4573655216947e9c7213065a5a26722b87fc8a8c0a86cb2a5f5e7471771cb6b1",
+      "refuted": "StageRestSafety"
+    },
+    "pause": {
+      "config": "1d3e97b806449d93618d27483ced6fb3b4177f98fef3867ff298ad47117cdc21",
+      "refuted": "StageRestSafety"
+    },
+    "price": {
+      "config": "1e548dca3aaacb517b5f0424143db374174777b4b2ac45542d9e81436aa25490",
+      "refuted": "StageRestSafety"
+    },
+    "refund": {
+      "config": "84e0e8f59855333edc254ba4fb6505bba300adbe9a007770357cdbfa6d40a6a0",
+      "refuted": "StageRestSafety"
+    },
+    "reseal": {
+      "config": "37bab792d815f690b0829deb69c519731ee28cf57481abfb2d4136a8eb30b6e4",
+      "refuted": "StageRestSafety"
+    },
+    "reset": {
+      "config": "eb1c827584c06890e25d56b2a0789b4ef380b0f9c1aa948244e8e74489e5227f",
+      "refuted": "StageRestSafety"
+    },
+    "role": {
+      "config": "6a6975f2a15c4ef33b6f0150089ecc6969c72bb849d5a29fbbcd367c4882bb17",
+      "refuted": "StageRestSafety"
+    },
+    "single": {
+      "config": "bfd9564827c078c6f0e38f8973eabe8fb6a61eb4d9bad1c0f1890f02a0acb54a",
+      "refuted": "StageRestSafety"
+    },
+    "skip": {
+      "config": "2a523b504c7a93fc465ba7f175ef711f150d783b54d94bca69d3a8e97ee55336",
+      "refuted": "StageRestSafety"
+    },
+    "slot": {
+      "config": "209f998d901697c218e4f272dbc7a597108dc779ed577cd4f3091b74d74c9aba",
+      "refuted": "StageRestSafety"
+    },
+    "spend": {
+      "config": "cc06ecace277ea9daf1b37687bc67847d285b0d7b075ebbd8a93315a21f682d2",
+      "refuted": "StageRestSafety"
+    },
+    "strict": {
+      "config": "57efc7477781e499b5194657fd78be7b04b2afd41083daa9c61175bb41ca5efb",
+      "refuted": "StageRestSafety"
+    },
+    "tailStage": {
+      "config": "2c2af9d20aff805b5f6dd131cb638f4ad1bbf5557613ce2862193cb431edc1cb",
+      "refuted": "StageRestSafety"
+    },
+    "terms": {
+      "config": "7b025d62f246783d5ac9adbe63d7ef5f75817da0622beb68b1acd3f89cfee89c",
+      "refuted": "StageRestSafety"
+    },
+    "time": {
+      "config": "c3aca8c817cb3be9d323b6a707acf44c847c498f9e2dcd7c77c8d4d78556ad44",
+      "refuted": "StageRestSafety"
+    },
+    "timestamp": {
+      "config": "8152c2b31aeb7e192d4d14109c8753fa64a4df43c84c3f18fecd53c93f8bfe95",
+      "refuted": "StageRestSafety"
+    },
+    "trap": {
+      "config": "f7bff2cfa2ac791c13902aff245969513cb152c45ec684d681e303c675385049",
+      "refuted": "StageRestSafety"
+    },
+    "wipe": {
+      "config": "05c55583b88238554ab5bac21a2cbc1d9b0aba53b20600d12700b9f582909cef",
+      "refuted": "StageRestSafety"
+    }
+  }
+}

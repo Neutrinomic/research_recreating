@@ -1,0 +1,57 @@
+version = 1
+inputs = ["proof", "scenario.mjs", "solver.py", "inputs.sha256"]
+
+[[claim]]
+id = "SafeLag"
+property = "An expired default reference prevents initial funding. Expiry after an admitted deposit prevents swap dispatch and leaves identifiable pool credit."
+assumptions = ["One bridge, existing timely claim, no price movement or competing calls. Correct replies and certain deposits. Fixed quoted input 96 and fee 2. Six preparation ages and two interstage gaps. Dispatch is separate from settlement."]
+
+[[check]]
+name = "lag"
+kind = "model"
+claims = ["SafeLag"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Lag.tla", "--tlc-jar", "{tlc}", "--witness", "NeverEarly", "--witness", "NeverLate", "--witness", "NeverBoundary", "--witness", "NeverAdmitted", "--out-dir", "{out}"]
+
+[[check]]
+name = "SkipFirst"
+kind = "control"
+claims = ["SafeLag"]
+violation = "SafeLag"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Lag.tla", "--config", "proof/LagSkipFirst.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "SkipSecond"
+kind = "control"
+claims = ["SafeLag"]
+violation = "SafeLag"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Lag.tla", "--config", "proof/LagSkipSecond.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "dependencies"
+kind = "custom"
+claims = ["SafeLag"]
+command = ["sha256sum", "--check", "--strict", "inputs.sha256"]
+
+[[check]]
+name = "arithmetic"
+kind = "custom"
+claims = ["SafeLag"]
+command = ["python3", "-IB", "solver.py"]
+
+[[check]]
+name = "fresh"
+kind = "custom"
+claims = ["SafeLag"]
+command = ["env", "RANGESWAP_LAG_MODE=fresh", "{cli}", "test", "--pocket-ic", "{pocketic}", "--artifact", "../target/exact/build/fees.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "expired"
+kind = "custom"
+claims = ["SafeLag"]
+command = ["env", "RANGESWAP_LAG_MODE=expired", "{cli}", "test", "--pocket-ic", "{pocketic}", "--artifact", "../target/exact/build/fees.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "deposited"
+kind = "custom"
+claims = ["SafeLag"]
+command = ["env", "RANGESWAP_LAG_MODE=deposited", "{cli}", "test", "--pocket-ic", "{pocketic}", "--artifact", "../target/exact/build/fees.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

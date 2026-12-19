@@ -1,0 +1,10 @@
+{
+  "name": "cdk-rsx-quickstart-test",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "dependencies": {
+    "@dfinity/pic": "0.16.1",
+    "@icp-sdk/core": "6.1.0"
+  }
+}

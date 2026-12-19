@@ -1,0 +1,41 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeKeep"
+property = "The bound receiver retains a seven-atom gross reservation through pool KEEP after BadFee. Resume or a repeated request cannot debit twice. An unknown outcome preserves the hold until verified payment."
+assumptions = ["One C14 to C15 pool upgrade, fixed receiver, request 1, seven atoms with restored fee three. BadFee had no ledger effect. Quiescent upgrade, honest receipt evidence, one post-upgrade retry. Models no receiver canister upgrade, no callback across upgrade and no liveness or implementation correspondence."]
+
+[[check]]
+name = "hold"
+kind = "model"
+claims = ["SafeKeep"]
+command = ["{cli}","model","check","--target","ic","--model","proof/HoldAcrossKeep.tla","--config","proof/hold.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverRestored","--witness","NeverPaidReplay","--witness","NeverUnpaid","--witness","NeverHidden","--witness","NeverVerified"]
+
+[[check]]
+name = "hold-Drop"
+kind = "control"
+claims = ["SafeKeep"]
+violation = "SafeKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/HoldAcrossKeep.tla","--config","proof/hold-Drop.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "hold-Rebind"
+kind = "control"
+claims = ["SafeKeep"]
+violation = "SafeKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/HoldAcrossKeep.tla","--config","proof/hold-Rebind.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "hold-Resend"
+kind = "control"
+claims = ["SafeKeep"]
+violation = "SafeKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/HoldAcrossKeep.tla","--config","proof/hold-Resend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "hold-Timeout"
+kind = "control"
+claims = ["SafeKeep"]
+violation = "SafeKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/HoldAcrossKeep.tla","--config","proof/hold-Timeout.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

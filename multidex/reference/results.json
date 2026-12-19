@@ -1,0 +1,58 @@
+{
+  "subject": "upstream-only",
+  "revision": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "motoko": {
+    "compiler": "Motoko compiler 1.9.0 (source 35fsjpd1-0hkclmma-09fiq9hf-xb9n8n3s)",
+    "mops": "2.19.2",
+    "files": [
+      "tests/AMM.test.mo",
+      "tests/Accounts.test.mo",
+      "tests/BorrowEngine.test.mo",
+      "tests/EventChain.test.mo",
+      "tests/Fixed.test.mo",
+      "tests/Funding.test.mo",
+      "tests/Genesis.test.mo",
+      "tests/Liquidator.test.mo",
+      "tests/LiquidityManager.test.mo",
+      "tests/MarginEngine.test.mo",
+      "tests/MarginPools.test.mo",
+      "tests/MatchingEngine.test.mo",
+      "tests/OqlRegistry.test.mo",
+      "tests/OrderBook.test.mo",
+      "tests/PreReg.test.mo",
+      "tests/PriceFeed.test.mo",
+      "tests/PriceFeedFanout.test.mo",
+      "tests/PriceFeedQuotes.test.mo",
+      "tests/RateLimit.test.mo",
+      "tests/ReleaseLinks.test.mo",
+      "tests/SafeMath.test.mo",
+      "tests/Shard.test.mo",
+      "tests/UserTradeIndex.test.mo",
+      "tests/VaultLock.test.mo",
+      "tests/VaultMath.test.mo"
+    ]
+  },
+  "frontend": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "checks": {
+      "tests/agent_chat_protocol.test.mjs": 106,
+      "tests/eventchain_equivalence.test.mjs": 4,
+      "tests/frontend_canister_env.test.mjs": 147,
+      "tests/frontend_display_integrity.test.mjs": 1087,
+      "tests/frontend_security.test.mjs": 514,
+      "tests/smoke_harness.test.mjs": 95,
+      "tests/stripper.test.mjs": 12,
+      "tests/verify_chain_client.test.mjs": 87
+    },
+    "build": {
+      "version": "1.81.0",
+      "synthetic_ids": {
+        "backend": "z3ypp-kd7ae-aq",
+        "bridge": "4xo2i-237ai-aq",
+        "frontend": "7tdjk-kt7am-aq"
+      }
+    }
+  },
+  "economics_sha256": "b204f110b0096b485c94dd9c5c53fa8613d8be3c94855d2f419fadd361c1bf55"
+}

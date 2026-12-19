@@ -1,0 +1,158 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "GuardActivationSafety"
+property = "Only an authorized, current, fully priced activation may commit. KEEP and rotations preserve it. Previously accepted replacement receipts replay exactly. Changed approvals or stale marks cannot cancel a parent."
+assumptions = [
+  "One v13 seed, one new key, one eligible unexpired parent, six successive vectors of accepted publications. All other admission checks pass. Fixed local test conversion and fixed price and quantity.",
+  "Authenticated controller or customer, no dynamic controller changes. Atomic local IC messages. One v13 to v14 KEEP and at most one repeated v14 KEEP. Logical owner projections, no actual byte layout or storage limits.",
+  "Freshness from observation with well-ordered publication times. No ledger moves, settlement service, claims about eventual execution or public pricing."
+]
+
+[[check]]
+name = "activation"
+kind = "model"
+claims = ["GuardActivationSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--witness", "NeverLegacy",
+           "--witness", "NeverOld",
+           "--witness", "NeverAccepted",
+           "--witness", "NeverCancelled",
+           "--witness", "NeverRotation",
+           "--witness", "NeverAge",
+           "--witness", "NeverBlocked",
+           "--witness", "NeverEarly",
+           "--witness", "NeverChanged",
+           "--witness", "NeverConflict",
+           "--witness", "NeverRequote",
+           "--witness", "NeverTrap",
+           "--witness", "NeverFull",
+           "--witness", "NeverDenied",
+           "--witness", "NeverThree",
+           "--witness", "NeverStale",
+           "--witness", "NeverEpoch",
+           "--witness", "NeverAgain",
+           "--witness", "NeverKeep",
+           "--witness", "NeverPostTrap",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-authority"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/authority.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-conflict"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/conflict.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-downgrade"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/downgrade.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-epoch"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/epoch.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-keep"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/keep.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-recheck"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/recheck.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-rotation"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/rotation.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-stale"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-terms"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/terms.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-three"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/three.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-trap"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-twice"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/twice.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-unpriced"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/unpriced.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-early"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/early.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "activation-legacy"
+kind = "control"
+claims = ["GuardActivationSafety"]
+violation = "GuardActivationSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/GuardActivation.tla",
+           "--config", "proof/legacy.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

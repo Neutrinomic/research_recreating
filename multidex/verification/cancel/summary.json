@@ -1,0 +1,122 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "CancelSafety",
+  "runner": "7eb42c7553eb30132ae69ed19c1716aeac8094c883eb757eaea14aedf1be5e7e",
+  "model": {
+    "config": "0ab5eadcb795960e166a22b66becf5bf05ab9b9b50ff132839c9f457d5ea09d2",
+    "distinctStates": 8469,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverBack",
+      "NeverFailure",
+      "NeverCoexist",
+      "NeverFundAck",
+      "NeverOtherAck",
+      "NeverSaved",
+      "NeverWarning",
+      "NeverMissing",
+      "NeverDecoy",
+      "NeverCancelled",
+      "NeverFilled",
+      "NeverOnlyFund",
+      "NeverOnlyCancel",
+      "NeverNext",
+      "NeverUnchecked",
+      "NeverReview",
+      "NeverOldReply",
+      "NeverOldStatus",
+      "NeverOldOpen",
+      "NeverOnce"
+    ],
+    "modules": {
+      "Cancel": "5aa61e49094ca4ad5636b373aa9ad6751f48b30b796ffc3087250320e83ba5e5",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "site": {
+      "config": "e8d150264c088e6dadda9416b3bbbf960978d19d96567830c3dc0075217b1804",
+      "refuted": "CancelSafety"
+    },
+    "user": {
+      "config": "4982a6ce8bd78f696eb8cc80e75126f2a4549eb2483f6ab52e7d636881bc8b8f",
+      "refuted": "CancelSafety"
+    },
+    "kind": {
+      "config": "b53da7be04ede39d5875396f05720b163efaef5173913f242d496b97cf9f39ce",
+      "refuted": "CancelSafety"
+    },
+    "key": {
+      "config": "1f5fd659e29375b69e5f82813b38e8e38b30786b7c9efbf09c63373c88403fa3",
+      "refuted": "CancelSafety"
+    },
+    "generation": {
+      "config": "6677542dd1ac85a1a71963d8a74dcfb94b146cde5e570ba2a34dd19d72108bf3",
+      "refuted": "CancelSafety"
+    },
+    "fee": {
+      "config": "de570aee98e35249864bd5f37d313f7b7e2e0eac19395b892f1948bb897ea112",
+      "refuted": "CancelSafety"
+    },
+    "refund": {
+      "config": "4dcd3d6cd91229ec95d5093b135654e0859efeaaf2ddb579cd4246343e1a8df3",
+      "refuted": "CancelSafety"
+    },
+    "auto": {
+      "config": "2fea2d949c069081396fe54d7f47bacc1d891784f66f7ab59a822146562bade5",
+      "refuted": "CancelSafety"
+    },
+    "storage": {
+      "config": "04f94cccd3aa4fbafc4f1dd5100be1748088559ff393536b5fcfac3636d85eb7",
+      "refuted": "CancelSafety"
+    },
+    "unchecked": {
+      "config": "110c30a7d16bbdfdc93e4186ea78034a2e0dc2c98280f894073f0ac05ee435dd",
+      "refuted": "CancelSafety"
+    },
+    "block": {
+      "config": "1d0accac7beb302f83694072d2429def4445a9b40796093af58f579efe81a468",
+      "refuted": "CancelSafety"
+    },
+    "overwrite": {
+      "config": "270df1582178bd7c45cc900c9026e9a413b0d36cbc01eb7298f78ab5c586d401",
+      "refuted": "CancelSafety"
+    },
+    "passCancel": {
+      "config": "0a56bec1551e283cf08771b03558f9dd00ded7d4df5b849ec04f9c4a9910c931",
+      "refuted": "CancelSafety"
+    },
+    "passFund": {
+      "config": "94ca7d82d446918f8de343722fe50ddaeb421f9c88f8b825f731f1788dfb90f6",
+      "refuted": "CancelSafety"
+    },
+    "warning": {
+      "config": "59bf985473d04dfa1e274018f1991db2529876701933b906c88e939b9a3e0352",
+      "refuted": "CancelSafety"
+    },
+    "position": {
+      "config": "05d7cfee2c338c058cc8101a54de6bfbbf41a68449b17a308fda4335b79ea36e",
+      "refuted": "CancelSafety"
+    },
+    "open": {
+      "config": "e5b437f9afbf026e8c455f50d904e7a4aaad2a9d9f30f8980a41ada56db47b7b",
+      "refuted": "CancelSafety"
+    },
+    "missing": {
+      "config": "a2d24b614fc9079308167744c5b942f2f956f70d6bedc3d41c69bb9cddefbb94",
+      "refuted": "CancelSafety"
+    },
+    "regress": {
+      "config": "32cc5e9db3bfe0dadd2ab4869e157133b25e65709e7bfefa340139fec8d03239",
+      "refuted": "CancelSafety"
+    },
+    "resend": {
+      "config": "df7f33dde8fc87375b181478e73c5c74ac2c17ecbf19e8ef1209db14dec4017e",
+      "refuted": "CancelSafety"
+    }
+  }
+}

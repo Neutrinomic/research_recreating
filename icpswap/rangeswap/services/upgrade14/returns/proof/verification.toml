@@ -1,0 +1,69 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "ReturnContinuity"
+property = "Inspect every physical recovery page under current controller authority. Bind every admitted return to frozen owner and ledger evidence on the original generation. After KEEP resolve each UNKNOWN once, without resending or spending the reserved withdrawal."
+assumptions = ["Two authenticated owners, two pair lanes and a trusted foreign ledger. One send attempt per key, either all UNKNOWN or three UNKNOWN, one PAID and two REFUSED. A transfer with an unreadable reply is independently visible in the fixture ledger. One discrepancy per scan. Honest ledger and protected approval, no concurrent writers during the snapshot, stable caller and role identities. No new returns, unresolved missing transfers, quota exhaustion or arbitrary ledger behavior."]
+
+[[check]]
+name = "returnscan"
+kind = "model"
+claims = ["ReturnContinuity"]
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverSparse","--witness","NeverHeld","--witness","NeverAll","--witness","NeverBlockZero","--witness","NeverDispute","--witness","NeverUnlisted","--witness","NeverHistory","--witness","NeverAuthority"]
+
+[[check]]
+name = "returnscan-Sparse"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-Sparse.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "returnscan-Authority"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-Authority.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "returnscan-Coverage"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-Coverage.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "returnscan-History"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-History.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "returnscan-Receipt"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-Receipt.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "returnscan-Repeat"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-Repeat.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "returnscan-Release"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-Release.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "returnscan-Resend"
+kind = "control"
+claims = ["ReturnContinuity"]
+violation = "ReturnContinuity"
+command = ["{cli}","model","check","--target","ic","--model","proof/StagedContinuity.tla","--config","proof/Returnscan-Resend.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

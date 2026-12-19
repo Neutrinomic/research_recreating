@@ -1,0 +1,32 @@
+{
+  "scope": "Ordinary swap payment, ideal integer amounts and truthful ledger verdicts",
+  "pins": {
+    "model": "b9955ba20c63f18858dff39c0fc2e9727c897add5d57f11ddc56b2cbe912a226",
+    "receipts": "03a5d06f5fc1ebf11485bf0a8d1cd48ae1c3fb3cc09c98094236a22928281f52",
+    "solver": "83c45d593a796f35d053a2e6830e8f56f6068e2b9311ca933d423a05eb372037"
+  },
+  "program": "c6fb824a8530b2787f0a6b5d42eed9e58d14d1999d0db34693052eab3e4be08e",
+  "results": {
+    "initial": "unsat",
+    "induction": "unsat",
+    "conservation": "unsat",
+    "no competing debit": "unsat",
+    "fee drift": "unsat",
+    "no repeat after physical transfer": "unsat",
+    "unknown protected through unrelated changes": "unsat",
+    "confirmation preserves independent credit": "unsat",
+    "spendable dust with top-up": "unsat",
+    "four fee refusals": "unsat",
+    "witness zero fee and lost reply": "sat",
+    "witness returned credit spent once": "sat",
+    "fault release at timeout": "sat",
+    "fault charge the entire refund as a fee": "sat",
+    "fault credit and reserve simultaneously": "sat",
+    "below": "sat",
+    "below changed": "unsat",
+    "equal": "sat",
+    "equal changed": "unsat",
+    "above": "sat",
+    "above changed": "unsat"
+  }
+}

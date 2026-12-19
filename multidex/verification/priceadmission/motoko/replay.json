@@ -1,0 +1,149 @@
+{
+  "reference": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "compiler": "Motoko compiler 1.9.0 (source 35fsjpd1-0hkclmma-09fiq9hf-xb9n8n3s)",
+  "coreDigest": "f166a702f9ad2dd260494fb0fa3f9a76d5c481e33a0313d6aded39d9ca9d6c74",
+  "blobs": {
+    "src/backend/main.mo": "d8ecb83df526cf838c53f0fa655b35b3bb78b1be9cf4e14eb1ea5ba8e1467215",
+    "src/backend/lib/AMM.mo": "060199d21eb5b4a55b0f92b4221c6e3439ffe29b4713f1a1855954eea151c0b9",
+    "src/backend/lib/OrderBook.mo": "7086ce0c5185467361db63db2f8ca2168a6dbaa3722495eb5d38e966055e8d8b",
+    "src/backend/lib/Fixed.mo": "c290c51a4a17a72fc3203f9752d03e97ebf2aca5f51dd390a4620f6975e5ee21",
+    "src/backend/lib/SafeMath.mo": "d9e910cf09b4fb314bfbde86e621d61cc33ba378bfc663f4d96aa33235c8802f",
+    "src/backend/lib/Types.mo": "c0afd88cd9edabae4a1af7c0b47cdbd216dfdb26d70170ebe0593d485204a623"
+  },
+  "slices": [
+    [
+      993,
+      997
+    ],
+    [
+      13900,
+      13900
+    ],
+    [
+      13929,
+      13929
+    ],
+    [
+      13933,
+      13970
+    ]
+  ],
+  "program": "b1d3b5860082ebce8e62056320e2f53391492bd2e620a844d72115c9a8658ff8",
+  "output": "3e62c52f7bd45f93587af993e754d01ec4bb49edd887f85738c7705cc3f6f639",
+  "inputs": {
+    "fixture.mo.in": "2103bfa86977b7834b27a90c29064a0c2e7eaa2823250ba14e91031b94bef588",
+    "replay.py": "5f6e5686f7ba6bdf455a8f297a34878df6c76cd6f247b2aa2a1b382d3d8e6b7a",
+    "boundaries.py": "83fc1b9ea7314ecd32c8b18c07a60cbedd26e2ebec3052c51b9511c81b57c98b"
+  },
+  "samples": 1508,
+  "history": 16,
+  "verdicts": {
+    "bypass": 10,
+    "ok": 936,
+    "collar": 304,
+    "high": 155,
+    "low": 119
+  },
+  "controls": {
+    "bidTouch": {
+      "case": [
+        "buy",
+        1001,
+        1052,
+        1052
+      ],
+      "expected": "collar",
+      "observed": "ok"
+    },
+    "askTouch": {
+      "case": [
+        "sell",
+        1001,
+        950,
+        950
+      ],
+      "expected": "collar",
+      "observed": "ok"
+    },
+    "highEdge": {
+      "case": [
+        "sell",
+        1001,
+        100100,
+        null
+      ],
+      "expected": "ok",
+      "observed": "high"
+    },
+    "lowEdge": {
+      "case": [
+        "buy",
+        1000,
+        10,
+        null
+      ],
+      "expected": "ok",
+      "observed": "low"
+    },
+    "upperEdge": {
+      "case": [
+        "buy",
+        1001,
+        1051,
+        1051
+      ],
+      "expected": "ok",
+      "observed": "collar"
+    },
+    "lowerEdge": {
+      "case": [
+        "sell",
+        1001,
+        951,
+        951
+      ],
+      "expected": "ok",
+      "observed": "collar"
+    },
+    "roundUp": {
+      "case": [
+        "buy",
+        19,
+        20,
+        20
+      ],
+      "expected": "collar",
+      "observed": "ok"
+    },
+    "emptyBook": {
+      "case": [
+        "sell",
+        1001,
+        950,
+        null
+      ],
+      "expected": "ok",
+      "observed": "collar"
+    },
+    "disabled": {
+      "case": [
+        "buy",
+        1001,
+        1052,
+        1000
+      ],
+      "expected": "collar",
+      "observed": "ok"
+    },
+    "zero": {
+      "case": [
+        "sell",
+        0,
+        1,
+        1100
+      ],
+      "expected": "ok",
+      "observed": "high"
+    }
+  }
+}

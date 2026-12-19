@@ -1,0 +1,81 @@
+{
+  "scope": "SDK mathematical examples only. No application, native or installed evidence.",
+  "cli": "cdk-rsx-cli 0.1.5",
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "models": {
+    "owner-sequences/Window.smt2": "d2bab9e5519352d5c75d5e302f37fd22fb4c70bc6d531fd4e1a964ac710ce583",
+    "reducer-graph/notices/notices.smt2": "ce4d122d76ee28d48a3ace179680908a2681b01b302a924f00e1bca6862e6b53",
+    "induction/Custody.smt2": "6b701a9b0bc11dc57da9a60f30b5d858b6722d74759c47231e7754aefdd711c5",
+    "induction/Escrow.smt2": "ff1ab20d4ae7e46533c255f193635f4370b03b05a53243485e92efa38c72aeea",
+    "induction/IndexedOwner.smt2": "65f08af536ca0d2e2d3a2790fdd580a574865ee13830cc534d08ccb23fc5d421",
+    "induction/OwnerIndexContract.smt2": "01f9969ea8fb84756651f762b1bf65c116405ef606d413effaa919cb18723784",
+    "induction/Settlement.smt2": "0cb64cc0db7797f26a205d15ae6a834b64de462214b435711bc51e3a08125666",
+    "owner-collections/HistoryLedger.smt2": "f34ae0958b9ea13ddb0706703081357b7ca55db3d284c70693579dadacc38489",
+    "owner-collections/HistoryPoint.smt2": "f57bf80c9d4b25d6fe09e31a69140d8362da9e67583a2e0b51d26fbd67400a38",
+    "owner-collections/Ledger.smt2": "8571363219ab07cb0777ce100ec69901da3195e1cd208d934171b45396a07822",
+    "owner-collections/Ordered.smt2": "baccd6c0abc68b6f5ca5578f55bb658f0231834140ffa75f324fa677b78dd85b",
+    "owner-collections/OwnerCollections.smt2": "d3ae6d37542a04e96aa59ec30e93e2e44cb2f9567bb6e7cb31a601143c9cc2ad",
+    "owner-collections/OwnerIndex.smt2": "cb728bcd142ec11e8c2aaad2844d106414af60a44b3880356a7eed482deea5d6",
+    "owner-collections/claims.smt2": "a5bffb02b73691f126764c15e72e60a386586b4c194fe54d8dff7605ec3a4872"
+  },
+  "induction": {
+    "all-inputs": "inductive",
+    "bad-base": "refuted",
+    "custody": "inductive",
+    "empty": "refuted",
+    "empty-case": "refuted",
+    "empty-domain": "refuted",
+    "escrow": "inductive",
+    "extra-fee": "refuted",
+    "ignored-ticket": "refuted",
+    "index": "inductive",
+    "lost-omitted": "refuted",
+    "lost-rollback": "refuted",
+    "lost-unchanged": "inductive",
+    "missing-recovery": "refuted",
+    "overpay": "refuted",
+    "peer-edits-book": "refuted",
+    "recovery-debit": "refuted",
+    "reversed-move": "refuted",
+    "shadow": "refuted",
+    "stuck": "refuted",
+    "too-early": "refuted",
+    "unfunded-index": "refuted",
+    "unpaid-receipt": "refuted",
+    "wrong-cash": "refuted",
+    "wrong-payee": "refuted",
+    "wrong-successor": "refuted"
+  },
+  "collections": {
+    "laws": 30,
+    "reachable": 16,
+    "counterexamples": 25
+  },
+  "history": {
+    "proofs": [
+      "point",
+      "ledger"
+    ],
+    "controls": [
+      "edit-creates",
+      "wrong-reply",
+      "neighbor",
+      "refusal-writes",
+      "unmarked-zero",
+      "spent-still-marked",
+      "overpay",
+      "skip-overflow",
+      "lost-receipts",
+      "omit-17"
+    ]
+  },
+  "index": "inductive",
+  "notices": "inductive",
+  "window": [
+    "unsat",
+    "unsat",
+    "unsat",
+    "sat",
+    "sat"
+  ]
+}

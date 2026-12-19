@@ -1,0 +1,115 @@
+version = 1
+inputs = [
+    "proof", "test/wallet/wallet.mjs", "test/wallet/accounting.mjs", "test/wallet/prices.mjs",
+    "test/wallet/funding.mjs", "test/wallet/funding-journal.mjs", "test/wallet/funding.test.mjs",
+    "test/wallet/funding-scenario.mjs", "test/wallet/wallet.test.mjs", "test/wallet/scenario.mjs",
+    "test/package.json", "test/package-lock.json", "test/chunked.mjs", "test/rehearse.mjs",
+    "peers/ledger/idl.mjs", "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm",
+    "target/expanded8/rangeswap.manifest.json"
+]
+
+[[claim]]
+id = "FundingSafe"
+property = "Each ledger send follows a durable reservation with the confirmation timestamp within the preview window. Two callers cannot reuse one request number or replace an unresolved send. A fresh preview and authoritative evidence are required before moving on."
+assumptions = ["One owner, pool and network. Two clients, at most two attempts and request numbers. Trusted atomic journal and pinned actors. An authentic matching receipt proves payment. Refusal comes from the original authenticated call. No eventual reply assumed."]
+
+[[check]]
+name = "Good"
+kind = "model"
+claims = ["FundingSafe"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/Good.cfg",
+           "--witness", "NeverBlocked", "--witness", "NeverRestored", "--witness", "NeverApproval",
+           "--witness", "NeverTransfer", "--witness", "NeverRefused", "--witness", "NeverWaited",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Late"
+kind = "control"
+claims = ["FundingSafe"]
+violation = "FundingSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/Late.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Reuse"
+kind = "control"
+claims = ["FundingSafe"]
+violation = "FundingSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/Reuse.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Race"
+kind = "control"
+claims = ["FundingSafe"]
+violation = "FundingSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/Race.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Stale"
+kind = "control"
+claims = ["FundingSafe"]
+violation = "FundingSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/Stale.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Expiry"
+kind = "control"
+claims = ["FundingSafe"]
+violation = "FundingSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/Expiry.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Mismatch"
+kind = "control"
+claims = ["FundingSafe"]
+violation = "FundingSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/Mismatch.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "OldQuote"
+kind = "control"
+claims = ["FundingSafe"]
+violation = "FundingSafe"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/WalletFunding.tla", "--config", "proof/OldQuote.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "journal"
+kind = "custom"
+claims = ["FundingSafe"]
+command = ["node", "--test", "test/wallet/funding.test.mjs", "test/wallet/wallet.test.mjs"]
+
+[[check]]
+name = "verified"
+kind = "custom"
+claims = ["FundingSafe"]
+# The staged copy pins the manifest bytes. RSX verifies and installs the
+# original in its recorded build directory, next to the staged project.
+command = ["{cli}", "verify", "../expanded8/rangeswap.manifest.json"]
+
+[[check]]
+name = "lost"
+kind = "custom"
+claims = ["FundingSafe"]
+command = ["{cli}", "test", "--artifact", "../expanded8/rangeswap.manifest.json",
+           "--scenario", "test/wallet/funding-scenario.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]
+
+[[check]]
+name = "retained"
+kind = "custom"
+claims = ["FundingSafe"]
+command = ["{cli}", "test", "--artifact", "../expanded8/rangeswap.manifest.json",
+           "--scenario", "test/wallet/scenario.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]

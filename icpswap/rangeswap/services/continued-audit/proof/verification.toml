@@ -1,0 +1,33 @@
+version = 1
+inputs = ["proof", "check.py", "attest.py", "scenario.mjs", "replay.rs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeReplay"
+property = "All records up to the certified anchor are required, including non-admission actions. A Continued record is bound to the exact chain index."
+assumptions = ["Four symbolic records with a mode event between admissions. A trusted source, certified tip and exact action decoding. Real payloads and control of each page are checked in the local installed exercise."]
+
+[[check]]
+name = "replay"
+kind = "model"
+claims = ["SafeReplay"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ContinuedReplay.tla", "--tlc-jar","{tlc}", "--witness","NeverComplete", "--witness","NeverWrong", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipHeight"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ContinuedReplay.tla", "--config","proof/SkipHeight.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-AllowPrefix"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/ContinuedReplay.tla", "--config","proof/AllowPrefix.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "replay-evidence"
+kind = "custom"
+claims = ["SafeReplay"]
+command = ["python3", "-I", "-B", "attest.py"]

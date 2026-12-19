@@ -1,0 +1,67 @@
+# Upstream group | exact names (or entire service) | treatment | related Civic Wire methods | installed scenario | semantic boundary
+command|Split|partial|split_neuron split_status|sns-neurons|The parent retains its followee. A child votes directly if that list is full. Up to 16 permanent child seats per principal.
+command|Follow SetFollowing|partial|follow follow_neuron|journey-polls|One-hop motion following only. Both positions need the critical voting threshold to add a link. A delegate accepts up to 64 followers.
+command|DisburseMaturity|partial|disburse_maturity finalize_maturity maturity|sns-rewards|Seven-day queue with saved accounts. No modulation. Sixteen requests per neuron.
+command|ClaimOrRefresh|partial|claim top_up top_up_neuron|top-up|One primary position. Charges survive top-ups. Elapsed age is diluted before the voting bonus cap. No immediate zero-delay claim.
+command|Configure|partial|increase_dissolve_delay set_dissolve_timestamp start_dissolving stop_dissolving|relative|Owner review includes the current lock and an explicit relock choice. The original duration command retains its old behavior.
+command|RegisterVote|partial|vote vote_neuron vote_motion motion_voting_power voting_power|remainder|Positive remainders can vote on new motions. Empty positions are excluded. Critical ballots retain the minimum stake and distinct-owner rule.
+command|MakeProposal|partial|propose propose_neuron propose_metadata|journey-many|Two active proposals per principal including recent early decisions through their voting deadlines, 16 total and a limited action catalog. Lifetime ballot and history ceilings remain.
+command|StakeMaturity|local|stake_maturity|sns-rewards|Internal balance and later release on dissolution.
+command|RemoveNeuronPermissions AddNeuronPermissions|partial|add_neuron_permissions remove_neuron_permissions revoke_all_neuron_permissions neuron_permissions delegated_neurons|permissions|Revisioned changes for up to four delegates. Permanent recovery owner, a fixed grantable set and a separate motion key.
+command|MergeMaturity|partial|merge_maturity maturity_merge recover_maturity_merge|merge|Owner accounting with optional delegation. Immediate fee-free mint into the existing stake with a checked balance and revision. Delayed or missing replies require workflow recovery.
+command|Disburse|partial|disburse disburse_neuron disburse_neuron_with_receipt recover_withdrawal|exit-recovery|Partial and full exits with separate fee receipts. After expiry only the owner can release an unsent payment with complete ledger history. Oversize requests and unusable remainders refused. No SNS rejection-fee burn.
+configure|ChangeAutoStakeMaturity|partial|set_auto_stake_maturity|sns-rewards|Owner or authorized delegate opt-in. The preference persists on an exited and reclaimed primary seat.
+configure|StopDissolving StartDissolving|local|stop_dissolving start_dissolving|journey-exit|Owners can stop and restart before the unlock deadline.
+configure|IncreaseDissolveDelay|local|increase_dissolve_delay|relative|Eight SNS delay cases checked. Add positive seconds up to the configured cap. Review the observed terms and explicitly choose to relock an expired position.
+configure|SetDissolveTimestamp|local|set_dissolve_timestamp|timestamp|Absolute second with increase validation, eight-year cap and fixed lock after expiry.
+proposal|Motion|partial|propose vote finalize|journey-polls|Irreversible early decisions and delayed participation. Narrower metadata and follow rules.
+proposal|ManageNervousSystemParameters|partial|execute_fee|journey-execute|Only the rejection charge can be revised.
+proposal|TransferSnsTreasuryFunds|partial|execute_grant budget grant|grant-order|Two assets, 5% single and 10% rolling opening-balance caps. Earlier valid first attempts have priority under contention. No market valuation.
+proposal|UpgradeSnsControlledCanister|partial|execute_upgrade upgrade_job|journey-upgrade|Registered app, pinned hashes and compatible KEEP only.
+proposal|AddGenericNervousSystemFunction RemoveGenericNervousSystemFunction ExecuteGenericNervousSystemFunction SetTopicsForCustomProposals|missing|||Generic functions, validation calls and custom topics are absent.
+proposal|ManageDappCanisterSettings RegisterDappCanisters DeregisterDappCanisters|missing|||The registered app set and settings are fixed.
+proposal|UpgradeSnsToNextVersion AdvanceSnsTargetVersion|missing|||No governed release channel for the service itself.
+proposal|RegisterExtension UpgradeExtension ExecuteExtensionOperation|missing|||No extension lifecycle.
+proposal|MintSnsTokens|missing|||Maturity issuance is not discretionary issuance.
+proposal|ManageSnsMetadata|partial|propose_metadata metadata_patch decision vote_metadata execute_metadata get_metadata|metadata|Critical vote on reviewed fields. Stricter text, link and PNG envelope checks, stale overlapping changes refused and a 128 MiB retention limit. Only the name is initialized.
+proposal|ManageLedgerParameters|missing|||No governed ledger settings.
+permission|CONFIGURE_DISSOLVE_STATE|partial|configure_as_delegate auto_stake_as_delegate|permission-payments|Grantable lock changes and automatic staking. A permanent owner can revoke and restore access.
+permission|VOTE SUBMIT_PROPOSAL|partial|vote_as_delegate vote_metadata_as_delegate propose_as_delegate propose_metadata_as_delegate configure_as_delegate|permissions|Voting includes following, submission includes initial Yes. Two distinct owners and signers required for critical approval. Existing motion keys stay separate.
+permission|DISBURSE DISBURSE_MATURITY|partial|disburse_as_delegate disburse_maturity_as_delegate|permission-payments|Chosen accounts allowed. Default to the permanent owner. Accepted recipients survive revocation.
+permission|SPLIT|partial|split_as_delegate|permission-payments|Inherit remaining grants under the permanent owner's staking account and memo.
+permission|STAKE_MATURITY MERGE_MATURITY|partial|stake_maturity_as_delegate merge_maturity_as_delegate delegated_maturity|permission-payments|Independent authority for internal stake and immediate merge. Requires current revisions and an issuance-enabled launch.
+permission|MANAGE_PRINCIPALS MANAGE_VOTING_PERMISSION|partial|add_neuron_permissions remove_neuron_permissions neuron_permissions|permissions|Managers may grant themselves the rights they manage. Voting managers control only voting, proposing and voting management. Owner rights are permanent.
+governance|claim_swap_neurons|partial|register_sale|activation|Authenticated registration and activation. No SNS neuron basket recipe.
+governance|get_latest_reward_event|partial|reward_status|sns-rewards|Summary and cursors. No SNS event reply.
+governance|get_mode set_mode|partial|stats activate|activation|Service activation only.
+governance|get_nervous_system_parameters get_sns_initialization_parameters|partial|config reward_parameters|handoff|Immutable subset of launch terms.
+governance|get_neuron list_neurons|partial|get_neuron neurons my_neurons delegated_neurons|sns-neurons|Numbered positions. Owners can see private payment details. Maturity delegates get a summary.
+governance|get_metadata|local|get_metadata|metadata|Read the current name, description, URL and logo, including a Civic revision. Additional launch fields start unset.
+governance|get_proposal list_proposals|partial|decision decisions metadata_patch proposal proposals ballots|metadata-pages|Restricted actions and filters. Legacy listings skip profile edits. Current listings carry digests and edits are read separately.
+governance|manage_neuron|partial|claim vote propose|journey-stake|See the individual command rows. No Candid call compatibility.
+governance|get_metrics get_metrics_replicated|partial|stats history_stats|stable-history|Local counts and journals only.
+governance|fail_stuck_upgrade_in_progress get_build_metadata get_maturity_modulation get_root_canister_status get_running_sns_version get_upgrade_journal list_nervous_system_functions list_topics reset_timers get_timers|missing|||No equivalent service operation.
+root|set_dapp_controllers|partial|prepare_app confirm_app app_custody resume_return|app-custody|Only prearranged custody of registered apps and return of pinned controllers on abort. No general controller editing.
+root|change_canister|partial|install_approved|journey-upgrade|Only a voted hash-pinned app upgrade.
+root|list_sns_canisters|partial|config token_index list_sns_canisters|index|Root supplies the configured services, index and registered apps on Wire. The client looks up archives on the CIV ledger. No extension registry.
+root|canister_status clean_up_failed_register_extension get_build_metadata get_sns_canisters_summary manage_dapp_canister_settings register_extension register_dapp_canister register_dapp_canisters reset_timers get_timers|missing|||No matching root administration interface.
+swap|error_refund_icp|partial|refund refund_execution|sale-refund|Only requester-bound escrow refunds.
+swap|finalize_swap|partial|close_sale settle_buyer recover_settlement launch|expired-settlement|Manual recovery for expired Fund and Collect with the pinned ledgers. Other uncertain payments still need receipts.
+swap|get_auto_finalization_status|partial|close_sale settle_buyer launch sale|auto-sale|Automatic close and settlement. New launches require prior root handover and return controllers on abort. Existing sales keep their earlier terms.
+swap|get_buyer_state get_buyers_total get_derived_state get_lifecycle get_state list_direct_participants|partial|sale buyer buyers_page|auto-sale|Ticket inspection is owner-only. No community fund.
+swap|get_init get_sale_parameters|partial|config|handoff|Fixed subset of terms.
+swap|refresh_buyer_tokens|partial|confirm_bid confirm_ticket|refresh-bids|Epoch 4 allows cumulative owner confirmations. Upgraded epoch 1 retains a fixed amount. No third-party refresh.
+swap|get_open_ticket|local|get_open_ticket|tickets|Caller can inspect the open ticket, including the optional source subaccount.
+swap|new_sale_ticket notify_payment_failure|partial|new_sale_ticket notify_payment_failure confirm_ticket bid_quote|tickets|Tickets are optional. The first-attempt refund budget and outstanding tickets have separate finite limits. Cancellation requires the current ticket ID.
+swap|get_canister_status list_community_fund_participants list_sns_neuron_recipes reset_timers get_timers|missing|||No equivalent swap operation.
+ledger|*|dependency|||External ICRC ledger. Do not infer the full Candid surface or release identity from transfer receipts.
+archive|*|dependency|||Ledger archive. Local receipts cover selected block reads.
+index|get_account_transactions|local|token_index list_sns_canisters|index|Original ICRC index on PocketIC. Tested ID zero, archive rollover, self-transfer, late append, exclusive resume and a payout during an outage.
+index|icrc1_balance_of|local|token_index list_sns_canisters|index|Original CIV index. Checked against the live ledger with default, zero and nonzero subaccounts.
+index|status|local|token_index list_sns_canisters|index|The client checks the indexed count against the ledger before and after the wallet query. No certified inclusion guarantee.
+index|ledger_id|local|token_index list_sns_canisters|index|Pinned forward and reverse bindings. Wallet history is unavailable for unindexed legacy launches.
+index|list_subaccounts|local|token_index list_sns_canisters|index|Ascending bytes with exclusive cursor, default and maximum values. Refresh for insertions before the cursor.
+index|get_blocks|local|token_index list_sns_canisters|index|Inclusive indexed range, chain length and past-end reads. Never used to authorize payments.
+index|get_fee_collectors_ranges|local|token_index list_sns_canisters|index|Original Candid method. The Civic levy burns fees and its collector list is empty. The upstream harness covers configured collectors.
+deployer|*|dependency|||SNS-W is external. No NNS release, governance or reviewed deployer relationship is established.
+treasury_manager|*|missing|||Optional upstream extension. No extension-specific deposit or withdrawal interface.

@@ -1,0 +1,17 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+FEE_RECEIVER_PEERS {"pool":"ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369","registry":"be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b","localFixtures":false}
+J19_SYNC {"limit":128,"used":32,"listed":32,"pages":[32,0],"tokens":33,"receiverBefore":"99912259592268","receiverAfter":"99912193343768","receiverDelta":"66248500"}
+J19_SYNC {"limit":128,"used":33,"listed":33,"pages":[32,1],"tokens":34,"receiverBefore":"99912038697154","receiverAfter":"99911972712334","receiverDelta":"65984820"}
+J19_SYNC {"limit":128,"used":64,"listed":64,"pages":[32,32,0],"tokens":65,"receiverBefore":"99911958011532","receiverAfter":"99911877539372","receiverDelta":"80472160"}
+J19_SYNC {"limit":128,"used":65,"listed":65,"pages":[32,32,1],"tokens":66,"receiverBefore":"99911862838170","receiverAfter":"99911781304584","receiverDelta":"81533586"}
+J19_SYNC {"limit":128,"used":96,"listed":96,"pages":[32,32,32,0],"tokens":97,"receiverBefore":"99911766603334","receiverAfter":"99911670707736","receiverDelta":"95895598"}
+J19_SYNC {"limit":128,"used":97,"listed":97,"pages":[32,32,32,1],"tokens":98,"receiverBefore":"99911656006086","receiverAfter":"99911559518722","receiverDelta":"96487364"}
+J19_SYNC {"limit":128,"used":127,"listed":127,"pages":[32,32,32,31],"tokens":128,"receiverBefore":"99911544817024","receiverAfter":"99911439581816","receiverDelta":"105235208"}
+J19_SYNC {"limit":128,"used":128,"listed":128,"pages":[32,32,32,32,0],"tokens":128,"receiverBefore":"99911424879590","receiverAfter":"99911312901334","receiverDelta":"111978256"}
+J19_CURSOR {"examined":255,"legacy":255}
+J19_CURSOR {"examined":256,"legacy":255}
+J19_WORK {"claims":256,"emptyClaims":255,"paid":96,"emptyConversions":126,"claimReceiverBefore":"99911306044364","claimReceiverAfter":"99903850587632","claimReceiverDelta":"7455456732","conversionReceiverBefore":"99903801174154","conversionReceiverAfter":"99898475049798","conversionReceiverDelta":"5326124356"}
+J19_SYNC {"limit":128,"used":128,"listed":126,"pages":[32,32,32,30],"tokens":127,"receiverBefore":"99898327913186","receiverAfter":"99898222975442","receiverDelta":"104937744"}
+J19_EXIT {"route":127,"listed":126,"used":128,"paid":96,"wallet":192,"commands":385}
+J19_FRESH {"routes":128,"tokens":128,"claims":256,"conversions":126,"commands":385,"retired":[0,127],"wallet":192}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/target/market-uxs0ylwp/fresh128.json

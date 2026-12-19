@@ -1,0 +1,3 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+ICRC-10, both ICRC-21 displays and all six creator methods verified. Activation used the exact signed Q96 price. No preview changed funds, approvals or tickets.
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-8u2evzp4/consent/report.json

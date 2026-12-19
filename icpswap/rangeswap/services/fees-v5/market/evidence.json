@@ -1,0 +1,216 @@
+{
+  "cancel": {
+    "checks": 2,
+    "claims": 2,
+    "delaySeconds": 172800
+  },
+  "capacityFreshAndV3": {
+    "cursor": 256,
+    "exit": {
+      "commands": 385,
+      "listed": 126,
+      "paid": 96,
+      "route": 127,
+      "used": 128,
+      "wallet": 192
+    },
+    "pagesAt128": [
+      32,
+      32,
+      32,
+      32,
+      0
+    ],
+    "retired": [
+      0,
+      127
+    ],
+    "sweep": {
+      "claims": 256,
+      "emptyClaims": 255,
+      "emptyConversions": 126,
+      "paid": 96
+    },
+    "tokens": 128
+  },
+  "cases": {
+    "catalogV2": [
+      "market",
+      "market_repeat"
+    ],
+    "expectedRejection": "reject",
+    "fresh": [
+      "settlement",
+      "registry",
+      "market",
+      "operations",
+      "trace",
+      "rehearse",
+      "protocol",
+      "operator",
+      "overflow",
+      "capacity",
+      "repeat",
+      "race",
+      "fresh128",
+      "market_repeat",
+      "wake",
+      "wake-cancel"
+    ],
+    "keepFromV3": [
+      "large",
+      "ring",
+      "upgrade_payment"
+    ],
+    "keepFromV4": [
+      "wait128",
+      "payment_v4",
+      "wake-keep"
+    ],
+    "keepFromV5": [
+      "retained",
+      "wake-manual"
+    ],
+    "total": 25,
+    "withoutPoolOrRegistry": [
+      "operator",
+      "reject"
+    ]
+  },
+  "cli": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+  "decodedMethods": [
+    "advance",
+    "balances",
+    "base_balances",
+    "bind_registry",
+    "configure",
+    "confirm_pool",
+    "confirm_transfer",
+    "cycle_info",
+    "debug_log",
+    "events",
+    "info",
+    "init_args",
+    "logs",
+    "recover_worker",
+    "register",
+    "request",
+    "retry_skipped",
+    "route",
+    "route_capacity",
+    "route_cursor",
+    "routes",
+    "set_dispatch_paused",
+    "set_policy",
+    "start",
+    "status",
+    "tokens",
+    "transfer_all",
+    "version"
+  ],
+  "evidence": {
+    "newScenarios": {
+      "fresh128": "fe634ccb4f549a480ce8b21bc8f551eb34c9d3cb00a5807ad3d666eb318a8c6a",
+      "wait128": "067c162a8c569d3500d0935dd0f1c9d3d4a05c35544a62173991443934068540"
+    },
+    "oldFees": "56f227dccc95aa034849864d42800529791993cbe90ed7b49008542f6d83bf22",
+    "oldMarket": {
+      "first.json": "dfb44df32bfb6f0d53d99603288968bb91bb3dfe24084d7236b3b41293a1b961",
+      "first.log": "4675c3d81f657acc93bd9ab63f648a44bcdd04545b166577e68bb4ce8c97d457",
+      "repeat.json": "dfb44df32bfb6f0d53d99603288968bb91bb3dfe24084d7236b3b41293a1b961",
+      "repeat.log": "14bd99c379917e87731b3950c98399a51e32200f7a682ab3b21be73c81ee600e"
+    },
+    "sha256": "f0996bad29a7743a657c1423317b6db5b33bb53b16c8ce9bf3a74b0148b4ce15"
+  },
+  "fixtureLedger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "fullTableV4": {
+    "commands": 385,
+    "delay": 1800,
+    "firstAutomatic": 258,
+    "paidBefore": 96,
+    "retained": 257,
+    "retired": [
+      0,
+      127
+    ],
+    "routes": 128,
+    "secondAutomatic": 259,
+    "wallet": 192
+  },
+  "inputs": {
+    "catalog": {
+      "file": "target/index/catalog-growth-v2/build/catalog.manifest.json",
+      "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+    },
+    "feesV3": {
+      "file": "services/fees-v3/target/exact/build/fees.manifest.json",
+      "manifest": "c517354fd04a3d4c0f063b0307700e19cfcee451e052bde1fa95017b49f04dd7",
+      "wasm": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7"
+    },
+    "feesV4": {
+      "file": "services/fees-v4/target/exact/build/fees.manifest.json",
+      "manifest": "be80e08f8949964a9cbe7920d3f9539193630a84dedbd4e22e1644e3e5cb770d",
+      "wasm": "dff3acdd7bb2b20259a430113238dd7ecfe8b207dca6a8930fef99df672c2c89"
+    },
+    "feesV5": {
+      "file": "services/fees-v5/target/exact/build/fees.manifest.json",
+      "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+      "wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+    },
+    "pool": {
+      "file": "target/candidate14/rangeswap.manifest.json",
+      "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+      "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369"
+    },
+    "registry": {
+      "file": "target/reg14-strict/final/build/registry.manifest.json",
+      "manifest": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+      "wasm": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf"
+    }
+  },
+  "manual": {
+    "block": "7",
+    "first": 20451979,
+    "kept": 2393334,
+    "net": 30,
+    "quiet": 0
+  },
+  "marketTwice": {
+    "protocolGross": 11,
+    "receiverNet": 9
+  },
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "scope": "Local PocketIC J19 with C14, registry V5 and catalog V2",
+  "settlementTwice": {
+    "backedWallets": "21",
+    "deposit": "1192",
+    "governanceNet": "1177",
+    "input": "1198",
+    "minimum": "1123",
+    "output": "1183",
+    "protocolGross": "1199",
+    "protocolNet": "1197",
+    "refunded": "3",
+    "staged": "2",
+    "treasuryGross": "3",
+    "treasuryNet": "1"
+  },
+  "status": "PASS",
+  "wake": {
+    "claims": 4,
+    "dailyDelayNs": "86400001000000",
+    "disabledDays": 4,
+    "firstDelayNs": "60000999968",
+    "manualId": 5,
+    "missedSeconds": 610,
+    "swapDelaySeconds": 127
+  },
+  "wakeV4": {
+    "completed": 2,
+    "gross": "11",
+    "net": "9",
+    "payoutBlock": "10",
+    "poolRequest": "1"
+  }
+}

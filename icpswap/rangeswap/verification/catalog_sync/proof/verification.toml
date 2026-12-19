@@ -1,0 +1,90 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "FairVisit"
+property = "Each supplied principal gets one bounded visit in order, even after a stalled peer. Only an explicit run on a matching source with a current grant may request one needed refresh and one needed ingest. Completion requires readback."
+assumptions = ["Three fixed, unique pool principals, two rounds or a zero budget, an empty list, independent projection observations, trusted host and generated bindings. Observation-to-dispatch is one abstract step. Destination checks authority at execution. The client cannot close a revoke and regrant interval after its last observation. The host bounds each visit and schedules subsequent turns. No liveness guarantee for remote work."]
+
+[[check]]
+name = "visits"
+kind = "model"
+claims = ["FairVisit"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Good.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverEmpty","--witness","NeverMissing","--witness","NeverBusy","--witness","NeverFinish","--witness","NeverRetired","--witness","NeverClean","--witness","NeverIndependent","--witness","NeverBlocked","--witness","NeverFresh","--witness","NeverPreview","--witness","NeverRejected","--witness","NeverChanged"]
+
+[[check]]
+name = "bad-Stuck"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Stuck.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Overrun"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Overrun.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Missing"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Missing.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Preview"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Preview.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Source"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Source.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Stale"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Clean"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Clean.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Scope"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Scope.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Retry"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Retry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Oversize"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/Oversize.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-AssumeDone"
+kind = "control"
+claims = ["FairVisit"]
+violation = "FairVisit"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Sync.tla","--config","proof/AssumeDone.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

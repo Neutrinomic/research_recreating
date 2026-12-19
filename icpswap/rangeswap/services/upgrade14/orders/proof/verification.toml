@@ -1,0 +1,164 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "UniqueExit"
+property = "Only idle resting orders cross KEEP. Cancellation and a qualified current worker have a single terminal result. A bounce restores the lock without a payout. Dust remains available and at most one net transfer settles."
+assumptions = ["One order, two sides, representative ticks around the range, up to two worker generations and a fixed open policy. A wrong owner may try to cancel. One illustrative payout above fee and one at or below fee. Atomic pool actions and confirmed ledger success. The parent protocol verifies restoration."]
+
+[[check]]
+name = "exit"
+kind = "model"
+claims = ["UniqueExit"]
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverUpper","--witness","NeverLower","--witness","NeverLimit","--witness","NeverEquality","--witness","NeverCanceled","--witness","NeverFresh","--witness","NeverDenied","--witness","NeverSelected","--witness","NeverExecuting"]
+
+[[check]]
+name = "exit-Limit"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-Limit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Queued"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-Queued.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-TrapDust"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-TrapDust.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-NoReserve"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-NoReserve.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-CancelWorker"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-CancelWorker.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Twice"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-Twice.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Stranger"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-Stranger.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Stale"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-NoRecheck"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-NoRecheck.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "exit-Replay"
+kind = "control"
+claims = ["UniqueExit"]
+violation = "UniqueExit"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderExit.tla","--config","proof/Exit-Replay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id = "SameInventory"
+property = "Match each side of the book to unique resting positions and to both owner views. Read through empty order history pages. Refuse an active worker or any change to the matching state, a live order or a bystander across KEEP."
+assumptions = ["Eight live orders, two owners, one unrelated sibling and two older orders (closed and replaced). Two physical requests per history page. One discrepancy in the source or successor. Predetermined edge balances, times and price levels. Source and successor observations are stable within each scan."]
+
+[[check]]
+name = "inventory"
+kind = "model"
+claims = ["SameInventory"]
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverRestored","--witness","NeverPartial","--witness","NeverConverted","--witness","NeverReplacement","--witness","NeverEmpty","--witness","NeverOlder","--witness","NeverMissing","--witness","NeverDuplicate","--witness","NeverSibling","--witness","NeverHidden","--witness","NeverOrphan","--witness","NeverMixed","--witness","NeverLateGap","--witness","NeverBystander","--witness","NeverMatch","--witness","NeverRepriced"]
+
+[[check]]
+name = "inventory-Join"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Join.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Order"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Order.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Owner"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Owner.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Newest"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Newest.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Worker"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Worker.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Converted"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Converted.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Placement"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Placement.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Drift"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Drift.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-History"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-History.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "inventory-Cursor"
+kind = "control"
+claims = ["SameInventory"]
+violation = "SameInventory"
+command = ["{cli}","model","check","--target","ic","--model","proof/OrderInventory.tla","--config","proof/Inventory-Cursor.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

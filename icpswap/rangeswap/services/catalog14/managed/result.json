@@ -1,0 +1,48 @@
+{
+  "market": {
+    "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "baseline": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2",
+    "paid": 128,
+    "ledgers": 128
+  },
+  "before": {
+    "cached": 64,
+    "refused": [
+      65,
+      128
+    ],
+    "fills": 2,
+    "saved": 1,
+    "staged": 1,
+    "followers": 64
+  },
+  "after": {
+    "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+    "retained": 64,
+    "registered": 128,
+    "oldClient": 128,
+    "pageMax": 64,
+    "emptyBeforeLast": 127,
+    "fills": 3,
+    "saved": 3,
+    "registryExamined": 128,
+    "direct": 4,
+    "retired": "267",
+    "net": [
+      2997,
+      2996
+    ],
+    "replayPaid": false,
+    "visibleAlice": [
+      1,
+      64
+    ],
+    "visibleBob": [
+      2,
+      3
+    ]
+  },
+  "alteredCasesRejected": 6
+}

@@ -1,0 +1,48 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeTrustView"
+property = "The public list is exactly the controller-approved foreign ledger set. Revocations are visible, revisions track effective mutations and cycle reads accept no attached cycles."
+assumptions = ["Two reusable slots, three eligible foreign principals, five invalid principal classes, four actor roles, up to four effective mutations, one final observation and zero or seven offered cycles. Membership is independent of slot order. No generation arithmetic overflow in the model."]
+
+[[check]]
+name = "trust"
+kind = "model"
+claims = ["SafeTrustView"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TrustView.tla",
+           "--tlc-jar", "{tlc}", "--witness", "NeverEmpty", "--witness", "NeverFull",
+           "--witness", "NeverRevoke", "--witness", "NeverReuse", "--witness", "NeverPaused",
+           "--out-dir", "{out}"]
+
+[[check]]
+name = "Sentinel"
+kind = "control"
+claims = ["SafeTrustView"]
+violation = "SafeTrustView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TrustView.tla",
+           "--config", "proof/Sentinel.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Retain"
+kind = "control"
+claims = ["SafeTrustView"]
+violation = "SafeTrustView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TrustView.tla",
+           "--config", "proof/Retain.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Privilege"
+kind = "control"
+claims = ["SafeTrustView"]
+violation = "SafeTrustView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TrustView.tla",
+           "--config", "proof/Privilege.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Accept"
+kind = "control"
+claims = ["SafeTrustView"]
+violation = "SafeTrustView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TrustView.tla",
+           "--config", "proof/Accept.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

@@ -1,0 +1,48 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Headroom"
+property = "After the legacy prefix, only admit funded or direct requests with space for all unfinished rows, background writes, position closes and protected exit attempts. Missing receipts stay reserved."
+assumptions = ["Two prefix rows, six ordinary rows, two protected exit attempts, one position and four policy writes. Each abstract funding generates at most four further records. The IC serializes decisions. An unknown can persist indefinitely. Separate integer bounds check concrete prices."]
+
+[[check]]
+name = "Normal"
+claims = ["Headroom"]
+kind = "model"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config", "proof/Normal.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverContinue", "--witness", "NeverFull", "--witness", "NeverBlocked", "--witness", "NeverTail", "--witness", "NeverPaid"]
+
+[[check]]
+name = "Debt"
+claims = ["Headroom"]
+kind = "control"
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config", "proof/Debt.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Reserve"
+claims = ["Headroom"]
+kind = "control"
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config", "proof/Reserve.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Fence"
+claims = ["Headroom"]
+kind = "control"
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config", "proof/Fence.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Slots"
+claims = ["Headroom"]
+kind = "control"
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config", "proof/Slots.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Release"
+claims = ["Headroom"]
+kind = "control"
+violation = "Headroom"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Capacity.tla", "--config", "proof/Release.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

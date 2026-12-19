@@ -1,0 +1,201 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "BreakerSafety",
+  "runner": "ced89e9ad5e80748bb6b5dae5e8b6d5cdaab08969d7d350decf7dabe180fdb43",
+  "model": {
+    "config": "e174399d20be8c073ec2cd00310fe26de3522498fa9220de0842faa8c1745511",
+    "histories": 95,
+    "distinctStates": 288,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverBoot",
+      "NeverNormal",
+      "NeverConfirmed",
+      "NeverBand",
+      "NeverTTL",
+      "NeverRestart",
+      "NeverReplacement",
+      "NeverRepeated",
+      "NeverFlip",
+      "NeverTooEarly",
+      "NeverFenced",
+      "NeverStale",
+      "NeverOverlap",
+      "NeverGrid",
+      "NeverAnchor",
+      "NeverLimit",
+      "NeverExpired",
+      "NeverFuture",
+      "NeverUnknown",
+      "NeverOld",
+      "NeverFallback",
+      "NeverShared",
+      "NeverPending",
+      "NeverAlarmEdge",
+      "NeverWarning",
+      "NeverReset",
+      "NeverTrap",
+      "NeverRetry"
+    ],
+    "modules": {
+      "Breaker": "43052aa917c9548942c484438d8c84bc644f218a09511d835cd4183c3ccd1e66",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "applied": {
+      "config": "7e79c77faa4a186b25de55449a0e36423c9d0d3153c7545a1cf23d72a5d34afc",
+      "refuted": "BreakerSafety",
+      "steps": 4
+    },
+    "bypass": {
+      "config": "dda00edead7496cada5f16f50480ba83da55468e89d18de630c6b8704cf60747",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "close": {
+      "config": "067f572fc884ba5d69b2f16dd79ad5fca11d654996aaa064122e9e8ff448c64f",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "dispatch": {
+      "config": "fc6c655c51809d3c7882803d98a1bec35075aeeda7e4e04c226f8dd691d4a6f0",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "early": {
+      "config": "7db40e2772f40c3486980aa0d55688988822c5e34a3acc278815d7d85126f14e",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "earlyClock": {
+      "config": "94be7ef93351a131233df1527cd32096650415fd86e708538e762da2aca0b338",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "earlyFence": {
+      "config": "d404f4f4ebaf9cb1659453c087bf3ce3e2ae1ec25b83239c6e8673be78549950",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "earlyPrice": {
+      "config": "71a7ee52da2af7f4e42b818d6a917dffd10420470cea779e92cad141f0bdf7be",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "equalAlarm": {
+      "config": "3d6417d9b6aeb8777ab10937f20ce8826fd095d7d91f4b6afa2afbfc61bdd830",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "fence": {
+      "config": "1e166bafb5c31aac7b7fecfa6e5e0ad39b1db61ab175305c97a4b075b2f98895",
+      "refuted": "BreakerSafety",
+      "steps": 3
+    },
+    "flip": {
+      "config": "b407bc8a6f6b7ce9d15c3ceae69ef9a1421fbb1789147a40e865a0e6088e6bc6",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "floorAlarm": {
+      "config": "c888cf1c09c43510b840fd4fd45e87e62bbd9cddeb3035814e022c69ca7601a7",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "futureMinute": {
+      "config": "2915c6b446092de52e3d7e9f922790932d4d5b0ec35229c1338ea9334c9ef232",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "genesis": {
+      "config": "9c752f685a0057d4d015141e113e665bff110134c3cb34a76c9921a75580489c",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "longTTL": {
+      "config": "af3d410bed5b5dd0140997e7ddbde36edda39fddd88d49e13c1e3cc7069e3f87",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "noFallbackBreaker": {
+      "config": "a1e9e0ac62d07bb08f965e3eb004108116df76680d65dac0a0e63eac255ea483",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "oldAnchor": {
+      "config": "f385a1b642999223c3c987b40b100628c7bedbe33973340258b6b3161b99ae5c",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "original": {
+      "config": "57c2e6a3b4a1437ed7b33862b807e717a274bd59732b2b1261cffd5f0c007ca3",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "receipt": {
+      "config": "4fd8bb1ef29314c4d1d02ccd28195e37db3ebcb412da73dc0733ff7415bcdc7d",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "restamp": {
+      "config": "d2e706f678c30a23e3a7778b8951fbeb9fbeb4a64fc12c7dc610e70a8ddb0f5f",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "rewind": {
+      "config": "0addef67dee4561da4e541e01e35f61795e9e58a4b8c3e41e522cdf9a0f1e416",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "same": {
+      "config": "120d04b6c2ffe864ed43214833387fcfc86606c5751d089010e27faee466d4c7",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "sample": {
+      "config": "7762d0a1bdd4f470b8fb24929df0a97be790c0ed87d281bb0b3304532db80a71",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "sampleAnchor": {
+      "config": "801f68c178502cac40a0e3d10d9ad2072e2b1f0559f193378c4bf59034b06814",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "shortAge": {
+      "config": "2d5db8ffe5600c6ec1f4660132e129a7a529ae825ff8e21c08037d2d6db7a3f1",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "shortTTL": {
+      "config": "528de872b1657b2a284461a23655e4e227c30aaad9589ac41bdddfd394da65a5",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "small": {
+      "config": "a8264ac5f5b97e02da1d7807b7e8d34ac6fb6c05e3b0f7fc171e8163cab8c905",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "trap": {
+      "config": "c53bd96d3a6d14ed85c98c8a7789089e78862ca1a023817611184dbe221343d7",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    },
+    "unknownMinute": {
+      "config": "8591c4616a9dd96d15db04265cc553ecf4b321c5c3d62363b1ad15007beb869b",
+      "refuted": "BreakerSafety",
+      "steps": 1
+    },
+    "wall": {
+      "config": "9264c22e7a6619bad1aad060d3a92a2f4c7188426428270845e32b861cf929cd",
+      "refuted": "BreakerSafety",
+      "steps": 2
+    }
+  }
+}

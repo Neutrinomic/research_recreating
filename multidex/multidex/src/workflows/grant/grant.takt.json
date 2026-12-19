@@ -1,0 +1,16 @@
+{
+  "FormatVersion": 1,
+  "Workflow": {"Id": "multidex.grant", "Version": 1},
+  "Modules": {"M": "./memory/v1", "O": "./Operations"},
+  "Types": {"Memory": "M.Memory", "Data": "M.Progress", "Error": "M.Error", "Operations": "O.Operations"},
+  "Progress": ["Claim"],
+  "StartAt": "Post",
+  "States": {
+    "Post": {
+      "Type": "Local", "Handler": "ops.post",
+      "Input": "Claim", "Output": "Claim",
+      "Capabilities": ["Read", "Dispatch"], "Next": "Posted"
+    },
+    "Posted": {"Type": "Succeed", "Input": "Claim"}
+  }
+}

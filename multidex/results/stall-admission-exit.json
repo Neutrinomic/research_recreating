@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 6593,
+    "path": "/srv/shared/exptemp_multidex/exchange/target/admission-exit.OfXOtiiF/verification/admission-exit.mjs",
+    "sha256": "c66e13faf8f5ef38bd56168a30399d19e1731f8677dcea3d6e7839a60085ccc9"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "artifact": {
+    "bytes": 566454,
+    "path": "/srv/shared/exptemp_multidex/exchange/artifacts/stall/exchange.manifest.json",
+    "sha256": "21efff2ea49b40d30359a9546f635f32f01b2507a1cdc3f5ef15c6e3bb9dce26"
+  },
+  "assertionsPassed": true,
+  "ticks": {
+    "submitted": 133,
+    "asynchronous": 0,
+    "completed": 0
+  },
+  "installedWasmSha256": "a1d8c7d45f73f12dc46a7c34bdc6d61488f8f2c14f4b62f154a01b32635d668f"
+}

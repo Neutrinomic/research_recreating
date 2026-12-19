@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "runner": "27da189ff15fbfc3dff8441ef6f6eaafb41b2e67421b11c8351c13b8ae9d37b4",
+  "inputs": {
+    "pocket-ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "cdk-rsx": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c",
+    "scenario.mjs": "7ffb7bb33e77e50728e1c1a07e8d37db75e9167e7507a26e9897756941eea8d0"
+  },
+  "modules": {
+    "services/index/test": "b47a7843d7f4df87a35632a60c278fbc11327a38eac26204610e4e871e5a5439",
+    "services/registry/test": "8a01d84fe2cf6e7d6c6fbd40cc4eed9fd2e17eeae30dc0b6ce17649751b0d512",
+    "test": "6df784ec4bcf5d8de588beda5e7c08704915f1d8d3fb234a336abddce8efc460"
+  },
+  "images": {
+    "index/catalog-growth-v1/build/catalog.manifest.json": {
+      "manifest": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62",
+      "wasm": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+    },
+    "index/catalog-growth-v2/build/catalog.manifest.json": {
+      "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+    },
+    "candidate14/rangeswap.manifest.json": {
+      "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+      "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369"
+    },
+    "reg14-strict/final/build/registry.manifest.json": {
+      "manifest": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+      "wasm": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf"
+    }
+  },
+  "report": "3d290d2a9efdd0cd30246f258ebb742d0b1b95386f64ccc3effacf08a1058a6b",
+  "log": "7c27b33759f133eaf4d34136992c543035be6f85a86dfff55428fc2e8d254375",
+  "observed": {
+    "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "creations": [
+      "10",
+      "15"
+    ],
+    "limits": [
+      "3064384",
+      "5161536"
+    ],
+    "revisions": [
+      "11",
+      "15",
+      "17"
+    ],
+    "initial": [
+      "1",
+      "2",
+      "3"
+    ],
+    "saved": "3",
+    "adminChanges": 3
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "inputs": {
+    "recheck.py": "afd1a6ed413c8cdce231dde39ed1cdcaf7a2b2d7df18919333f247822ce8f5c0",
+    "proof/HoldAcrossKeep.tla": "e88b393248e99d2e9ccff0cdfb902844fa729f6c29d0b11c76248b0d386a753d",
+    "proof/hold-Drop.cfg": "e9c22ec9dfcc23868d5129605f75e406e33743b89fd4e0b1809065b7f0375c47",
+    "proof/hold-Rebind.cfg": "83410e6b6b002ccb1015eb2efa142fd2a4c389ef0d53c1b82b2c40e80f37c088",
+    "proof/hold-Resend.cfg": "81b1f4504c781b0fc07ca55cf23b202e250b87c40488dab0b0c9cd4bc18fcc4b",
+    "proof/hold-Timeout.cfg": "718c819608c5483d6241983e1f8f4c5a4dc03780d00721b704636f639f0b3767",
+    "proof/hold.cfg": "c482263366095e52a5e11a4d8cdb8557a5bbb913d9a613f20cbc7ed0a6e519fb",
+    "proof/verification.toml": "88ff08e618bb64e81c38cb41e00b3910642a83d390251a7f106185373ca742a0"
+  },
+  "vault": "3f59717fee632c35b26c5e46741418d3b0169f4d49f4ef06682c0d27fe015407",
+  "guarded": {
+    "model": "b47b0b9b8c6db047df9da6c62970782c1af03d9d4896db74ceb85d95019761a9",
+    "status": "inductive",
+    "checks": {
+      "initial": "sat",
+      "initialStep": "sat",
+      "base": "unsat",
+      "enabled": "sat",
+      "inputCoverage": "unsat",
+      "preservation": "unsat",
+      "guarantee:Frame": "unsat",
+      "consequence": "unsat",
+      "path:Partial,Other,Cross": "sat"
+    },
+    "adaHold": [
+      0,
+      985,
+      985,
+      985
+    ],
+    "boHold": [
+      0,
+      0,
+      7,
+      7
+    ],
+    "inventoryChange": 0
+  },
+  "altered": {
+    "model": "27700ba45b16660bc096f7d88cd54d386ce431da96f89872f9fc0e69c19f6e1b",
+    "status": "refuted",
+    "checks": {
+      "initial": "sat",
+      "initialStep": "sat",
+      "base": "unsat",
+      "enabled": "sat",
+      "inputCoverage": "unsat",
+      "preservation": "sat",
+      "guarantee:Frame": "sat",
+      "consequence": "unsat",
+      "path:Partial,Other,Cross": "sat"
+    },
+    "adaHold": [
+      0,
+      985,
+      985,
+      985
+    ],
+    "boHold": [
+      0,
+      0,
+      7,
+      6
+    ],
+    "inventoryChange": 1
+  },
+  "keep": {
+    "states": 25,
+    "witnesses": {
+      "NeverRestored": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep"
+      ],
+      "NeverPaidReplay": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep",
+        "Register",
+        "DenyOther",
+        "Resume",
+        "Paid",
+        "Retry"
+      ],
+      "NeverUnpaid": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep",
+        "Register",
+        "Resume",
+        "Lost",
+        "Retry"
+      ],
+      "NeverHidden": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep",
+        "Register",
+        "Resume",
+        "Lost",
+        "Retry"
+      ],
+      "NeverVerified": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep",
+        "Register",
+        "Resume",
+        "Lost",
+        "Verify",
+        "Retry"
+      ]
+    },
+    "controls": {
+      "hold-Drop": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep"
+      ],
+      "hold-Rebind": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep"
+      ],
+      "hold-Resend": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep",
+        "Register",
+        "Resume",
+        "Paid",
+        "Retry"
+      ],
+      "hold-Timeout": [
+        "Reserve",
+        "BadFee",
+        "Pause",
+        "Keep",
+        "Register",
+        "Resume",
+        "Lost"
+      ]
+    },
+    "implementation": "unresolved",
+    "qualified": false
+  }
+}

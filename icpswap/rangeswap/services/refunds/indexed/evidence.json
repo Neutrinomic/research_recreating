@@ -1,0 +1,81 @@
+{
+  "scope": "Indexed original-owner retirement refund on candidate 11. Offline bounded tests only. No disposal, full-size installation, guaranteed settlement or live network operation.",
+  "tools": {
+    "node": "24.22.3",
+    "cdk-rsx": "0.1.5",
+    "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "proof": {
+    "report": "target/checked/report.json",
+    "sha256": "b63564082ea829709b96bcae72bc56f6c0c3d29a5a0d4e15ba7d502898a9fdb3",
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "claim": "Only a completed, revision-pinned retired inventory and exact owner consent can authorize one guarded refund of spendable credit. Missing evidence cannot authorize another payment.",
+    "assumptions": [
+      "One owner, one selected leg, two scan segments, one concurrent change and one durable attempt. A later journal recovery checks the matching original operation. Scale, retry after definitive release and ledger delivery are independent tests. No progress guarantee."
+    ],
+    "distinctStates": 36,
+    "witnesses": [
+      "NeverPaid",
+      "NeverHeld",
+      "NeverPosition",
+      "NeverDust",
+      "NeverTail",
+      "NeverStale",
+      "NeverPending",
+      "NeverLost"
+    ],
+    "checks": {
+      "normal": "bounded",
+      "tailfault": "fault-detected",
+      "identityfault": "fault-detected",
+      "dustfault": "fault-detected",
+      "holdfault": "fault-detected",
+      "consentfault": "fault-detected",
+      "stalefault": "fault-detected",
+      "retryfault": "fault-detected",
+      "dependencies": "app-command-passed",
+      "client": "app-command-passed",
+      "scale": "app-command-passed",
+      "candidate11": "app-command-passed"
+    }
+  },
+  "nodeTests": 4,
+  "generated": {
+    "source": "Synthetic DTOs",
+    "owners": 4096,
+    "operations": 1075536,
+    "positions": 10000,
+    "heapLimitBytes": 39845888,
+    "outcome": "Generated owner inventory verified 1089632 rows 68102 pages 34 chunks, final position 10000n heap limit 39845888"
+  },
+  "installed": {
+    "report": "target/checked/candidate11.json",
+    "reportSha256": "89d2773f40097cf5c4be2150114a5087ab971acdba7c74e3da5163a49282311e",
+    "artifactSha256": "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64",
+    "installedWasmSha256": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "status": "PASS",
+    "outcome": "Indexed owner retirement passed 11 inventory pages, 81 positions, stale rejection, ambiguous 1000 gross recovered once, dust 2n retry and both assets paid"
+  },
+  "sha256": {
+    "client.mjs": "b085f80993bc28710c3836332659fa9b031b24dc4871fc579b9f13378310bf50",
+    "client.test.mjs": "63763e10384dc55f374dbb9006d1a013bc30ac00cab0510818eb695e53bd2281",
+    "inventory.mjs": "9ce414f331e9e08120b099797aa89d01d1f76e442e8404f3862b80fb5759ae0e",
+    "package-lock.json": "f78ea115f8e1b842722ae66c4ea58ee78b81da9838c5b59749403c347c2c4204",
+    "package.json": "be665b78675c3ada7ea422f0c9e67d2ea207177f8fafe9118e81ebcbfe06668d",
+    "proof/ConsentFault.cfg": "4ddbda6203d8052106a6bba1cf8c141f4b42bb5aeb48c0883679b6a39431d617",
+    "proof/DustFault.cfg": "6a316127e2717f9c15786015a413fa9a9ae27613faf63c6ef69c46efc422e30f",
+    "proof/HoldFault.cfg": "c0152bc7037b785dec4c14631e1bc5b714baa2411e53db679b6e3a3a2c8ca399",
+    "proof/IdentityFault.cfg": "8eed910edc420c46bddfb37247d8e4dac13ad4f84969539c3ca31c78572f68ce",
+    "proof/IndexedRefund.tla": "4d381a125d635016c41d8ada2824385b8e1c32ba8ca0c4b2a0dc04e81f92242d",
+    "proof/Normal.cfg": "d19806dc03f728babeca0675403f3659fdf649077f538282145168dd26cc6c9e",
+    "proof/RetryFault.cfg": "bd9a4e4213138bf73f1e186945e48b86773f519c6d9dc11303e05b1b233dfc6b",
+    "proof/StaleFault.cfg": "6614d794c861c04440dd59de184b9753514b63adc08ca48dda53381f5b564b29",
+    "proof/TailFault.cfg": "e7ad5d1228e8705049ce060fe0c59fb570b6fbe3f05e5ddc0ef3fb743feb846c",
+    "proof/dependencies.sha256": "e80d6d197f789092a0a9b91226e674fe66b774f165b102b33405c31ce83f90a3",
+    "proof/verification.toml": "ba0789823d39793115e8e98c8514d9cf1f2be7a2f90175386b36bc0300d17123",
+    "scale.mjs": "ff26ab71ac32a13215c74d60bef8932d269ba8620e7dc75f24b7d2490abfefd3",
+    "scenario.mjs": "b5fa9e8876ada53006c406e5a87d89006768f4d4539d3f7c1e87cfe66d92a7fd"
+  }
+}

@@ -1,0 +1,76 @@
+version = 1
+inputs = ["proof", "runner.mjs", "recovery.mjs", "inventory.mjs", "refunds.test.mjs", "scenario.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeRefunds"
+property = "Each retired-pool payment requires current owner consent and can pay at most once despite interruptions. Only a definitive refusal permits another attempt."
+assumptions = ["Two sequential assets, one owner, one operator, at most two attempts per asset, an honest ledger and exclusive local journal. A revision pins a reviewed snapshot, not an atomic compare-and-swap at the remote pool."]
+
+[[check]]
+name = "refunds"
+kind = "model"
+claims = ["SafeRefunds"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Refunds.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverInterrupted", "--witness", "NeverRetried", "--witness", "NeverAmbiguous",
+           "--witness", "NeverRefused", "--witness", "NeverCompleted", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-RetryUnknown"
+kind = "control"
+claims = ["SafeRefunds"]
+violation = "SafeRefunds"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Refunds.tla", "--config", "proof/RetryUnknown.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-AllowOperator"
+kind = "control"
+claims = ["SafeRefunds"]
+violation = "SafeRefunds"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Refunds.tla", "--config", "proof/AllowOperator.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-IgnoreRevision"
+kind = "control"
+claims = ["SafeRefunds"]
+violation = "SafeRefunds"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Refunds.tla", "--config", "proof/IgnoreRevision.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "SafeExitRecovery"
+property = "Restore only an authorized fee refusal. A new withdrawal needs a fresh review. Late staging uses a separate identity and a verified receipt."
+assumptions = ["One authenticated owner and one original retired pool. A withdrawal has either a final fee refusal or unknown delivery. One independently authorized staged return. Honest ledger verdicts and evidence."]
+[[check]]
+name = "recovery"
+kind = "model"
+claims = ["SafeExitRecovery"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitRecovery.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverRestored", "--witness", "NeverRepriced", "--witness", "NeverNewExit",
+           "--witness", "NeverIndependent", "--witness", "NeverHeld", "--witness", "NeverStageRefused", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-AssumeRefused"
+kind = "control"
+claims = ["SafeExitRecovery"]
+violation = "SafeExitRecovery"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitRecovery.tla", "--config", "proof/AssumeRefused.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-AutoConsent"
+kind = "control"
+claims = ["SafeExitRecovery"]
+violation = "SafeExitRecovery"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitRecovery.tla", "--config", "proof/AutoConsent.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-TrustHint"
+kind = "control"
+claims = ["SafeExitRecovery"]
+violation = "SafeExitRecovery"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/ExitRecovery.tla", "--config", "proof/TrustHint.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "journal"
+kind = "custom"
+claims = ["SafeRefunds","SafeExitRecovery"]
+command = ["node", "--test", "refunds.test.mjs"]
+

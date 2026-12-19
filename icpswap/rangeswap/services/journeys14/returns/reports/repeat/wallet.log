@@ -1,0 +1,9 @@
+2021-05-06 19:21:10.004000310 UTC: [Canister xt7th-zt777-77777-aaaca-cai] [spawn] create_canister(cycles_for_canister_creation=5000000000000)
+2021-05-06 19:21:10.004000312 UTC: [Canister xt7th-zt777-77777-aaaca-cai] [spawn] create_canister() = Ok(CanisterIdRecord { canister_id: xu6vt-ul777-77777-aaacq-cai })
+2021-05-06 19:21:10.004000312 UTC: [Canister xt7th-zt777-77777-aaaca-cai] [spawn] install_code()
+Wallet verified DFINITY block 3 before and after archive delegation for retired-pool recovery
+2021-05-06 19:22:10.005000225 UTC: [Canister x24y3-p3777-77777-aaadq-cai] [spawn] create_canister(cycles_for_canister_creation=5000000000000)
+2021-05-06 19:22:10.005000227 UTC: [Canister x24y3-p3777-77777-aaadq-cai] [spawn] create_canister() = Ok(CanisterIdRecord { canister_id: wqt2b-nl777-77777-aaaeq-cai })
+2021-05-06 19:22:10.005000227 UTC: [Canister x24y3-p3777-77777-aaadq-cai] [spawn] install_code()
+Wallet verified DFINITY block 3 before and after archive delegation for ordinary staged funding
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys14/returns/target/run.sLYohfdx/wallet.json

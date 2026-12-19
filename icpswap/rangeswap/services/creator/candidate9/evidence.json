@@ -1,0 +1,143 @@
+{
+  "scope": "J15 and J16 creator wallet using a fresh unseeded candidate9 pool, main9 registry and two local ICRC ledger fixtures on PocketIC.",
+  "tools": {
+    "node": "24.22.3",
+    "cdk-rsx-cli": "0.1.5",
+    "tlcJarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727"
+  },
+  "proof": {
+    "status": "checks-passed",
+    "qualified": false,
+    "implementation": "unresolved",
+    "design": "design-checked",
+    "checks": [
+      {
+        "name": "creator",
+        "status": "bounded",
+        "operator": "SafeCreator",
+        "distinctStates": 68,
+        "witnesses": [
+          "NeverActivated",
+          "NeverRepriced",
+          "NeverStale",
+          "NeverPending"
+        ]
+      },
+      {
+        "name": "repricing",
+        "status": "fault-detected",
+        "operator": "SafeCreator"
+      },
+      {
+        "name": "noqueue",
+        "status": "fault-detected",
+        "operator": "SafeCreator"
+      },
+      {
+        "name": "noapproval",
+        "status": "fault-detected",
+        "operator": "SafeCreator"
+      },
+      {
+        "name": "consent",
+        "status": "bounded",
+        "operator": "BoundConsent",
+        "distinctStates": 576,
+        "witnesses": [
+          "NeverCold",
+          "NeverIssue",
+          "NeverCreate",
+          "NeverReturn",
+          "NeverRecover",
+          "NeverPrivateRefusal",
+          "NeverExpiredPrice"
+        ]
+      },
+      {
+        "name": "consent-projection-fault",
+        "status": "fault-detected",
+        "operator": "BoundConsent"
+      },
+      {
+        "name": "consent-leak-fault",
+        "status": "fault-detected",
+        "operator": "BoundConsent"
+      },
+      {
+        "name": "consent-rewrite-fault",
+        "status": "fault-detected",
+        "operator": "BoundConsent"
+      },
+      {
+        "name": "consent-dispatch-fault",
+        "status": "fault-detected",
+        "operator": "BoundConsent"
+      },
+      {
+        "name": "pins",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "client",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "installed",
+        "status": "app-command-passed"
+      }
+    ]
+  },
+  "tests": {
+    "focusedPassed": 8,
+    "status": "PASS",
+    "assertionsPassed": true,
+    "ticks": {
+      "submitted": 144,
+      "asynchronous": 0,
+      "completed": 0
+    },
+    "approvedSubmissions": 12,
+    "methods": [
+      "move_funds",
+      "issue",
+      "return_code",
+      "create_pool",
+      "reconcile_at",
+      "reconcile"
+    ],
+    "observations": [
+      "Both ICRC-21 displays matched the original owner, ledger, pair, fee, expiry, ticket and price terms where applicable. All 12 submissions matched the exact previewed Wire method and bytes.",
+      "Rejected malformed previews, private previews for anonymous or foreign accounts and stale issuance pricing. Snapshots showed no changes to balances, allowance, ledger log, operations, passcodes or pool terms during previews.",
+      "Exercised staging and pull funding, unknown withdrawal with wrong and right block evidence, pending funding, dropped issuance and activation replies, repricing, disablement and competing creator refund.",
+      "Activated an empty pool with signed Q96 price. The creator could deposit in restricted mode while an unrelated user could not."
+    ]
+  },
+  "limits": [
+    "Two finite designs with separate assumptions and local installed observations. Universal correspondence, liveness and production readiness remain unresolved.",
+    "The wallet harness uses a test journal and a local consent adapter. Wallet integrations must preserve the reviewed bytes and separate ledger actions. The creator payload does not sign the pool address or module hash."
+  ],
+  "sourceSha256": {
+    "pins.json": "acb0e486227f029cdd566e6f5bdc1d3c2d27c9e2ac6d0f183b517be5e8d75ceb",
+    "proof/verification.toml": "7d9a25e6eb14446965f8877e0c6b5d8e2da3c7850aecb20c7295c6e8a4fef0b7",
+    "scenario.mjs": "1da4c383aa46b6752b0ff4c3f1c16236fa4feb90f8479d5ef1331a6f82c1cbf7",
+    "verify.mjs": "b35037e3230379efa18ed49c2d3b95e347cf39a130790ea475d968327a2a548d"
+  },
+  "artifactSha256": {
+    "../../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "../../../target/candidate9/rangeswap.manifest.json": "7ba3462efbcc6736a67d466938c75e592017e71d5a57757a5487ebe35d7255db",
+    "../../../target/candidate9/rangeswap.wasm": "b4104e864987658adf6e81c0fc3d064ceb98a5aad47c6dfc1b52448d0241dd9b",
+    "../../../target/registry/main9/build/registry.manifest.json": "1452f455b584e9ae28b108947f2b744d9a6ae48b394d08705e02cae4f962a271",
+    "../../../target/registry/main9/build/registry.wasm": "367b1b6557ff2bcec5f625540317693f1bb1559b5412d6b298781f7810d410bc"
+  },
+  "priorCreatorEvidenceSha256": "ccf7c4b2c7ce394a168b949e5bda00b5a58cc24332dda97ad68a1c4107a477fe",
+  "reportSha256": {
+    "../target/main9-design/report.json": "07079e126a66d3ce64de028d9c4e5db545a3608f6bf062a68a4351b749624e34",
+    "../target/main9-full/report.json": "46ee2052d5ec9b5a0189fcb30baa4a2270760adb7b47986e9da943c3caeb4621",
+    "../target/main9-full/installed.json": "f406c7ef16f8c489adc3fbb561c58c369f34e2ff4be94f4c26fe8333c33d2ddd",
+    "../target/main9-full/client.log": "aca8b52d2620964e7d565b19c5b515ed8c81d8467607ead6067afc3393fc2ada",
+    "../target/main9-full/installed.log": "9bbff33e4a93bb0b95e4ebbe26e0ba11efe5225ea4dd3faef30a7974cf266608",
+    "../target/main9-full/pins.log": "e4c04317b719e7773711d2c63f70f2b10d14a561856f03d690fbe9a937300240"
+  }
+}

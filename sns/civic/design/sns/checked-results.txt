@@ -1,0 +1,13 @@
+Module / distinct states / reachable witnesses / detected faults
+NeuronSplit 21152 19 6
+VotingRewards 462 5 7
+RewardMaturity 1258 7 7
+PortionExit 552 10 8
+SplitInheritance 3236 14 10
+RewardSchedule 563 8 6
+RewardBallots 3306 9 9
+PayoutAccount 328 14 10
+RetainCivic 110 5 5
+EarningExit 106 4 5
+MaturityQueue 3065 11 14
+11 models 34138 106 87

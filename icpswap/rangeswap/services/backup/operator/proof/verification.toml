@@ -1,0 +1,34 @@
+version = 1
+inputs = ["proof", "manifest.mjs", "retention.mjs"]
+
+[[claim]]
+id = "SafeRetention"
+property = "Only current authority can read or change the manifest. Logical retirement requires the current generation, an exact target and a newer retained revision of the same pool. Holds prevent retirement."
+assumptions = ["Two pools, four independently verified copies, one fixed hold, one pending confirmation, symbolic authorization and an atomic trusted head. No payload deletion or live restoration."]
+
+[[check]]
+name = "retention"
+kind = "model"
+claims = ["SafeRetention"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Retention.tla", "--tlc-jar", "{tlc}", "--witness","NeverDenied", "--witness","NeverStale", "--witness","NeverRetired", "--out-dir","{out}"]
+
+[[check]]
+name = "fault-SkipAuth"
+kind = "control"
+claims = ["SafeRetention"]
+violation = "SafeRetention"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Retention.tla", "--config","proof/SkipAuth.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "fault-IgnoreHead"
+kind = "control"
+claims = ["SafeRetention"]
+violation = "SafeRetention"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Retention.tla", "--config","proof/IgnoreHead.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "fault-IgnoreProtection"
+kind = "control"
+claims = ["SafeRetention"]
+violation = "SafeRetention"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Retention.tla", "--config","proof/IgnoreProtection.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

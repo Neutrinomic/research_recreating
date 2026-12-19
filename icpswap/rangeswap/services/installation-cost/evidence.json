@@ -1,0 +1,189 @@
+{
+  "scope": "Single-writer disposable PocketIC. Costs of registry and pool only.",
+  "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+  "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+  "scenario": "abaf1c8dba905084019802babdbdd230cc91e24beea236715b92c73d7c74a4a9",
+  "driver": "9346d9f609633ad96c0db36fbace70e6dfed9fef7be8560e040cf6d7397bfe42",
+  "releasesPerArm": 3,
+  "reference": "06160a706b1a96a2181b9954a7f6c473ac7d78279e82fd14b9bb1e4aa90b1f00",
+  "savedBytes": 8388608,
+  "measured": {
+    "pool": "10954000",
+    "registry": "12573652",
+    "total": "23527652",
+    "dailySaving": "214312500",
+    "breakEvenHours": 2.63
+  },
+  "controls": {
+    "retain": {
+      "mode": "retain",
+      "state": "retained",
+      "sent": 0,
+      "committed": false,
+      "stored": 8,
+      "activations": 1
+    },
+    "release": {
+      "mode": "release",
+      "state": "confirmed",
+      "sent": 1,
+      "committed": true,
+      "stored": 0,
+      "activations": 1
+    },
+    "extra": {
+      "mode": "extra",
+      "state": "refused",
+      "sent": 0,
+      "committed": false,
+      "stored": 9,
+      "activations": 0,
+      "reason": "parts"
+    },
+    "stale": {
+      "mode": "stale",
+      "state": "refused",
+      "sent": 0,
+      "committed": false,
+      "stored": 8,
+      "activations": 0,
+      "reason": "stale"
+    },
+    "allocated": {
+      "mode": "allocated",
+      "state": "refused",
+      "sent": 0,
+      "committed": false,
+      "stored": 8,
+      "activations": 1,
+      "reason": "allocated"
+    },
+    "poolPaused": {
+      "mode": "poolPaused",
+      "state": "refused",
+      "sent": 0,
+      "committed": false,
+      "stored": 8,
+      "activations": 0,
+      "reason": "paused"
+    },
+    "registryPaused": {
+      "mode": "registryPaused",
+      "state": "refused",
+      "sent": 0,
+      "committed": false,
+      "stored": 8,
+      "activations": 0,
+      "reason": "registry"
+    },
+    "changed": {
+      "mode": "changed",
+      "state": "refused",
+      "sent": 0,
+      "committed": false,
+      "stored": 8,
+      "activations": 0,
+      "reason": "registryVersion"
+    },
+    "unknown": {
+      "mode": "unknown",
+      "state": "refused",
+      "sent": 0,
+      "committed": false,
+      "stored": 8,
+      "activations": 0,
+      "reason": "unknown"
+    },
+    "overlap": {
+      "mode": "overlap",
+      "state": "confirmed",
+      "sent": 1,
+      "committed": true,
+      "stored": 0,
+      "activations": 1
+    },
+    "dropped": {
+      "mode": "dropped",
+      "state": "uncertain",
+      "sent": 1,
+      "committed": true,
+      "stored": 0,
+      "activations": 0
+    },
+    "missing": {
+      "mode": "missing",
+      "state": "uncertain",
+      "sent": 1,
+      "committed": false,
+      "stored": 8,
+      "activations": 0
+    }
+  },
+  "receipts": {
+    "retain-1": {
+      "report": "db07b25742ffb66dc0f25e60bede81cb788e7d8a45615558a43c9d912d43f36b",
+      "log": "61ae2cbb9d283b91e7f461150f647db13fe59c8eb460e15f8fa516172dbcf87f"
+    },
+    "retain-2": {
+      "report": "db07b25742ffb66dc0f25e60bede81cb788e7d8a45615558a43c9d912d43f36b",
+      "log": "f5fcb5e64438532aed000830ff158b0286993d6fab72552a2707bdeb0d636910"
+    },
+    "retain-3": {
+      "report": "db07b25742ffb66dc0f25e60bede81cb788e7d8a45615558a43c9d912d43f36b",
+      "log": "33f4338d5d583f4a3fe0b7be4d8469ad00a3afbbd6329761a24fbf85c139e7d4"
+    },
+    "release-1": {
+      "report": "f0dfaaf94ee86455228e5bcec1230caeda5e8fa2f5c3669f67510b1c342b9215",
+      "log": "cc3622e95653e397b1fa0a63af6177e20097346e57d14af817ac07106f1acaf5"
+    },
+    "release-2": {
+      "report": "f0dfaaf94ee86455228e5bcec1230caeda5e8fa2f5c3669f67510b1c342b9215",
+      "log": "da587026de9db3adb42a63feb738f6efb2f50fe5768916b9951a33773d84e633"
+    },
+    "release-3": {
+      "report": "f0dfaaf94ee86455228e5bcec1230caeda5e8fa2f5c3669f67510b1c342b9215",
+      "log": "5f5b7f422a4fbe2392a8ea4e313940d53fc467223200965e6da852d353fa999e"
+    },
+    "extra-1": {
+      "report": "452cfbcbc3c4106fa1e5287d86f7f154881720ffd5218feaab2d0fbe32786862",
+      "log": "8371cfe160f08af1e5e59ee7a2dfe570f30e5c1d7c74b02a891121601bcb349f"
+    },
+    "stale-1": {
+      "report": "a8b76b8bc9134746b8ef4bd67546076d832943cd2d9c075dddf9e1a0184ba216",
+      "log": "34a5f603dd0d67ebcd78e01954d086e136e4120f7384c517b35ea34d2f06d451"
+    },
+    "allocated-1": {
+      "report": "02118393c487a4c0903e7fb69ca3ba6d858d0a553ed9a10c283dd458bf23ef3a",
+      "log": "a443c24fc4044593887024ecab86a6a10044a08177ec5aef1d5353d85dd8d7fa"
+    },
+    "poolPaused-1": {
+      "report": "452cfbcbc3c4106fa1e5287d86f7f154881720ffd5218feaab2d0fbe32786862",
+      "log": "f5ac1a1737e272544dfbc12daa26fb60ccfa4670218f8a8362f97691fe85386a"
+    },
+    "registryPaused-1": {
+      "report": "1742e0667bb97c929c04f7e1260eff14c945ada12a6e22848814b47357d2710b",
+      "log": "be99c6df9256a13bfc4b81d26f6b8889746a60a71d125a120eebc930ba3804a8"
+    },
+    "changed-1": {
+      "report": "452cfbcbc3c4106fa1e5287d86f7f154881720ffd5218feaab2d0fbe32786862",
+      "log": "c4541147b4a40550acce42628f511480ac061036b6581df576557d2bdd159e9b"
+    },
+    "unknown-1": {
+      "report": "db07b25742ffb66dc0f25e60bede81cb788e7d8a45615558a43c9d912d43f36b",
+      "log": "884cfc3046114439b728362f2813c7f3151961ae3c48041006a9b62521b6c9e5"
+    },
+    "overlap-1": {
+      "report": "f0dfaaf94ee86455228e5bcec1230caeda5e8fa2f5c3669f67510b1c342b9215",
+      "log": "e0cbccd9e79e08c0b2a9e5f3f88a6bd6ce6747cccf46db4ae2887f29a1f95fe9"
+    },
+    "dropped-1": {
+      "report": "452cfbcbc3c4106fa1e5287d86f7f154881720ffd5218feaab2d0fbe32786862",
+      "log": "b400fad9bd18c6ff608853c9e8e22227c8e7dc5ab15a4144c8297c9f9faead1d"
+    },
+    "missing-1": {
+      "report": "a8b76b8bc9134746b8ef4bd67546076d832943cd2d9c075dddf9e1a0184ba216",
+      "log": "ea2fd2f3cd8a4149f97481b88a2681906356582bbc07291c4eb6dea7e717b06b"
+    }
+  }
+}

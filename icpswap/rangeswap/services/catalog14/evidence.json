@@ -1,0 +1,115 @@
+{
+  "scope": "Pinned local catalog runs. No universal correspondence or release qualification.",
+  "catalog": {
+    "ordinary": "861da8b0a0eafd8f78428a3a8ec2af8dc5d82d82013ba11d3230fddeb17ee2d8",
+    "upgrade": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+  },
+  "plans": [
+    {
+      "report": "services/catalog14/target/checked/report.json",
+      "sha256": "10b3231c8d4bdb238f7e9146cd24dc7a2ad940121ee2b684cd2c4dea0c322007",
+      "checks": 26,
+      "states": 1671,
+      "witnesses": 37,
+      "controls": 8
+    },
+    {
+      "report": "verification/catalog14/target/complete/report.json",
+      "sha256": "89219f457f2d57d37c2198d8e1853ac7fa86010e52481c3145ae09cd1aff254d",
+      "checks": 20,
+      "states": 8269,
+      "witnesses": 17,
+      "controls": 18
+    },
+    {
+      "report": "services/catalog14/wallet/target/checked2/report.json",
+      "sha256": "3baa21ae3ab2021b0c78eec081592d664851a35b302138e23641d7559a301571",
+      "checks": 15,
+      "states": 108,
+      "witnesses": 10,
+      "controls": 10
+    },
+    {
+      "report": "verification/catalog_sync/target/design/report.json",
+      "sha256": "ff31687fbeba8a33e9a39323a1cfcf0e6d59fd115922c4bb64e285f0ef3e7b7d",
+      "checks": 12,
+      "states": 549,
+      "witnesses": 12,
+      "controls": 11
+    },
+    {
+      "report": "verification/catalog_roster/target/final/report.json",
+      "sha256": "cd2ea247bead61f349f2438a375bc58359d303d2bbae7788a455172075d32bce",
+      "checks": 21,
+      "states": 25005,
+      "witnesses": 13,
+      "controls": 19
+    }
+  ],
+  "installed": {
+    "installed": "d2160709ed2d1e56706d1d53f3ced549d2d41aa0da07c029cb6da709eaa1424c",
+    "registry": "1e09d06974d8047e6e5e4882749506ac1b9f40ef37f452991fd9b79dfcda46b0",
+    "retention": "f15841360678137740ac0b74b9e29c9528aae0155b7b56712c3ae067296f7cb0",
+    "discovery": "c9b3113fecd1c4c0f858d5e596eaed57f4441825636707fa565096838f49b8ce",
+    "operators": "c93f527100aa08b37c6243c61cec55969578d104056549155ddf10f40e35ed01",
+    "wallet-consent": "9747549a890ef5f546f3965559386f620a456ee2bc2c5b38d78289f19213066b",
+    "wallet-keep": "92980dcedfc37a33c671aad20aff553e24a551f0c0af695f2167ff4ac4a77797",
+    "growth-installed": "facce733276ea74215e89bc0b57377f8d319799034191c3419242ecdaa53e9a3",
+    "reactor": "d2a1faec24070fa9a933a17533a25c2c0a6dcd274e2e4d74de4b2228178c73a8",
+    "wallet": "29055306bea19ae7feca4b85e8bb4e28c20fa253ae31fe94884fd5009f602171",
+    "managed": "c8eefb7856b5c44166d7a47e5da1ec90d64d9495f99701fc56e0bf6f45447654",
+    "continuity": "3d290d2a9efdd0cd30246f258ebb742d0b1b95386f64ccc3effacf08a1058a6b",
+    "sync": "ed1fe638c744b261753c2cbcc5f3ea932862d889843dc643d282bb96b58df19b",
+    "roster": "c7bb057c77d36d99a666eeb1b6119aa690e9c5a418b4d74bdf99d4fba2b77da8",
+    "rotation": "0cb9ef0a653eb4522b3f6912c749b0f4fcfacb92adda094f2dfbc829e6ee535e"
+  },
+  "reactor": {
+    "transactions": 9,
+    "positions": 2,
+    "fills": 4,
+    "partialResidual": 9031,
+    "catalogSaved": 4,
+    "reactorConfirmed": 4
+  },
+  "rotation": {
+    "before": "666",
+    "after": "668",
+    "reviewed": 128,
+    "missingBefore": 64,
+    "missingAfter": 0,
+    "excluded": 1,
+    "visited": 128,
+    "previewQueries": 1024,
+    "actions": {
+      "idle": 256,
+      "planned": 0
+    }
+  },
+  "pressure": {
+    "receipt": "86ea030bbc88d05e875dd867f0ef41447a38d12fe84f0d4af8ee03b62df799fa",
+    "heapBytes": 1842872320,
+    "localCycleDeltas": {
+      "publish": 58653482,
+      "restart": 65965374
+    }
+  },
+  "inputs": {
+    "round/target/current/run.log": "135d10642940aff2b7ca08df59bb1839100239208bb99c260ee9fe421374d8e3",
+    "roster/reader.mjs": "4d3f9ed8289cbc55d82e52424f203f25861f6152861ab2e9839ca62354430baf",
+    "roster/reader.test.mjs": "b5cca5674a91c6e52475c21e1c09e030dc44773bc0284163167bb8148f5937e4",
+    "roster/test/evidence.json": "b1dccf75e0fa6c2fa2a9abff3f0363b469d5cb5cb92632c47c60369844d409b6",
+    "build.py": "10413d2e9804b7cc42f159ac081b3f38f46f4515b527966259203eb8a22aaa1c",
+    "build_pressure.py": "a3c8a7bd023ea576dc0878b5bb5497b3ecca7b5276deaaa1c2ca873d8478c4bb",
+    "installed.sh": "b36a98f4411447c601ad9865ecfbcf61ba783213beb0e2287354078c3b5f66a1",
+    "sync/operator.mjs": "9d2629415bdc9dbe444ba0a13090f1def9c00d6e523fb1d36b9f30bbe5f350c0",
+    "sync/operator.test.mjs": "a213d037af410bce336b9c34728572529979b93798e2d9e86ee6e67c620179eb",
+    "sync/test/evidence.json": "8a9bc2ea2ab1cae4f141e7283a376f57dadbaea7942be22837b0f848dfb60519",
+    "profile/target/run.ykxkbPKF/measured.json": "ebbfda0e112193826cd3c98a99c40d67779f8ba74c299dec1b100dd7daba84db",
+    "archive/archive.json": "bb3a6765be1db83c96ab0d409cc9690dad6d56b741e9f743b7288c4adf3b272d",
+    "storage/target/run.SEjorRG8/measured.json": "132581acf6cddcb910eaa73b7de317a61c4e100127e5876827b363a73ff86f83",
+    "managed/result.json": "039c44e73150a86ed6c50f89a305eed6ba977c30372bfe7b30176a67b48101d4",
+    "continuity/evidence.json": "5dd75ae1b131dc989fd5840a3f7e72992b80c56c7318087a29fbdda45de24fd5",
+    "wallet/evidence.json": "aded98b8a230d2443e6bd475863dac908d44c684ce13c28089837b221ed5782b",
+    "pressure/target/run.MK1YoVUi/verified.json": "672a4b9a2be89f9111b2ec9f210bd0f3ab5830baf4317beb84e8bec3c1055df0"
+  }
+}

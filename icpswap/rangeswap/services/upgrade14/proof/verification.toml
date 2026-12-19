@@ -1,0 +1,354 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "PlanBound"
+property = "A changing target is fenced only under the admitted batch, task, caller, registry V5, approved upgrade pair and live source profile. Equal or newer targets are skipped. Overlap and stale observations are refused."
+assumptions = ["One candidate in a two-entry approved batch, one changed field before or after admission. The five edge labels match Rotation.tla. Release hashes, controller sets, order, identities and profile fields represent exact comparisons. Mode room is abstracted here and checked in RegisteredMode."]
+
+[[check]]
+name = "plan"
+kind = "model"
+claims = ["PlanBound"]
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverFresh","--witness","NeverLinked","--witness","NeverTrail","--witness","NeverSeries","--witness","NeverChain","--witness","NeverEqual","--witness","NeverNewer","--witness","NeverBusy","--witness","NeverStale","--witness","NeverCross","--witness","NeverBudget"]
+
+[[check]]
+name = "plan-caller"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-caller.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-governance"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-governance.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-registry"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-registry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-registryCode"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-registryCode.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-pool"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-pool.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-creation"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-creation.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-controllers"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-controllers.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-task"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-task.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-orderedTargets"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-orderedTargets.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-release"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-release.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-manifest"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-manifest.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-source"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-source.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-revision"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-revision.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-active"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-active.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-membership"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-membership.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-unresolved"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-unresolved.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-room"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-room.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-profile"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-profile.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-Stale"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "plan-Reinstall"
+kind = "control"
+claims = ["PlanBound"]
+violation = "PlanBound"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredPlan.tla","--config","proof/Plan-Reinstall.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id = "SameAccess"
+property = "A fence and mode restore preserve effective user access, including creator and role exemptions, across the full eight-bit policy counter."
+assumptions = ["One active pool, modes 0 to 2, all 256 mode counts, fixed roles and unblocked users. The caller does not change mode for an already paused pool. The initial counter is trusted."]
+
+[[check]]
+name = "mode"
+kind = "model"
+claims = ["SameAccess"]
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredMode.tla","--config","proof/Mode.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverLastOpen","--witness","NeverLastRestricted","--witness","NeverNoWrite","--witness","NeverCreator","--witness","NeverExemption","--witness","NeverFull"]
+
+[[check]]
+name = "mode-NoBudget"
+kind = "control"
+claims = ["SameAccess"]
+violation = "SameAccess"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredMode.tla","--config","proof/Mode-NoBudget.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "mode-Creator"
+kind = "control"
+claims = ["SameAccess"]
+violation = "SameAccess"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredMode.tla","--config","proof/Mode-Creator.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "mode-Exemptions"
+kind = "control"
+claims = ["SameAccess"]
+violation = "SameAccess"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredMode.tla","--config","proof/Mode-Exemptions.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id = "SerialPins"
+property = "Only a confirmed registration advances the batch. A stale revision, wrong registration or lost reply cannot authorize a second dispatch or exceed the V5 edit budget."
+assumptions = ["Two active targets with one approved package, serialized confirmations and honest V5 reads. Live registration models the exact V5 identity and pin. One independent edit or one drift in the profile can occur at any observation boundary. Base revisions are 21, 4094, 4095 and 4096. No eventual receipt is assumed."]
+
+[[check]]
+name = "serial"
+kind = "model"
+claims = ["SerialPins"]
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverDelayed","--witness","NeverLateConflict","--witness","NeverBoth","--witness","NeverReverse","--witness","NeverLast","--witness","NeverFull","--witness","NeverShort","--witness","NeverAmbiguous","--witness","NeverFalseIncrement","--witness","NeverConflict","--witness","NeverHashDrift","--witness","NeverMissingProfile"]
+
+[[check]]
+name = "serial-Original"
+kind = "control"
+claims = ["SerialPins"]
+violation = "SerialPins"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial-Original.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "serial-PartialBudget"
+kind = "control"
+claims = ["SerialPins"]
+violation = "SerialPins"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial-PartialBudget.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "serial-SkipFinal"
+kind = "control"
+claims = ["SerialPins"]
+violation = "SerialPins"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial-SkipFinal.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "serial-Continue"
+kind = "control"
+claims = ["SerialPins"]
+violation = "SerialPins"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial-Continue.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "serial-HashOnly"
+kind = "control"
+claims = ["SerialPins"]
+violation = "SerialPins"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial-HashOnly.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "serial-RevOnly"
+kind = "control"
+claims = ["SerialPins"]
+violation = "SerialPins"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial-RevOnly.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "serial-EarlyAdvance"
+kind = "control"
+claims = ["SerialPins"]
+violation = "SerialPins"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredSerial.tla","--config","proof/Serial-EarlyAdvance.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id = "GuardedKeep"
+property = "After fencing and draining, retain the exact stopped snapshot. Send KEEP and registration only once, verify both inventories and observe the exact live pin before reopening. Clean the snapshot only after verifying the restored pool."
+assumptions = ["One changing active pool from a supported path with an initially unpaused dispatcher. Journal writes are durable and single-writer. Inputs to the final check and the effect form an exclusive local administrative boundary. A call may commit even if the reply is lost. No-effect ambiguous outcomes stay unresolved. One external change can invalidate a step. Snapshot restore, management implementation, liveness and arbitrary host failure are outside the model."]
+
+[[check]]
+name = "keep"
+kind = "model"
+claims = ["GuardedKeep"]
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverComplete","--witness","NeverRecovered","--witness","NeverNoSnapshotReceipt","--witness","NeverNoKeep","--witness","NeverNoPin","--witness","NeverNoOpen","--witness","NeverNoDrain","--witness","NeverNoProfile","--witness","NeverAfterOpenDrift"]
+
+[[check]]
+name = "keep-EarlySnapshot"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-EarlySnapshot.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-NoIntent"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-NoIntent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-ResendKeep"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-ResendKeep.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-SkipAuthority"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-SkipAuthority.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-SkipCustody"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-SkipCustody.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-EarlyPin"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-EarlyPin.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-ResendPin"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-ResendPin.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-BlindPin"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-BlindPin.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-TrustReply"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-TrustReply.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-SkipProfile"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-SkipProfile.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-ResendOpen"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-ResendOpen.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-EarlyClear"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-EarlyClear.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-OtherSnapshot"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-OtherSnapshot.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "keep-ForgetDrift"
+kind = "control"
+claims = ["GuardedKeep"]
+violation = "GuardedKeep"
+command = ["{cli}","model","check","--target","ic","--model","proof/RegisteredKeep.tla","--config","proof/Keep-ForgetDrift.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

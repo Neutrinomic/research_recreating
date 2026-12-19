@@ -1,0 +1,168 @@
+{
+  "identity": {
+    "manifest": "c1265584c21080c7359e6533445953a37da613f5ca3aa17b7340d1ad95e1c18d",
+    "wasm": "69d57c17326a6efe5940ec40dccaa2eb17f1bd5f373e9f7189a316999cee2345",
+    "wire": "3b663d47f1a13dcabd259d55f16c9f026abdc0afcf0aa089c7625705d1841e96",
+    "localSources": 322,
+    "inputs": {
+      "verification/stages/decision_rollback.py": "1e86344cccee5fe0ea370d9b945c2951b90029bc0ca8a96edd6c3768b53e84c5",
+      "verification/paired/rollback.py": "8115651c824895ebeb1a943c7a7d3425abbd6ffc0cd4e50fb830e785fa3e3ee0",
+      "verification/route/probe.py": "6cd0625e71360c16720327aacab6f81f48ceb96b297c29afa56329e6e56201bc",
+      "verification/staging/API.md": "2c1b90ea13014612900b0e0098349a4623a08d4f99c896ecae2031c35df4c046",
+      "verification/staging/CONTRACT.md": "02d0f1f80c98ee1b58cdbd71806c5cd528406ca10c6018e02df9428aa4baf3a4",
+      "ledger-fixtures/release.json": "f3bc3cceb5f761cd426081f84d3b2720657d34d7157d4a7f7e3dbaee42564263",
+      "ledger-fixtures/pin.mjs": "42c1a45e30fa96745610554234cc779506c17523b46404d610054e7e8fce1512",
+      "verification/replace-trap.mjs": "ad7286c8f7a75932a2ba61f3d8bffb33bf3086eed34092ac1e13a2f982453610",
+      "verification/closure/rollback.py": "1bfbec2bc10c559ad3a394f2d17bd59072c71845fe037afc685793658bbe8ef6",
+      "verification/pools/rollback.py": "dd776f6a022d07a51c699ffdb2925e212f9fcf58930021202f2315dc8ce9d945",
+      "verification/replacement/INTEGRATION.md": "ec5e80202ce90b5333de47b09ce9bc1e14479125279b7b529507f7a033d34e1a",
+      "verification/replacementic/Replacement.tla": "c31b1c1277296ca9ae2da44e48cddc5849a052a6a7d6c707eecb56733413e8d5",
+      "verification/replacementic/summary.json": "dde635061b264e3416f5ed3cc07661ac473e8e1eeb1fd348f9161efb8ccb6797",
+      "verification/handles/rollback.py": "347f57ccbadcae39f1f17e8078b5dd48f4529ec0c2834aec4448256219cb6ce9",
+      "verification/replacements/rollback.py": "91c83c8de6156d4e6d48ccdffe794ec0be37529ba5acf1aa0710622ab277951b",
+      "verification/replacements/replace_rollback.py": "28eae40610b6fb707853e9b6cdfc3ef5a5d7e325298c81bd861f59bc7fd0e3f9"
+    },
+    "patches": {
+      "src/venue/replacement.rs": "11fd19433967a638b581cee952a8ba0f8410b09cd34fe20a12c378354ea38cb0",
+      "src/venue/mod.rs": "d29616792d59ab05f60bf71fe84edfa5d0da9a51c50083325b39270452a75744",
+      "src/venue/stage_api.rs": "7fc0f6f41a191d4d9141bebcbe68715c0ef39297b3ea5d50295e1d1bf55198d9",
+      "src/maker/api.rs": "2a9f4cebcd64141c8a10a63610b8bbf60d31515e444579b2795c3650194c083c"
+    },
+    "wrapper": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+  },
+  "runner": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "diagnostics": [
+    "LOCAL_REPLACE_PLAN",
+    "LOCAL_REPLACE_REFUSED",
+    "LOCAL_REPLACE_REJECTED",
+    "LOCAL_REPLACE_REPLY",
+    "LOCAL_REPLACE_ARCHIVE",
+    "LOCAL_REPLACE_SUCCESS",
+    "LOCAL_REPLACE_RECORDED"
+  ],
+  "builds": {
+    "baseline": {
+      "manifest": "bc13599c3b4edfbf5ca307a538f7bede7b5f38b54a49663d8085469d130a18ea",
+      "wasm": "8639192f37fcd56c0f8d2bf50fa44e43797bc056e381128ec26e5d7ef7090891",
+      "wire": "3b663d47f1a13dcabd259d55f16c9f026abdc0afcf0aa089c7625705d1841e96"
+    },
+    "candidate": {
+      "manifest": "dcaf41dad98d0d74e29e53b31f9e9abcda7d404817531322aad18ae988f7a695",
+      "wasm": "5b3cf1e28da1111ef269f83e2b567ac7b58bc009868c47f2255541c83181d4ab",
+      "wire": "3b663d47f1a13dcabd259d55f16c9f026abdc0afcf0aa089c7625705d1841e96"
+    }
+  },
+  "reports": {
+    "trap": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 11238,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.0sfw9xfl/staged-decision-run.6tseuheb/verification/stage-trap.mjs",
+        "sha256": "ad7286c8f7a75932a2ba61f3d8bffb33bf3086eed34092ac1e13a2f982453610"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "baseline": {
+        "bytes": 466181,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.0sfw9xfl/probe/artifacts/trap/exchange.manifest.json",
+        "sha256": "bc13599c3b4edfbf5ca307a538f7bede7b5f38b54a49663d8085469d130a18ea"
+      },
+      "stages": [
+        {
+          "step": 1,
+          "candidate": {
+            "bytes": 471481,
+            "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.0sfw9xfl/probe/artifacts/clean/exchange.manifest.json",
+            "sha256": "dcaf41dad98d0d74e29e53b31f9e9abcda7d404817531322aad18ae988f7a695"
+          },
+          "preflight": {
+            "baseline": {
+              "compiler": {
+                "identity": "ba62600451e9f5b5f3a0f1ded209387fbeea47eb5458707510a04a181a398c5c",
+                "raw": "ba62600451e9f5b5f3a0f1ded209387fbeea47eb5458707510a04a181a398c5c",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.0sfw9xfl/probe/artifacts/trap/exchange.manifest.json",
+              "wasm_sha256": "8639192f37fcd56c0f8d2bf50fa44e43797bc056e381128ec26e5d7ef7090891"
+            },
+            "candidate": {
+              "compiler": {
+                "identity": "ba62600451e9f5b5f3a0f1ded209387fbeea47eb5458707510a04a181a398c5c",
+                "raw": "ba62600451e9f5b5f3a0f1ded209387fbeea47eb5458707510a04a181a398c5c",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.0sfw9xfl/probe/artifacts/clean/exchange.manifest.json",
+              "wasm_sha256": "5b3cf1e28da1111ef269f83e2b567ac7b58bc009868c47f2255541c83181d4ab"
+            },
+            "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+            "status": "compiler-policy-match"
+          },
+          "check": "Seven traps preserved both wallets, the locked payout, funded pool, full book, replacement receipts, archive and Rechain tip. After KEEP one refusal and one placement left two archived parents and successor 129. All five ledger histories matched.",
+          "verified": true
+        }
+      ],
+      "ticks": {
+        "submitted": 75,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "control": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 56,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.0sfw9xfl/staged-decision-run.6tseuheb/verification/stage-control.mjs",
+        "sha256": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "artifact": {
+        "bytes": 585250,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/replacements/exchange.manifest.json",
+        "sha256": "c1265584c21080c7359e6533445953a37da613f5ca3aa17b7340d1ad95e1c18d"
+      },
+      "assertionsPassed": true,
+      "ticks": {
+        "submitted": 59,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "installedWasmSha256": "69d57c17326a6efe5940ec40dccaa2eb17f1bd5f373e9f7189a316999cee2345"
+    }
+  },
+  "observations": {
+    "trap": {
+      "refused": 6,
+      "successor": 129,
+      "archived": 2,
+      "receipts": 2,
+      "held": 5005000,
+      "locked": 501000,
+      "pooled": 25000000,
+      "free": 9995000,
+      "otherHeld": 126126000,
+      "commits": 2,
+      "ledgers": 5
+    },
+    "control": {
+      "refused": 6,
+      "successor": 129,
+      "archived": 2,
+      "receipts": 2,
+      "held": 5005000,
+      "locked": 501000,
+      "pooled": 25000000,
+      "free": 9995000,
+      "otherHeld": 126126000,
+      "commits": 2,
+      "ledgers": 5
+    }
+  },
+  "receiptSha256": "e57c07e1589969c2ba13cef4397c4ba80337c3c634dbc4df8fe2bdff41f3ba33"
+}

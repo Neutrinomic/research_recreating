@@ -1,0 +1,6 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+Caller-scoped history, refundable rights during an uncertain payout, withdrawal, realized surplus, recovery and refusal verified.
+Authenticated Rechain observations of pool role, order and mode changes. Later mode retained. 6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069
+MANAGER_CONTROLS {"revision":"79","batches":30,"results":[true,false,true]}
+Admin and validator separation, stale versions, controller drift, two-pool roles, orders, modes and retirement verified.
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-8u2evzp4/manager/report.json

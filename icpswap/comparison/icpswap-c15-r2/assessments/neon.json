@@ -1,0 +1,37 @@
+{
+  "name": "Neon",
+  "plan": "19c8ff0c89c4ff8a3eeb21d45e6356f6eff8c753d91b86a14869ebc46cd21b54",
+  "votes": {
+    "P": [
+      0,
+      3
+    ],
+    "V": [
+      0,
+      1
+    ],
+    "S": [
+      0,
+      2
+    ],
+    "D": [
+      0,
+      2
+    ],
+    "H": [
+      0,
+      2
+    ],
+    "U": [
+      0,
+      0
+    ],
+    "R": [
+      0,
+      2
+    ]
+  },
+  "formal": "RangeSwap supplies reproducible design models, including Z3 induction for payout conservation and vault isolation, plus finite TLA+ checks with witnesses and fault controls. I found no comparable formal artifacts in the reviewed ICPSwap tree. No claim reaches level 4 on the current builds. Code correspondence and a unified proof for the upgrade hold remain open.",
+  "other": "R1 uses checklists for 86 points, including 12 scored on the paired trade fixture. Some questions mirror RangeSwap’s design. The two benchmark scores miss ICPSwap’s smaller memory footprint, lower idle cost and flatter cycle growth in the sampled windows.",
+  "notes": "The original vault control spends Ada’s own reserve. The cross-owner Frame guarantee still passes under that mutation. The collector model carries credit through KEEP and creates the hold later. I found no single formal result that both preserves an existing payment hold across a receiver upgrade and prevents a second transfer. The earlier qualified traces do not apply to C15."
+}

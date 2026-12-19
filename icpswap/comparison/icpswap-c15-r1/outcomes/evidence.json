@@ -1,0 +1,70 @@
+{
+  "localOnly": true,
+  "sourceCommit": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+  "original": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+  "rewrite": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+  "pairedRuns": 2,
+  "orders": [
+    "AB",
+    "BA"
+  ],
+  "submittedTicks": [
+    404,
+    404
+  ],
+  "matched": 7,
+  "cases": [
+    "quote",
+    "minimumRefused",
+    "feeRefused",
+    "partial",
+    "withdrawal",
+    "claim",
+    "close"
+  ],
+  "unchanged": [
+    "quote",
+    "minimumRefused",
+    "feeRefused"
+  ],
+  "oracle": {
+    "liquidity": 1001550,
+    "used": 3020,
+    "fee": 10,
+    "gross": 2999,
+    "earned": 9,
+    "claim": 8,
+    "principal": 6009
+  },
+  "payouts": [
+    {
+      "case": "withdrawal",
+      "asset": 1,
+      "gross": 1000,
+      "chargedFee": 2,
+      "net": 998
+    },
+    {
+      "case": "claim",
+      "asset": 0,
+      "gross": 8,
+      "chargedFee": 2,
+      "net": 6
+    },
+    {
+      "case": "close",
+      "asset": 0,
+      "gross": 6009,
+      "chargedFee": 2,
+      "net": 6007
+    }
+  ],
+  "inputOffer": 4000,
+  "remainder": 980,
+  "failedMinimum": 3000,
+  "failedFee": 3,
+  "resultFile": "local-8f1fbwir/results.json",
+  "resultSha256": "9fe81dd0fe21a0cc85d45e60f523f19c44cc81403d1d9237dc6a0eb80bc010dd",
+  "planSha256": "5d3213e37a0f0e5034cb2f2c365530b88dc8691f11640b56faddddf3d832039b",
+  "scenarioSha256": "e146e05466c3b2aac96e915844d7def4f4dec2841370f707f05b6a8a77ed4a08"
+}

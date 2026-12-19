@@ -1,0 +1,167 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "TimeoutPolicySafety",
+  "runner": "882709539c0b898a917ac9b4d82b7c6208b0581c2f9272698b39be1969580d73",
+  "model": {
+    "config": "d2502f5400a37dac70b86063f656435933e3583ced702b0dc9c17c98913a161c",
+    "distinctStates": 202,
+    "outcome": "bounded",
+    "schedules": 48,
+    "witnesses": [
+      "NeverFresh",
+      "NeverFallback",
+      "NeverCancel",
+      "NeverLegacy",
+      "NeverLegacyLive",
+      "NeverTimeoutLate",
+      "NeverEarly",
+      "NeverLock",
+      "NeverTie",
+      "NeverEqual",
+      "NeverDisconnect",
+      "NeverFok",
+      "NeverFokFresh",
+      "NeverRotate",
+      "NeverGeneration",
+      "NeverShield",
+      "NeverPast",
+      "NeverBuy",
+      "NeverSell",
+      "NeverMissing",
+      "NeverTightBuy",
+      "NeverTightSell",
+      "NeverHigh",
+      "NeverLow",
+      "NeverTrap",
+      "NeverLost",
+      "NeverBusy",
+      "NeverCallback"
+    ],
+    "modules": {
+      "TimeoutPolicy": "fb053cc93af979380a379678bda6fcd41cfbe57f6dfa0c6f226c353a7aeb4d92",
+      "ICSystemTasks": "d82e9a9030e627b5ba0c360aa33a4df6c7af6eb6c9e07816741d06db4c60cd05",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f",
+      "ICInstall": "0b98d97cc0ab2aa44eaae357b5c63f18492ee96594a03af3ee47d6d5fc5b08ed",
+      "ICManagement": "60f964993ed77f2413c5be87ae5d3e2e02f6bd94d5a6970bbc467d0d8fdd3933"
+    }
+  },
+  "controls": {
+    "again": {
+      "config": "0e54b09266a79113cf4e3478206ba1a4d34b930c5c9736f6495c89428aa426e3",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "age": {
+      "config": "30e48e2fa0f69be71d503474c37e16fdfcd85d9f547e36b5ef5669aef40cbb61",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "amm": {
+      "config": "20722088117aa03cac3acd2adcaf9b648328b98ff8fbf740fd74d7de7f07ea3c",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "ceil": {
+      "config": "505caf952719a38c14fab0803308722854faa385edb61559e4182c67c6768906",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "consent": {
+      "config": "cfcea599d58a71da7f4fc49808c8c939ce76752f060e285d3bf69c66c5ea32d6",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "disconnect": {
+      "config": "e1d3a6e83954871093713fcd07694952f70d019916b3026c3db71d8621e68e6f",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "dispatch": {
+      "config": "47a4ff8d3e6f61a37386eeaf6dece5c02b05526a93c92869b758abdf5a167231",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "early": {
+      "config": "71ecf43bc036f4c6013f4e87b7ff0e879f706d95cf2f701fa1949c752c49079d",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "epoch": {
+      "config": "3a8b2a972e27c01cb7920b2bdb998165376a04a1c20a821c932b2427ce1aa16e",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "fee": {
+      "config": "0938bac1c6352ac36cfe1f851dbf15867b3fc0bdcf6bb9a9feab89e6489ca31d",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "floor": {
+      "config": "f2b8198bd6c83c20d0b69344a8ff6f0abc8b394ea6f30a39bf3ba8d041b9acf3",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "fok": {
+      "config": "fb3887a8fcb46c2c15184c31666b7a90c8993f918ccaa0296057118c2271e7d7",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "generation": {
+      "config": "f86789e24e00fbf6755f44470327291757fc73099055a9cd0f8f72d6122cb25e",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "hold": {
+      "config": "8bfd0b763052a3f22a3cef5b09f1abc4e57ce3bb9fe6961e92a4989df561b298",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "late": {
+      "config": "2176600d67e6c35d3525e08c9e70a93c6d1dde0279aab794137328982171b33f",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "lock": {
+      "config": "06ae446cad17bfb3cddee4784f7b89ba8b793f66cbfb411c7e6b3199684c86f4",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "mark": {
+      "config": "d7a048e2be8975b1355b7ed76ad95e19ee2e2a390de3794f32afd39b714029fe",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "rearm": {
+      "config": "47b1638c3b45e2dbdc64cfa934c61250035709d7330d1c87ce9a23c913a1d60b",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "rewrite": {
+      "config": "6c95610f6f8a454219d4927a815b1b3b79fe5fdebaf3c5e4e0bbcd658d5f56f8",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "seal": {
+      "config": "cd122317df615dbc51a3c08bd11226f41003eabc4de0aa10df88677a7e70bdad",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "self": {
+      "config": "5c6ff3adf0409d88548f42837f57638d1b6bed9632dd734faf66574d5aa60b8a",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "send": {
+      "config": "c315eeaa02f49ec14a482b1782a8ad08288ba61f7601d4930778151aa4ddc2ad",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "shield": {
+      "config": "12df64126efe47da291697df62ba024c8f9dc1671c562e8cf04ae39366fddfc6",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "skew": {
+      "config": "62d7f146824cd41150ee9c152226848f315b6da7afa27e3588f9141176bc3ff2",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "skip": {
+      "config": "635d4ab4736c5d044916e5e44fb7e19cc2cb3f0400468a8fd1b68928ffae5d15",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "tail": {
+      "config": "6543cd31bd961f9f254d7bb4b9fb622745cb793f959391a2915999fe01f06bbd",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "trap": {
+      "config": "378e10b728bcc676339c7e3692162ef6d9bbab45a9385ca22cf818217c666666",
+      "refuted": "TimeoutPolicySafety"
+    },
+    "wide": {
+      "config": "05a67141e246a494f4d0ac8f18f855433a34fd6796fd9b6f2d3fb80d0694f145",
+      "refuted": "TimeoutPolicySafety"
+    }
+  }
+}

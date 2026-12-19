@@ -1,0 +1,41 @@
+{
+  "regression": {
+    "archived_inputs": 752,
+    "checks": 120,
+    "fixture": "3a2fa00d4cdb4fc0bfbe745fb07280b5a55be75cab0349e0728187c745b4fd49",
+    "implementation": "unresolved",
+    "keepManifest": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+    "keepWasm": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "kinds": {
+      "build": 1,
+      "control": 72,
+      "custom": 1,
+      "installed": 30,
+      "model": 16
+    },
+    "linked_reports": 119,
+    "native": "bae75be0afc85eafb9b2bfa7740f955dfeba2e20580d0a8d1f5afd754538c504",
+    "nativePassed": 54,
+    "outputs": 19,
+    "proof_inputs": 202,
+    "report_sha256": "2272ccd306ce63bdfdc54976e686ad561821ecc4ad5fe940918c19bd891fe038",
+    "result": "archived bytes match pinned run",
+    "scenarios": 30,
+    "verifiedPrefixes": 42,
+    "wasm_sha256": "466806b71c64af66527e215192f37103ba304345f9bc288879a04454ba2d2db6"
+  },
+  "rotation": {
+    "checked": "34e4b449ab2e81b58a8abe582c2777b063fe5ddcdf61b5c98225d1ebd260331b",
+    "controls": 11,
+    "design": "886206bb3720331d75a1fad0bf94539a8b872cae1a34ddd67701ff3eac3ebc16",
+    "implementation": "unresolved",
+    "inputs": 47,
+    "logs": {
+      "arithmetic": "66f3a1940089be5716490aabf50e3afdb115bcc0575efbc5e90ebb2dbf127d98",
+      "pins": "fd036278cec8b3295023321c0cd17b45e57c9ae992573ed5b4e222bd45d7e626",
+      "release-graph": "69b367ed4244fa74519352cad7910e4f49ad7bcaef4428c9b27b42dac306a476"
+    },
+    "states": 2040,
+    "witnesses": 10
+  }
+}

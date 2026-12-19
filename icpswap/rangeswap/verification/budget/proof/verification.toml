@@ -1,0 +1,39 @@
+version = 1
+inputs = ["proof"]
+[[claim]]
+id="Budgeted"
+property="A budget can only show coverage on a matching observation that preserves exit and idle budgets."
+assumptions=["Operator advisory only, no authority or guaranteed throughput. Five units of liquid cycles, one unit each for idle allowance and planned work, two possible open operations at one unit each. Prices are illustrative."]
+
+[[check]]
+name="Good"
+claims=["Budgeted"]
+kind="model"
+command=["{cli}", "model", "check", "--target", "ic", "--model", "proof/Budget.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverReserve", "--witness", "NeverLimited", "--witness", "NeverCovered", "--witness", "NeverDrift"]
+
+[[check]]
+name="Total"
+claims=["Budgeted"]
+kind="control"
+violation="Budgeted"
+command=["{cli}", "model", "check", "--target", "ic", "--model", "proof/Budget.tla", "--config", "proof/Total.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name="Omit"
+claims=["Budgeted"]
+kind="control"
+violation="Budgeted"
+command=["{cli}", "model", "check", "--target", "ic", "--model", "proof/Budget.tla", "--config", "proof/Omit.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name="Stale"
+claims=["Budgeted"]
+kind="control"
+violation="Budgeted"
+command=["{cli}", "model", "check", "--target", "ic", "--model", "proof/Budget.tla", "--config", "proof/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+[[check]]
+name="Older"
+claims=["Budgeted"]
+kind="control"
+violation="Budgeted"
+command=["{cli}", "model", "check", "--target", "ic", "--model", "proof/Budget.tla", "--config", "proof/Older.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

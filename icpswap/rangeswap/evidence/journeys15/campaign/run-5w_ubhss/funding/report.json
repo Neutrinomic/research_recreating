@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 15438,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/liquidity-client/scenario.mjs",
+    "sha256": "a9a063a64d52179a6dbb9cea1aac782e73548a2c1b6062192609f932b2bec528"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "artifact": {
+    "bytes": 306675,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/protocol-claims/registry/target/exact/build/registry.manifest.json",
+    "sha256": "6a3d636309bafb538a70922d5994deeb341d0ca42157abc840dc444f85311032"
+  },
+  "assertionsPassed": true,
+  "ticks": {
+    "submitted": 161,
+    "asynchronous": 0,
+    "completed": 0
+  },
+  "installedWasmSha256": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+}

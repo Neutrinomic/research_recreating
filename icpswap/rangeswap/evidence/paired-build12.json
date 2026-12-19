@@ -1,0 +1,560 @@
+{
+  "sourceCommit": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+  "scenario": "92af954e6e5b0dc9c941f23b9ec482bdbbdd0413159b094559a1f6a81f3f30e6",
+  "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "method": "Median of three per-run means for cycles per trade. Times are medians of local run medians. Each mint is one sample. The upstream column uses the three candidate pairings.",
+  "upstream": {
+    "openCycles": 90547928,
+    "directCycles": 227782258.65625,
+    "walletCycles": 343999459.46875,
+    "finalHeapBytes": 10158080,
+    "memoryBytes": 12050759,
+    "reportedIdleCyclesPerDay": 1171873283,
+    "directTimeMs": 48.885,
+    "walletTimeMs": 90.239
+  },
+  "before": {
+    "openCycles": 32907860,
+    "directCycles": 27156337.6875,
+    "walletCycles": 115407722.375,
+    "finalHeapBytes": 31522816,
+    "memoryBytes": 35183168,
+    "reportedIdleCyclesPerDay": 1762861013,
+    "directTimeMs": 9.694,
+    "walletTimeMs": 52.735
+  },
+  "candidate": {
+    "openCycles": 32908240,
+    "directCycles": 27156745.125,
+    "walletCycles": 115409449.5,
+    "finalHeapBytes": 31522816,
+    "memoryBytes": 35290991,
+    "reportedIdleCyclesPerDay": 1765615680,
+    "directTimeMs": 11.08,
+    "walletTimeMs": 55.715
+  },
+  "samples": [
+    {
+      "name": "pair-current11-1",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+      "report": "d560ee2c564aa35747059ff6b618c6b6eb0ba2ed1e7e8aa114ef2f683745c7a3",
+      "originalHash": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+      "appHash": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+      "mint": [
+        {
+          "pool": "icpswap",
+          "cycles": "90547928",
+          "heapGrowth": "393216",
+          "heap": "4325376"
+        },
+        {
+          "pool": "rangeswap",
+          "cycles": "32907860",
+          "heapGrowth": "0",
+          "heap": "31522816"
+        }
+      ],
+      "result": [
+        {
+          "pool": "icpswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "7289032277",
+          "cyclesPerTrade": 227782258.65625,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "5832704",
+          "gross": "3122",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 19.591,
+          "p50": 49.101,
+          "p95": 75.918
+        },
+        {
+          "pool": "rangeswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "869002806",
+          "cyclesPerTrade": 27156337.6875,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3122",
+          "idleCyclesPerDay": "1762861013",
+          "totalMemory": "35183168",
+          "quoteP50": 3.72,
+          "p50": 13.002,
+          "p95": 18.6
+        },
+        {
+          "pool": "icpswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "11007982703",
+          "cyclesPerTrade": 343999459.46875,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 17.321,
+          "p50": 86.331,
+          "p95": 101.405
+        },
+        {
+          "pool": "rangeswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "3693047116",
+          "cyclesPerTrade": 115407722.375,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1762861013",
+          "totalMemory": "35183168",
+          "quoteP50": 2.146,
+          "p50": 53.761,
+          "p95": 62.791
+        }
+      ]
+    },
+    {
+      "name": "pair-current11-2",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+      "report": "d560ee2c564aa35747059ff6b618c6b6eb0ba2ed1e7e8aa114ef2f683745c7a3",
+      "originalHash": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+      "appHash": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+      "mint": [
+        {
+          "pool": "icpswap",
+          "cycles": "90547928",
+          "heapGrowth": "393216",
+          "heap": "4325376"
+        },
+        {
+          "pool": "rangeswap",
+          "cycles": "32907860",
+          "heapGrowth": "0",
+          "heap": "31522816"
+        }
+      ],
+      "result": [
+        {
+          "pool": "icpswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "7289032277",
+          "cyclesPerTrade": 227782258.65625,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "5832704",
+          "gross": "3122",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 17.624,
+          "p50": 43.176,
+          "p95": 60.632
+        },
+        {
+          "pool": "rangeswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "869002806",
+          "cyclesPerTrade": 27156337.6875,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3122",
+          "idleCyclesPerDay": "1762861013",
+          "totalMemory": "35183168",
+          "quoteP50": 2.778,
+          "p50": 9.694,
+          "p95": 12.907
+        },
+        {
+          "pool": "icpswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "11007982703",
+          "cyclesPerTrade": 343999459.46875,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 15.585,
+          "p50": 75.967,
+          "p95": 91.626
+        },
+        {
+          "pool": "rangeswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "3693047116",
+          "cyclesPerTrade": 115407722.375,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1762861013",
+          "totalMemory": "35183168",
+          "quoteP50": 1.966,
+          "p50": 48.449,
+          "p95": 55.085
+        }
+      ]
+    },
+    {
+      "name": "pair-current11-3",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+      "report": "d560ee2c564aa35747059ff6b618c6b6eb0ba2ed1e7e8aa114ef2f683745c7a3",
+      "originalHash": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+      "appHash": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+      "mint": [
+        {
+          "pool": "icpswap",
+          "cycles": "90547928",
+          "heapGrowth": "393216",
+          "heap": "4325376"
+        },
+        {
+          "pool": "rangeswap",
+          "cycles": "32907860",
+          "heapGrowth": "0",
+          "heap": "31522816"
+        }
+      ],
+      "result": [
+        {
+          "pool": "icpswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "7289032277",
+          "cyclesPerTrade": 227782258.65625,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "5832704",
+          "gross": "3122",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 15.692,
+          "p50": 39.33,
+          "p95": 56.442
+        },
+        {
+          "pool": "rangeswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "869002806",
+          "cyclesPerTrade": 27156337.6875,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3122",
+          "idleCyclesPerDay": "1762861013",
+          "totalMemory": "35183168",
+          "quoteP50": 2.543,
+          "p50": 8.618,
+          "p95": 10.645
+        },
+        {
+          "pool": "icpswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "11007982703",
+          "cyclesPerTrade": 343999459.46875,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 16.143,
+          "p50": 86.58,
+          "p95": 105.966
+        },
+        {
+          "pool": "rangeswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "3693047116",
+          "cyclesPerTrade": 115407722.375,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1762861013",
+          "totalMemory": "35183168",
+          "quoteP50": 2.13,
+          "p50": 52.735,
+          "p95": 74.707
+        }
+      ]
+    },
+    {
+      "name": "pair-current12-1",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+      "report": "686b3fe8510e1d098efae5bd3df289ecbf3ef9a4e6ea68cdfb4e88cd35e62aa9",
+      "originalHash": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+      "appHash": "14c1f58b191a7fe7281897d07012e1e844fc5cb390475037bddb1ebb1733096a",
+      "mint": [
+        {
+          "pool": "icpswap",
+          "cycles": "90547928",
+          "heapGrowth": "393216",
+          "heap": "4325376"
+        },
+        {
+          "pool": "rangeswap",
+          "cycles": "32908240",
+          "heapGrowth": "0",
+          "heap": "31522816"
+        }
+      ],
+      "result": [
+        {
+          "pool": "icpswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "7289032277",
+          "cyclesPerTrade": 227782258.65625,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "5832704",
+          "gross": "3122",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 16.146,
+          "p50": 43.772,
+          "p95": 63.456
+        },
+        {
+          "pool": "rangeswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "869015844",
+          "cyclesPerTrade": 27156745.125,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3122",
+          "idleCyclesPerDay": "1765615680",
+          "totalMemory": "35290991",
+          "quoteP50": 3.154,
+          "p50": 11.08,
+          "p95": 15.06
+        },
+        {
+          "pool": "icpswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "11007982703",
+          "cyclesPerTrade": 343999459.46875,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 20.369,
+          "p50": 87.654,
+          "p95": 131.973
+        },
+        {
+          "pool": "rangeswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "3693102384",
+          "cyclesPerTrade": 115409449.5,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1765615680",
+          "totalMemory": "35290991",
+          "quoteP50": 2.186,
+          "p50": 53.7,
+          "p95": 85.167
+        }
+      ]
+    },
+    {
+      "name": "pair-current12-2",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+      "report": "686b3fe8510e1d098efae5bd3df289ecbf3ef9a4e6ea68cdfb4e88cd35e62aa9",
+      "originalHash": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+      "appHash": "14c1f58b191a7fe7281897d07012e1e844fc5cb390475037bddb1ebb1733096a",
+      "mint": [
+        {
+          "pool": "icpswap",
+          "cycles": "90547928",
+          "heapGrowth": "393216",
+          "heap": "4325376"
+        },
+        {
+          "pool": "rangeswap",
+          "cycles": "32908240",
+          "heapGrowth": "0",
+          "heap": "31522816"
+        }
+      ],
+      "result": [
+        {
+          "pool": "icpswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "7289032277",
+          "cyclesPerTrade": 227782258.65625,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "5832704",
+          "gross": "3122",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 18.179,
+          "p50": 48.885,
+          "p95": 72.544
+        },
+        {
+          "pool": "rangeswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "869015844",
+          "cyclesPerTrade": 27156745.125,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3122",
+          "idleCyclesPerDay": "1765615680",
+          "totalMemory": "35290991",
+          "quoteP50": 3.478,
+          "p50": 11.656,
+          "p95": 16.842
+        },
+        {
+          "pool": "icpswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "11007982703",
+          "cyclesPerTrade": 343999459.46875,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 17.048,
+          "p50": 90.239,
+          "p95": 115.159
+        },
+        {
+          "pool": "rangeswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "3693102384",
+          "cyclesPerTrade": 115409449.5,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1765615680",
+          "totalMemory": "35290991",
+          "quoteP50": 2.23,
+          "p50": 55.715,
+          "p95": 72.67
+        }
+      ]
+    },
+    {
+      "name": "pair-current12-3",
+      "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+      "report": "686b3fe8510e1d098efae5bd3df289ecbf3ef9a4e6ea68cdfb4e88cd35e62aa9",
+      "originalHash": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+      "appHash": "14c1f58b191a7fe7281897d07012e1e844fc5cb390475037bddb1ebb1733096a",
+      "mint": [
+        {
+          "pool": "icpswap",
+          "cycles": "90547928",
+          "heapGrowth": "393216",
+          "heap": "4325376"
+        },
+        {
+          "pool": "rangeswap",
+          "cycles": "32908240",
+          "heapGrowth": "0",
+          "heap": "31522816"
+        }
+      ],
+      "result": [
+        {
+          "pool": "icpswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "7289032277",
+          "cyclesPerTrade": 227782258.65625,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "5832704",
+          "gross": "3122",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 18.607,
+          "p50": 49.674,
+          "p95": 72.386
+        },
+        {
+          "pool": "rangeswap",
+          "route": "direct",
+          "n": 32,
+          "cycles": "869015844",
+          "cyclesPerTrade": 27156745.125,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3122",
+          "idleCyclesPerDay": "1765615680",
+          "totalMemory": "35290991",
+          "quoteP50": 3.465,
+          "p50": 11.067,
+          "p95": 17.75
+        },
+        {
+          "pool": "icpswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "11007982703",
+          "cyclesPerTrade": 343999459.46875,
+          "heap": "10158080",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1171873283",
+          "totalMemory": "12050759",
+          "quoteP50": 19.911,
+          "p50": 97.519,
+          "p95": 127.003
+        },
+        {
+          "pool": "rangeswap",
+          "route": "wallet",
+          "n": 32,
+          "cycles": "3693102384",
+          "cyclesPerTrade": 115409449.5,
+          "heap": "31522816",
+          "stable": "0",
+          "heapGrowth": "0",
+          "gross": "3119",
+          "idleCyclesPerDay": "1765615680",
+          "totalMemory": "35290991",
+          "quoteP50": 2.583,
+          "p50": 62.183,
+          "p95": 83.49
+        }
+      ]
+    }
+  ]
+}

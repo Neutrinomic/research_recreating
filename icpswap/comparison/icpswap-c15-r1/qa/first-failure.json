@@ -1,0 +1,8 @@
+{
+  "sha": "80b3b24d9ba0228f711d716b9fc03b1d679694b607c48ade875369b1bf5e8d5a",
+  "sizes": [],
+  "errors": [
+    "Failed to execute 'write' on 'Document': Identifier '$' has already been declared",
+    "Cannot read properties of null (reading 'getBoundingClientRect')"
+  ]
+}

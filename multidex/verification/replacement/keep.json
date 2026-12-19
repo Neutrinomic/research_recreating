@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 10836,
+    "path": "/srv/shared/exptemp_multidex/exchange/target/replacement.Ta5le2CS/verification/replacement/keep.mjs",
+    "sha256": "786989ec47d400f96299cfaf06ef1d52cf4a6e861c8b6b564778b6e06bdb9a67"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "baseline": {
+    "bytes": 572759,
+    "path": "/srv/shared/exptemp_multidex/exchange/artifacts/closure/exchange.manifest.json",
+    "sha256": "3a2ee6a6726461429682c11aaf0dd2a77ee0f0b93022a050dc1056b2136469db"
+  },
+  "stages": [
+    {
+      "step": 1,
+      "candidate": {
+        "bytes": 579225,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/pools/exchange.manifest.json",
+        "sha256": "24637bb1732a87c42b14e75160286cdd7de45ea37fd569e4d2cabb0ebe10257f"
+      },
+      "preflight": {
+        "baseline": {
+          "compiler": {
+            "identity": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "raw": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_multidex/exchange/artifacts/closure/exchange.manifest.json",
+          "wasm_sha256": "c9a9537f1dbde954f54758941517c765fe64d6d20deeb6cce1bc781e49fa204a"
+        },
+        "candidate": {
+          "compiler": {
+            "identity": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "raw": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_multidex/exchange/artifacts/pools/exchange.manifest.json",
+          "wasm_sha256": "4a24289f40e777c57a2ffbc0445816e76585140aab0216ae95bef72885165a9f"
+        },
+        "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+        "status": "compiler-policy-match"
+      },
+      "check": "Changed KEEP retained two cancellations. A 25 ckUSDC credit did not revive either bid. Unadmitted key 14 became order 129. Failed successor key 22 remained available to a new pool.",
+      "verified": true
+    },
+    {
+      "step": 2,
+      "candidate": {
+        "bytes": 579225,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/pools/exchange.manifest.json",
+        "sha256": "24637bb1732a87c42b14e75160286cdd7de45ea37fd569e4d2cabb0ebe10257f"
+      },
+      "preflight": {
+        "baseline": {
+          "compiler": {
+            "identity": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "raw": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_multidex/exchange/artifacts/pools/exchange.manifest.json",
+          "wasm_sha256": "4a24289f40e777c57a2ffbc0445816e76585140aab0216ae95bef72885165a9f"
+        },
+        "candidate": {
+          "compiler": {
+            "identity": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "raw": "46b2b5b3e251ee656faf3bfdebd0479c59f507ee411ae147dc3b11c454a4e7f3",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_multidex/exchange/artifacts/pools/exchange.manifest.json",
+          "wasm_sha256": "4a24289f40e777c57a2ffbc0445816e76585140aab0216ae95bef72885165a9f"
+        },
+        "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+        "status": "compiler-policy-match"
+      },
+      "check": "Repeated KEEP retained the archived parents, successor gap and live bid. Both clients agreed. Alice received 0.5 ckUSDC once. Five ledger histories reconciled.",
+      "verified": true
+    }
+  ],
+  "ticks": {
+    "submitted": 251,
+    "asynchronous": 0,
+    "completed": 0
+  }
+}

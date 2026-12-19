@@ -1,0 +1,48 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Separate"
+property = "A single-asset review reads no peer ledger and permits just one matching request after rechecking the wallet, pair, policy, nonce, clock and both signed fees."
+assumptions = ["One authenticated pool binding, one signed wallet, one review, an available selected ledger and offline peer, one observable drift before final confirmation. Pool admission rechecks current terms. No eventual-delivery assumption."]
+
+[[check]]
+name = "Normal"
+claims = ["Separate"]
+kind = "model"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SingleExit.tla", "--config", "proof/Normal.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverPay", "--witness", "NeverRefresh", "--witness", "NeverLost", "--witness", "NeverDrift", "--witness", "NeverSwitch", "--witness", "NeverClock"]
+
+[[check]]
+name = "Pair"
+claims = ["Separate"]
+kind = "control"
+violation = "Separate"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SingleExit.tla", "--config", "proof/Pair.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Switch"
+claims = ["Separate"]
+kind = "control"
+violation = "Separate"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SingleExit.tla", "--config", "proof/Switch.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "SignedFees"
+claims = ["Separate"]
+kind = "control"
+violation = "Separate"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SingleExit.tla", "--config", "proof/SignedFees.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Combined"
+claims = ["Separate"]
+kind = "control"
+violation = "Separate"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SingleExit.tla", "--config", "proof/Combined.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Replay"
+claims = ["Separate"]
+kind = "control"
+violation = "Separate"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/SingleExit.tla", "--config", "proof/Replay.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

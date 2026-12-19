@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool cycles on PocketIC</title>
+<style>
+:root{color:var(--foreground,#202a36);font:14px/1.5 var(--font-sans,system-ui);--old:var(--chart-2,#9a5c12);--new:var(--chart-1,#087b76)}
+body{margin:0} header,.legend,.bar,.rowtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.rowtop{justify-content:space-between} strong{font-weight:620}h2{font-size:15px;margin:0}button{font:inherit;font-weight:550;cursor:pointer;background:transparent;color:inherit;border:1px solid var(--border,#bfc7d1);padding:5px 12px;border-radius:var(--radius,7px)}
+button[aria-pressed=true]{background:var(--foreground,#252f3d);color:var(--background,#fff);border-color:transparent}button:focus-visible{outline:2px solid var(--ring,#3a66bd);outline-offset:2px}
+.legend{gap:18px;margin:16px 0 8px;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.old{background:var(--old)}.new{background:var(--new)}.bar{flex-wrap:nowrap;gap:10px;justify-content:space-between;margin:3px 0}.track{flex:1;background:var(--muted,#f1f3f6);border-radius:4px;overflow:hidden}.track div{height:12px;border-radius:4px}.num{min-width:55px;text-align:right;font:13px var(--font-mono,monospace)}
+.rowtop{margin:14px 0 5px;line-height:1.3}.rowtop span,small{font-size:12px;color:var(--muted-foreground,#596475)}.rowtop span{font-variant-numeric:tabular-nums}
+p{margin:15px 0 6px;border-top:1px solid var(--border,#ccd2d8);padding-top:10px}small{display:block;max-width:85ch}
+</style>
+<main>
+<header><h2>Pool cycles on PocketIC</h2><nav aria-label="Comparison"><button id="trades" type="button" aria-pressed="false">Trades</button> <button id="quiet" type="button" aria-pressed="true">Quiet days</button></nav></header>
+<div class="legend"><span><i class="old"></i>ICPSwap V3</span><span><i class="new"></i>RangeSwap 11</span></div>
+<small id="units"></small><div id="rows"></div>
+<p id="note" role="status"></p>
+<small id="scope"></small>
+</main>
+<script>
+const days = [[3033959718,1783818993],[1246013961,1758025305],[1171913804,1762922141],[1172714042,1764125946]];
+const swaps = [['Open a funded range',90547928,32907860],['Swap pool credit',227782258.65625,27156337.6875],['Swap from a wallet',343999459.46875,115407722.375]];
+const get=id=>document.getElementById(id);
+function add(to,tag,css,text=''){const el=document.createElement(tag);el.className=css;el.textContent=text;to.append(el);return el}
+function show(quiet){
+  get('quiet').setAttribute('aria-pressed',String(quiet));
+  get('trades').setAttribute('aria-pressed',String(!quiet));
+  const amount=quiet?1e9:1e6;
+  get('units').textContent=quiet?'Total since the last trade, in billions of cycles':'Per operation, in millions of cycles';
+  const sums=[0,0];
+  const rows=quiet?days.map((pair,i)=>['Through day '+(i+1),...pair.map((x,j)=>sums[j]+=x)]):swaps;
+  const max=Math.max(...rows.flatMap(r=>r.slice(1)));
+  const list=get('rows');list.replaceChildren();
+  for(const [label,a,b] of rows){
+    const row=add(list,'section','');
+    const caption=add(row,'div','rowtop');
+    add(caption,'strong','',label);
+    add(caption,'span','',Math.abs((b/a-1)*100).toFixed(1)+'% '+(b<a?'less':'more')+' for RangeSwap');
+    for(const [key,value,name] of [['old',a,'ICPSwap'],['new',b,'RangeSwap']]){
+      const group=add(row,'div','bar');
+      const track=add(group,'div','track');
+      add(track,'div',key).style.width=(100*value/max)+'%';
+      const text=(value/amount).toFixed(quiet?3:2);
+      const n=add(group,'span','num',text);
+      n.setAttribute('aria-label',name+' '+text);
+    }
+  }
+  get('note').textContent=quiet?'RangeSwap used fewer cycles through day three. By day four, its cumulative cost was 444 million cycles higher.':'The largest reduction was on swaps from existing pool credit. Both pools delivered the same total output on each route.';
+  get('scope').textContent=quiet?'Four simulated days after 64 trades, with no new operations. Includes scheduled work. One status probe per pool per day is deducted.':'Three runs per image with one range and 32 trades per route. Bars show medians of run averages. Other canisters and ledger fees are excluded.';
+}
+get('trades').addEventListener('click',()=>show(false));
+get('quiet').addEventListener('click',()=>show(true));
+show(true);
+</script>
+</html>

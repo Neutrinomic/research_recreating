@@ -1,0 +1,678 @@
+{
+  "reference": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "hashes": {
+    "main.js": "3fb9f982889e9a477ac2c0c293073356462b5a26380b88190fa45821b6b192d7",
+    "money.js": "5715404595d89068e5f5818f1d7b1d0a05fb18e10d8611ce78380eb3f5d22a91"
+  },
+  "slices": {
+    "refreshBalances": [
+      2590,
+      2623
+    ],
+    "renderPositions": [
+      5882,
+      5933
+    ],
+    "onFundOrWithdrawPool": [
+      6258,
+      6271
+    ],
+    "fmtUsd": [
+      6698,
+      6703
+    ],
+    "selectedOrderPool": [
+      11760,
+      11764
+    ],
+    "refreshOrderPoolSelect": [
+      11768,
+      11779
+    ],
+    "placeMarginPosition": [
+      12099,
+      12179
+    ]
+  },
+  "extract": "e2dec78b651238bb770b2183cf0cb189d3a26605714fa9a111327002c38ffa66",
+  "input": "c87ed653ecdfb0d77e3121b766e70858a561b51df1aaf59f7768d11692a0ff12",
+  "cases": {
+    "refused": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ],
+        [
+          "alice",
+          "fund",
+          "7",
+          "5000000000"
+        ],
+        [
+          "alice",
+          "open",
+          "7",
+          "SOL-ICPUSD",
+          "buy",
+          "100000000",
+          "5000000",
+          []
+        ],
+        [
+          "alice",
+          "withdraw",
+          "7",
+          "5000000000"
+        ]
+      ],
+      "notices": [
+        [
+          "test refusal",
+          "error"
+        ],
+        [
+          "Withdrew $50.00 from \"Markets\".",
+          "ok"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      },
+      "reconciled": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "7": 50
+        }
+      },
+      "final": {
+        "wallet": 250,
+        "pool": {
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      }
+    },
+    "retry": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ],
+        [
+          "alice",
+          "fund",
+          "7",
+          "5000000000"
+        ],
+        [
+          "alice",
+          "open",
+          "7",
+          "SOL-ICPUSD",
+          "buy",
+          "100000000",
+          "5000000",
+          []
+        ],
+        [
+          "alice",
+          "open",
+          "7",
+          "SOL-ICPUSD",
+          "buy",
+          "50000000",
+          "5000000",
+          []
+        ]
+      ],
+      "notices": [
+        [
+          "test refusal",
+          "error"
+        ],
+        [
+          "Long 0.5 SOL opening — settles on the next price (~1–2s).",
+          "success"
+        ]
+      ],
+      "timers": [
+        2500
+      ],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      },
+      "reconciled": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "7": 50
+        }
+      },
+      "final": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "7": 50
+        }
+      }
+    },
+    "lost": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ],
+        [
+          "alice",
+          "fund",
+          "7",
+          "5000000000"
+        ],
+        [
+          "alice",
+          "withdraw",
+          "7",
+          "5000000000"
+        ]
+      ],
+      "notices": [
+        [
+          "Position failed: test reply lost",
+          "error"
+        ],
+        [
+          "Withdrew $50.00 from \"Markets\".",
+          "ok"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      },
+      "reconciled": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "7": 50
+        }
+      },
+      "final": {
+        "wallet": 250,
+        "pool": {
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      }
+    },
+    "account": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ],
+        [
+          "alice",
+          "fund",
+          "7",
+          "5000000000"
+        ],
+        [
+          "bo",
+          "open",
+          "7",
+          "SOL-ICPUSD",
+          "buy",
+          "100000000",
+          "5000000",
+          []
+        ],
+        [
+          "alice",
+          "withdraw",
+          "7",
+          "5000000000"
+        ]
+      ],
+      "notices": [
+        [
+          "Not your pool",
+          "error"
+        ],
+        [
+          "Withdrew $50.00 from \"Markets\".",
+          "ok"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 250,
+        "cachedPools": {}
+      },
+      "reconciled": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "7": 50
+        }
+      },
+      "final": {
+        "wallet": 250,
+        "pool": {
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      }
+    },
+    "market": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ],
+        [
+          "alice",
+          "fund",
+          "7",
+          "5000000000"
+        ],
+        [
+          "alice",
+          "open",
+          "7",
+          "BTC-ICPUSD",
+          "buy",
+          "100000000",
+          "5000000",
+          []
+        ],
+        [
+          "alice",
+          "withdraw",
+          "7",
+          "5000000000"
+        ]
+      ],
+      "notices": [
+        [
+          "test refusal",
+          "error"
+        ],
+        [
+          "Withdrew $50.00 from \"Markets\".",
+          "ok"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      },
+      "reconciled": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "7": 50
+        }
+      },
+      "final": {
+        "wallet": 250,
+        "pool": {
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      }
+    },
+    "empty": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ]
+      ],
+      "notices": [
+        [
+          "Couldn't create a margin pool",
+          "error"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 250,
+        "pool": {
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {}
+      },
+      "reconciled": {
+        "wallet": 250,
+        "pool": {
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      },
+      "final": {
+        "wallet": 250,
+        "pool": {
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      }
+    },
+    "missing": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ],
+        [
+          "alice",
+          "fund",
+          "3",
+          "5000000000"
+        ],
+        [
+          "alice",
+          "open",
+          "3",
+          "SOL-ICPUSD",
+          "buy",
+          "100000000",
+          "5000000",
+          []
+        ]
+      ],
+      "notices": [
+        [
+          "test refusal",
+          "error"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "3": 50,
+          "7": 0
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "3": 0
+        }
+      },
+      "reconciled": {
+        "wallet": 200,
+        "pool": {
+          "3": 50,
+          "7": 0
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "3": 50,
+          "7": 0
+        }
+      },
+      "final": {
+        "wallet": 200,
+        "pool": {
+          "3": 50,
+          "7": 0
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "3": 50,
+          "7": 0
+        }
+      }
+    },
+    "both": {
+      "writes": [
+        [
+          "alice",
+          "create",
+          "Markets",
+          false
+        ],
+        [
+          "alice",
+          "fund",
+          "7",
+          "5000000000"
+        ],
+        [
+          "alice",
+          "open",
+          "7",
+          "SOL-ICPUSD",
+          "buy",
+          "100000000",
+          "5000000",
+          []
+        ]
+      ],
+      "notices": [
+        [
+          "test refusal",
+          "error"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "3": 0,
+          "7": 50
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "3": 0,
+          "7": 0
+        }
+      }
+    },
+    "partial": {
+      "writes": [
+        [
+          "alice",
+          "fund",
+          "7",
+          "3500000000"
+        ],
+        [
+          "alice",
+          "open",
+          "7",
+          "SOL-ICPUSD",
+          "buy",
+          "100000000",
+          "5000000",
+          []
+        ]
+      ],
+      "notices": [
+        [
+          "test refusal",
+          "error"
+        ]
+      ],
+      "timers": [],
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 235,
+        "cachedPools": {
+          "7": 15
+        }
+      }
+    }
+  },
+  "controls": {
+    "require-created-id": {
+      "name": "missing",
+      "field": "fund",
+      "before": [
+        "alice",
+        "fund",
+        "3",
+        "5000000000"
+      ],
+      "after": null
+    },
+    "check-market": {
+      "name": "market",
+      "field": "open",
+      "before": [
+        "alice",
+        "open",
+        "7",
+        "BTC-ICPUSD",
+        "buy",
+        "100000000",
+        "5000000",
+        []
+      ],
+      "after": null
+    },
+    "check-actor": {
+      "name": "account",
+      "field": "open",
+      "before": [
+        "bo",
+        "open",
+        "7",
+        "SOL-ICPUSD",
+        "buy",
+        "100000000",
+        "5000000",
+        []
+      ],
+      "after": null
+    },
+    "ignore-free": {
+      "name": "partial",
+      "field": "fund",
+      "before": [
+        "alice",
+        "fund",
+        "7",
+        "3500000000"
+      ],
+      "after": [
+        "alice",
+        "fund",
+        "7",
+        "5000000000"
+      ]
+    },
+    "refresh-on-refusal": {
+      "name": "refused",
+      "field": "after",
+      "before": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 250,
+        "cachedPools": {
+          "7": 0
+        }
+      },
+      "after": {
+        "wallet": 200,
+        "pool": {
+          "7": 50
+        },
+        "cachedWallet": 200,
+        "cachedPools": {
+          "7": 50
+        }
+      }
+    }
+  }
+}

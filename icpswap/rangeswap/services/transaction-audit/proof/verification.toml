@@ -1,0 +1,74 @@
+version = 1
+inputs = ["proof","check.py","fresh.mjs","keep.mjs","history.mjs","capture.mjs","business.mjs","replay.rs","attest.py","controls.py","pins.json","package.json","package-lock.json"]
+
+[[claim]]
+id = "SafeReplay"
+property = "Only a complete authenticated prefix restores old decisions. KEEP exports previously settled rows by physical ID, then emits subsequent settlements in completion order. Supplement missing decision prices only offline."
+assumptions = ["Seven events, five slots, a trusted original source and independent certificate checks at the old and new heights. Checkpoint equality and monetary values are symbolic. Sequencing and snapshots are checked separately against installed bytes."]
+
+[[check]]
+name = "replay"
+kind = "model"
+claims = ["SafeReplay"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--tlc-jar","{tlc}", "--witness","NeverFresh", "--witness","NeverEnriched", "--witness","NeverRefused", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-Height"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--config","proof/Height.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Hash"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--config","proof/Hash.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Invent"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--config","proof/Invent.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Later"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--config","proof/Later.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Order"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--config","proof/Order.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Prefix"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--config","proof/Prefix.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Omit"
+kind = "control"
+claims = ["SafeReplay"]
+violation = "SafeReplay"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/TransactionReplay.tla", "--config","proof/Omit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "replay-evidence"
+kind = "custom"
+claims = ["SafeReplay"]
+command = ["python3", "-I", "-B", "attest.py"]
+
+[[check]]
+name = "evidence-faults"
+kind = "custom"
+claims = ["SafeReplay"]
+command = ["python3", "-I", "-B", "controls.py"]

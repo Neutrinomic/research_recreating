@@ -1,0 +1,278 @@
+{
+  "solver": "Z3 version 4.15.4 - 64 bit",
+  "sources": {
+    "verification/direct/math/check.py": "3d3907565dd491209ccbbae440c4dc65d8b45bba8342157aad5b21142159caea",
+    "verification/direct/math/rules.smt2": "4982e323ed8bbe3f0b564caa8f8f5a91860c3c2603a830b4ae10964eb1aee199",
+    "exchange/src/state.rs": "332acc867ec4c46736668c0540941385c6624496013859497ede2ecba08cf0e3",
+    "exchange/src/spot.rs": "f7009e02b57fe52a3d4530b44debb0cae1c4c8f545c3db3f03924b24f6353d1d",
+    "exchange/src/spot/units.rs": "ca4572456b8438e23fd3f048b9127b13ae9cca2824ffc8fd02fe9c464e6a5985",
+    "exchange/src/spot/route/direct.rs": "d67db37901bc1d53cae237e7c22f6008f7511d13b7c8f9081f84239424b6aea0"
+  },
+  "counts": {
+    "proof": 22,
+    "witness": 28,
+    "control": 15
+  },
+  "cases": {
+    "proof-floor_interval": {
+      "result": "unsat",
+      "query_sha256": "69c9d948ec490a62119e39eced056aa0bbb4ea94988b7a65f65ad731a942a927"
+    },
+    "witness-floor_interval": {
+      "result": "sat",
+      "query_sha256": "34fa01adcb9e9d00ac554845bfdd754549188650b15b9f00a2c929c68be9cf52"
+    },
+    "proof-cash_ceiling": {
+      "result": "unsat",
+      "query_sha256": "a20823db3f714bcb79e0370397c336cd9361d622f7cd0db3a9847073ed7a639e"
+    },
+    "witness-cash_ceiling": {
+      "result": "sat",
+      "query_sha256": "df9c6eba31430bdd496c96fdd1c366a931998730efd22cd1bde441c894fea0e6"
+    },
+    "proof-size_and_change_d8": {
+      "result": "unsat",
+      "query_sha256": "6f0766a1d955e6392e87ddf0e6acca6b0de21eb9a5dd832cdd8dfec1889cf3d3"
+    },
+    "witness-size_and_change_d8": {
+      "result": "sat",
+      "query_sha256": "6a8c0d99043fcc41e0d1540f328562ce2a12454b7563d859b2198d372289497d"
+    },
+    "proof-size_and_change_d9": {
+      "result": "unsat",
+      "query_sha256": "61bd2e93720c0a209808ead8cd04ec2a61ab446e57ad6b043430695a7681db70"
+    },
+    "witness-size_and_change_d9": {
+      "result": "sat",
+      "query_sha256": "f1d5b3f1422274668a2917f5a4f99eb7a2e6cc67c240d32282bb733df34922b4"
+    },
+    "proof-size_and_change_d18": {
+      "result": "unsat",
+      "query_sha256": "0c68b5d0cad0820124ef6b73231027de51319c880d171d684f06997265c7a408"
+    },
+    "witness-size_and_change_d18": {
+      "result": "sat",
+      "query_sha256": "9c76670fbc6db915397a2f99ab7ee8645c0b356064476e1a4c8d529d44190771"
+    },
+    "proof-strict_shrink": {
+      "result": "unsat",
+      "query_sha256": "3d5ef7b2c971dd7fb8f37f0af48b8aac8b1dca54c93aea51e3aef55f2055007b"
+    },
+    "witness-strict_shrink": {
+      "result": "sat",
+      "query_sha256": "6e50b7a8efee8f41d206cd62f44bcc7f906938b26d767ff83accad710a60efa3"
+    },
+    "proof-whole_or_shrunk_debit": {
+      "result": "unsat",
+      "query_sha256": "cf2079e66e43a45d023b19f78f6b4367869cf04f35b4d05115c9b5add105125a"
+    },
+    "witness-whole_or_shrunk_debit": {
+      "result": "sat",
+      "query_sha256": "39e6e9f743d4b3471bb997e13b0cb875ce49a7780440ce648d3c2786bba6df4f"
+    },
+    "proof-remaining_funds": {
+      "result": "unsat",
+      "query_sha256": "b08d2ce20e22a43978656d00ef0f4056394c9c98d93e923c8602c02e75398e72"
+    },
+    "witness-remaining_funds": {
+      "result": "sat",
+      "query_sha256": "bc6feeecce132edae4e68c21e1d19fd43eccad8162fcfea64c660b7d5a2336a3"
+    },
+    "proof-bid_hold_after_slice": {
+      "result": "unsat",
+      "query_sha256": "f7446ed529a6467e05afaead4619b5acde292371d3b02722f1757c7e3737fbd4"
+    },
+    "witness-bid_hold_after_slice": {
+      "result": "sat",
+      "query_sha256": "afa5498e12a26e227faf3173f2feb77584be0f2f6b299831427445fc1cda69d2"
+    },
+    "proof-fok_append": {
+      "result": "unsat",
+      "query_sha256": "53c35c21d6aba81f0cbb89cf1b37b1295a2e6cb3c004c41c5649bb57200d3fe2"
+    },
+    "witness-fok_append": {
+      "result": "sat",
+      "query_sha256": "94b5f9930b6cac5ead6e07d821c359fe8cf29c0a8459d6b70cb16a8758eea155"
+    },
+    "proof-fok_prefix_debit": {
+      "result": "unsat",
+      "query_sha256": "b0bfd4ce1c0dc6628c9a94c28d60a5f6fe5c9ba079c8fd292bc03c90a5967e91"
+    },
+    "witness-fok_prefix_debit": {
+      "result": "sat",
+      "query_sha256": "c1307db3dd61f13801a6a00827089906a946634819e4bb411f1a0179d2ed6bbf"
+    },
+    "proof-fee_rounding_append": {
+      "result": "unsat",
+      "query_sha256": "71888ae660c044372b085668dad34dc7d404ad2c94810eea97ad2b261368f19f"
+    },
+    "witness-fee_rounding_append": {
+      "result": "sat",
+      "query_sha256": "c317bb881368c89531a0085f8af1353ea9e7ae6376e5b388f135cdd55765a289"
+    },
+    "proof-slice_conservation": {
+      "result": "unsat",
+      "query_sha256": "9c87eec3acfc04315553186d2fa74a32ec819569ee512e0ba2f6c29375f82629"
+    },
+    "witness-slice_conservation": {
+      "result": "sat",
+      "query_sha256": "f1df71e41da30c20990c129d4e85f722e996025bb3a527bd6e10e67680050c2b"
+    },
+    "proof-sale_net_gate": {
+      "result": "unsat",
+      "query_sha256": "649273de5d8b3e882e62b98816e0659873bae77c70d748b33ff45162441df7c8"
+    },
+    "witness-sale_net_gate": {
+      "result": "sat",
+      "query_sha256": "5ea5885842e9329839b2163a53c1ae29a00cfaba9eef806e7e78ff070efc73a4"
+    },
+    "proof-buy_minimum_and_exactness": {
+      "result": "unsat",
+      "query_sha256": "679d117976fb9392705a1275be82db1485d67afec2ddcaafb31ad8fd8674a87f"
+    },
+    "witness-buy_minimum_and_exactness": {
+      "result": "sat",
+      "query_sha256": "ba216d68607c83722029395687e2714f5fa3d129d93405758fbea43715d102e5"
+    },
+    "proof-ledger_bounds": {
+      "result": "unsat",
+      "query_sha256": "742695ade2359bd406106d7db8151ebe34433c4e1d1b0eb5832777b476c55e8e"
+    },
+    "witness-ledger_bounds": {
+      "result": "sat",
+      "query_sha256": "3501c64f0df613e554f797835be673d0abe1f4ff68a1c0169c59f9e06bd18222"
+    },
+    "proof-small_divisor": {
+      "result": "unsat",
+      "query_sha256": "0d03ea012ee28f8936cce3d9d89f445d0f95e8a5e007a31abb007abcab1d9e69"
+    },
+    "witness-small_divisor": {
+      "result": "sat",
+      "query_sha256": "b6405956afe09c954fb31f9581c55a4d3453cef62169f27839b6bcfdda527526"
+    },
+    "proof-one_safe_add": {
+      "result": "unsat",
+      "query_sha256": "be9c678da08f06455e49d9464a46f570443eba54295c6119728c2c897692e547"
+    },
+    "witness-one_safe_add": {
+      "result": "sat",
+      "query_sha256": "03765ac73726f07da233cdb85d097cf92cb0ad4e94d8bf46b69fa897208f311d"
+    },
+    "proof-wide_divisor": {
+      "result": "unsat",
+      "query_sha256": "9eab640bdf74323ab18910af24398caae3ae4d0a1bd7b49fc79ebe58479fc302"
+    },
+    "witness-wide_divisor": {
+      "result": "sat",
+      "query_sha256": "f47c76ea5558d4deef76121c09b57907d00d5973753772a6fab5a6fd853c3fe1"
+    },
+    "proof-quotient_recurrence": {
+      "result": "unsat",
+      "query_sha256": "fa0eeddfd1c1e31013d743d5d736e8ad40e1299c2070954a4f49922727b07ca2"
+    },
+    "witness-quotient_recurrence": {
+      "result": "sat",
+      "query_sha256": "3d66e950f895fd6663a4cd9750e83cbc0f156bcc71c1b21442629c7c9f3718d1"
+    },
+    "proof-checked_quotient": {
+      "result": "unsat",
+      "query_sha256": "25b9841f775ca05e179664d6cadd139efdbd3f69572b86d31414a06a59500b57"
+    },
+    "witness-checked_quotient": {
+      "result": "sat",
+      "query_sha256": "e55614b3dc1a3de83683daa82be49e6bdaa186e127283237055a65694e0521d5"
+    },
+    "proof-quotient_range": {
+      "result": "unsat",
+      "query_sha256": "f6e4441ea6d4ccd35d2e1f1ea0a52066319ded0cac058f322f11ae5f72a8a952"
+    },
+    "witness-quotient_range": {
+      "result": "sat",
+      "query_sha256": "b54d4715e98486d1f5f52b17dc7f5a7663ca0e2d84bec0feced92e50952ff2a3"
+    },
+    "witness-walk_change": {
+      "result": "sat",
+      "query_sha256": "19f0d4e68267446f8741746ce2559aa43097b7e4871e98eac98fd9527283abc4"
+    },
+    "witness-improved_fok": {
+      "result": "sat",
+      "query_sha256": "3574ef1a298a11148c226919c03ad4237cede5f9a41f3fc0fbe066f87dea92c9"
+    },
+    "witness-full_uses_floor": {
+      "result": "sat",
+      "query_sha256": "162d7772960e0e0158a464293892934df08061a3755e65e6a88d072dc4f10b19"
+    },
+    "witness-wide_product_fits": {
+      "result": "sat",
+      "query_sha256": "cff5cf2abbdf8d9c571bed3a2ace53d1d89ba6e298b93138f61ce4b37b671b94"
+    },
+    "witness-wide_price": {
+      "result": "sat",
+      "query_sha256": "2e5e468d9c8808fa9e2efe99830575a22d68d1205419cc51b473c9d9c94abf96"
+    },
+    "witness-oversize_inverse": {
+      "result": "sat",
+      "query_sha256": "1d2896163849cd06312ff6b1723dcbe712e9dd7045143909c4c1597f9b1283a6"
+    },
+    "control-no_fee_buffer": {
+      "result": "sat",
+      "query_sha256": "a66bad575d15397097c205b90d777fd05aeb0e91bb8cf2f61a9272064b5767fb"
+    },
+    "control-round_quantity_up": {
+      "result": "sat",
+      "query_sha256": "90c93984953dceae925ed0ee0db4047ee87db24546117e44fc49724de6fc9570"
+    },
+    "control-charge_ceiling": {
+      "result": "sat",
+      "query_sha256": "8726658d95bcc47e4db03bb0f1d74ef89b8a710dc809d272c8255b54f1a76f5c"
+    },
+    "control-reset_budget": {
+      "result": "sat",
+      "query_sha256": "07a16ce8c3af375ce92fed2f5cb117668b005af2e1643c2cdb41224651913ccb"
+    },
+    "control-undersized_change_bound": {
+      "result": "sat",
+      "query_sha256": "5f288284baac567a257f0bdd5f4babdd3cd31b48e28b9dd485ab784d21b42d10"
+    },
+    "control-fok_at_best_price": {
+      "result": "sat",
+      "query_sha256": "efd1812b1f711d6baa73a4b8922b278ec404a3b32d0c4058ec66d0b03ca3c9db"
+    },
+    "control-aggregate_fees": {
+      "result": "sat",
+      "query_sha256": "a37f0aa0abccbc739abd7f2ed78bfd34a67053b861f9a8d37313e0bfef1f4da4"
+    },
+    "control-aggregate_vault": {
+      "result": "sat",
+      "query_sha256": "bf98555ceac96347eb0529b66b5fc4731bab0d078bf017d7774bd5809ece042c"
+    },
+    "control-discard_odd_fee": {
+      "result": "sat",
+      "query_sha256": "b89f05990ff8072a8378d05b58ff20220133f6721c82a4e1462e2527c66d811e"
+    },
+    "control-gross_minimum": {
+      "result": "sat",
+      "query_sha256": "228c0ae61208699e6c4d2006355090f1d5aa7a88f761ee68f1c71a80b8ff7070"
+    },
+    "control-partial_exact": {
+      "result": "sat",
+      "query_sha256": "817539b31374df612f2b79327352b6b318a230be4baacd243c43f626877ceb82"
+    },
+    "control-unchecked_remainder": {
+      "result": "sat",
+      "query_sha256": "13a7c78f07a5f89b27f3844ffad34ef66346b71cfe5e9742d5603bcfa909de13"
+    },
+    "control-miss_equal_carry": {
+      "result": "sat",
+      "query_sha256": "8988ae56460990694fbcfdbacc746638a93ac5f5ecd93cf66144074dd0ed8913"
+    },
+    "control-single_carry_only": {
+      "result": "sat",
+      "query_sha256": "53b523fb4dcfdc2ac55e0b6ae07653cf6a738229ba90284eeab600f7e617c7f5"
+    },
+    "control-wrap_quotient": {
+      "result": "sat",
+      "query_sha256": "aff8d948edce4c33f99e4079d06ed1dbba935c034f7d704ce6477c3eeca2cb21"
+    }
+  }
+}

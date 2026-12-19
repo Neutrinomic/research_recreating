@@ -1,0 +1,141 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "SessionSafety",
+  "runner": "967fe9bb983559dc474a53a43515d70173b27da800f756bdb0c0dfbff9a27b04",
+  "model": {
+    "config": "db0fc9f3d2ef4fe5b7fbbcfd6ae4425ba9c06930cc58a80a67df8ef3dc1db602",
+    "distinctStates": 3055,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverDemo",
+      "NeverDown",
+      "NeverStartup",
+      "NeverBack",
+      "NeverEdit",
+      "NeverSerial",
+      "NeverStale",
+      "NeverOutage",
+      "NeverStorage",
+      "NeverBefore",
+      "NeverUnsent",
+      "NeverForeign",
+      "NeverCleared",
+      "NeverABA",
+      "NeverOnce",
+      "NeverWait",
+      "NeverDistinct",
+      "NeverUnknown",
+      "NeverReconnect",
+      "NeverAway",
+      "NeverOldReply",
+      "NeverRecovered",
+      "NeverReboot"
+    ],
+    "modules": {
+      "Session": "07b256554e345bf94aced413f0f289566095b2737e4f64ad9c2cd63ea2c462f2",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "banner": {
+      "config": "aeeae452eb8d8b50887a7a07d0731e9fb36e7d01920a43779dd725e04edf24b8",
+      "refuted": "SessionSafety"
+    },
+    "login": {
+      "config": "cb0a881ce1beedc3ef1253c25254ad1087776250e3f9ea2891b4dce85e64ff7f",
+      "refuted": "SessionSafety"
+    },
+    "offline": {
+      "config": "294780511d3493a8984f78b2d352171578538fe01958155836d636f4baafcc59",
+      "refuted": "SessionSafety"
+    },
+    "reset": {
+      "config": "89be38c23af99cc3227cdf1a827f4cd33faac497a44489b79c5a9d01e41ad0d1",
+      "refuted": "SessionSafety"
+    },
+    "back": {
+      "config": "620545a0eea8f45a0bb9c76e8831e356d2f72211bba7175043f5c9a622d67a61",
+      "refuted": "SessionSafety"
+    },
+    "market": {
+      "config": "6c1bd401c89529a7c83f060590df91810c4b286df3bb395ab4801073da143eae",
+      "refuted": "SessionSafety"
+    },
+    "guest": {
+      "config": "e88abe9d35b8256cd28aae8df3e64ef7f9c2bdd5243e7e5bcc464857fa5f53ad",
+      "refuted": "SessionSafety"
+    },
+    "rewrite": {
+      "config": "e26d29b5b2f923273c0d8de3ddfcfd9613f6eb55f5731660d871f122d5304372",
+      "refuted": "SessionSafety"
+    },
+    "aba": {
+      "config": "43ec39ad6911ab29207c5fc796e10d6f21a72575e25d400dc55b14d7f1b5f62f",
+      "refuted": "SessionSafety"
+    },
+    "serial": {
+      "config": "55bd6e85ebce086c696bd2d0b54bdcf8a269dc12c914351c507150720c5f4c9b",
+      "refuted": "SessionSafety"
+    },
+    "foreign": {
+      "config": "9becd6487eb4ffa090e77cc30a06ee7ad73e4c1919be61da01b87d3ec202fb95",
+      "refuted": "SessionSafety"
+    },
+    "stale": {
+      "config": "289749bd493324ed7c65581e8678a8511eb83c235d9b2812553efd240c173af4",
+      "refuted": "SessionSafety"
+    },
+    "storage": {
+      "config": "f552e0c88f2b37b1337170a2abeb2d26e6923e3c5ab9653eba01b72078deb0e9",
+      "refuted": "SessionSafety"
+    },
+    "terms": {
+      "config": "b7b71a1061ccdacdea8834690413390e2ec744bace1fb18de175334dd95f84d1",
+      "refuted": "SessionSafety"
+    },
+    "double": {
+      "config": "291ae6c28386936b448e590a3fbc5811b1ed22ddc93fc00f9cfe5bc1c92adc8c",
+      "refuted": "SessionSafety"
+    },
+    "loss": {
+      "config": "c1866a32598fba6df13ae1ef61b46ea4a656f82a9f31bd9f34709273d1408781",
+      "refuted": "SessionSafety"
+    },
+    "oldReply": {
+      "config": "b89a2afb736d2df3e3049ed879903530489331fe90f142ae044f174359efef54",
+      "refuted": "SessionSafety"
+    },
+    "absence": {
+      "config": "83211c3d0b75f8af9266e4bb5d986d41718c479b8255c92fa58977ca7782caa4",
+      "refuted": "SessionSafety"
+    },
+    "resend": {
+      "config": "e4b7b51559328db36c9b0bb5783dc1c2e6d88c51d43d627e860de23deb7dc766",
+      "refuted": "SessionSafety"
+    },
+    "open": {
+      "config": "b42ae04bd1fd0d974fda1db0e50691ba95269ce1102c5f67c4782757ec1d273a",
+      "refuted": "SessionSafety"
+    },
+    "clear": {
+      "config": "113f5416cb1013bdaf1317ff3bdde2a5c2cc9ba365e51674b971496fe05e2297",
+      "refuted": "SessionSafety"
+    },
+    "erase": {
+      "config": "d66ebd3351790a095fce0432955274c363f51fabe266b814e357468978b11326",
+      "refuted": "SessionSafety"
+    },
+    "leak": {
+      "config": "38bf1995e6002c85091a0235498351b9a150617781dc4ba5ef9a25eae1f94fd4",
+      "refuted": "SessionSafety"
+    },
+    "auto": {
+      "config": "7df7f23fb246c5b4d85979dccb7a65e578fa6c3e4ac2bee47fe00589e98bd6de",
+      "refuted": "SessionSafety"
+    }
+  }
+}

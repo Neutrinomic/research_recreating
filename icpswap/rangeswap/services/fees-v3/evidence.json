@@ -1,0 +1,119 @@
+{
+  "scope": "Local PocketIC and finite models. Implementation correspondence unresolved.",
+  "images": {
+    "baseline": {
+      "manifest": "c653f269a7e7759491502c0e4a4102c2e6acfc2297ee4c263f656bf1396e7acb",
+      "wasm": "19b93cba998d545ad3f333e05961a5b584bcaf479b99e0ae55faa84b46a1b2a0",
+      "archive": "1953e2b6ef4c608c84d0932114509d65c187c9c9608a62a3f79d136b757ff5bb",
+      "sources": 371,
+      "outputs": 19
+    },
+    "candidate": {
+      "manifest": "c517354fd04a3d4c0f063b0307700e19cfcee451e052bde1fa95017b49f04dd7",
+      "wasm": "41c243152ac67b4da1dbc063aac441070b16f8a8b2a59f2c652969d9bc6e2cf7",
+      "archive": "0847198b36fce81f18d7821d0b4817fd0e4cb8962d131c8c2cb3176d75b43519",
+      "sources": 401,
+      "outputs": 19
+    },
+    "changedSources": [
+      "services/fees/proof/verification.toml",
+      "services/fees/src/peers.rs",
+      "services/registry/test/rehearse.mjs"
+    ],
+    "addedSources": [
+      "services/fees/proof/RegistryPages.cfg",
+      "services/fees/proof/RegistryPages.tla",
+      "services/fees/proof/RegistryPagesIgnoreTail.cfg",
+      "services/fees/proof/RegistryPagesOldBudget.cfg",
+      "services/fees/proof/dependencies.sha256",
+      "services/fees/src/peers/page_limits.rs",
+      "services/fees/test/capacity-keep.mjs",
+      "services/fees/test/capacity.mjs",
+      "services/fees/test/settlement.mjs",
+      "services/fees/test/trace.mjs"
+    ],
+    "removedSources": [
+      "services/fees/README.md"
+    ],
+    "predecessorFiles": 21,
+    "compiler": "37cba0df20c88f836cc6a3efa80dc3504a7aa2bdcd64358c5dc1e3bc646d4619",
+    "policySha256": "ec58d9216d2fca47a34beecb7ad33fbf5a6b83208e3546406b7e1e0434b081ed",
+    "wireSha256": "dbe6f7b7f90d03967d12d855432b8a243f28f2570e8cb20f46ee8f2a1f7f5acf",
+    "methods": 27,
+    "ledgerSourceSha256": "65de6972dd26dd6c1698e0d9815e8e27e829ecdac4a7e8521ae10f6d73d8a9cd",
+    "siblingFiles": 66
+  },
+  "peers": {
+    "pool": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+    "registry": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "localFixtures": false
+  },
+  "reports": {
+    "design": "c145891150a52a5ee0c856a3ecaba2bc799f7aa63a825676af15ab34c62c321f",
+    "checked": "f4458c2b949ae7042eab0fbc7b44147c0baa6a12cf42876b5b2862a9d188e513"
+  },
+  "checks": 31,
+  "models": {
+    "states": {
+      "SafePrice": 270,
+      "SafeReceipt": 22,
+      "SafeRecovery": 63,
+      "SafeOperatorRead": 8833,
+      "SafeRoutes": 64,
+      "CompletePage": 315
+    },
+    "witnesses": 27,
+    "controls": [
+      "zero",
+      "resend",
+      "release",
+      "disclosure",
+      "partial_import",
+      "pagesOldBudget",
+      "pagesIgnoreTail"
+    ]
+  },
+  "nativeTests": 23,
+  "nativePages": 3960,
+  "installed": 13,
+  "fresh": {
+    "syncedThrough": 32,
+    "bytes": 3234,
+    "extra": 33,
+    "code": 7,
+    "restored": 32,
+    "earned": "99"
+  },
+  "beforeKeep": {
+    "retained": 18,
+    "offered": 19,
+    "bytes": 1921,
+    "code": 4,
+    "paused": true
+  },
+  "afterKeep": {
+    "recovered": 19,
+    "full": 32,
+    "bytes": 3234,
+    "overflow": 7,
+    "restored": 32
+  },
+  "receiptAndLogSha256": {
+    "installed": "bc281847ec35c907395362a69e3fa7662ead9c1d01613eea13e3023c2c0bc683",
+    "protocol": "c87866920b3bcda137bfc26134d0677873eb48f15e4c86dcd04ec96eb3af55d6",
+    "discovery": "df1e355e18d8997c4020ed601468350cdaceec15351588e9796f21c2dd29c393",
+    "market": "dea8c03de386f99b79f3b4d89b5d7db2b14d7c5a5b7de6d5aa7fe337a029e3c1",
+    "operations": "37893beb9836a742818e087b070d09a65645290f73e298396fdc44f859d8cafe",
+    "operator_reads": "e4e3b1582d2f087a64237419e688741821bda29a8d830c6678983e0ef4e310df",
+    "overflow": "d80f7251869497b0893bcebf8c66a5460d8112490ecac0cfd5fa768df4f99ea1",
+    "settlement": "0159f1b80d2cdda892d65159d98a3ce7620127ab1b78f0f686656323aa10230e",
+    "trace": "e0a42574a80b5ce97a24c7a50abbcd5e0acc8c763ae3e2db43c9056f6eb66720",
+    "capacity": "065ce06d47c7f9c1dc2c06110e012990066fe3cafa3e7d5107bafef856f54e80",
+    "retained": "736a5fe1d7bc5ad0dfe9054d1eb1e4ddbdcd16a48bd1574f1c6b509ff46995bf",
+    "upgrade_payment": "37f2c7544f1c09bf9c6d63a904ad7d5230a547366ef5e4ad5e4b3526a1376462",
+    "upgrade_capacity": "8477df0e95ec4870db8e97acc70ebb7a8983543fa4389c295e5355e6f4abe40e",
+    "baseline": "26fc10bf4608db8ebb6b90bd7c93bee24cc4840ba44c35efec9d74b0487fc256",
+    "secondKeep": "0882462e9af2403548ffa759eca23e3d38ef50881a9e68333b4fba069d7034ed"
+  }
+}

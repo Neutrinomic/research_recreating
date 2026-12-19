@@ -1,0 +1,32 @@
+{
+  "FormatVersion": 1,
+  "Workflow": {"Id": "civic.return_app", "Version": 1},
+  "Modules": {"M": "./memory/v1", "O": "./Operations", "R": "./Rules"},
+  "Types": {"Memory": "M.Memory", "Data": "M.Progress", "Error": "M.Error", "Operations": "O.Operations"},
+  "Progress": ["Request", "Permit", "Receipt", "Decision"],
+  "Defaults": {"OnExhausted": "Pause", "TimeoutMillis": 120000},
+  "StartAt": "Inspect",
+  "States": {
+    "Inspect": {
+      "Type": "Remote", "Handler": "ops.inspect", "Contract": "R.STATUS",
+      "Input": "Request", "Output": "Decision", "Next": "Route"
+    },
+    "Route": {
+      "Type": "Choice", "Input": "Decision",
+      "Routes": [
+        {"Select": "R.permitted", "Next": "Restore"},
+        {"Select": "R.confirmed", "Next": "Finish"},
+        {"Select": "R.recheck", "Next": "Inspect"}
+      ]
+    },
+    "Restore": {
+      "Type": "Remote", "Handler": "ops.restore", "Contract": "R.CONTROLLERS",
+      "Input": "Permit", "Output": "Decision", "Next": "Route"
+    },
+    "Finish": {
+      "Type": "Local", "Handler": "ops.finish", "Capabilities": ["Read", "Dispatch"],
+      "Input": "Receipt", "Output": "Receipt", "Next": "Done"
+    },
+    "Done": {"Type": "Succeed", "Input": "Receipt"}
+  }
+}

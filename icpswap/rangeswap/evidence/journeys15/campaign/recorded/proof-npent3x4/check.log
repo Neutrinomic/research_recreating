@@ -1,0 +1,27 @@
+Checking delivery-OK (model)
+Checking delivery-Frame (control)
+Checking delivery-Catalog (control)
+Checking delivery-Credit (control)
+Checking delivery-Generation (control)
+Checking delivery-Private (control)
+Checking delivery-Twice (control)
+Checking delivery-Duplicate (control)
+Checking delivery-Transfer (control)
+Checking observations (custom)
+Checking installed (custom)
+App authors own all claim mappings, models, adapters and test assertions.
+IndependentDelivery  Each export advances only its own cursor. A transport acceptance cannot replace a Reactor business receipt. Duplicate catalog ingestion never increases volume. The protocol credit and net receipt stay unchanged.
+  Assumption  One completed swap of 20000, one observed payment of 9 on gross 11 and fee 2, one source, a private page of six records, one wrong generation and one retry. A correct receiver can apply and return a business receipt. No progress or storage durability guarantee.
+  delivery-OK  Finite invariant IndependentDelivery!IndependentDelivery on ic, 50 distinct states. Loaded IndependentDelivery, Naturals. Witnesses NeverFrame, NeverIndependent, NeverRejected, NeverCommitted, NeverComplete, NeverOnlyPrivate.
+  delivery-Frame  Expected fault detected for IndependentDelivery.
+  delivery-Catalog  Expected fault detected for IndependentDelivery.
+  delivery-Credit  Expected fault detected for IndependentDelivery.
+  delivery-Generation  Expected fault detected for IndependentDelivery.
+  delivery-Private  Expected fault detected for IndependentDelivery.
+  delivery-Twice  Expected fault detected for IndependentDelivery.
+  delivery-Duplicate  Expected fault detected for IndependentDelivery.
+  delivery-Transfer  Expected fault detected for IndependentDelivery.
+  observations  App command passed.
+  installed  App command passed.
+  Universal implementation correspondence remains unresolved.
+checks-passed  /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/target/proof-npent3x4/checks/report.json

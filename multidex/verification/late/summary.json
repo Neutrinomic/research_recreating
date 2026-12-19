@@ -1,0 +1,89 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "LateSafety",
+  "runner": "17d8f719359d4fb14c8ba252c11962fa699b32fcc1e881269d5d4b12528de0a6",
+  "model": {
+    "config": "513f493e85c1281acfbb96bcaf74a549a6a85e97f4efe1a3fd69fed5892d9232",
+    "distinctStates": 322,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverEmpty",
+      "NeverAway",
+      "NeverOldEmpty",
+      "NeverLost",
+      "NeverWarning",
+      "NeverPrivate",
+      "NeverOldLogin",
+      "NeverRestored",
+      "NeverSame",
+      "NeverAcross",
+      "NeverAgain"
+    ],
+    "modules": {
+      "Late": "8e9502be94e2c4f6ac9b3f3a80cef1460c5365483c2192183941bf550a81ee6e",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "double": {
+      "config": "94b2ecf590e00605afcdc0526cb7f0150cb0ecca278279189381a01a382e260c",
+      "refuted": "LateSafety"
+    },
+    "locked": {
+      "config": "5b77a04128238771de5779917f2e34b317ab9d4f6de0cf056249ed3b458361dc",
+      "refuted": "LateSafety"
+    },
+    "key": {
+      "config": "f8d3ac0f9d75c19fa16dc53c03c3a18b07e9194de82565a67f1458cffb77dde9",
+      "refuted": "LateSafety"
+    },
+    "absence": {
+      "config": "0ecd9ac0f580a87a33bd503b0f531a561454cfabb9d7090b1af9ca0d5c3c650f",
+      "refuted": "LateSafety"
+    },
+    "resubmit": {
+      "config": "17802ab9f6a4225ca369f239f05b2abfe6a41466b9756801e09c93f9b66078e9",
+      "refuted": "LateSafety"
+    },
+    "lost": {
+      "config": "96fdba18536fdd1207855f86f4e7e5fdab831f933c56d3cf78e8de3ca225e918",
+      "refuted": "LateSafety"
+    },
+    "foreign": {
+      "config": "4624cd78b39d6316230298ccc5344ff8e33c70427702e364b1603feee0b55bf0",
+      "refuted": "LateSafety"
+    },
+    "aba": {
+      "config": "e1a4240e73f6d241292e9a7400e1d2f8ed489afef85d5e2857baed70149a7510",
+      "refuted": "LateSafety"
+    },
+    "revision": {
+      "config": "c28e68b8bd30f6c39347484fa25da0392a4b62553d42ef94e790c917730deefe",
+      "refuted": "LateSafety"
+    },
+    "warning": {
+      "config": "0abae94a2d5a2353e60c6430906b82c866ccff5369d8a88ead4b64855c955825",
+      "refuted": "LateSafety"
+    },
+    "oldEmpty": {
+      "config": "97deb97d591e76c1a0599d26e1cbb8d3fe56603730e786bf17480a5b4273355a",
+      "refuted": "LateSafety"
+    },
+    "recancel": {
+      "config": "b012b36f27a8608136d469080bf6cee94ebb4969a023dfd3b3ba1ca1d69525fe",
+      "refuted": "LateSafety"
+    },
+    "clear": {
+      "config": "7b9c36a7e45b3d625e18206ee99b2a70ffd3e1ec0516a096614ba76517f8200f",
+      "refuted": "LateSafety"
+    },
+    "auto": {
+      "config": "0e6201914b06ac94d1f8fabee401ad0fd3f192b7515dc5d5ef7065b7efe0b0b3",
+      "refuted": "LateSafety"
+    }
+  }
+}

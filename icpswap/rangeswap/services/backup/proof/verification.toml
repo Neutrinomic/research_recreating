@@ -1,0 +1,27 @@
+version = 1
+inputs = ["proof", "continuity.mjs", "verify.mjs", "fixture.mjs", "rehearse.mjs", "package.json", "package-lock.json"]
+
+[[claim]]
+id = "SafeBackup"
+property = "Only pages from one pinned pool revision can become a complete authenticated backup after interruption."
+assumptions = ["Two Rechain decisions, one block per page, a trusted certificate and symbolic hash links. The external store publishes immutable complete pages atomically. No progress or retention guarantee."]
+
+[[check]]
+name = "resume"
+kind = "model"
+claims = ["SafeBackup"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Continuity.tla", "--tlc-jar", "{tlc}", "--witness","NeverInterrupted", "--witness","NeverResumed", "--witness","NeverRejected", "--out-dir","{out}"]
+
+[[check]]
+name = "binding"
+kind = "control"
+claims = ["SafeBackup"]
+violation = "SafeBackup"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Continuity.tla", "--config","proof/BindingFault.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "partial"
+kind = "control"
+claims = ["SafeBackup"]
+violation = "SafeBackup"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Continuity.tla", "--config","proof/PartialFault.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

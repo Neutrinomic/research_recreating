@@ -1,0 +1,142 @@
+{
+  "scope": "Opt-in J15 and J16 creator client for two legacy and two expanded local registry fixtures.",
+  "tools": {
+    "node": "24.22.3",
+    "rsxCli": "0.1.5",
+    "cliSha256": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "tlcJarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88"
+  },
+  "proof": {
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "qualified": false,
+    "checks": [
+      {
+        "name": "good",
+        "status": "bounded",
+        "operator": "SafeCreatorCapacity",
+        "distinctStates": 26880,
+        "witnesses": [
+          "NeverLegacy",
+          "NeverIssue",
+          "NeverExit",
+          "NeverRecover",
+          "NeverReject"
+        ]
+      },
+      {
+        "name": "downgrade",
+        "status": "fault-detected",
+        "operator": "SafeCreatorCapacity"
+      },
+      {
+        "name": "stale",
+        "status": "fault-detected",
+        "operator": "SafeCreatorCapacity"
+      },
+      {
+        "name": "tail",
+        "status": "fault-detected",
+        "operator": "SafeCreatorCapacity"
+      },
+      {
+        "name": "epochs",
+        "status": "fault-detected",
+        "operator": "SafeCreatorCapacity"
+      },
+      {
+        "name": "scan",
+        "status": "fault-detected",
+        "operator": "SafeCreatorCapacity"
+      },
+      {
+        "name": "reuse",
+        "status": "fault-detected",
+        "operator": "SafeCreatorCapacity"
+      },
+      {
+        "name": "pins",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "client",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "legacy",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "candidate",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "oldimage",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "newimage",
+        "status": "app-command-passed"
+      }
+    ]
+  },
+  "focusedPassed": 15,
+  "installed": {
+    "legacy": {
+      "status": "PASS",
+      "manifestSha256": "6424ce8af2412203bf53b4f0ab30942974680c66f5755c928e0ecd2bb4677d39",
+      "installedWasmSha256": "a1ef4959f173d6eea1d8278da099cbae0e588f9d44fec1021bcf582c6cbe2839",
+      "ticks": {
+        "submitted": 194,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "candidate": {
+      "status": "PASS",
+      "manifestSha256": "084a9f0e08cea186c37ec44efa406b3a0b9b20c4d5006c27e26155c8797e21dc",
+      "installedWasmSha256": "2030b9d5e6ec589c4276354910983f7c1dee665570ed647bdb52870ae83d1730",
+      "ticks": {
+        "submitted": 351,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "oldimage": {
+      "status": "PASS",
+      "manifestSha256": "7a659d288a7f632dd7bdbaffa080078f7873ca0ff3e05944451fadabb286e116",
+      "installedWasmSha256": "ee4ac234548f9f9ae3883cb2b4f166dc1cedd33877c38d76bf3806b439be9224",
+      "ticks": {
+        "submitted": 194,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "newimage": {
+      "status": "PASS",
+      "manifestSha256": "48af7361ba63e83739bfe50d72dfec53c4218c8273d8223ff685543be7d2febf",
+      "installedWasmSha256": "9a7eddf37c85fb53c62e49ba29c67b57e8d9b5c9a12c5f9dad993d92200bd0d8",
+      "ticks": {
+        "submitted": 351,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    }
+  },
+  "inputs": {
+    "client.mjs": "5712c5635bbec576a83713da5030f1c45f41a549ebaf73db5ffdc6607cf104cf",
+    "client.test.mjs": "a8c42b10eefb37b4d2c74f93021b779eb70997c8722c1a64350d1523d777a3a5",
+    "proof/CreatorCapacity.tla": "b1ef19b1c00f05137a9a65961c429f8b97df36b16913810ea246fd189823a965",
+    "proof/downgrade.cfg": "2207f0693c3f9f21099689a9ad30b04b79a07998032606e6bd599c8fe1b5de95",
+    "proof/epochs.cfg": "447daa6b303df0c19575abc3b4820ba75fe2c4c183585277149548de6d5f7875",
+    "proof/good.cfg": "074fa8a91265625aa3ddb1a909ef6f0d81a077b3ddd57b2b5516b7b6829388c0",
+    "proof/pins.mjs": "4bcc180950eed5521b22e76c1d53f2c42c72ea3e3acf194dc75dc3219dcd4c21",
+    "proof/reuse.cfg": "29ecfd02ce94966e23a1cc1d187c4868abbaf9d52c877d1b77240348225d649a",
+    "proof/scan.cfg": "e1770d532f931bf5c16a43c3c729928863832cbf277558428a2d468fa9d6258c",
+    "proof/stale.cfg": "3146aa492692c92a76624d615028d193d4be72c8b0fecc9826b2e385bbfd0a9d",
+    "proof/tail.cfg": "f441c45d6309015d671454873e53bb0c9b09841efb24198bfd1e32e71406f1b2",
+    "proof/verification.toml": "7546407523504da3b4e2cc21b83f5b1efa8905eb94c5d7279ac5aa1ed1bba2fd",
+    "scenario.mjs": "6f319d2f7193fe44e86d6a8e7d65aef7018a843494e864ba2db295cc71d2940f"
+  }
+}

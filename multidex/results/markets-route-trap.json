@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 5309,
+    "path": "/srv/shared/exptemp_multidex/exchange/target/trap.532r5mmo/verification/route-trap.mjs",
+    "sha256": "1aa1f4d1f1e17b033dcef3a9d4811c80395765dd0bb115179c4b8c03a38d9f07"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "baseline": {
+    "bytes": 442750,
+    "path": "/srv/shared/exptemp_multidex/exchange/target/trap.532r5mmo/probe/artifacts/trap/exchange.manifest.json",
+    "sha256": "e64976126a54040ddc8b4b2bc922ce22c83393d4c0e7cde9604d920434799c6c"
+  },
+  "stages": [
+    {
+      "step": 1,
+      "candidate": {
+        "bytes": 447815,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/trap.532r5mmo/probe/artifacts/clean/exchange.manifest.json",
+        "sha256": "f762737fcb6687484964eb57e027a884cdb84ded96b9226194a0243dde71f760"
+      },
+      "preflight": {
+        "baseline": {
+          "compiler": {
+            "identity": "d77fd01ddb2c9578b48803da7c62c46a2a0dbdbf8f24134e3725015527c31dfe",
+            "raw": "d77fd01ddb2c9578b48803da7c62c46a2a0dbdbf8f24134e3725015527c31dfe",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_multidex/exchange/target/trap.532r5mmo/probe/artifacts/trap/exchange.manifest.json",
+          "wasm_sha256": "a72a54b18c8e3d0bc9e230ebe52565bd8c5473a21b25b8e9464a933b7bc89c08"
+        },
+        "candidate": {
+          "compiler": {
+            "identity": "d77fd01ddb2c9578b48803da7c62c46a2a0dbdbf8f24134e3725015527c31dfe",
+            "raw": "d77fd01ddb2c9578b48803da7c62c46a2a0dbdbf8f24134e3725015527c31dfe",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_multidex/exchange/target/trap.532r5mmo/probe/artifacts/clean/exchange.manifest.json",
+          "wasm_sha256": "dda79332794b64dacf944d42a23cb57405a703d6a596632ca0bb54f44796e1a3"
+        },
+        "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+        "status": "compiler-policy-match"
+      },
+      "check": "Two local traps rolled back the sale projection and completed Rechain dispatch. After KEEP one retry committed two fills and 600000 fee atoms, preserving the 20020000 hold and all five ledger histories.",
+      "verified": true
+    }
+  ],
+  "ticks": {
+    "submitted": 84,
+    "asynchronous": 0,
+    "completed": 0
+  }
+}

@@ -1,0 +1,424 @@
+{
+  "pre": {
+    "path": "services/receipts/build11/pre.sha256",
+    "bytes": 2812,
+    "sha256": "8df9ce37420bd1f58dd3e3eb13e40d1d2ee39e54fd3fe9b0eae2220a0dc45a35"
+  },
+  "inputs": {
+    "test/official/scenario.mjs": "c7cb5bcbef1bf1355bc083dec5439785012ca3c07485526c5a779f6acd543ddb",
+    "test/official/release.mjs": "23e7e89e1b9271850551a4d59a711dbbe03fb7dd7acf82c7b706b843a50e8041",
+    "test/rehearse.mjs": "e3f11ac485f5e3a1d3d1d32e5db1fafb1e1f01c83148c92da341419bfa58c69f",
+    "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "test/package.json": "1d40d4bd032af058c7d945b60cefba4387061a4fba454cc70d690d1b64253959",
+    "test/package-lock.json": "1fbd12cc7c28263bf14c0c7cb14b4864e8e3d3541922af7ae51a4ccccc67e789",
+    "services/receipts/scenario.mjs": "6f6820e335e4a039270a75897ab316c635dbcf243b2252ada34bbc262132a6ce",
+    "services/receipts/certified.mjs": "1c1a5d38c142b217a9c865152cfeaaa05845c5ead0a63793654cd50c5c08c099",
+    "services/receipts/client.mjs": "ebb8cd3905a95f6191527242b385c4ae5c6f3dc14ad7f5e1d669c1f0f132d454",
+    "services/receipts/value.test.mjs": "e38b24b7de701cdde73a0482a1b6ff6607720ec29bb4535f562ce72dcba84519",
+    "services/receipts/package.json": "b44ef62e04030f391df056f75bf6f9077d6ebf8966238fda4cc8dc7c1d3c7d68",
+    "services/receipts/package-lock.json": "84cf9b2f092511d4b02f8c7b9f21c32bdffcdc1ff1b8a9286cf41d4535bf9e47",
+    "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "target/candidate11/rangeswap.manifest.json": "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64",
+    "target/candidate11/rangeswap.wasm": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "target/candidate11/rangeswap.build.json": "1f4bff58d3a3353941d4002ef7121362edbc3c524c1538be95628ea17cf195e4",
+    "target/plan11-integrated/build/rangeswap.manifest.json": "4d412e5a2b1d6ceface33698a0d4e5b15b383cbb5a2090ad66b8ee2592fc4ca6",
+    "target/plan11-integrated/build/rangeswap.wasm": "090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d",
+    "target/plan11-integrated/build/rangeswap.build.json": "5a06b60692f6b9cda3296aa9e1a00013b9ca4272a16795d6b20c110eb801f521",
+    "target/official/2026-03-09-SHA256SUMS": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+    "target/official/2026-03-09-ic-icrc1-ledger.wasm.gz": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+    "target/official/2026-03-09-ledger.did": "02a42599e3d2036a19dcfa53db04ad5a5271b0bd78ac1a5986b3dd361f33a99c",
+    "target/official/2026-02-02-SHA256SUMS": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+    "target/official/2026-02-02-ic-icrc1-ledger.wasm.gz": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+    "target/official/2026-02-02-ledger.did": "02a42599e3d2036a19dcfa53db04ad5a5271b0bd78ac1a5986b3dd361f33a99c",
+    "/home/devbox/.local/bin/pocket-ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "/home/devbox/.local/bin/cdk-rsx": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "/run/current-system/sw/bin/node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c"
+  },
+  "ledgers": [
+    {
+      "tag": "2026-03-09",
+      "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+      "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a",
+      "archive": "f7f48f402a128cbd18dc7734c7f149f2814c8181766f39897a66d514d47ccf11"
+    },
+    {
+      "tag": "2026-02-02",
+      "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+      "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f",
+      "archive": "cd78959e48c84925da9c1e207301d4fecce6aedd676801e1edbe763c50031f93"
+    }
+  ],
+  "unitTests": {
+    "path": "services/receipts/build11/value-tests.log",
+    "bytes": 615,
+    "sha256": "ecbd12c355608459f1b2e14342d067072cd1064b5fa9a27d4e3b8e83fb4d77a8"
+  },
+  "rows": [
+    {
+      "run": "fresh-official",
+      "status": "FAIL",
+      "report": {
+        "path": "services/receipts/build11/fresh-official.json",
+        "bytes": 1371,
+        "sha256": "2f5c42f13385bc5204bbb124599669132a1507e236e7ceb52e0e6c7b8b81710b"
+      },
+      "scenario": {
+        "path": "test/official/scenario.mjs",
+        "bytes": 12747,
+        "sha256": "c7cb5bcbef1bf1355bc083dec5439785012ca3c07485526c5a779f6acd543ddb"
+      },
+      "manifest": {
+        "path": "target/candidate11/rangeswap.manifest.json",
+        "bytes": 483489,
+        "sha256": "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64"
+      },
+      "wasm": {
+        "path": "target/candidate11/rangeswap.wasm",
+        "bytes": 3532593,
+        "sha256": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0"
+      },
+      "features": [],
+      "log": {
+        "path": "services/receipts/build11/fresh-official.log",
+        "bytes": 811,
+        "sha256": "8e851ab977569dbf1d6423d196ff820f2476e7e7826369c23ddacf2161420173"
+      },
+      "submitted": 15,
+      "note": "Original fixture-only configure method absent from the fresh image."
+    },
+    {
+      "run": "fresh-receipts",
+      "status": "FAIL",
+      "report": {
+        "path": "services/receipts/build11/fresh-receipts.json",
+        "bytes": 1659,
+        "sha256": "68a774a2478ab06a3c26f594f5fcc5a1ccaf7340936c45868f436f3cb93f06c9"
+      },
+      "scenario": {
+        "path": "services/receipts/build11/current/services/receipts/scenario.mjs",
+        "bytes": 11193,
+        "sha256": "6f6820e335e4a039270a75897ab316c635dbcf243b2252ada34bbc262132a6ce"
+      },
+      "manifest": {
+        "path": "target/candidate11/rangeswap.manifest.json",
+        "bytes": 483489,
+        "sha256": "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64"
+      },
+      "wasm": {
+        "path": "target/candidate11/rangeswap.wasm",
+        "bytes": 3532593,
+        "sha256": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0"
+      },
+      "features": [],
+      "log": {
+        "path": "services/receipts/build11/fresh-receipts.log",
+        "bytes": 1060,
+        "sha256": "6cddef9f7bb6b7e05c32f8e700256681da316541e11bedf2eecb7ac66ce49e54"
+      },
+      "submitted": 15,
+      "note": "Original fixture-only configure method absent from the fresh image."
+    },
+    {
+      "run": "seeded-official",
+      "status": "PASS",
+      "report": {
+        "path": "services/receipts/build11/seeded-official.json",
+        "bytes": 834,
+        "sha256": "389a53e8968e2613890072f8c2f4ac374eb69ba676278c67cff41ddcb082029f"
+      },
+      "scenario": {
+        "path": "test/official/scenario.mjs",
+        "bytes": 12747,
+        "sha256": "c7cb5bcbef1bf1355bc083dec5439785012ca3c07485526c5a779f6acd543ddb"
+      },
+      "manifest": {
+        "path": "target/plan11-integrated/build/rangeswap.manifest.json",
+        "bytes": 415249,
+        "sha256": "4d412e5a2b1d6ceface33698a0d4e5b15b383cbb5a2090ad66b8ee2592fc4ca6"
+      },
+      "wasm": {
+        "path": "target/plan11-integrated/build/rangeswap.wasm",
+        "bytes": 3541428,
+        "sha256": "090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d"
+      },
+      "features": [
+        "local-fixtures"
+      ],
+      "log": {
+        "path": "services/receipts/build11/seeded-official.log",
+        "bytes": 1038,
+        "sha256": "033e1805d4dea6897bd94d16bc88f030b27a8d9f5b02671f841bc3d458a61520"
+      },
+      "submitted": 147,
+      "journey": {
+        "pool": "090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d",
+        "releases": [
+          {
+            "tag": "2026-03-09",
+            "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+            "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a"
+          },
+          {
+            "tag": "2026-02-02",
+            "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+            "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+          }
+        ],
+        "ledgerBlocks": [
+          14,
+          3
+        ],
+        "heldAfterForeignReceipt": 198
+      }
+    },
+    {
+      "run": "seeded-receipts",
+      "status": "PASS",
+      "report": {
+        "path": "services/receipts/build11/seeded-receipts.json",
+        "bytes": 872,
+        "sha256": "68fe620c949534ac0edc56d3facec002078473732fbc4e2b80d78e52dbfcb18a"
+      },
+      "scenario": {
+        "path": "services/receipts/build11/current/services/receipts/scenario.mjs",
+        "bytes": 11193,
+        "sha256": "6f6820e335e4a039270a75897ab316c635dbcf243b2252ada34bbc262132a6ce"
+      },
+      "manifest": {
+        "path": "target/plan11-integrated/build/rangeswap.manifest.json",
+        "bytes": 415249,
+        "sha256": "4d412e5a2b1d6ceface33698a0d4e5b15b383cbb5a2090ad66b8ee2592fc4ca6"
+      },
+      "wasm": {
+        "path": "target/plan11-integrated/build/rangeswap.wasm",
+        "bytes": 3541428,
+        "sha256": "090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d"
+      },
+      "features": [
+        "local-fixtures"
+      ],
+      "log": {
+        "path": "services/receipts/build11/seeded-receipts.log",
+        "bytes": 1607,
+        "sha256": "11e1cc4113533fb4f976c2e3b8c6336c90061d8ae60bd9cc243adf18f6784210"
+      },
+      "submitted": 203,
+      "journey": {
+        "pool": "090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d",
+        "releases": [
+          {
+            "tag": "2026-03-09",
+            "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+            "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a"
+          },
+          {
+            "tag": "2026-02-02",
+            "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+            "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+          }
+        ],
+        "ledgerBlocks": [
+          14,
+          3
+        ],
+        "heldAfterForeignReceipt": 198
+      },
+      "recovery": {
+        "pool": "090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d",
+        "index": 5,
+        "credit": 100,
+        "replay": false,
+        "controls": 22,
+        "archivedA": 10
+      },
+      "saved": {
+        "path": "services/receipts/build11/current/services/receipts/target/checkpoint-3sbVx2/xbze6-vd777-77777-aaaba-cai-8-0",
+        "bytes": 369,
+        "sha256": "4bbd31faa892e7665d6eadffe60c6304737bebf6d7d8042c41901a9653ea27fb"
+      }
+    },
+    {
+      "run": "activated-official",
+      "status": "PASS",
+      "report": {
+        "path": "services/receipts/build11/activated-official.json",
+        "bytes": 844,
+        "sha256": "69d75a8d54872158f3e36887433440cd9773394566dd69ec318fe86393acd7fd"
+      },
+      "scenario": {
+        "path": "services/receipts/build11/activated-official.mjs",
+        "bytes": 15401,
+        "sha256": "359d4b6ac2dcd29a6a0e7044c9cc6f8a9c1888f9a99007dcfa31553e432ee771"
+      },
+      "manifest": {
+        "path": "target/candidate11/rangeswap.manifest.json",
+        "bytes": 483489,
+        "sha256": "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64"
+      },
+      "wasm": {
+        "path": "target/candidate11/rangeswap.wasm",
+        "bytes": 3532593,
+        "sha256": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0"
+      },
+      "features": [],
+      "log": {
+        "path": "services/receipts/build11/activated-official.log",
+        "bytes": 1314,
+        "sha256": "9748fc49c0868d2d5d927d8456b06036786aa4008fc43eb9e9b5fda1b2df54c9"
+      },
+      "submitted": 156,
+      "journey": {
+        "pool": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+        "releases": [
+          {
+            "tag": "2026-03-09",
+            "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+            "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a"
+          },
+          {
+            "tag": "2026-02-02",
+            "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+            "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+          }
+        ],
+        "ledgerBlocks": [
+          14,
+          4
+        ],
+        "heldAfterForeignReceipt": 198
+      },
+      "start": {
+        "pool": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+        "initialInventory": [
+          0,
+          0
+        ],
+        "initialVaults": [
+          0,
+          0
+        ],
+        "lpAmount": 2996,
+        "range": [
+          -60,
+          0
+        ],
+        "liquidity": 1000215,
+        "registry": "m46xa-3l47t-7uzkh-kaw2f-y73m7-xdz7d-g3nz2-uc7w5-lkvi4-nrapu-xae"
+      }
+    },
+    {
+      "run": "activated-receipts",
+      "status": "PASS",
+      "report": {
+        "path": "services/receipts/build11/activated-receipts.json",
+        "bytes": 844,
+        "sha256": "ecc81ec59ddb8da88384a9b5940d37cb76ce7a1c5f602294523e881744cc5294"
+      },
+      "scenario": {
+        "path": "services/receipts/build11/activated-receipts.mjs",
+        "bytes": 11926,
+        "sha256": "8822784c3496f8b16312859ac0ffbdb78f46e822978117f2228c3c01209a1901"
+      },
+      "manifest": {
+        "path": "target/candidate11/rangeswap.manifest.json",
+        "bytes": 483489,
+        "sha256": "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64"
+      },
+      "wasm": {
+        "path": "target/candidate11/rangeswap.wasm",
+        "bytes": 3532593,
+        "sha256": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0"
+      },
+      "features": [],
+      "log": {
+        "path": "services/receipts/build11/activated-receipts.log",
+        "bytes": 1974,
+        "sha256": "c86d96bb307027e81e09b937d3fcce3b2de94cd5d50fc398f39fafe802e82beb"
+      },
+      "submitted": 215,
+      "journey": {
+        "pool": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+        "releases": [
+          {
+            "tag": "2026-03-09",
+            "sums": "4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104",
+            "ledger": "354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a"
+          },
+          {
+            "tag": "2026-02-02",
+            "sums": "4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01",
+            "ledger": "e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"
+          }
+        ],
+        "ledgerBlocks": [
+          14,
+          4
+        ],
+        "heldAfterForeignReceipt": 198
+      },
+      "start": {
+        "pool": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+        "initialInventory": [
+          0,
+          0
+        ],
+        "initialVaults": [
+          0,
+          0
+        ],
+        "lpAmount": 2996,
+        "range": [
+          -60,
+          0
+        ],
+        "liquidity": 1000215,
+        "registry": "m46xa-3l47t-7uzkh-kaw2f-y73m7-xdz7d-g3nz2-uc7w5-lkvi4-nrapu-xae"
+      },
+      "recovery": {
+        "pool": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+        "index": 5,
+        "credit": 100,
+        "replay": false,
+        "controls": 22,
+        "archivedA": 10
+      },
+      "saved": {
+        "path": "services/receipts/build11/target/checkpoint-RlrtOu/xi2pc-dl777-77777-aaaaq-cai-8-0",
+        "bytes": 369,
+        "sha256": "0773f839bb68037db3335d82bfaae8d0f893070659da03c273324ed9e2e65fff"
+      }
+    },
+    {
+      "run": "trial1-official",
+      "status": "FAIL",
+      "report": {
+        "path": "services/receipts/build11/trial1-official.json",
+        "bytes": 1248,
+        "sha256": "536b8b89ef6a09260e811560a3b600aedfcd3db9a41f056e90b6bee97f52bb84"
+      },
+      "scenario": {
+        "path": "services/receipts/build11/trial1-source.mjs",
+        "bytes": 15392,
+        "sha256": "a7ec41584941fabef57ceb0c81c2274bcbdb24b44f3502df4cee9d94150008fd"
+      },
+      "manifest": {
+        "path": "target/candidate11/rangeswap.manifest.json",
+        "bytes": 483489,
+        "sha256": "d4bbd5e4a05b61e517afe7805b2ca66dc3f54a33c7cad4d9015cf1fdb4b24e64"
+      },
+      "wasm": {
+        "path": "target/candidate11/rangeswap.wasm",
+        "bytes": 3532593,
+        "sha256": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0"
+      },
+      "features": [],
+      "log": {
+        "path": "services/receipts/build11/trial1-official.log",
+        "bytes": 662,
+        "sha256": "86337df5f3b325b881a6e815cf96115361536a2bae15e25eca70163cda28df14"
+      },
+      "submitted": 25,
+      "note": "Superseded harness passed a burn minimum to mint. Trial source retained separately."
+    }
+  ]
+}

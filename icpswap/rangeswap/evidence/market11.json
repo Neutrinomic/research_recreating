@@ -1,0 +1,131 @@
+{
+  "checks": {
+    "joined11-consent": {
+      "log": "92e48af89615c0b070ac654fe26278e455822d136358d9cd9590707f3e5129a9",
+      "report": "a842502f360069878eea349ac6f72ca1860accaca166336be3d342bc01acd137",
+      "scenario": "bb65e51ac16e84079bbc9982f3828b850c69506b8a11919aa6b63daafb852704"
+    },
+    "joined11-discovery": {
+      "log": "43c3d73f0f638a79e928a5bb4ea1d3ed6f6d7e31b4f70f733155d1da4ab5c756",
+      "report": "c397f6a81c8d0e1d814c200895938557b30dad202319d2f3089310bc876d348e",
+      "scenario": "cf12f2da4661c3ce021f4cec568b8ed9fab848981ad4676d94beba51288edee8"
+    },
+    "joined11-liquidity": {
+      "log": "9bc3f6f0450a871118dc3056a46638359158d679d2c37e8b31c400eddf8c10b1",
+      "report": "d5c9af2470a748457e25a0f8277abb75e4dac8f218651568591d41dde3867ef3",
+      "scenario": "a9a063a64d52179a6dbb9cea1aac782e73548a2c1b6062192609f932b2bec528"
+    },
+    "joined11-market": {
+      "log": "a129dac852ae4d2223a2c8677e2802570c1fd059dd14374325a59ebb068b9866",
+      "report": "804f8c55527045a1733984fb9847321db9260fbf1bf0c9a30897741b994e4c3d",
+      "scenario": "3e7e3a047412d0cc8ad20d2ff2e87dede611bc4d5e64a210ff2266d992b4f813"
+    },
+    "joined11-overflow": {
+      "log": "3e1a64f0d9404c81a9aceb14fdcc908378c6abe729a25f89f08e924b9d10651d",
+      "report": "709d05b2979bbd412d171c81327c46164731f285f83b029fbeab9bc30fef6170",
+      "scenario": "340ea8b127597e1fb5b01ef2793176d6f15a34d189f0adb77ccb6ec00fe54a31"
+    },
+    "joined11-positions": {
+      "log": "274897a8e0c54e2f6e31bac62df46d7523a0744d7251a1007b58597935cd3cbf",
+      "report": "a22e3180ba184fe0b3346c4e7ccdc00b43c79fa5b830ad7c2971ad70abe0c314",
+      "scenario": "806322092c949e2f145221dab4d33e7d25a959dbdc8fe1d7621dd8633f3d3fe6"
+    },
+    "joined11-replacement": {
+      "log": "e919d56b8cee7fc09643410bb36e5ac0bc9c2560db225100409ac90463001cfe",
+      "report": "7d78f8f18d77faa201012b5e62657cc997d7505643d9585ce115e63d49ca9f27",
+      "scenario": "c6c5fdd80bc36b4972c5ec7872b805b0d326f8459f20c380d8924d1f8f3db8fb"
+    },
+    "joined11-strict-consent": {
+      "log": "f71045cef3711a377b29ab8c986965b9e9810a95861b5422b8b915eb9ecfa342",
+      "report": "a842502f360069878eea349ac6f72ca1860accaca166336be3d342bc01acd137",
+      "scenario": "bb65e51ac16e84079bbc9982f3828b850c69506b8a11919aa6b63daafb852704"
+    },
+    "joined11-strict-creator": {
+      "log": "8504dae9af8b82e7a94ea8d88ffdf87c0fd5709ebefbdd24a4d89795b0ddbe0e",
+      "report": "b4bd339d79e896e5fdf807b71b428c1506dc814079cdaa2119228a1dbb30abd6",
+      "scenario": "2afcadf7ff2cb6defd98caa36ae1582517393b18d195d2f517450095b0e325a9"
+    },
+    "joined11-strict-discovery": {
+      "log": "be6bb271ea7c3df261ddbbaea25d6cb544d55cdd9ce3e16eeed8bc5835153e6a",
+      "report": "c397f6a81c8d0e1d814c200895938557b30dad202319d2f3089310bc876d348e",
+      "scenario": "cf12f2da4661c3ce021f4cec568b8ed9fab848981ad4676d94beba51288edee8"
+    },
+    "joined11-strict-liquidity": {
+      "log": "3f1fe6a5e2ffb29fbff523ea91716f5e608e7faccf0a4de0379b9d770a2f8feb",
+      "report": "3a967d81ac8e437be95c2fada903f9399dc03f2160bfcbab5fed6c8f3c7bd09a",
+      "scenario": "a9a063a64d52179a6dbb9cea1aac782e73548a2c1b6062192609f932b2bec528"
+    },
+    "joined11-strict-market": {
+      "log": "fd929e3b50f95aee95bfbd934533e612a2fefbca46e53560521e974398b027f3",
+      "report": "804f8c55527045a1733984fb9847321db9260fbf1bf0c9a30897741b994e4c3d",
+      "scenario": "3e7e3a047412d0cc8ad20d2ff2e87dede611bc4d5e64a210ff2266d992b4f813"
+    },
+    "joined11-strict-overflow": {
+      "log": "8da2955f4111622c24c7720fd0157f465c9e23b6b6652ab3c15b56693858a21a",
+      "report": "709d05b2979bbd412d171c81327c46164731f285f83b029fbeab9bc30fef6170",
+      "scenario": "340ea8b127597e1fb5b01ef2793176d6f15a34d189f0adb77ccb6ec00fe54a31"
+    },
+    "joined11-strict-positions": {
+      "log": "8002f9b68f47582a06da1cf3048684b92b877e26684f0a9f43815e8e4b3b88c4",
+      "report": "2eb68d8e6520e31931e192a88290c51f447f2abd5ca1aa4121b7a206c97a6402",
+      "scenario": "806322092c949e2f145221dab4d33e7d25a959dbdc8fe1d7621dd8633f3d3fe6"
+    },
+    "joined11-strict-replacement": {
+      "log": "4b43c4b1804923f69bcd53b5e4115bded6e7cb48cc5072465875ba2a0bf2c14e",
+      "report": "eee7bd45b6062173204b73f590540efa07cfa6be3d5897f1d24ec5060dbdd881",
+      "scenario": "c6c5fdd80bc36b4972c5ec7872b805b0d326f8459f20c380d8924d1f8f3db8fb"
+    },
+    "market-indexed-growth11": {
+      "log": "825e3f621abce8980da802560da55cb2eb80b69ed7fc164aff5d75fe468fdf9d",
+      "report": "e3996da4817f0004dbfb1a5199a47cd79c9f2bdc6db4a980b87df668e5959c6f",
+      "scenario": "ea0e320a0f2c06222e15d85ff31d1079b56e5346915736c15d785198b9bc0297"
+    },
+    "market-indexed-strict11": {
+      "log": "fe73d15fcc494601bce11bd8d5b9539183aa2b176577e4ed9122a40798d8ba12",
+      "report": "869c6995c1a3753f25bb02fefc5348786fc4c74c87a55e9243c4c1fdbf8cf9c9",
+      "scenario": "3c65f6aae36c13b483b11dbd24a26ea3482199a51e306855a77cf8e7e330af2b"
+    },
+    "market-indexed11": {
+      "log": "58b2ca6548f7145eb1ceb41e4b1462cc9eb2fb4b8bb00a2bfbf1a889cb716272",
+      "report": "544b87f85fcf637a515ec6deb7a77310380afa8d5658cd14ce62411fedd5681e",
+      "scenario": "4ba9cb656caf6d078c4071510a5a9a9799c3d991b71e0d225473e8e7932bb39b"
+    }
+  },
+  "economics": {
+    "atFreeze": 22,
+    "catalog": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2",
+    "fees": "19b93cba998d545ad3f333e05961a5b584bcaf479b99e0ae55faa84b46a1b2a0",
+    "from": "562c6c26d8b8078307ddc8eca834abe6393da25e9e5f45edd99f402e8a924ba1",
+    "gross": [
+      "49939",
+      "10099"
+    ],
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "receiver": "9",
+    "records": 35,
+    "redeemed": [
+      [
+        1,
+        "19900"
+      ]
+    ],
+    "registry": "17f1fc93d7f16a527420a18f130b358ec4bdd78a74f74a9a23e5e0b2b907c26a",
+    "retained": [
+      "2",
+      "1"
+    ],
+    "to": "9251ec425260a47f4aee34946e59c9f24f9b3df5e9fefdd0d2cd2e9525f5e1fd"
+  },
+  "images": {
+    "catalog": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2",
+    "fees": "19b93cba998d545ad3f333e05961a5b584bcaf479b99e0ae55faa84b46a1b2a0",
+    "fresh": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "from": "562c6c26d8b8078307ddc8eca834abe6393da25e9e5f45edd99f402e8a924ba1",
+    "strict": "17f1fc93d7f16a527420a18f130b358ec4bdd78a74f74a9a23e5e0b2b907c26a",
+    "to": "9251ec425260a47f4aee34946e59c9f24f9b3df5e9fefdd0d2cd2e9525f5e1fd",
+    "v1": "ee4ac234548f9f9ae3883cb2b4f166dc1cedd33877c38d76bf3806b439be9224",
+    "v2": "9a7eddf37c85fb53c62e49ba29c67b57e8d9b5c9a12c5f9dad993d92200bd0d8"
+  },
+  "pocket_ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "scope": "PocketIC, fixture ledgers, registered market"
+}

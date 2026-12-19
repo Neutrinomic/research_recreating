@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 335,
+    "path": "/srv/shared/exptemp_multidex/exchange/target/trap.532r5mmo/verification/route-control.mjs",
+    "sha256": "52b8404e3fa3fed39d4fbdaf757781d8e6332111e07c277af52078c4e5004430"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "artifact": {
+    "bytes": 504353,
+    "path": "/srv/shared/exptemp_multidex/exchange/artifacts/markets/exchange.manifest.json",
+    "sha256": "61a78a0b254ea23b56d6d9b3a8c15b80e109a1cb8ce25d59b3592a89294b8e56"
+  },
+  "assertionsPassed": true,
+  "ticks": {
+    "submitted": 63,
+    "asynchronous": 0,
+    "completed": 0
+  },
+  "installedWasmSha256": "70f8cb9901ee5e335740d45a26e9ab1953a65047cdaea71b2cf03516f820e2d4"
+}

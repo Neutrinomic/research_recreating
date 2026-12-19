@@ -1,0 +1,23 @@
+[package]
+name = "release-checks"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+path = "native.rs"
+
+[dependencies]
+cdk-rsx = "=0.1.5"
+cdk-rsx-engine-nyxus = "=0.1.5"
+cdk-rsx-memory-abi = "=0.1.5"
+cdk-rsx-store = "=0.1.5"
+cdk-rsx-collections = "=0.1.5"
+ic-wire = "=0.34.10"
+sha2 = "=0.10.9"
+release-images = {path=".."}
+
+[profile.test.package.sha2]
+opt-level = 3

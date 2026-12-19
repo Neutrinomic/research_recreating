@@ -1,0 +1,154 @@
+P01 ordinary fields cannot spill into a renewal tag
+unsat
+P02 every operation key fits u128 below both protected counters
+unsat
+P03 complete request key identifies one caller index, lane and ID
+unsat
+P04 each inclusive reverse range contains exactly the requested positive-ID prefix
+unsat
+P05 the counter values cannot be misread as slots from any capped reverse range
+unsat
+P06 key order within each lane exactly matches unsigned ID order
+unsat
+P07 a zero cap means no range including a wrapped predecessor
+unsat
+P08 low 64 bits recover the exact request ID, including u64 maximum
+unsat
+P09 two adjacent owners cannot overlap at the u64 maximum
+unsat
+W01 one request number can occur independently in three lanes and two owners
+sat
+W02 the original ID at u64 maximum is selectable through the default cursor
+sat
+C01 erasing the group would merge two owners with the same ID
+sat
+C02 placing the asset bit at bit 75 can collide with an allocated owner
+sat
+C03 an unbounded reverse range starting at a valid key can admit TOTAL and USED
+sat
+C04 computing cap-plus-one in u64 loses the largest real ordinary request
+sat
+P10 at most 1206608 rows plus two protected index entries
+unsat
+P11 slot-plus-one is nonzero and fits u32 even at the last physical row
+unsat
+P12 transaction order is exactly physical admission order, including gaps
+unsat
+P13 a single fresh renewal lane fits its protected plus shared allowance
+unsat
+W03 final slot and both metadata entries fit the same request index
+sat
+C05 a zero-based public transaction aliases the empty sentinel at the first row
+sat
+C06 a u16 transaction number wraps before the full physical range
+sat
+P14 a winner exists exactly when some lane has a real request
+unsat
+P15 the unique winning head has the greatest transaction, even on equal IDs
+unsat
+P16 every candidate is below the winner or is the winner
+unsat
+P17 only the winning cap decreases and the predecessor never underflows
+unsat
+P18 the cut removes exactly one eligible row, preserving every older one
+unsat
+P19 no cut can resurrect a previously out-of-range request
+unsat
+P20 u64 maximum descends without wrap and ID one exhausts its lane
+unsat
+P21 normalizing all caps to actual heads retains every eligible candidate
+unsat
+P22 a new admission above every prior ID in its lane cannot enter a normalized continuation
+unsat
+P23 normalization uses zero exactly for exhausted lanes
+unsat
+P24 after the cut the next head, if present, must have a smaller transaction
+unsat
+W04 colliding ID one belongs to three different transactions
+sat
+W05 a later renewal wins over an exhausted ordinary ID
+sat
+W06 ordinary and renewal rows can interleave in slot order
+sat
+C07 comparing request IDs across lanes can miss the newest transaction
+sat
+C08 keeping the selected ID as an inclusive cap repeats the head
+sat
+C09 decrementing the supplied cap instead of the selected ID repeats a sparse head
+sat
+C10 cutting every lane by the winning ID can suppress an older transaction
+sat
+C11 failing to normalize an untouched cap admits a later append
+sat
+C12 subtracting from an exhausted lane in unsigned arithmetic reopens it
+sat
+P25 only the winner needs replacement and the greatest remaining slot strictly decreases
+unsat
+P26 a cursor normalized to the exact remaining head includes the same retained records
+unsat
+P27 progress still excludes every ID appended after the first page
+unsat
+P28 next is absent exactly when all three remaining heads are empty
+unsat
+P29 a winning predecessor cannot collide with an unchanged lane under unique physical slots
+unsat
+P30 an accepted request has either no cursor or all indexed lane positions
+unsat
+P31 invalid cursor lengths and out-of-range byte limits cannot be used
+unsat
+P32 one inspection consumes exactly one unit without overflowing the byte budget
+unsat
+P33 only a settled row in pending-only mode is hidden, never free to inspect
+unsat
+P34 at a page boundary either the cut is exhausted or the examined budget is full
+unsat
+P35 with 32 inspections per call the physical table takes at most 37707 nonempty scans
+unsat
+P36 under arbitrary legal limits every nonempty page consumes at least one original row
+unsat
+P37 three initial map heads plus one replacement per inspection require at most 35 head reads
+unsat
+P38 one ordinary ID gap can be larger than any page, yet costs one cut
+unsat
+P39 no positive operation can be read under three explicit zero caps
+unsat
+P40 even with 32 skipped rows, one remaining row still requires a continuation
+unsat
+W07 one filtered settled row can leave an empty page with next
+sat
+W08 an ordinary sparse head and a renewal can survive a filtered newer renewal
+sat
+W09 all 32 rows can be emitted at the upper limit
+sat
+W10 the last physical page has 16 examined rows at limit 32
+sat
+C13 a byte cast before checking cursor length can admit malformed input
+sat
+C14 charging only emitted rows permits a 33rd inspection
+sat
+C15 ending a pending scan on zero emissions can hide an older pending row
+sat
+C16 treating every full last page as having a continuation fabricates extra work
+sat
+C17 resetting three explicit zero caps to the default can reread old activity
+sat
+C18 checking only the decision hides an open payment leg
+sat
+P41 no accepted positive key distinguishes the base-inclusive scan from the prefix
+unsat
+P42 no exact base-inclusive cursor can select either allocation counter
+unsat
+P43 base is aligned, cap occupies only the low 64 bits and no addition wraps
+unsat
+P44 advancing the selected reverse iterator realizes exactly the predecessor cut
+unsat
+P45 three peeks per loop plus the final heads use at most 99 calls
+unsat
+P46 the wire continuation length equals three precisely when a row remains
+unsat
+W11 advancing the final positive ID leaves no continuation
+sat
+C19 admitting an illegal zero request would break the base-inclusive equivalence
+sat
+C20 sending the terminal empty vector back as input restarts the walk
+sat

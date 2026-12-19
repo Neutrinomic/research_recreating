@@ -1,0 +1,11 @@
+{
+  "name": "rangeswap-continued-audit",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "dependencies": {
+    "@dfinity/pic": "0.16.1",
+    "@icp-sdk/core": "6.1.0",
+    "@noble/hashes": "1.8.0"
+  }
+}

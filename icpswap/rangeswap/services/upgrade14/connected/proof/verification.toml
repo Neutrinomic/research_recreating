@@ -1,0 +1,192 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "ContiguousDelivery"
+property = "Trust the configured producer and exact business receipt only. Capture and restore a matching idle prefix. Resume the remaining ordered suffix without appending a duplicate."
+assumptions = ["Three immutable fills, two with identical contents, one or two records per explicit request, one pending address, separate consenting C13 peer. Configuration and authenticated transport are trusted. The registered upgrade supplies the external release, custody and shutdown checks."]
+
+[[check]]
+name = "delivery"
+kind = "model"
+claims = ["ContiguousDelivery"]
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverTransport","--witness","NeverBusy","--witness","NeverMismatch","--witness","NeverUnconfirmed","--witness","NeverSuffix","--witness","NeverDuplicate","--witness","NeverEqual","--witness","NeverRecovered","--witness","NeverDrift","--witness","NeverOverlapping"]
+
+[[check]]
+name = "delivery-TransportAck"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-TransportAck.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Origin"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Origin.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Duplicate"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Duplicate.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Gap"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Gap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Conflict"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Conflict.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Address"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Address.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Sequence"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Sequence.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Payload"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Payload.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-OutgoingOnly"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-OutgoingOnly.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Prefix"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Prefix.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-WrongPeer"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-WrongPeer.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "delivery-Drift"
+kind = "control"
+claims = ["ContiguousDelivery"]
+violation = "ContiguousDelivery"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedDelivery.tla","--config","proof/Delivery-Drift.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[claim]]
+id = "IndependentCatalog"
+property = "Only the exact approved catalog and active creation cross KEEP. Import contiguous public rows once and mark saved rows only. Preserve reservations, balances and independent private and consumer receipts. An older ownership snapshot can lag."
+assumptions = ["One approved Catalog V2 and generation, three immutable fills, two identical payloads, single-record polling, one interruption and late callback. Trusted exact exporter persistence before controller acknowledgement. No external financial actions. Source reads and standby observations are stable at the final comparison."]
+
+[[check]]
+name = "projection"
+kind = "model"
+claims = ["IndependentCatalog"]
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverPartial","--witness","NeverLag","--witness","NeverSeparate","--witness","NeverComplete","--witness","NeverSaved","--witness","NeverLate","--witness","NeverRepeated","--witness","NeverBusy","--witness","NeverStale","--witness","NeverDrift"]
+
+[[check]]
+name = "projection-Source"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Source.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Late"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Late.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Boundary"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Boundary.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Double"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Double.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-WrongReceipt"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-WrongReceipt.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-BeforeSave"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-BeforeSave.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Private"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Private.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Peer"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Peer.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Release"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Release.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Stale"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Drift"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Drift.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "projection-Busy"
+kind = "control"
+claims = ["IndependentCatalog"]
+violation = "IndependentCatalog"
+command = ["{cli}","model","check","--target","ic","--model","proof/ConnectedProjection.tla","--config","proof/Projection-Busy.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

@@ -1,0 +1,165 @@
+{
+  "identity": {
+    "manifest": "3a2ee6a6726461429682c11aaf0dd2a77ee0f0b93022a050dc1056b2136469db",
+    "wasm": "c9a9537f1dbde954f54758941517c765fe64d6d20deeb6cce1bc781e49fa204a",
+    "wire": "b1327e95a4cc8c4e12653943dd90d5c5b0639f214e976d0533d44b66405eef1f",
+    "localSources": 305,
+    "inputs": {
+      "verification/stages/decision_rollback.py": "1e86344cccee5fe0ea370d9b945c2951b90029bc0ca8a96edd6c3768b53e84c5",
+      "verification/paired/rollback.py": "8115651c824895ebeb1a943c7a7d3425abbd6ffc0cd4e50fb830e785fa3e3ee0",
+      "verification/route/probe.py": "6cd0625e71360c16720327aacab6f81f48ceb96b297c29afa56329e6e56201bc",
+      "verification/staging/API.md": "2c1b90ea13014612900b0e0098349a4623a08d4f99c896ecae2031c35df4c046",
+      "verification/staging/CONTRACT.md": "02d0f1f80c98ee1b58cdbd71806c5cd528406ca10c6018e02df9428aa4baf3a4",
+      "ledger-fixtures/release.json": "f3bc3cceb5f761cd426081f84d3b2720657d34d7157d4a7f7e3dbaee42564263",
+      "ledger-fixtures/pin.mjs": "42c1a45e30fa96745610554234cc779506c17523b46404d610054e7e8fce1512",
+      "verification/closure-trap.mjs": "7ce91ac4f00728b6eff54c978ecd7756bddff565324bb2c5c21e773f6c88da0c",
+      "verification/handles/rollback.py": "347f57ccbadcae39f1f17e8078b5dd48f4529ec0c2834aec4448256219cb6ce9",
+      "verification/admission/Admission.tla": "78ff68d9ea90c2e5b2990c33337a6f3a163631ebd3ec7a45a73a129932734324",
+      "verification/closure/rollback.py": "1bfbec2bc10c559ad3a394f2d17bd59072c71845fe037afc685793658bbe8ef6",
+      "verification/closure/seal_rollback.py": "d30d770704d7bade3efe1c35ed4bc6efc9f182b6bebfa4e6f713286623b3385f"
+    },
+    "patches": {
+      "src/spot/query/recovery.rs": "a41732137bab8f77ebe8b977384cb91d139ad22c767066d7a9279b71456e78b1",
+      "src/venue/reducer.rs": "2cb263293b4446f32c349c3734849db7f9a8b5b7ff1a759e29fc1a1cc17399b4",
+      "src/venue/seal.rs": "ecadf1b42d7ce455cd8310fa0544e229320dab2425163b36a335a4b327515bb0",
+      "src/venue/mod.rs": "023b0fba5e75539da4513b987e52c4bf4cac2896da8df7c83316b5d2c2e33236",
+      "src/venue/stage_api.rs": "2f6e12b4d9a330f8762fabe7d5e51059ae5df56bd17ff9d4fd35a7996ea529c9"
+    },
+    "wrapper": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+  },
+  "runner": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "diagnostics": [
+    "LOCAL_SEAL_LIVE",
+    "LOCAL_SEAL_DRAFT",
+    "LOCAL_SEAL_APPLY",
+    "LOCAL_SEAL_LISTENER",
+    "LOCAL_SEAL_REPLY"
+  ],
+  "builds": {
+    "baseline": {
+      "manifest": "163d10af70efafd7ed56c44d6dcb438735d2f071f08c2df34139f4cc56bd9aa4",
+      "wasm": "67f9caea8f91660d925983c77f0f744c1aa90c98f0042954f4a338c48d91a47c",
+      "wire": "b1327e95a4cc8c4e12653943dd90d5c5b0639f214e976d0533d44b66405eef1f"
+    },
+    "candidate": {
+      "manifest": "f2e6d7f50e979d1719aaaf806faa19ee9c484fc07493ada95a85e94897480071",
+      "wasm": "73ff4f270ab756141c1d3e2836cdfb257af7e36fa71105e410828c6d92287ce2",
+      "wire": "b1327e95a4cc8c4e12653943dd90d5c5b0639f214e976d0533d44b66405eef1f"
+    }
+  },
+  "reports": {
+    "trap": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 12885,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.ueobavkg/staged-decision-run.coag7o4x/verification/stage-trap.mjs",
+        "sha256": "7ce91ac4f00728b6eff54c978ecd7756bddff565324bb2c5c21e773f6c88da0c"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "baseline": {
+        "bytes": 462188,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.ueobavkg/probe/artifacts/trap/exchange.manifest.json",
+        "sha256": "163d10af70efafd7ed56c44d6dcb438735d2f071f08c2df34139f4cc56bd9aa4"
+      },
+      "stages": [
+        {
+          "step": 1,
+          "candidate": {
+            "bytes": 467485,
+            "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.ueobavkg/probe/artifacts/clean/exchange.manifest.json",
+            "sha256": "f2e6d7f50e979d1719aaaf806faa19ee9c484fc07493ada95a85e94897480071"
+          },
+          "preflight": {
+            "baseline": {
+              "compiler": {
+                "identity": "cfe03d1a21825ac3a4649bf2f997c1d050626fb7d0e985e15995ee3c090fceba",
+                "raw": "cfe03d1a21825ac3a4649bf2f997c1d050626fb7d0e985e15995ee3c090fceba",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.ueobavkg/probe/artifacts/trap/exchange.manifest.json",
+              "wasm_sha256": "67f9caea8f91660d925983c77f0f744c1aa90c98f0042954f4a338c48d91a47c"
+            },
+            "candidate": {
+              "compiler": {
+                "identity": "cfe03d1a21825ac3a4649bf2f997c1d050626fb7d0e985e15995ee3c090fceba",
+                "raw": "cfe03d1a21825ac3a4649bf2f997c1d050626fb7d0e985e15995ee3c090fceba",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.ueobavkg/probe/artifacts/clean/exchange.manifest.json",
+              "wasm_sha256": "73ff4f270ab756141c1d3e2836cdfb257af7e36fa71105e410828c6d92287ce2"
+            },
+            "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+            "status": "compiler-policy-match"
+          },
+          "check": "Five traps preserved both wallets, the withdrawal lock, all 128 orders, the lease and Rechain tip. After KEEP one closure consumed no order ID. The next bid received ID 257. All five ledger histories matched.",
+          "verified": true
+        }
+      ],
+      "ticks": {
+        "submitted": 100,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "control": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 56,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.ueobavkg/staged-decision-run.coag7o4x/verification/stage-control.mjs",
+        "sha256": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "artifact": {
+        "bytes": 572759,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/closure/exchange.manifest.json",
+        "sha256": "3a2ee6a6726461429682c11aaf0dd2a77ee0f0b93022a050dc1056b2136469db"
+      },
+      "assertionsPassed": true,
+      "ticks": {
+        "submitted": 86,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "installedWasmSha256": "c9a9537f1dbde954f54758941517c765fe64d6d20deeb6cce1bc781e49fa204a"
+    }
+  },
+  "observations": {
+    "trap": {
+      "key": 135,
+      "existingKey": 136,
+      "existingId": 257,
+      "boId": 135,
+      "held": 10010000,
+      "locked": 1000000,
+      "free": 1988990000,
+      "commits": 1,
+      "fills": 0,
+      "ledgers": 5,
+      "live": 128,
+      "probes": 28
+    },
+    "control": {
+      "key": 135,
+      "existingKey": 136,
+      "existingId": 257,
+      "boId": 135,
+      "held": 10010000,
+      "locked": 1000000,
+      "free": 1988990000,
+      "commits": 1,
+      "fills": 0,
+      "ledgers": 5,
+      "live": 128,
+      "probes": 28
+    }
+  },
+  "receiptSha256": "5ff52c09bf31a79b029ab75cd89a2c0b0c6e387dc36b599b19c94d3e49fde453"
+}

@@ -1,0 +1,58 @@
+{
+  "scope": "ICRC fixtures on local PocketIC, two sets of three fresh unseeded pools",
+  "shared": "3e8852828847ce16c399fa761b0f295cb26e6f65172a25d7f9a2dd74ba32af22",
+  "reports": {
+    "below": "003ffa2497a5eb38f918dbc39f5762b09c2ea15c7ddccf3c3e540599edbf4f6c",
+    "equal": "1255921e4cf1003e31c93f1796a748519b17f506e4961d9a4ff32fda94eafa5a",
+    "above": "379a9630870b2a4c056ccfa37c974edb20ac08a373f427651d63db33c8e9f5d0"
+  },
+  "logs": {
+    "target/boundary-HjwosrWi/below.log": "b5c1d4c15017715703dd09f2272f83b461b55ccf4dd22b40af8fc3f511a0d8b2",
+    "target/boundary-KFkq4vLe/below.log": "26253816d26c2e9a10faeb37cccce4411efc0ffd851337713db9e4ec71a080ba",
+    "target/boundary-HjwosrWi/equal.log": "04325b958a1e1ad484bc5a0e6df62116e49ce016add9cb7f4a67b600982c6bf6",
+    "target/boundary-KFkq4vLe/equal.log": "400ed275cfa040cf35247150026e55d7fd196c0565a66c2a96ff20769bc37561",
+    "target/boundary-HjwosrWi/above.log": "de3dae6f8d117fd75c500f8a0b9b75c261cf65c83792fd2e107eb6ac2364b7be",
+    "target/boundary-KFkq4vLe/above.log": "0923cd3f446e98a5230754779b8b5ec9f97f0f9f80bc483f97ad98ad76ed6b2a"
+  },
+  "outcomes": {
+    "below": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "fee": 3,
+      "residual": 2,
+      "available": 2,
+      "reserved": 0,
+      "refund": 0,
+      "outputReserved": 2995,
+      "outputNet": 2993,
+      "inputNet": 9,
+      "block": "7"
+    },
+    "equal": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "fee": 3,
+      "residual": 3,
+      "available": 3,
+      "reserved": 0,
+      "refund": 0,
+      "outputReserved": 2995,
+      "outputNet": 2993,
+      "inputNet": 10,
+      "block": "7"
+    },
+    "above": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "fee": 3,
+      "residual": 4,
+      "available": 0,
+      "reserved": 4,
+      "refund": 1,
+      "outputReserved": 2995,
+      "outputNet": 2993,
+      "inputNet": 8,
+      "block": "7"
+    }
+  }
+}

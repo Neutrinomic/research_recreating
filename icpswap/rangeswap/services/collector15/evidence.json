@@ -1,0 +1,516 @@
+{
+  "certificates": 20,
+  "checks": 31,
+  "client": 42,
+  "design": "425d68e6e49e3a597356982187dba5c8867b3ab61451a2043716363e6482f75b",
+  "implementation": "unresolved",
+  "inputs": 39,
+  "installed": {
+    "bare": {
+      "admissions": 0,
+      "checkpoints": 18,
+      "cycleDeltas": {
+        "repeat-0-withdraw": 63195543,
+        "repeat-1-withdraw": 63195123,
+        "repeat-idle": 166550769,
+        "repeat-sync": 37425657,
+        "repeat-wait": 24566511,
+        "scheduled-0-withdraw": 63194309,
+        "scheduled-1-withdraw": 63193897,
+        "scheduled-idle": 166550769,
+        "scheduled-sync": 37933972,
+        "scheduled-wait": 24565285
+      },
+      "exit": null,
+      "heights": [
+        4,
+        6,
+        6
+      ],
+      "holders": 0,
+      "income": [],
+      "installed": "45482d9a4d21830fd2a6057a88957db272a076468eb62a9cb17b09a29e58c0de",
+      "journal": "fcecda60042adc2df82e15f087ed19d9af4ce1db7f727b50e4832438888744a7",
+      "observations": 14,
+      "result": "f94ba36cc23c999490b6ff9fc906b7955c1dae485fbe01ccb92ad937fa4a3bd6",
+      "transfers": [],
+      "transition": {
+        "confirmed": 1,
+        "digest": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+        "error": null,
+        "installed": 1,
+        "registered": 1,
+        "repeat": "Skipped",
+        "revision": 14,
+        "snapshots": 0,
+        "stage": "Done",
+        "state": "running"
+      },
+      "users": 1,
+      "wakes": 10
+    },
+    "booking": {
+      "admissions": 11,
+      "checkpoints": 22,
+      "cycleDeltas": {
+        "repeat-0-withdraw": 63252741,
+        "repeat-1-withdraw": 63252321,
+        "repeat-idle": 186465291,
+        "repeat-sync": 37425657,
+        "repeat-wait": 24566511,
+        "scheduled-0-book": 37569272,
+        "scheduled-0-withdraw": 139357655,
+        "scheduled-1-book": 57012601,
+        "scheduled-1-withdraw": 139477640,
+        "scheduled-idle": 166550769,
+        "scheduled-sync": 49409504884,
+        "scheduled-wait": 24566511
+      },
+      "exit": null,
+      "heights": [
+        37,
+        39,
+        43
+      ],
+      "holders": 3,
+      "income": [
+        {
+          "amount0": "11",
+          "amount1": "10",
+          "sequence": 1,
+          "timestamp_ns": "1620328630000000169"
+        },
+        {
+          "amount0": "11",
+          "amount1": "0",
+          "sequence": 2,
+          "timestamp_ns": "1620933430001000202"
+        }
+      ],
+      "installed": "2d4885872c99df189584492ca355c5812fc0e93db91790428597358f843be916",
+      "journal": "ce01b379a3d574139519cb66c4161c6c2a5c0323c8ba0fafb4359793407d1229",
+      "observations": 14,
+      "result": "c41112bc1dee4175bb45853d7368290a4786e191460304816afd785a02193b12",
+      "transfers": [
+        {
+          "block": 13,
+          "fee": 2,
+          "gross": 22,
+          "net": 20
+        },
+        {
+          "block": 5,
+          "fee": 3,
+          "gross": 10,
+          "net": 7
+        }
+      ],
+      "transition": {
+        "confirmed": 1,
+        "digest": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+        "error": null,
+        "installed": 1,
+        "registered": 1,
+        "repeat": "Skipped",
+        "revision": 14,
+        "snapshots": 0,
+        "stage": "Done",
+        "state": "running"
+      },
+      "users": 3,
+      "wakes": 12
+    },
+    "credit": {
+      "admissions": 10,
+      "checkpoints": 22,
+      "cycleDeltas": {
+        "repeat-0-withdraw": 63252565,
+        "repeat-1-withdraw": 63252145,
+        "repeat-idle": 186464781,
+        "repeat-sync": 37425657,
+        "repeat-wait": 24566511,
+        "scheduled-0-book": 56852645,
+        "scheduled-0-withdraw": 139301757,
+        "scheduled-1-book": 57007999,
+        "scheduled-1-withdraw": 139497806,
+        "scheduled-idle": 166550769,
+        "scheduled-sync": 37852327,
+        "scheduled-wait": 24566511
+      },
+      "exit": null,
+      "heights": [
+        33,
+        35,
+        43
+      ],
+      "holders": 2,
+      "income": [
+        {
+          "amount0": "11",
+          "amount1": "10",
+          "sequence": 1,
+          "timestamp_ns": "1620328630000000169"
+        },
+        {
+          "amount0": "11",
+          "amount1": "0",
+          "sequence": 2,
+          "timestamp_ns": "1620933430001000202"
+        }
+      ],
+      "installed": "2d4885872c99df189584492ca355c5812fc0e93db91790428597358f843be916",
+      "journal": "72e59f9b09723b490711e5b82f7e42ea38f179c7d1bbfd274bfdab7f895cfff3",
+      "observations": 14,
+      "result": "6366080eb4b13558f20037e9b8023c348152b141441ad9e7c3ff1a1894be5768",
+      "transfers": [
+        {
+          "block": 13,
+          "fee": 2,
+          "gross": 22,
+          "net": 20
+        },
+        {
+          "block": 5,
+          "fee": 3,
+          "gross": 10,
+          "net": 7
+        }
+      ],
+      "transition": {
+        "confirmed": 1,
+        "digest": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+        "error": null,
+        "installed": 1,
+        "registered": 1,
+        "repeat": "Skipped",
+        "revision": 14,
+        "snapshots": 0,
+        "stage": "Done",
+        "state": "running"
+      },
+      "users": 3,
+      "wakes": 12
+    },
+    "drift": {
+      "admissions": 10,
+      "checkpoints": 1,
+      "cycleDeltas": {},
+      "exit": null,
+      "heights": [
+        33
+      ],
+      "holders": 2,
+      "income": [
+        {
+          "amount0": "11",
+          "amount1": "10",
+          "sequence": 1,
+          "timestamp_ns": "1620328630000000169"
+        },
+        {
+          "amount0": "11",
+          "amount1": "0",
+          "sequence": 2,
+          "timestamp_ns": "1620933430001000202"
+        }
+      ],
+      "installed": "5150a3f23d0a02fc1ef5e917c670de3a864f609544e5bd39f1eac31f3bb47f9c",
+      "journal": "8adc2f088a3b273041f4e0c3b3800812ebf2ac9881920d9a7654734bd0570552",
+      "observations": 4,
+      "result": "bb3645c4202a1bb7abae727c4cf3341a7d8963d3e9157e60befb150a9d13e041",
+      "transfers": [],
+      "transition": {
+        "confirmed": 0,
+        "digest": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+        "error": "ledger or receiver changed while stopped",
+        "installed": 0,
+        "registered": 0,
+        "revision": 13,
+        "snapshots": 1,
+        "stage": "Ready",
+        "state": "stopped"
+      },
+      "users": 3,
+      "wakes": 0
+    },
+    "dust": {
+      "admissions": 7,
+      "checkpoints": 30,
+      "cycleDeltas": {
+        "combined-0-book": 56846793,
+        "combined-0-withdraw": 139346859,
+        "combined-1-book": 57006847,
+        "combined-1-withdraw": 139556992,
+        "combined-idle": 166550769,
+        "combined-sync": 49250470882,
+        "combined-wait": 24566511,
+        "repeat-0-withdraw": 63252917,
+        "repeat-1-withdraw": 63252497,
+        "repeat-idle": 186463851,
+        "repeat-sync": 37425657,
+        "repeat-wait": 24566511,
+        "scheduled-0-withdraw": 63231783,
+        "scheduled-1-withdraw": 63231311,
+        "scheduled-idle": 166550769,
+        "scheduled-sync": 37933972,
+        "scheduled-wait": 24565285
+      },
+      "exit": null,
+      "heights": [
+        23,
+        25,
+        43
+      ],
+      "holders": 2,
+      "income": [
+        {
+          "amount0": "2",
+          "amount1": "0",
+          "sequence": 1,
+          "timestamp_ns": "1620328630000000167"
+        },
+        {
+          "amount0": "11",
+          "amount1": "10",
+          "sequence": 2,
+          "timestamp_ns": "1620933430001000402"
+        }
+      ],
+      "installed": "946182680608c48f305df4b4a6ffb5545a096aaf2d03f7d192215efbf1e160ac",
+      "journal": "9ce16671d6f4a432720631699dce08b711ae3eef2b88fc688a89f9823fbdfa61",
+      "observations": 14,
+      "result": "c34edb30898587e7596a6d65a979e71839a30ac77cc8fa9009797c7c5d1fc35d",
+      "transfers": [
+        {
+          "block": 13,
+          "fee": 2,
+          "gross": 13,
+          "net": 11
+        },
+        {
+          "block": 5,
+          "fee": 3,
+          "gross": 10,
+          "net": 7
+        }
+      ],
+      "transition": {
+        "confirmed": 1,
+        "digest": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+        "error": null,
+        "installed": 1,
+        "registered": 1,
+        "repeat": "Skipped",
+        "revision": 14,
+        "snapshots": 0,
+        "stage": "Done",
+        "state": "running"
+      },
+      "users": 3,
+      "wakes": 17
+    },
+    "transfer": {
+      "admissions": 11,
+      "checkpoints": 22,
+      "cycleDeltas": {
+        "repeat-0-withdraw": 63252565,
+        "repeat-1-withdraw": 63252145,
+        "repeat-idle": 39500370,
+        "repeat-sync": 37425657,
+        "repeat-wait": 24566511,
+        "scheduled-0-book": 57012503,
+        "scheduled-0-withdraw": 139330437,
+        "scheduled-1-book": 57008073,
+        "scheduled-1-withdraw": 139466282,
+        "scheduled-idle": 166550769,
+        "scheduled-sync": 37933972,
+        "scheduled-wait": 24566511
+      },
+      "exit": {
+        "end": [
+          {
+            "former": "92",
+            "holder": "221926",
+            "receiver": "20",
+            "tip": "15",
+            "vault": "177954"
+          },
+          {
+            "former": "40",
+            "holder": "178076",
+            "receiver": "7",
+            "tip": "7",
+            "vault": "221868"
+          }
+        ],
+        "legs": [
+          {
+            "block": "14",
+            "fee": "2",
+            "gross": "221928",
+            "net": "221926"
+          },
+          {
+            "block": "6",
+            "fee": "3",
+            "gross": "178079",
+            "net": "178076"
+          }
+        ],
+        "refused": 6,
+        "request": "1",
+        "start": [
+          {
+            "former": "92",
+            "holder": "0",
+            "receiver": "20",
+            "tip": "14",
+            "vault": "399882"
+          },
+          {
+            "former": "40",
+            "holder": "0",
+            "receiver": "7",
+            "tip": "6",
+            "vault": "399947"
+          }
+        ]
+      },
+      "heights": [
+        34,
+        36,
+        51
+      ],
+      "holders": 2,
+      "income": [
+        {
+          "amount0": "11",
+          "amount1": "10",
+          "sequence": 1,
+          "timestamp_ns": "1620328630000000169"
+        },
+        {
+          "amount0": "11",
+          "amount1": "0",
+          "sequence": 2,
+          "timestamp_ns": "1620933430001000202"
+        }
+      ],
+      "installed": "750a864dd73fbee54785a66e0e9bb2d126a8cee3ebf7e5a830dfbf432e2d8c04",
+      "journal": "cba7dffc9ca0e6bcd7d39421dd4f80795ae7b9a7ce4f7ab11bc6d89f402ad287",
+      "observations": 14,
+      "result": "4fd794cdafe8c7d567d22f0c2490bbd1f4b801d933f21e2fb9f0e9f4d0444043",
+      "transfers": [
+        {
+          "block": 13,
+          "fee": 2,
+          "gross": 22,
+          "net": 20
+        },
+        {
+          "block": 5,
+          "fee": 3,
+          "gross": 10,
+          "net": 7
+        }
+      ],
+      "transition": {
+        "confirmed": 1,
+        "digest": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+        "error": null,
+        "installed": 1,
+        "registered": 1,
+        "repeat": "Skipped",
+        "revision": 14,
+        "snapshots": 0,
+        "stage": "Done",
+        "state": "running"
+      },
+      "users": 4,
+      "wakes": 12
+    },
+    "unknown": {
+      "admissions": 11,
+      "checkpoints": 22,
+      "cycleDeltas": {
+        "repeat-0-withdraw": 63252741,
+        "repeat-1-withdraw": 63252321,
+        "repeat-idle": 186465291,
+        "repeat-sync": 37425657,
+        "repeat-wait": 24566511,
+        "scheduled-0-book": 37650921,
+        "scheduled-0-withdraw": 136347956,
+        "scheduled-1-book": 57012601,
+        "scheduled-1-withdraw": 139477718,
+        "scheduled-idle": 166550769,
+        "scheduled-sync": 49409504884,
+        "scheduled-wait": 24566511
+      },
+      "exit": null,
+      "heights": [
+        36,
+        37,
+        39,
+        43
+      ],
+      "holders": 3,
+      "income": [
+        {
+          "amount0": "11",
+          "amount1": "10",
+          "sequence": 1,
+          "timestamp_ns": "1620328630000000169"
+        },
+        {
+          "amount0": "11",
+          "amount1": "0",
+          "sequence": 2,
+          "timestamp_ns": "1620933430001000202"
+        }
+      ],
+      "installed": "d7b169597697b05acd97e5d9b687ce9f5a514669c1957074f3b54ef600e5a5bb",
+      "journal": "c72331e11745a762c50668203d4506981ad4315f934208e541c07c2cec23e864",
+      "observations": 14,
+      "result": "3940ce59868c28b25f5c819f9e1c222375f936a7775abc50eb6cfe93ed009470",
+      "transfers": [
+        {
+          "block": 13,
+          "fee": 2,
+          "gross": 22,
+          "net": 20
+        },
+        {
+          "block": 5,
+          "fee": 3,
+          "gross": 10,
+          "net": 7
+        }
+      ],
+      "transition": {
+        "confirmed": 1,
+        "digest": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+        "error": null,
+        "installed": 1,
+        "registered": 1,
+        "repeat": "Skipped",
+        "revision": 14,
+        "snapshots": 0,
+        "stage": "Done",
+        "state": "running"
+      },
+      "users": 3,
+      "wakes": 12
+    }
+  },
+  "model": {
+    "controls": 20,
+    "states": 526,
+    "witnesses": 15
+  },
+  "observations": 88,
+  "qualified": false,
+  "replayed": 646,
+  "report": "141f420493401fefd0ab7073b2db39d4cbf68aa7168b821876e92b7bf0d68cdd",
+  "restore": 3,
+  "wakes": 75
+}

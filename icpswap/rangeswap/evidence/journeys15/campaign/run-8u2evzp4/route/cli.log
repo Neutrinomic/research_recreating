@@ -1,0 +1,4 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+PROVISIONED {"registry":"041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c","pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","phase":5,"version":"1","chunks":8,"bytes":3825182}
+STANDARD {"pool":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","registry":"041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c","ledger":"354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a","creation":"9","stagingCredit":98,"pullCredit":100,"newAllowance":102,"wallet":9794,"vault":198,"reservedOther":70,"admissionCalls":3,"retries":0}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-8u2evzp4/route/report.json

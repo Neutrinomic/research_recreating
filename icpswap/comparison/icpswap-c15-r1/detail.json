@@ -1,0 +1,3100 @@
+{
+  "comparison": "icpswap-c15-r1",
+  "planDigest": "f4d8ba46fa365a0deacc71f856aa538a21bc7314ab55d2c3a2f94a1a3d3c029d",
+  "rows": [
+    {
+      "id": "C01",
+      "name": "Custody",
+      "weight": 15,
+      "journeys": "J3 J4 J8 J11 J14",
+      "subject": "Design protections for payout ownership",
+      "checks": [
+        "Check owner at debit",
+        "Bind recipient to owner or authorized terms",
+        "Remove explicit withdrawals from available before dispatch",
+        "Reserve automatic LP exits above fee before dispatch",
+        "Keep dust spendable at or below fee"
+      ],
+      "basis": [
+        "Both explicit withdrawal paths debit before the worker pays. The original LP exit credits first. C15 reserves payable legs immediately and keeps dust available.",
+        "SwapPool.mo · withdraw, decreaseLiquidity, _withdraw",
+        "C15 · book/lp.rs, book/mod.rs"
+      ],
+      "median": [
+        4,
+        5
+      ],
+      "spread": [
+        1,
+        0
+      ],
+      "delta": 1,
+      "flag": true,
+      "resolution": "The difference is when a reservation counts. The original debits in the worker before calling the ledger. Until then an LP can spend the credit and cancel delivery. C15 reserves at commit. See SwapPool.mo 1125–1133 and 2485–2488.",
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C01",
+          "a": 4,
+          "b": 5,
+          "maskA": "11101",
+          "maskB": "11111",
+          "sourceA": "src/SwapPool.mo 779–808, 1110–1135, 1767–1820, 2411–2442, 2452–2492",
+          "sourceB": "C15 lib.rs 191–216, positions.rs 513–520, book/lp.rs 185–235, book/mod.rs 229–281, 315–332, 579–585, 932–960",
+          "reasonA": "Explicit withdrawals debit the caller before queueing and keep the caller as recipient. Automatic LP proceeds enter available credit first. Their debit waits for the worker and can fail if spent. Dust stays credited.",
+          "reasonB": "The caller selects their own account and optional subaccount. The book deducts explicit withdrawals and commits LP payouts as reserved legs. Only amounts at or below the fee become available credit immediately.",
+          "comment": "The waiting period matters. In ICPSwap a queued exit can still fund another action before the worker takes its debit.",
+          "next": "Pause delivery after a two-asset close, attempt another spend, then resume and reconcile the wallet and remaining credit on both sides."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C01",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "icpswap-v3-service@5975bb2 src/SwapPool.mo:1767-1820 (withdraw, withdrawToSubaccount), :1066-1173 (_withdraw), :2434-2442 and :2482-2491 (auto withdraw after decrease/claim)",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/book/mod.rs:229-283 (admit), :315-333 (promise), :577-584 (WITHDRAW), :932-962 (transfer); book/lp.rs:124-237",
+          "reasonA": "Caller balance is checked and debited before the queue; recipient is always the caller (optional own subaccount). Automatic exits above fee are debited in _withdraw before the ledger call; amounts at or below fee stay in the unused balance.",
+          "reasonB": "admit checks owner and available funds; the transfer is built from the stored row owner and agreed subaccount. Withdrawals leave available at admission; promise() reserves payouts above fee and credits dust at or below fee.",
+          "comment": "Both designs meet all five payout checks. The original debits automatic exits only when the queue runs, so funds stay spendable until then; C15 reserves at commit.",
+          "next": "Source reading only, not an installed adverse test. Run a matched LP close with a competing spend before the payout dispatches and compare final credits on both sides."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C01",
+          "a": 4,
+          "b": 5,
+          "maskA": "11101",
+          "maskB": "11111",
+          "sourceA": "ICPSwap/src/SwapPool.mo:364-372,804-806,1107-1135,1219-1225,1768-1821,2306-2314,2422-2430,2474-2482",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/book/mod.rs:287-304,547-552,936-965; src/book/lp.rs:144-242; src/book/index.rs:94-108; src/ledger.rs:76-102",
+          "reasonA": "Checks caller/owner on payout debits, binds payouts to owner or authorized subaccount, deducts explicit withdraw/withdrawToSubaccount before queueing, and leaves dust <= fee spendable; fails check 4 because decreaseLiquidity, claim, removeLimitOrder, and _executeAutoDecrease credit ordinary balance and enqueue #Created withdraws that only deduct at dispatch and drop on competing spend.",
+          "reasonB": "Authenticates owner at debit, binds ledger Transfer destination to owner or authorized subaccount, atomically moves explicit withdrawals and all LP/order exits above fee into RESERVED (account.reserved) before Takt dispatch, and credits fee-sized dust to available as DUST.",
+          "comment": "Upfront per-leg reservations protect RangeSwap LP and order payouts from competing spends, whereas ICPSwap leaves automatic exits spendable until dequeued; both keep dust spendable.",
+          "next": "Design-only source review; run matched adversarial competing-spend tests during queued LP/order exits and admin depositAllAndMint (SwapPool.mo:1823-1951) on both stacks."
+        }
+      ],
+      "gates": [],
+      "evidence": [
+        "plan.json",
+        "../../SPEC.md",
+        "../../rangeswap/services/protocol-claims/evidence.json",
+        "outcomes/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C02",
+      "name": "Trade math",
+      "weight": 12,
+      "journeys": "J6 J7 J8 J9",
+      "subject": "Correctness of the repeated narrow-range fixture",
+      "checks": [
+        "Initial liquidity 1001550",
+        "All alternating quotes agree",
+        "Every wallet credit equals gross less fee",
+        "End-of-credit route market and balance equality",
+        "End-of-wallet route market and balance equality"
+      ],
+      "basis": [
+        "Both installed pools ended at identical prices, liquidity, credits, wallets, vaults and allowances. The separate integer calculation matches both route totals.",
+        "bench/active.mjs · trade and inspect",
+        "collect.py · oracle and run"
+      ],
+      "median": [
+        5,
+        5
+      ],
+      "spread": [
+        0,
+        0
+      ],
+      "delta": 0,
+      "flag": false,
+      "resolution": null,
+      "outcome": "unchanged",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C02",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "bench/active.mjs 98–123, 132–161, 178–205, raw/pair{1,2,3}/report.json assertionsPassed and result.log PAIRED_COMPARISON icpswap, outcomes/local-8f1fbwir/results.json reads.A",
+          "sourceB": "bench/active.mjs 98–123, 132–161, 178–205, raw/pair{1,2,3}/report.json assertionsPassed and result.log PAIRED_COMPARISON rangeswap, outcomes/local-8f1fbwir/results.json reads.B",
+          "reasonA": "The fixture asserts 1001550 initial liquidity, compares each quote and checks the wallet delta every time. Direct gross of 3122 leaves credits of 5984 and 5938. Both route endpoints agree.",
+          "reasonB": "All alternating quotes agree from the same initial liquidity. Wallet gross of 3119 less 64 in output fees gives 3055 in receipts. Each wallet check and both closing comparisons passed.",
+          "comment": "Rounding at tick zero explains the aggregate outputs. The logs save one shared closing snapshot after the harness checks equality.",
+          "next": "Retain separate per-side snapshots and individual fills in a repeat with several initialized ranges and unequal ledger fees."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C02",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "bench/active.mjs 98–123, 132–161, 178–205 · raw/pair1–3/result.log (corrected locator)",
+          "sourceB": "bench/active.mjs 98–123, 132–161, 178–205 · raw/pair1–3/result.log (corrected locator)",
+          "reasonA": "All three pairs passed: liquidity 1001550, 64 quotes equal to the other side, wallet balance rose by gross less fee 2 each trade, and closing market, credits and ledger values matched after both routes.",
+          "reasonB": "Same assertions passed on the installed C15 image in all three pairs; closing snapshots are identical to the original after the credit route and after the wallet route.",
+          "comment": "On this narrow fixture the two pools are numerically indistinguishable. I also reproduced the outcome oracle values 1001550, 3020, 10, 2999, 9 and 6009 by hand arithmetic.",
+          "next": "One spacing, one fee tier, 100-atom trades around tick 0. Add multi-tick crossings and larger amounts with an independent oracle before generalising."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C02",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "comparison/icpswap-c15-r1/bench/active.mjs:119,140,159,184,191; comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log; comparison/icpswap-c15-r1/outcomes/local-8f1fbwir/results.json",
+          "sourceB": "comparison/icpswap-c15-r1/bench/active.mjs:119,140,159,184,191; comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log; comparison/icpswap-c15-r1/outcomes/local-8f1fbwir/results.json",
+          "reasonA": "Across all 3 paired runs and AB/BA outcome runs, A matches B and our independent Uniswap V3 integer oracle on L=1001550, all 64 alternating quotes (gross 3122 direct, 3119 wallet), every gross-less-2 wallet credit, and closing market/credit/vault/allowance states.",
+          "reasonB": "Across all 3 paired runs and AB/BA outcome runs, B matches A and our independent integer oracle bit-for-bit on L=1001550, alternating quotes, gross-less-2 wallet receipts, closing credit/wallet states, and the J6/J7/J10/J11 boundary-exhaustion oracle (used 3020, fee 10, gross 2999, claim 8, principal 6009).",
+          "comment": "Both pools reproduce identical integer AMM math and terminal balances across the narrow range and boundary-exhaustion fixtures, matching an independent first-principles oracle.",
+          "next": "Narrow single-range [-60,60) fixture with small 100-atom trades; add paired multi-range empty-gap crossings, Q128 fee-growth wrap, and extreme-price overflow/rounding fixtures."
+        }
+      ],
+      "gates": [
+        "G1"
+      ],
+      "evidence": [
+        "plan.json",
+        "runs.jsonl",
+        "metrics.json",
+        "bench/active.mjs",
+        "qa/accounting.json",
+        "outcomes/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C03",
+      "name": "Recovery",
+      "weight": 12,
+      "journeys": "J4 J5 J17 J18",
+      "subject": "Evidence-based recovery design",
+      "checks": [
+        "Track unresolved work",
+        "Retain outcome beyond an unreadable reply",
+        "Match evidence to original transfer",
+        "Owner can supply or trigger reconciliation",
+        "Replay a confirmed outcome without another dispatch"
+      ],
+      "basis": [
+        "An original admin can process failed transactions. C15 accepts ledger evidence for a held transfer. This pair did not inject a lost reply.",
+        "SwapPool.mo · failed transactions",
+        "C15 · ledger.rs, collector15/README.md"
+      ],
+      "median": [
+        2,
+        5
+      ],
+      "spread": [
+        1,
+        0
+      ],
+      "delta": 3,
+      "flag": true,
+      "resolution": "A caught error leaves a failed record. That record cannot prove the ledger effect. The 24-hour check covers Created and CreditCompleted withdrawals, with no age check on Failed itself. See SwapPool.mo 1103–1105 and 2710–2729.",
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C03",
+          "a": 2,
+          "b": 5,
+          "maskA": "11000",
+          "maskB": "11111",
+          "sourceA": "src/SwapPool.mo 393–416, 1066–1106, 2660–2745, 3541–3578, 3663–3688, src/components/transaction/lib.mo 212–225",
+          "sourceB": "C15 ledger.rs 180–187, 319–374, 411–440, lib.rs 332–434, workflows/mod.rs 96–149, book/mod.rs 229–243, recovery/mod.rs 252–265, 691–712, services/journeys15/evidence.json 931–945",
+          "reasonA": "I credit the retained withdrawal failure after a caught exception. It survives ordinary cleanup for investigation. Recovery depends on administrators, with no ledger matching or owner replay by request ID. The foreign-token sweep returns directly.",
+          "reasonB": "Unreadable replies leave the sent leg outstanding. Owners can name a ledger block. The pool verifies the original transfer fields, rechecks the leg and retains the result. Reusing the same signed request cannot schedule another paid leg.",
+          "comment": "A stored error helps an operator investigate. A matching ledger entry lets the owner establish that money actually moved.",
+          "next": "Test a committed payout with an unreadable reply, an unavailable archive and eventual evidence. Check one debit and measure time to owner-visible completion."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C03",
+          "a": 2,
+          "b": 5,
+          "maskA": "11000",
+          "maskB": "11111",
+          "sourceA": "icpswap-v3-service@5975bb2 src/SwapPool.mo:393-401 (queue, held, in-flight), :1099-1105 (catch marks failed), :2660-2856 (deleteFailedTransaction, admin only, 24h rule), :1070 created_at_time = null",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/lib.rs:219-247 (resume), :331-434 (reconcile, reconcile_at, resolve_operation); ledger.rs:319-324 (matches memo and created_at_time), :378-430; rangeswap/services/collector15/target/batch-4b0vzruh/checks/unknown/result.json",
+          "reasonA": "Queued, held and failed transfers are tracked and a thrown reply leaves the debit recorded as failed. Recovery is an admin decision after 24 hours with no ledger evidence check; owners cannot trigger it and no confirmed outcome can be recorded without a new transfer.",
+          "reasonB": "An uncertain leg stays blocked and reserved. The owner or a controller supplies a block; the ledger record must match memo, time, accounts and amount, and matching evidence settles the leg without a second dispatch.",
+          "comment": "This is the clearest design gap. The original relies on an administrator waiting and judging; C15 lets the owner prove what the ledger did and close the case once.",
+          "next": "Design scoring from source; the lost-reply receipt is C15-only. Run the same lost-reply schedule on the original with an operator recovery and compare ledger debits.",
+          "clarification": "The age guard depends on state. A failed withdrawal has no general 24-hour delay."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C03",
+          "a": 1,
+          "b": 5,
+          "maskA": "10000",
+          "maskB": "11111",
+          "sourceA": "ICPSwap/src/SwapPool.mo:181-183,392-401,1099-1104,1677-1692,2659-2785,3345-3381,3541-3579; src/components/SwapRecord.mo:58-66",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/lib.rs:265-282,331-434; src/ledger.rs:157-164,211-225,297-445; src/workflows/mod.rs:141-156; src/book/mod.rs:197-203,658-704; src/book/index.rs:88-93; src/recovery/mod.rs:580-708",
+          "reasonA": "Tracks live/failed txs, withdraw queue, and held withdraws (check 1), but collapses unreadable ledger replies to #Failed with index 0 (where deleteFailedTransaction can re-dispatch without 24h guard or ledger proof), purges completed txs after sync, records nothing on mistransfer returns, lacks ICRC-3 transfer matching, restricts recovery to admins, and has no request-ID replay.",
+          "reasonB": "Tracks open obligations and Takt Blocked(uncertain) legs, retains SENT/UNKNOWN state and immutable PAID outcomes beyond unreadable replies, verifies ICRC-3 blocks/archives against exact transfer parties/amount/fee/memo/timestamp, lets owners call reconcile/reconcile_at/reconcile_mistransfer_at/reconcile_renewal_at, and replays matching (owner, id) without re-dispatch.",
+          "comment": "RangeSwap replaces ICPSwap's admin-only age heuristics with owner-triggered ICRC-3 proof verification and idempotent replay, preventing duplicate sends on lost replies while holding uncertain funds until evidence arrives.",
+          "next": "No paired live fault-injection run between A and B; run a matched unreadable-reply and late-archive test on both pools, plus non-ICRC-3 legacy ledgers where B cannot verify blocks."
+        }
+      ],
+      "gates": [
+        "G2"
+      ],
+      "evidence": [
+        "plan.json",
+        "../../SPEC.md",
+        "../../rangeswap/services/collector15/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C04",
+      "name": "Verification",
+      "weight": 10,
+      "journeys": "J3 J7 J8 J21",
+      "subject": "Artifacts available for this comparison",
+      "checks": [
+        "Automated fixtures in tree",
+        "Reproducible local installation receipt",
+        "Paired installed state checks",
+        "Application model with a failing control",
+        "Evidence mapping model steps to this exact build with explicit qualification"
+      ],
+      "basis": [
+        "Both have local receipts. RangeSwap also has model controls and integer proofs with explicit assumptions. The application still lacks a qualified model-to-Wasm link.",
+        "test/SqrtPriceMath.test.mo, raw/pair1",
+        "proof/, ARITHMETIC.md, journeys15/model.json"
+      ],
+      "median": [
+        3,
+        4
+      ],
+      "spread": [
+        0,
+        0
+      ],
+      "delta": 1,
+      "flag": false,
+      "resolution": null,
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C04",
+          "a": 3,
+          "b": 4,
+          "maskA": "11100",
+          "maskB": "11110",
+          "sourceA": "test/SqrtPriceMath.test.mo 11–49, test-pool-security.sh 780–795, bench/active.mjs 63–79, 169–198, raw/pair1/report.json and result.log originalHash",
+          "sourceB": "C15 ledger.rs 571–606, raw/pair1/report.json installedWasmSha256, bench/active.mjs 175–198, services/protocol-claims/proof/ProtocolClaims.tla 63 and target/batch-w2554njy/checks/{claims-Credit/summary.json,report.json} under that service",
+          "reasonA": "Automated arithmetic and pool fixtures accompany a hash-checked installation and paired assertions. I found no application model with a failing control or qualified mapping to this pool.",
+          "reasonB": "The local installation and paired state checks accompany tests and a finite model. Omitting receiver credit refutes ClaimHistory. The report says implementation unresolved, qualified false and qualificationRequested false.",
+          "comment": "The deliberate credit omission shows the model can detect that mistake. Whether every installed transition obeys the model remains open.",
+          "next": "Map each claim transition and refusal to an exact installed trace, include a deliberately inconsistent trace and independently review the mapping and assumptions."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C04",
+          "a": 3,
+          "b": 4,
+          "maskA": "11100",
+          "maskB": "11110",
+          "sourceA": "icpswap-v3-service@5975bb2 test/ (Test.mo, SqrtPriceMath.test.mo, PoolProxy.mo, fixture wasm), test-*.sh; comparison/icpswap-c15-r1/plan.json A hash; bench/active.mjs:13-16,98; outcomes/local-8f1fbwir/results.json",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/book/tests.rs, positions/tests.rs; comparison/icpswap-c15-r1/raw/pair*/report.json; rangeswap/services/protocol-claims/target/batch-w2554njy/checks/report.json (13 controls; qualified false, implementation unresolved); journeys15, collector15 reports",
+          "reasonA": "Tests and scripted flows are in tree, the reviewed build hash was installed here and paired state checks passed. I found no application model with a failing control and no model-to-build mapping.",
+          "reasonB": "Native tests, pinned install receipts, paired checks and bounded TLA+ models with deliberate faults are present. Every proof report I opened states qualified false and implementation unresolved, so the mapping point is not earned.",
+          "comment": "C15 brings far more checkable material, but its own reports say the models are not qualified against the Wasm. The original has audits as PDFs I did not assess.",
+          "next": "I did not rerun any model, test suite or recheck script. Request a qualified proof run for one claim and rerun the original shell flows under a reviewed local recipe."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C04",
+          "a": 3,
+          "b": 4,
+          "maskA": "11100",
+          "maskB": "11110",
+          "sourceA": "ICPSwap/test/SqrtPriceMath.test.mo; test-*.sh; comparison/icpswap-c15-r1/bench/active.mjs:11-15,92,170,191; raw/pair{1,2,3}/result.log; outcomes/local-8f1fbwir/results.json",
+          "sourceB": "rangeswap/services/protocol-claims/evidence.json:186-187; target/batch-w2554njy/checks/report.json:4,781-782,817-819; services/journeys15/target/proof-npent3x4/checks/report.json:4,395-396,417-419; services/collector15/evidence.json:6,511; comparison/icpswap-c15-r1/raw/pair{1,2,3}/report.json",
+          "reasonA": "Has in-tree Motoko/shell fixtures, pinned local installation receipts (c61e9f04...) in raw/pair{1,2,3}/result.log and outcomes/local-8f1fbwir/results.json, and paired installed state checks; has no formal application model with failing controls and no model-to-build qualification.",
+          "reasonB": "Has in-tree Rust/JS/PocketIC test suites, reproducible local installation receipts (6d362011...), paired installed checks, and bounded TLA+/Z3 models with failing controls (fault-detected); fails check 5 because all C15/V7/journeys15/collector15/fees-v5 proof reports explicitly record qualificationRequested:false, qualified:false, and implementation:unresolved.",
+          "comment": "RangeSwap supplies much deeper local tests and bounded TLA+ fault controls than ICPSwap, yet both still lack qualified model-to-build correspondence for this exact C15 binary.",
+          "next": "Model-to-Wasm refinement is unresolved on B and absent on A, and neither side's scripts were re-executed here; run cdk-rsx proof qualification on exact C15 traces and independently audit C15/V7."
+        }
+      ],
+      "gates": [
+        "G5"
+      ],
+      "evidence": [
+        "plan.json",
+        "inputs.sha256",
+        "../../rangeswap/services/protocol-claims/evidence.json",
+        "../../rangeswap/services/journeys15/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C05",
+      "name": "Evolution",
+      "weight": 10,
+      "journeys": "J17 J20 J21",
+      "subject": "Published upgrade and maintenance provisions",
+      "checks": [
+        "Persist owned balances",
+        "Retain or fence pending work",
+        "Capture backup or snapshot",
+        "Document a populated prior-version upgrade with an old client",
+        "Record a populated rejection with preserved predecessor state"
+      ],
+      "basis": [
+        "The original uses Motoko upgrade hooks. A separate C14 to C15 rehearsal retained seven reserved atoms. There was no migration between products.",
+        "SwapPool.mo · preupgrade and postupgrade",
+        "protocol-claims · checks/keep/claims.json"
+      ],
+      "median": [
+        3,
+        5
+      ],
+      "spread": [
+        0,
+        0
+      ],
+      "delta": 2,
+      "flag": false,
+      "resolution": null,
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C05",
+          "a": 3,
+          "b": 5,
+          "maskA": "11100",
+          "maskB": "11111",
+          "sourceA": "src/SwapPool.mo 393–401, 3722–3774, src/SwapDataBackup.mo 58–80, 143–173, src/SwapFactory.mo 835–842, 892–911, test-pool-security.sh 780–795, 1097–1104",
+          "sourceB": "C15 book/upgrade.rs 34–74, services/protocol-claims/scenario.mjs 125–175, 234–244 and target/batch-w2554njy/checks/{keep,rollback}/claims.json, services/collector15/scenario.mjs 174–192 and evidence.json 195–232",
+          "reasonA": "Stable queue entries, balances and pending transactions survive by design. Backup reads multiple views before the pause. The supplied upgrade tests reuse unchanged Wasm. I found neither prior-client evidence nor a populated rejection receipt.",
+          "reasonB": "The converter retains accounts and pending rows. The C14 and C15 readers agree after upgrade, and a held payout settles for four net. A downgrade was rejected with state preserved. A separate drift case retained the C14 snapshot.",
+          "comment": "The strongest RangeSwap evidence follows an actual payment through a version change. It covers specified predecessors only.",
+          "next": "Rehearse restoration from the saved snapshot with pending work, then verify every account, callback and receipt using old and current clients. Cross-product migration remains untested."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C05",
+          "a": 3,
+          "b": 5,
+          "maskA": "11100",
+          "maskB": "11111",
+          "sourceA": "icpswap-v3-service@5975bb2 src/SwapPool.mo:148,393,396 (stable state), :3722-3772 (upgrade hooks restart queue); src/SwapDataBackup.mo:58; src/components/UpgradeTask.mo; README.md:109-118",
+          "sourceB": "rangeswap/services/protocol-claims/target/batch-w2554njy/checks/keep/claims.json, rollback/claims.json (rejectedDowngrade true); collector15/target/batch-4b0vzruh/checks/drift/result.json, transfer/result.json; rangeswap/services/protocol-claims/target/exact/source/src/book/upgrade.rs",
+          "reasonA": "Balances and the withdraw queue are stable and resume after upgrade, and a backup canister snapshots pools first. No documented populated upgrade rehearsal with an old client and no recorded rejection were available.",
+          "reasonB": "Receipts show a populated C14 to C15 upgrade keeping a 7-atom hold, old and new clients returning the same blocks, a snapshot retained on drift, and a refused downgrade leaving state intact.",
+          "comment": "The original has a sensible upgrade pipeline in code. C15 additionally shows it working on populated state, including a refusal, which is what I would want before trusting an upgrade.",
+          "next": "Stored receipts only, not rerun by me, and migration from the original to C15 is untested. Rehearse a populated original pool upgrade locally and record the result."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C05",
+          "a": 3,
+          "b": 5,
+          "maskA": "11100",
+          "maskB": "11111",
+          "sourceA": "ICPSwap/src/SwapPool.mo:161,181-183,208,214,392-399,3722-3775; src/SwapDataBackup.mo:14-184,216-247; src/components/UpgradeTask.mo:8-65; test-pool-security.sh:787,1099",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/book/upgrade.rs:27-74; src/root/mod.rs:199-281; services/upgrades/pocket.mjs:100-112; services/protocol-claims/target/batch-w2554njy/checks/{keep,linked,rollback}/claims.json; services/collector15/target/batch-4b0vzruh/checks/{transfer,drift}/result.json",
+          "reasonA": "Persists balances and queued/held/tx/order state via stable vars, pauses/stops during UpgradeTask, and captures SwapDataBackup snapshots (though omitting held/in-flight withdraws, pending execution, txState, and automated restore); lacks any documented populated prior-version upgrade with an old client (tests only --upgrade-unchanged) or recorded populated rejection.",
+          "reasonB": "Retains owned balances across V3->V4 Store upgrades, enforces Reactor drain and business fence in shutdown() while preserving holds/commands, captures IC canister snapshots (snapshots:1), documents populated C14->C15 and C13->C14->C15 upgrades tested with an old C14 client (transfer/result.json), and records populated downgrade and drift rejections preserving predecessor state.",
+          "comment": "RangeSwap backs its fenced KEEP upgrades and snapshots with populated prior-version, old-client, and rejection receipts, while ICPSwap only demonstrates same-version upgrades and lacks automated restore from its backup.",
+          "next": "Original-ICPSwap-to-RangeSwap state migration is untested, and B's collector15 rehearsal uses a single-writer local fixture with <=256 records; rehearse cross-stack migration and large-history (>256-record) upgrades with concurrent failures."
+        }
+      ],
+      "gates": [
+        "G4"
+      ],
+      "evidence": [
+        "plan.json",
+        "../../rangeswap/services/protocol-claims/evidence.json",
+        "../../rangeswap/services/journeys15/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C06",
+      "name": "Functionality",
+      "weight": 10,
+      "journeys": "J1–J22",
+      "subject": "Availability of service capabilities",
+      "checks": [
+        "Pool discovery and creation",
+        "Credit and wallet swap",
+        "LP transfer and close",
+        "Place and cancel range order",
+        "Protocol collection and receiver accounting"
+      ],
+      "basis": [
+        "The five capabilities test service availability. Six journeys have paired outcome samples. Two more appear in setup. The method inventory ends at build 13.",
+        "PARITY.md · pinned public declarations",
+        "journeys15/evidence.json, inventory.jsonl"
+      ],
+      "median": [
+        5,
+        5
+      ],
+      "spread": [
+        0,
+        0
+      ],
+      "delta": 0,
+      "flag": false,
+      "resolution": null,
+      "outcome": "unchanged",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C06",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "src/SwapFactory.mo 93–173, 208–218, src/SwapPool.mo 1953–2011, 2197–2322, 2411–2449, 2516–2553, 2573–2616, 3619–3635, src/SwapFeeReceiver.mo 809–859",
+          "sourceB": "V7 lib.rs 253–264, 402–456, services/index/src/lib.rs 205–233, C15 book/mod.rs 577–605, 725–744, positions.rs 539–616, book/lp.rs 238–279, services/fees-v5/src/lib.rs 657–759",
+          "reasonA": "The factory lists and creates pools. Both trade routes, position handoff and close, order placement and cancellation, and receiver credits with withdrawal logs are available.",
+          "reasonB": "The registry activates pools and the catalog supports lookup. The book handles both funding routes, ownership changes, burns and range orders. Receiver accounting checks settlement and records the payout block.",
+          "comment": "Both cover the five capability groups. A receiver withdrawal log in ICPSwap can describe a queued amount before the receiver gets paid.",
+          "next": "Run a matched creator-to-receiver journey including cancellation and delayed withdrawal, then verify the recipient ledger. These groups do not establish client compatibility."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C06",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "icpswap-v3-service@5975bb2 src/SwapFactory.mo:93,208,216; src/SwapPool.mo:1953,2516 (swaps), :2573,2411 (transfer, close), :2197,2247 (limit orders); src/SwapFeeReceiver.mo:235,470",
+          "sourceB": "rangeswap/services/index/src/lib.rs:205-213; rangeswap/services/protocol-claims/registry/target/exact/service/src/lib.rs:402 (create_pool); rangeswap/services/protocol-claims/target/exact/source/src/lib.rs:190 (submit), liquidity.rs:32,83-115, book/lp.rs:238, book/claims.rs:167-172; rangeswap/services/fees-v5/src/lib.rs:157; journeys15/evidence.json",
+          "reasonA": "Factory creation and lookup, credit and one-step wallet swaps, position transfer and decrease, limit order add and remove, and fee receiver claims with logs are all present.",
+          "reasonB": "Catalog lookup and registry creation, credit and wallet routes, position transfer and reduce, range order place and cancel, and protocol collection with a public claim log and receiver journal are all present.",
+          "comment": "Both cover the five listed capabilities. Availability only: C15 imposes fixed capacity limits and a different request style that this row does not weigh.",
+          "next": "Five coarse checks hide policy differences. Compare the 22 journeys one by one with matched refusal cases, especially range orders and receiver automation."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C06",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "ICPSwap/src/SwapFactory.mo:93-173,208-222; src/SwapPool.mo:1953-2099,2197-2617,3276-3284,3613-3636; src/SwapFeeReceiver.mo:66-390,530-1310; src/PasscodeManager.mo:198-252",
+          "sourceB": "rangeswap/services/index/src/lib.rs:200-222; services/protocol-claims/registry/target/exact/service/src/lib.rs:213-340; target/exact/source/src/lib.rs:190-217; src/liquidity.rs:31-125; src/book/claims.rs:166-179; services/fees-v5/src/lib.rs:124-244,810-855",
+          "reasonA": "Implements factory pool discovery/creation with passcodes, direct and one-step wallet swaps, LP mint/increase/decrease/claim/transfer, upper/lower limit order placement/execution/cancellation, and protocol fee collection plus SwapFeeReceiver accounting/conversion.",
+          "reasonB": "Implements catalog V2 and registry V7 discovery/creation, direct and staged/allowance wallet swaps, LP transfer/close, range order placement/execution/cancellation, and C15 protocol collection with claim_log plus fees-v5 receiver scheduling and accounting.",
+          "comment": "Both stacks cover all five core DEX capability groups, trading ICPSwap's DIP20/EXT/ICP token adapters and optional ICS burn against RangeSwap's stricter ICRC-only custody and multi-service architecture.",
+          "next": "B omits legacy DIP20/EXT token standards and keeps fees-v5 burn_enabled false (fees-v5/src/lib.rs:241); test paired LP transfer, range-order reversal/cancel, and receiver fee conversion on both builds."
+        }
+      ],
+      "gates": [],
+      "evidence": [
+        "plan.json",
+        "inventory.jsonl",
+        "methods.jsonl",
+        "../../PARITY.md",
+        "../../rangeswap/services/journeys15/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C07",
+      "name": "Authority",
+      "weight": 7,
+      "journeys": "J2 J16 J19 J21 J22",
+      "subject": "Governance and treasury design",
+      "checks": [
+        "Privileged changes require an authorized principal",
+        "Separate validation or review of changes",
+        "Distinct entry and exit policies",
+        "Treasury transfer cap based on earned surplus after liabilities",
+        "Record governance steps with target and outcome"
+      ],
+      "basis": [
+        "The comparison covers privileged pool changes and management of creation revenue. Neither pool is a ballot or quorum engine.",
+        "SwapFactoryValidator.mo, PasscodeManager.mo",
+        "V7 · governance.rs, book/treasury.rs"
+      ],
+      "median": [
+        4,
+        5
+      ],
+      "spread": [
+        1,
+        0
+      ],
+      "delta": 1,
+      "flag": true,
+      "resolution": "Factory upgrade steps do have targets and results. The next batch clears that history. Reviewers applied different retention standards. See SwapFactory.mo 532–534 and 909–920.",
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C07",
+          "a": 4,
+          "b": 5,
+          "maskA": "11101",
+          "maskB": "11111",
+          "sourceA": "src/PasscodeManager.mo 244–296, src/SwapFactoryValidator.mo 158–180, src/SwapFactory.mo 275–285, 522–550, 892–923, 1135–1144, src/SwapPool.mo 3427–3432, 3457–3485",
+          "sourceB": "V7 governance.rs 150–231, 260–274, book/governance.rs 89–142, 330–359, treasury.rs 100–162, book/treasury.rs 34–106, C15 book/policy.rs 59–71",
+          "reasonA": "The principal checks, separate validators, withdrawal-only mode and per-pool upgrade step records qualify. Governance transfers compare gross to the ledger balance without deducting outstanding wallet claims or limiting spending to realized fees.",
+          "reasonB": "The registry separates review from execution and records targets, versions and outcomes. The pool distinguishes exits from entry. Treasury spend waits for pending payments and checks both unspent earnings and backing for free and refundable balances.",
+          "comment": "The treasury question is how much governance may spend when the same account backs creators’ claims. Both services can identify the authorized caller.",
+          "next": "With refundable rights outstanding, test exactly the earned surplus and one atom more. Repeat after changing authority or starting a withdrawal during validation."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C07",
+          "a": 4,
+          "b": 5,
+          "maskA": "11101",
+          "maskB": "11111",
+          "sourceA": "icpswap-v3-service@5975bb2 src/SwapPool.mo:3391-3455 (admins, mode, blacklist), :3427 setMode; src/SwapFactoryValidator.mo:16-180; src/SwapFeeReceiver.mo:246-291; src/PasscodeManager.mo:244-296; src/SwapFactory.mo:257-283",
+          "sourceB": "rangeswap/services/protocol-claims/registry/target/exact/service/src/governance.rs:44-93,167-233,150-165; treasury.rs:1-3,100-171; book/treasury.rs:60-99; rangeswap/services/protocol-claims/target/exact/source/src/book/policy.rs:59 (permitted exit); management.rs:18-101",
+          "reasonA": "Admin, controller and governance guards, a separate validator canister, a withdraw-only mode and upgrade and creation records exist. Treasury transfers are limited only by ledger balance, with no computed cap after liabilities.",
+          "reasonB": "Governance-only calls, separate validators and validate methods, distinct entry and exit permission, a spend cap of earned minus paid that must leave free and refundable balances covered, and batch status with targets.",
+          "comment": "Both gate privileged actions and separate review. Only C15 computes how much treasury money is truly surplus before allowing a transfer, which protects user obligations from governance mistakes.",
+          "next": "No ballot or quorum engine in scope and nothing executed here. Test an over-cap treasury transfer on both sides and compare what remains for users."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C07",
+          "a": 3,
+          "b": 5,
+          "maskA": "11100",
+          "maskB": "11111",
+          "sourceA": "ICPSwap/src/SwapPool.mo:134,3391-3504,3837-3850; src/SwapFactory.mo:534-700,961-994,1108-1129; src/SwapFactoryValidator.mo:15-179; src/PasscodeManager.mo:254-305",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/book/policy.rs:51-67; src/management.rs:17-120; registry/target/exact/service/src/governance.rs:62-77,149-309; src/book/governance.rs:16-36,84-357; src/treasury.rs:84-166; src/book/treasury.rs:62-105; src/book/activity.rs:1-120",
+          "reasonA": "Guards privileged endpoints, provides separate SNS *Validate methods (SwapFactoryValidator, SwapFactory, PasscodeManager), and separates #Normal/#WithdrawOnly entry vs exit modes; fails check 4 because PasscodeManager.transfer checks only raw ledger balance without subtracting wallet/passcode liabilities, and fails check 5 because governance mutations lack durable target/outcome history.",
+          "reasonB": "Enforces controller/governance/role guards (including barring delegated operators from full pause), separates disjoint validators for validate_admins/validate_batch/transfer_validate, enforces distinct entry/exit/full-pause policies, caps treasury spends to earned surplus AND physical balance after wallet+passcode liabilities, and records every batch step, target, version, and outcome in Rechain.",
+          "comment": "RangeSwap closes two critical governance gaps in ICPSwap: capping treasury transfers to earned surplus above user liabilities and durably recording every batch governance step with its target and outcome.",
+          "next": "Source-level design check only; execute adversarial paired tests attempting treasury over-withdrawal with open creator wallets/passcodes and mid-batch controller revocation on both stacks."
+        }
+      ],
+      "gates": [
+        "G3"
+      ],
+      "evidence": [
+        "plan.json",
+        "../../SPEC.md",
+        "../../rangeswap/services/journeys15/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C08",
+      "name": "User experience",
+      "weight": 7,
+      "journeys": "J2 J4 J8 J17",
+      "subject": "Information an owner can access via API",
+      "checks": [
+        "Consent preview",
+        "Quote before action",
+        "Actionable refusal detail",
+        "Private owner history with identifiable settlement legs",
+        "Reopen an interrupted request by stable user-supplied identity"
+      ],
+      "basis": [
+        "Wallet timing starts after approval and quote. Both expose consent and pricing. Signatures, browser layout and human completion times were outside the fixture.",
+        "SwapPool.mo · quote and icrc21",
+        "C15 · consent.rs, owner_history.rs, explain.rs"
+      ],
+      "median": [
+        3,
+        5
+      ],
+      "spread": [
+        0,
+        0
+      ],
+      "delta": 2,
+      "flag": false,
+      "resolution": null,
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C08",
+          "a": 3,
+          "b": 5,
+          "maskA": "11100",
+          "maskB": "11111",
+          "sourceA": "src/components/ICRC21.mo 18–55, src/SwapPool.mo 588–605, 1698–1712, 1785–1790, 1976–1979, 2905–2914, 3345–3381",
+          "sourceB": "C15 consent.rs 270–416, 598–665, lib.rs 155–180, 191–249, 295–328, explain.rs 93–145, 168–177, owner_history.rs 32–74, book/mod.rs 229–243",
+          "reasonA": "Consent previews, quotes and expected-versus-received fee errors help before signing. The caller's queue covers pending withdrawals. It does not provide private completed history or a user-selected request ID to reopen.",
+          "reasonB": "Owners can preview and quote, get specific refusal reasons, and recover the same request by ID. Caller-scoped pages distinguish the funding, output and refund legs with their individual statuses.",
+          "comment": "After reconnecting, the useful question is which payment remains due. RangeSwap exposes that distinction in a single owner record.",
+          "next": "Interrupt a real client between submission and receipt, switch accounts and reconnect. Verify privacy and whether users can identify each outstanding leg without resubmitting."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C08",
+          "a": 3,
+          "b": 5,
+          "maskA": "11100",
+          "maskB": "11111",
+          "sourceA": "icpswap-v3-service@5975bb2 src/SwapPool.mo:3606 and src/components/ICRC21.mo; :2905 (quote); :1709-1711 (fee error text); :588 (own queue only), :3345-3381 (owner history commented out, getTransactions admin only)",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/consent.rs:665; lib.rs:154 (quote), :24-36 (Intent.id), :219,294 (resume, operation); explain.rs:8-20,168; owner_history.rs:49-74; book/mod.rs:233-239 (replay of identical terms)",
+          "reasonA": "Consent messages, quotes and descriptive error text exist. An owner can read only their queued withdrawals; full transaction history is admin-only, and request numbers are assigned by the pool so a lost call cannot be reopened by the caller.",
+          "reasonB": "Consent messages, quotes, reason-coded admissions, a caller-scoped operation page with funding, output and refund legs and blocks, and caller-chosen request ids that replay safely and can be resumed.",
+          "comment": "The original is simpler to call. C15 asks the wallet to manage request numbers, and in return an interrupted user can find and finish exactly what they started.",
+          "next": "API reading only; no real wallet or human test. Time a user recovering from a dropped reply on both sides with a simple client."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C08",
+          "a": 3,
+          "b": 5,
+          "maskA": "11100",
+          "maskB": "11111",
+          "sourceA": "ICPSwap/src/SwapPool.mo:588-605,1300-1329,1700-1718,2905-2913,3345-3381,3603-3608; src/components/ICRC21.mo:10-258; src/components/transaction/lib.mo:61-65",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/consent.rs:51-70,664-720; src/lib.rs:154-177,190-251,294-328; src/explain.rs:8-174; src/owner_history.rs:49-75; src/book/owner_activity.rs:97-155; src/book/mod.rs:197-203",
+          "reasonA": "Provides ICRC-21 consent previews (though exposing ICRC-28 on custody canisters), quote/quoteForAll queries, and descriptive #err refusal messages (expected vs received fee, slippage, mode); fails check 4 because getTransactionsByOwner is commented out and getUserWithdrawQueue omits held/in-flight/settled legs, and fails check 5 because requests have no user-supplied ID.",
+          "reasonB": "Provides ICRC-21 GenericDisplay/FieldsDisplay consent (omitting ICRC-28), quote/quote_for_all with residual/net fields, structured Admission refusal reasons/fees/high/time via submit_detailed/withdraw_guarded/liquidity_detailed, caller-scoped operation/operation_page/owner_activity with separate funding/output/refund legs, and reopening/replay via user-supplied monotonic u64 id.",
+          "comment": "RangeSwap gives owners private per-leg history and stable request-ID reconnection after lost replies, while ICPSwap requires users to piece together public queues without owner-scoped history or client request IDs.",
+          "next": "API-only inspection with no real wallet UI or human usability study; test ICRC-21 consent rendering and lost-reply recovery flows in actual wallets against IC Wire and Candid adapters."
+        }
+      ],
+      "gates": [],
+      "evidence": [
+        "plan.json",
+        "../../SPEC.md",
+        "../../rangeswap/services/journeys15/evidence.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C09",
+      "name": "Performance",
+      "weight": 5,
+      "journeys": "J8",
+      "subject": "Median of three per-run p95 wallet times, ms",
+      "checks": [
+        "numeric"
+      ],
+      "basis": [
+        "Each wallet sample ends at the expected ledger balance. C15 also waits for its paid receipt. Lower p95 means faster completion on this host.",
+        "raw/pair1–3 · observed",
+        "bench/active.mjs · trade"
+      ],
+      "median": [
+        3,
+        4
+      ],
+      "spread": [
+        0,
+        0
+      ],
+      "delta": 1,
+      "flag": false,
+      "resolution": null,
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C09",
+          "a": 3,
+          "b": 4,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "raw/pair{1,2,3}/result.log PAIRED_COMPARISON result[2].observed, bench/active.mjs 132–161, plan.json thresholds.C09",
+          "sourceB": "raw/pair{1,2,3}/result.log PAIRED_COMPARISON result[3].observed, bench/active.mjs 132–161, plan.json thresholds.C09",
+          "reasonA": "The wallet p95 ranged from 70.157 to 80.094 ms. The median of 71.540 ms clears the 100 ms band.",
+          "reasonB": "The wallet p95 ranged from 37.915 to 44.922 ms. The median of 38.161 ms clears the 50 ms band.",
+          "comment": "RangeSwap reached the expected wallet balance sooner in all three pairs. The median paired p95 difference was 33.625 ms.",
+          "next": "Repeat with isolated host resources and concurrent wallets. These host timings exclude quoting, approval and signing, and include different status polling paths."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C09",
+          "a": 3,
+          "b": 4,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log, icpswap wallet observed arrays (n=32 each)",
+          "sourceB": "comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log, rangeswap wallet observed arrays (n=32 each)",
+          "reasonA": "Nearest-rank p95 per run 70.157, 71.540, 80.094 ms; median 71.540 ms meets the 100 ms band, not 50.",
+          "reasonB": "Nearest-rank p95 per run 38.161, 37.915, 44.922 ms; median 38.161 ms meets the 50 ms band, not 25.",
+          "comment": "C15 finished wallet trades in roughly half the local time in every pair. These are simulator timings on a shared host, useful for direction only.",
+          "next": "Run 3 spread is above 10 percent on both sides and PocketIC is not a network. Repeat with more pairs and report the paired differences."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C09",
+          "a": 3,
+          "b": 4,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "comparison/icpswap-c15-r1/bench/active.mjs:46,129-160,180-208; comparison/icpswap-c15-r1/raw/pair{1,2,3}/{report.json,result.log}",
+          "sourceB": "comparison/icpswap-c15-r1/bench/active.mjs:46,129-160,180-208; comparison/icpswap-c15-r1/raw/pair{1,2,3}/{report.json,result.log}",
+          "reasonA": "Recomputed nearest-rank wallet p95 (31st of 32) across pairs 1-3: 70.157, 71.54, 80.094 ms; median 71.54 ms (spread 9.937 ms, 13.9%; direct p95 median 47.279 ms). Falls in (50, 100] ms band -> score 3.",
+          "reasonB": "Recomputed nearest-rank wallet p95 (31st of 32) across pairs 1-3: 38.161, 37.915, 44.922 ms; median 38.161 ms (spread 7.007 ms, 18.4%; direct p95 median 8.04 ms). Falls in (25, 50] ms band -> score 4.",
+          "comment": "RangeSwap cuts median wallet p95 latency by 46.7% (38.2 vs 71.5 ms) and direct p95 by 83.0%, though shared-host spread exceeds 10% on both pools.",
+          "next": "Exploratory single-trader PocketIC host wall clock with polling loop (active.mjs:153-158) and >10% spread; repeat on isolated host under concurrent traders, multi-tick swaps, and delayed ledger replies."
+        }
+      ],
+      "gates": [],
+      "evidence": [
+        "plan.json",
+        "runs.jsonl",
+        "bench/active.mjs",
+        "qa/accounting.json"
+      ],
+      "thresholds": [
+        400,
+        200,
+        100,
+        50,
+        25
+      ]
+    },
+    {
+      "id": "C10",
+      "name": "Cycle cost",
+      "weight": 5,
+      "journeys": "J8",
+      "subject": "Median of three pool cycle means per wallet trade, millions",
+      "checks": [
+        "numeric"
+      ],
+      "basis": [
+        "The pool balance difference includes callbacks and one status probe per batch. Fixture setup and ledger canister costs are separate.",
+        "raw/pair1–3 · beforeCycles, afterCycles",
+        "collect.py · run"
+      ],
+      "median": [
+        2,
+        3
+      ],
+      "spread": [
+        0,
+        0
+      ],
+      "delta": 1,
+      "flag": false,
+      "resolution": null,
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C10",
+          "a": 2,
+          "b": 3,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "raw/pair{1,2,3}/result.log PAIRED_COMPARISON result[2] beforeCycles, afterCycles, cycles and n, bench/active.mjs 182–205, plan.json thresholds.C10",
+          "sourceB": "raw/pair{1,2,3}/result.log PAIRED_COMPARISON result[3] beforeCycles, afterCycles, cycles and n, bench/active.mjs 182–205, plan.json thresholds.C10",
+          "reasonA": "Each 32-trade wallet window used 11007982703 pool cycles. The median mean of 343.99945946875 million meets the 400 million threshold.",
+          "reasonB": "Each 32-trade wallet window used 3735721294 pool cycles. The median mean of 116.7412904375 million meets the 200 million threshold.",
+          "comment": "The pool saved about 227.26 million cycles per wallet trade in this workload. A whole-service budget needs additional measurements.",
+          "next": "Measure the same cohort through drain across token ledgers, live indexing and receiver services. Account separately for the status probe and inter-service transfers."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C10",
+          "a": 2,
+          "b": 3,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log, icpswap wallet cycles 11007982703 (beforeCycles minus afterCycles)",
+          "sourceB": "comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log, rangeswap wallet cycles 3735721294 (beforeCycles minus afterCycles)",
+          "reasonA": "11007982703 / 32 = 343.999 million cycles per wallet trade, identical in all three runs; meets the 400 band, not 200.",
+          "reasonB": "3735721294 / 32 = 116.741 million cycles per wallet trade, identical in all three runs; meets the 200 band, not 100.",
+          "comment": "C15 pool used about a third of the cycles per wallet trade. It also reports a higher idle burn per day and larger memory, which this row ignores.",
+          "next": "Pool canister only, including drain and one status probe; ledgers and helper canisters excluded. Add fleet-wide and idle cost before any running-cost claim."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C10",
+          "a": 2,
+          "b": 3,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "comparison/icpswap-c15-r1/bench/active.mjs:33-42,193-204; comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log",
+          "sourceB": "comparison/icpswap-c15-r1/bench/active.mjs:33-42,193-204; comparison/icpswap-c15-r1/raw/pair{1,2,3}/result.log",
+          "reasonA": "Recomputed wallet route beforeCycles - afterCycles = 11,007,982,703 across all 3 repeats; /32 = 343.999459M cycles/trade (direct 227.782259M; canister_status idle 1.172B/day on 12.05 MB memory). Falls in (200, 400]M band -> score 2.",
+          "reasonB": "Recomputed wallet route beforeCycles - afterCycles = 3,735,721,294 across all 3 repeats; /32 = 116.741290M cycles/trade (direct 27.601278M; canister_status idle 1.771B/day on 35.49 MB memory). Falls in (100, 200]M band -> score 3.",
+          "comment": "RangeSwap uses 66.1% fewer pool cycles per wallet trade (116.7M vs 344.0M), trading lower active execution cost for ~51% higher reported idle storage burn (35.5 vs 12.1 MB).",
+          "next": "Core pool cycles only, excluding ledger, registry, receiver, and catalog fleet costs and multi-day idle burn; measure full-fleet cycles across realistic quiet-to-busy daily trade mixes."
+        }
+      ],
+      "gates": [],
+      "evidence": [
+        "plan.json",
+        "runs.jsonl",
+        "bench/active.mjs",
+        "qa/accounting.json"
+      ],
+      "thresholds": [
+        800,
+        400,
+        200,
+        100,
+        50
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "Scale",
+      "weight": 4,
+      "journeys": "J7 J8 J9",
+      "subject": "Sustained throughput ceiling and safe rollover",
+      "checks": [
+        "unknown"
+      ],
+      "basis": [
+        "Four traders shared one pool. Only one and four staged calls were tried. Price and prior trade count changed together. Neither service reached a measured ceiling.",
+        "scale/summary.json · width and history",
+        "scale/growth.json · within-pool change"
+      ],
+      "median": null,
+      "spread": null,
+      "delta": null,
+      "flag": false,
+      "resolution": null,
+      "outcome": "unknown",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C11",
+          "a": null,
+          "b": null,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "plan.json criteria C11, bench/active.mjs 175–198, raw/pair{1,2,3}/result.log icpswap n",
+          "sourceB": "plan.json criteria C11, bench/active.mjs 175–198, raw/pair{1,2,3}/result.log rangeswap n",
+          "reasonA": "The serial 32-trade windows do not locate the first failing offered rate or demonstrate safe rollover.",
+          "reasonB": "The same windows leave sustainable rate and rollover unmeasured. Published capacity limits cannot supply those observations.",
+          "comment": "Neither pool has a demonstrated operating ceiling under this plan. A fast individual trade leaves queue behavior under sustained demand open.",
+          "next": "Sweep fixed arrival rates through the first failed latency or drain target, then cross a retention boundary with outstanding exits and reconcile ownership."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C11",
+          "a": null,
+          "b": null,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "No measured ceiling or rollover in the matched input; scale/ is supplementary and outside scoring",
+          "sourceB": "No measured ceiling or rollover in the matched input; scale/ is supplementary and outside scoring",
+          "reasonA": "Unknown by plan: sustained throughput ceiling and safe rollover were not measured.",
+          "reasonB": "Unknown by plan: sustained throughput ceiling and safe rollover were not measured.",
+          "comment": "I cannot say which scales better. C15 declares fixed slot and record limits while the original grows on the heap; neither limit was reached here.",
+          "next": "Freeze a rate sweep and a population ladder, find the first failing rate on each side, and exercise rollover or exhaustion behaviour."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C11",
+          "a": null,
+          "b": null,
+          "maskA": "-",
+          "maskB": "-",
+          "sourceA": "comparison/icpswap-c15-r1/plan.json (no matched sustained throughput-ceiling or rollover measurement in scored inputs)",
+          "sourceB": "comparison/icpswap-c15-r1/plan.json; rangeswap/services/protocol-claims/target/exact/source/src/book/mod.rs:124-137; src/book/capacity.rs (configured bounds only, no matched sustained ceiling/rollover run)",
+          "reasonA": "Unknown: no matched sustained-rate sweep, exhaustion test, or rollover measurement is included in the frozen scored inputs.",
+          "reasonB": "Unknown: although B documents finite Rechain/row/position/renewal bounds, no matched sustained throughput ceiling or safe rollover measurement is included in the frozen scored inputs.",
+          "comment": "Sustained capacity and rollover remain unmeasured for both pools; active single-trader pairs cannot establish saturation points, memory growth under load, or safe exhaustion behavior.",
+          "next": "Run matched rate-sweep, high-population (users/positions/ticks/history), and capacity-exhaustion rollover benchmarks on both builds before claiming sustained throughput or retention headroom."
+        }
+      ],
+      "gates": [],
+      "evidence": [
+        "plan.json",
+        "scale/summary.json",
+        "scale/growth.json"
+      ],
+      "thresholds": null
+    },
+    {
+      "id": "C12",
+      "name": "Operations",
+      "weight": 3,
+      "journeys": "J18 J20 J21 J22",
+      "subject": "Operator tools and diagnostics",
+      "checks": [
+        "Inspect unsettled obligations",
+        "Inspect cycle or health status",
+        "Inspect queued or held transfers",
+        "Read or export activity",
+        "Identify a recorded historical boundary or gap"
+      ],
+      "basis": [
+        "The original has job, cycle and held withdrawal reads. C15 adds an explicit legacy gap on some upgraded histories. No common fleet restore was run.",
+        "SwapPool.mo · getJobs, getCycleInfo",
+        "C15 · book/monitor.rs, book/claims.rs"
+      ],
+      "median": [
+        4,
+        5
+      ],
+      "spread": [
+        1,
+        0
+      ],
+      "delta": 1,
+      "flag": true,
+      "resolution": "The factory records an upgrade boundary. That does not identify a missing prefix of claims. Only C15 labels that specific gap. See SwapFactory.mo 275–285 and C15 book/claims.rs.",
+      "outcome": "improved",
+      "reviews": [
+        {
+          "reviewer": "Astra",
+          "id": "C12",
+          "a": 5,
+          "b": 5,
+          "maskA": "11111",
+          "maskB": "11111",
+          "sourceA": "src/SwapPool.mo 576–605, 3286–3308, 3355–3388, 3456, src/SwapFactory.mo 275–285, 532–534, src/components/UpgradeTask.mo 26–35, 57–85, src/components/SwapRecord.mo 41–65",
+          "sourceB": "C15 book/monitor.rs 233–310, audit.rs 22–39, activity/mod.rs 232–252, book/upgrade/rebuild.rs 78–93, book/claims.rs 53–64, 145–161, services/protocol-claims/evidence.json installed.gap",
+          "reasonA": "The pool exposes tasks, failures, queues, holds, cycles and pending exports. I count the factory's timestamped module change with before and after hashes as a recorded historical boundary. A new batch clears this history.",
+          "reasonB": "Operators can inspect open payment legs, cycle balances and workflow health and read history. The claim feed explicitly reports skipped history. The gap fixture has 257 prior records and shows three of five claims.",
+          "comment": "An ICPSwap upgrade record identifies when code changed. RangeSwap also tells the reader how much earlier history a claim page omits.",
+          "next": "Reconnect a stopped exporter after an upgrade and another batch. Verify whether acknowledged records, prior boundaries and missing prefixes can be reconstructed without double counting."
+        },
+        {
+          "reviewer": "Fable",
+          "id": "C12",
+          "a": 4,
+          "b": 5,
+          "maskA": "11110",
+          "maskB": "11111",
+          "sourceA": "icpswap-v3-service@5975bb2 src/SwapPool.mo:3355 (getFailedTransactions), :3383 (getCycleInfo), :3706 (getJobs), :576 and :3456 (queue, held), :3286-3308 (records, pending sync, delete after sync)",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/book/monitor.rs:234,286,319; recovery/discovery.rs:47; recovery/mod.rs:644; audit.rs:22-39; activity/mod.rs:232-252; book/claims.rs:20-22,172 (unindexed_records)",
+          "reasonA": "Failed transactions, cycle and job status, queued and held withdrawals and pending sync records are readable. Synced records are deleted and I found no recorded boundary or gap marker.",
+          "reasonB": "Controller reads list open obligations, health with cycles and pending work, payment and recovery queues, certified history pages and activity records; the claim log reports unindexed earlier records as an explicit gap.",
+          "comment": "Both give operators a workable view. C15 additionally tells a reader where its visible history starts, so partial totals are not mistaken for complete ones.",
+          "next": "Endpoints read from source, none called by me. Run an incident drill on both sides and time how long diagnosis of one stuck payout takes."
+        },
+        {
+          "reviewer": "Neon",
+          "id": "C12",
+          "a": 4,
+          "b": 5,
+          "maskA": "11110",
+          "maskB": "11111",
+          "sourceA": "ICPSwap/src/SwapPool.mo:67-93,576-586,3286-3308,3355-3388,3456,3613,3706; src/SwapFeeReceiver.mo:32-59,426-500; src/PasscodeManager.mo:58-76,329-339",
+          "sourceB": "rangeswap/services/protocol-claims/target/exact/source/src/book/monitor.rs:166-310; src/book/claims.rs:20-23,166-179; src/book/upgrade/rebuild.rs:84-90; src/book/transactions/mod.rs:94-112,254-311; src/audit.rs:21-41; src/recovery/mod.rs:643-672; services/fees-v5/src/lib.rs:133-244",
+          "reasonA": "Exposes failed txs/orders, cycle/job/sync status, withdraw queue and held withdraws, and pending sync/claim/debug logs; fails check 5 because circular debug/manager logs silently overwrite oldest entries and deleteSyncedData drops records without exposing an archive boundary, checkpoint, or coverage gap.",
+          "reasonB": "Exposes open_obligations/recovery_obligations/retirement_inventory, operator_health/operator_limits/cycle_info, queued/held/disputed leg aggregates with oldest ages, private/public activity exports and certified Rechain pages, and explicit historical boundaries/gaps (unindexed_records/prior_last_ns, legacy_end/transaction_checkpoint, earliest_log, and Rechain first_index/window).",
+          "comment": "Both provide core operational status and export feeds, but RangeSwap adds explicit coverage-gap and archive-checkpoint signals so operators know when local history is incomplete.",
+          "next": "Operational endpoints were reviewed from source and local C15 receipts without live incident drills; rehearse full multi-service backup restore, vault reconciliation under archive lag, and retirement clearance on both stacks."
+        }
+      ],
+      "gates": [],
+      "evidence": [
+        "plan.json",
+        "../../rangeswap/services/protocol-claims/evidence.json",
+        "../../rangeswap/services/collector15/evidence.json"
+      ],
+      "thresholds": null
+    }
+  ],
+  "metrics": {
+    "direct": [
+      {
+        "p50": {
+          "value": 33.957,
+          "runs": [
+            31.705,
+            33.957,
+            35.456
+          ]
+        },
+        "p95": {
+          "value": 47.279,
+          "runs": [
+            47.279,
+            49.137,
+            46.104
+          ]
+        },
+        "quoteP50": {
+          "value": 12.003,
+          "runs": [
+            11.538,
+            14.002,
+            12.003
+          ]
+        },
+        "cyclesM": {
+          "value": 227.78225865625,
+          "runs": [
+            227.78225865625,
+            227.78225865625,
+            227.78225865625
+          ]
+        },
+        "memoryMB": {
+          "value": 12.050759,
+          "runs": [
+            12.050759,
+            12.050759,
+            12.050759
+          ]
+        },
+        "mintM": {
+          "value": 90.547928,
+          "runs": [
+            90.547928,
+            90.547928,
+            90.547928
+          ]
+        }
+      },
+      {
+        "p50": {
+          "value": 6.041,
+          "runs": [
+            5.965,
+            6.813,
+            6.041
+          ]
+        },
+        "p95": {
+          "value": 8.04,
+          "runs": [
+            7.836,
+            8.703,
+            8.04
+          ]
+        },
+        "quoteP50": {
+          "value": 1.851,
+          "runs": [
+            1.779,
+            1.989,
+            1.851
+          ]
+        },
+        "cyclesM": {
+          "value": 27.601277625,
+          "runs": [
+            27.601277625,
+            27.601277625,
+            27.601277625
+          ]
+        },
+        "memoryMB": {
+          "value": 35.494669,
+          "runs": [
+            35.494669,
+            35.494669,
+            35.494669
+          ]
+        },
+        "mintM": {
+          "value": 33.39131,
+          "runs": [
+            33.39131,
+            33.39131,
+            33.39131
+          ]
+        }
+      }
+    ],
+    "wallet": [
+      {
+        "p50": {
+          "value": 60.125,
+          "runs": [
+            55.678,
+            60.125,
+            64.881
+          ]
+        },
+        "p95": {
+          "value": 71.54,
+          "runs": [
+            70.157,
+            71.54,
+            80.094
+          ]
+        },
+        "quoteP50": {
+          "value": 12.39,
+          "runs": [
+            11.852,
+            12.39,
+            13.895
+          ]
+        },
+        "cyclesM": {
+          "value": 343.99945946875,
+          "runs": [
+            343.99945946875,
+            343.99945946875,
+            343.99945946875
+          ]
+        },
+        "memoryMB": {
+          "value": 12.050759,
+          "runs": [
+            12.050759,
+            12.050759,
+            12.050759
+          ]
+        },
+        "mintM": {
+          "value": 90.547928,
+          "runs": [
+            90.547928,
+            90.547928,
+            90.547928
+          ]
+        }
+      },
+      {
+        "p50": {
+          "value": 32.208,
+          "runs": [
+            32.128,
+            32.208,
+            35.917
+          ]
+        },
+        "p95": {
+          "value": 38.161,
+          "runs": [
+            38.161,
+            37.915,
+            44.922
+          ]
+        },
+        "quoteP50": {
+          "value": 1.29,
+          "runs": [
+            1.29,
+            1.274,
+            1.307
+          ]
+        },
+        "cyclesM": {
+          "value": 116.7412904375,
+          "runs": [
+            116.7412904375,
+            116.7412904375,
+            116.7412904375
+          ]
+        },
+        "memoryMB": {
+          "value": 35.494669,
+          "runs": [
+            35.494669,
+            35.494669,
+            35.494669
+          ]
+        },
+        "mintM": {
+          "value": 33.39131,
+          "runs": [
+            33.39131,
+            33.39131,
+            33.39131
+          ]
+        }
+      }
+    ],
+    "oracle": {
+      "direct": {
+        "gross": "3122",
+        "closing": {
+          "market": {
+            "sqrtPriceX96": "79230536056744494776958460354",
+            "tick": "0",
+            "liquidity": "1001550"
+          },
+          "credit": {
+            "balance0": "5984",
+            "balance1": "5938"
+          },
+          "values": [
+            "50000",
+            "11996",
+            "50000",
+            "50000",
+            "11996",
+            "50000"
+          ]
+        }
+      },
+      "wallet": {
+        "gross": "3119",
+        "closing": {
+          "market": {
+            "sqrtPriceX96": "79232592571037019239137989769",
+            "tick": "1",
+            "liquidity": "1001550"
+          },
+          "credit": {
+            "balance0": "5984",
+            "balance1": "5938"
+          },
+          "values": [
+            "49913",
+            "12019",
+            "48368",
+            "49878",
+            "12054",
+            "48368"
+          ]
+        }
+      }
+    },
+    "idle": [
+      {
+        "probe": 1566000,
+        "daily": [
+          3033959718,
+          1246013961,
+          1171913804,
+          1172714042
+        ],
+        "total": 6624601525
+      },
+      {
+        "probe": 1566000,
+        "daily": [
+          1792089389,
+          1765961670,
+          1770880612,
+          1772089852
+        ],
+        "total": 7101021523
+      }
+    ],
+    "outcomes": {
+      "localOnly": true,
+      "sourceCommit": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+      "original": "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+      "rewrite": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069",
+      "pairedRuns": 2,
+      "orders": [
+        "AB",
+        "BA"
+      ],
+      "submittedTicks": [
+        404,
+        404
+      ],
+      "matched": 7,
+      "cases": [
+        "quote",
+        "minimumRefused",
+        "feeRefused",
+        "partial",
+        "withdrawal",
+        "claim",
+        "close"
+      ],
+      "unchanged": [
+        "quote",
+        "minimumRefused",
+        "feeRefused"
+      ],
+      "oracle": {
+        "liquidity": 1001550,
+        "used": 3020,
+        "fee": 10,
+        "gross": 2999,
+        "earned": 9,
+        "claim": 8,
+        "principal": 6009
+      },
+      "payouts": [
+        {
+          "case": "withdrawal",
+          "asset": 1,
+          "gross": 1000,
+          "chargedFee": 2,
+          "net": 998
+        },
+        {
+          "case": "claim",
+          "asset": 0,
+          "gross": 8,
+          "chargedFee": 2,
+          "net": 6
+        },
+        {
+          "case": "close",
+          "asset": 0,
+          "gross": 6009,
+          "chargedFee": 2,
+          "net": 6007
+        }
+      ],
+      "inputOffer": 4000,
+      "remainder": 980,
+      "failedMinimum": 3000,
+      "failedFee": 3,
+      "resultFile": "local-8f1fbwir/results.json",
+      "resultSha256": "9fe81dd0fe21a0cc85d45e60f523f19c44cc81403d1d9237dc6a0eb80bc010dd",
+      "planSha256": "5d3213e37a0f0e5034cb2f2c365530b88dc8691f11640b56faddddf3d832039b",
+      "scenarioSha256": "e146e05466c3b2aac96e915844d7def4f4dec2841370f707f05b6a8a77ed4a08",
+      "checkpoints": {
+        "A": {
+          "initial": {
+            "market": {
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0",
+              "liquidity": "1001550"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "quote": {
+            "market": {
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0",
+              "liquidity": "1001550"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "minimumRefused": {
+            "market": {
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0",
+              "liquidity": "1001550"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "feeRefused": {
+            "market": {
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0",
+              "liquidity": "1001550"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "partial": {
+            "market": {
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272",
+              "liquidity": "0"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "8999"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "withdrawal": {
+            "market": {
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272",
+              "liquidity": "0"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "7999"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "10996",
+              "50000"
+            ],
+            "sub1": "998",
+            "lengths": [
+              "5",
+              "6"
+            ],
+            "positions": 1
+          },
+          "claim": {
+            "market": {
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272",
+              "liquidity": "0"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "7999"
+            },
+            "values": [
+              "50006",
+              "11988",
+              "50000",
+              "50000",
+              "10996",
+              "50000"
+            ],
+            "sub1": "998",
+            "lengths": [
+              "6",
+              "6"
+            ],
+            "positions": 1
+          },
+          "close": {
+            "market": {
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272",
+              "liquidity": "0"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "7999"
+            },
+            "values": [
+              "56013",
+              "5979",
+              "50000",
+              "50000",
+              "10996",
+              "50000"
+            ],
+            "sub1": "998",
+            "lengths": [
+              "7",
+              "6"
+            ],
+            "positions": 0
+          }
+        },
+        "B": {
+          "initial": {
+            "market": {
+              "liquidity": "1001550",
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "quote": {
+            "market": {
+              "liquidity": "1001550",
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "minimumRefused": {
+            "market": {
+              "liquidity": "1001550",
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "feeRefused": {
+            "market": {
+              "liquidity": "1001550",
+              "sqrtPriceX96": "79228162514264337593543950336",
+              "tick": "0"
+            },
+            "credit": {
+              "balance0": "6000",
+              "balance1": "6000"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "partial": {
+            "market": {
+              "liquidity": "0",
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "8999"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "11996",
+              "50000"
+            ],
+            "sub1": "0",
+            "lengths": [
+              "5",
+              "5"
+            ],
+            "positions": 1
+          },
+          "withdrawal": {
+            "market": {
+              "liquidity": "0",
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "7999"
+            },
+            "values": [
+              "50000",
+              "11996",
+              "50000",
+              "50000",
+              "10996",
+              "50000"
+            ],
+            "sub1": "998",
+            "lengths": [
+              "5",
+              "6"
+            ],
+            "positions": 1
+          },
+          "claim": {
+            "market": {
+              "liquidity": "0",
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "7999"
+            },
+            "values": [
+              "50006",
+              "11988",
+              "50000",
+              "50000",
+              "10996",
+              "50000"
+            ],
+            "sub1": "998",
+            "lengths": [
+              "6",
+              "6"
+            ],
+            "positions": 1
+          },
+          "close": {
+            "market": {
+              "liquidity": "0",
+              "sqrtPriceX96": "4295128740",
+              "tick": "-887272"
+            },
+            "credit": {
+              "balance0": "2980",
+              "balance1": "7999"
+            },
+            "values": [
+              "56013",
+              "5979",
+              "50000",
+              "50000",
+              "10996",
+              "50000"
+            ],
+            "sub1": "998",
+            "lengths": [
+              "7",
+              "6"
+            ],
+            "positions": 0
+          }
+        }
+      }
+    },
+    "scale": [
+      {
+        "width": 1,
+        "history": 8,
+        "nPerSide": 96,
+        "repeats": 3,
+        "A": {
+          "rate": 20.766,
+          "rateRange": [
+            20.702,
+            21.057
+          ],
+          "p50": 47.098,
+          "p50Range": [
+            46.512,
+            47.409
+          ],
+          "p95": 52.182,
+          "p95Range": [
+            51.541,
+            52.795
+          ],
+          "cyclesPer": 266941860.781,
+          "cyclesPerRange": [
+            266941860.781,
+            266941860.781
+          ],
+          "memoryAfter": 12116295.0,
+          "memoryAfterRange": [
+            12116295.0,
+            12116295.0
+          ],
+          "heapAfter": 10223616.0,
+          "heapAfterRange": [
+            10223616.0,
+            10223616.0
+          ],
+          "drainMs": 68.914,
+          "drainMsRange": [
+            68.548,
+            71.52
+          ]
+        },
+        "B": {
+          "rate": 202.296,
+          "rateRange": [
+            186.867,
+            213.517
+          ],
+          "p50": 4.793,
+          "p50Range": [
+            4.313,
+            4.893
+          ],
+          "p95": 6.346,
+          "p95Range": [
+            6.189,
+            6.745
+          ],
+          "cyclesPer": 19432269.812,
+          "cyclesPerRange": [
+            19432269.812,
+            19432269.812
+          ],
+          "memoryAfter": 35494669.0,
+          "memoryAfterRange": [
+            35494669.0,
+            35494669.0
+          ],
+          "heapAfter": 31522816.0,
+          "heapAfterRange": [
+            31522816.0,
+            31522816.0
+          ],
+          "drainMs": 36.27,
+          "drainMsRange": [
+            32.225,
+            44.622
+          ]
+        },
+        "paired": {
+          "rate": {
+            "delta": 181.239,
+            "pct": 860.703,
+            "consistent": true
+          },
+          "p50": {
+            "delta": -42.205,
+            "pct": -89.694,
+            "consistent": true
+          },
+          "p95": {
+            "delta": -45.438,
+            "pct": -87.688,
+            "consistent": true
+          },
+          "cyclesPer": {
+            "delta": -247509590.969,
+            "pct": -92.72,
+            "consistent": true
+          }
+        }
+      },
+      {
+        "width": 1,
+        "history": 104,
+        "nPerSide": 96,
+        "repeats": 3,
+        "A": {
+          "rate": 20.299,
+          "rateRange": [
+            20.226,
+            20.572
+          ],
+          "p50": 48.475,
+          "p50Range": [
+            47.737,
+            48.499
+          ],
+          "p95": 53.65,
+          "p95Range": [
+            52.505,
+            54.722
+          ],
+          "cyclesPer": 267524135.938,
+          "cyclesPerRange": [
+            267518185.031,
+            267524135.938
+          ],
+          "memoryAfter": 12181831.0,
+          "memoryAfterRange": [
+            12181831.0,
+            12181831.0
+          ],
+          "heapAfter": 10289152.0,
+          "heapAfterRange": [
+            10289152.0,
+            10289152.0
+          ],
+          "drainMs": 70.189,
+          "drainMsRange": [
+            67.771,
+            74.615
+          ]
+        },
+        "B": {
+          "rate": 187.534,
+          "rateRange": [
+            175.312,
+            194.142
+          ],
+          "p50": 4.918,
+          "p50Range": [
+            4.895,
+            5.143
+          ],
+          "p95": 7.025,
+          "p95Range": [
+            6.736,
+            7.439
+          ],
+          "cyclesPer": 20285702.938,
+          "cyclesPerRange": [
+            20285702.938,
+            20294669.75
+          ],
+          "memoryAfter": 35494669.0,
+          "memoryAfterRange": [
+            35494669.0,
+            35494669.0
+          ],
+          "heapAfter": 31522816.0,
+          "heapAfterRange": [
+            31522816.0,
+            31522816.0
+          ],
+          "drainMs": 36.652,
+          "drainMsRange": [
+            35.27,
+            38.453
+          ]
+        },
+        "paired": {
+          "rate": {
+            "delta": 166.961,
+            "pct": 811.583,
+            "consistent": true
+          },
+          "p50": {
+            "delta": -43.356,
+            "pct": -89.745,
+            "consistent": true
+          },
+          "p95": {
+            "delta": -46.211,
+            "pct": -87.163,
+            "consistent": true
+          },
+          "cyclesPer": {
+            "delta": -247238433.0,
+            "pct": -92.417,
+            "consistent": true
+          }
+        }
+      },
+      {
+        "width": 4,
+        "history": 8,
+        "nPerSide": 96,
+        "repeats": 3,
+        "A": {
+          "rate": 21.368,
+          "rateRange": [
+            21.352,
+            21.84
+          ],
+          "p50": 179.934,
+          "p50Range": [
+            175.883,
+            180.128
+          ],
+          "p95": 186.762,
+          "p95Range": [
+            182.013,
+            188.407
+          ],
+          "cyclesPer": 265896611.219,
+          "cyclesPerRange": [
+            265896611.219,
+            265896617.125
+          ],
+          "memoryAfter": 12116295.0,
+          "memoryAfterRange": [
+            12116295.0,
+            12116295.0
+          ],
+          "heapAfter": 10223616.0,
+          "heapAfterRange": [
+            10223616.0,
+            10223616.0
+          ],
+          "drainMs": 66.937,
+          "drainMsRange": [
+            65.508,
+            69.162
+          ]
+        },
+        "B": {
+          "rate": 208.177,
+          "rateRange": [
+            191.604,
+            214.663
+          ],
+          "p50": 13.856,
+          "p50Range": [
+            13.838,
+            15.538
+          ],
+          "p95": 19.182,
+          "p95Range": [
+            17.53,
+            23.608
+          ],
+          "cyclesPer": 17807544.125,
+          "cyclesPerRange": [
+            17807543.0,
+            17807544.125
+          ],
+          "memoryAfter": 35494669.0,
+          "memoryAfterRange": [
+            35494669.0,
+            35494669.0
+          ],
+          "heapAfter": 31522816.0,
+          "heapAfterRange": [
+            31522816.0,
+            31522816.0
+          ],
+          "drainMs": 30.524,
+          "drainMsRange": [
+            28.678,
+            34.781
+          ]
+        },
+        "paired": {
+          "rate": {
+            "delta": 186.825,
+            "pct": 874.965,
+            "consistent": true
+          },
+          "p50": {
+            "delta": -164.396,
+            "pct": -92.132,
+            "consistent": true
+          },
+          "p95": {
+            "delta": -164.482,
+            "pct": -89.819,
+            "consistent": true
+          },
+          "cyclesPer": {
+            "delta": -248089067.094,
+            "pct": -93.303,
+            "consistent": true
+          }
+        }
+      },
+      {
+        "width": 4,
+        "history": 104,
+        "nPerSide": 96,
+        "repeats": 3,
+        "A": {
+          "rate": 20.463,
+          "rateRange": [
+            20.17,
+            20.53
+          ],
+          "p50": 187.477,
+          "p50Range": [
+            187.131,
+            188.775
+          ],
+          "p95": 197.982,
+          "p95Range": [
+            196.882,
+            202.304
+          ],
+          "cyclesPer": 266461386.375,
+          "cyclesPerRange": [
+            266455441.375,
+            266461386.375
+          ],
+          "memoryAfter": 12181831.0,
+          "memoryAfterRange": [
+            12181831.0,
+            12181831.0
+          ],
+          "heapAfter": 10289152.0,
+          "heapAfterRange": [
+            10289152.0,
+            10289152.0
+          ],
+          "drainMs": 70.263,
+          "drainMsRange": [
+            59.55,
+            73.385
+          ]
+        },
+        "B": {
+          "rate": 177.046,
+          "rateRange": [
+            154.77,
+            219.479
+          ],
+          "p50": 17.108,
+          "p50Range": [
+            13.484,
+            18.97
+          ],
+          "p95": 22.343,
+          "p95Range": [
+            17.0,
+            24.292
+          ],
+          "cyclesPer": 18656296.438,
+          "cyclesPerRange": [
+            18656296.438,
+            18670263.25
+          ],
+          "memoryAfter": 35494669.0,
+          "memoryAfterRange": [
+            35494669.0,
+            35494669.0
+          ],
+          "heapAfter": 31522816.0,
+          "heapAfterRange": [
+            31522816.0,
+            31522816.0
+          ],
+          "drainMs": 37.107,
+          "drainMsRange": [
+            36.818,
+            39.846
+          ]
+        },
+        "paired": {
+          "rate": {
+            "delta": 156.583,
+            "pct": 765.202,
+            "consistent": true
+          },
+          "p50": {
+            "delta": -170.37,
+            "pct": -90.875,
+            "consistent": true
+          },
+          "p95": {
+            "delta": -175.638,
+            "pct": -88.715,
+            "consistent": true
+          },
+          "cyclesPer": {
+            "delta": -247805089.938,
+            "pct": -92.998,
+            "consistent": true
+          }
+        }
+      }
+    ],
+    "instructions": {
+      "direct": {
+        "icpswap": {
+          "replicated": {
+            "count": 8,
+            "instructions": 187990198
+          },
+          "query": {
+            "count": 1,
+            "instructions": 85562459
+          },
+          "inspect": {
+            "count": 1,
+            "instructions": 338246
+          },
+          "quote": {
+            "count": 1,
+            "instructions": 85562459
+          },
+          "polls": {
+            "count": 0,
+            "instructions": 0
+          },
+          "submit": {
+            "count": 1,
+            "instructions": 183200806
+          },
+          "helpers": {
+            "count": 3,
+            "instructions": 2129636
+          },
+          "timers": {
+            "count": 1,
+            "instructions": 491938
+          },
+          "callbacks": {
+            "count": 3,
+            "instructions": 2167818
+          }
+        },
+        "rangeswap": {
+          "replicated": {
+            "count": 4,
+            "instructions": 5165433.5
+          },
+          "query": {
+            "count": 1,
+            "instructions": 1080283.5
+          },
+          "inspect": {
+            "count": 0,
+            "instructions": 0
+          },
+          "quote": {
+            "count": 1,
+            "instructions": 1080283.5
+          },
+          "polls": {
+            "count": 0,
+            "instructions": 0
+          },
+          "submit": {
+            "count": 1,
+            "instructions": 3045070.5
+          },
+          "helpers": {
+            "count": 1,
+            "instructions": 979183
+          },
+          "timers": {
+            "count": 1,
+            "instructions": 577321
+          },
+          "callbacks": {
+            "count": 1,
+            "instructions": 563859
+          }
+        }
+      },
+      "wallet": {
+        "icpswap": {
+          "replicated": {
+            "count": 29,
+            "instructions": 208997921.5
+          },
+          "query": {
+            "count": 1,
+            "instructions": 85576357.5
+          },
+          "inspect": {
+            "count": 1,
+            "instructions": 330105
+          },
+          "quote": {
+            "count": 1,
+            "instructions": 85576357.5
+          },
+          "polls": {
+            "count": 0,
+            "instructions": 0
+          },
+          "submit": {
+            "count": 1,
+            "instructions": 772480.5
+          },
+          "helpers": {
+            "count": 12,
+            "instructions": 102893186.5
+          },
+          "timers": {
+            "count": 2,
+            "instructions": 983876
+          },
+          "callbacks": {
+            "count": 14,
+            "instructions": 104348378.5
+          }
+        },
+        "rangeswap": {
+          "replicated": {
+            "count": 17,
+            "instructions": 20878978
+          },
+          "query": {
+            "count": 4,
+            "instructions": 2423035.5
+          },
+          "inspect": {
+            "count": 0,
+            "instructions": 0
+          },
+          "quote": {
+            "count": 1,
+            "instructions": 1115797
+          },
+          "polls": {
+            "count": 3,
+            "instructions": 1307238.5
+          },
+          "submit": {
+            "count": 1,
+            "instructions": 1087208
+          },
+          "helpers": {
+            "count": 4,
+            "instructions": 9244609
+          },
+          "timers": {
+            "count": 4,
+            "instructions": 2309202
+          },
+          "callbacks": {
+            "count": 8,
+            "instructions": 8237959
+          }
+        }
+      }
+    },
+    "windows": 24,
+    "profileRuns": 3,
+    "growth": [
+      [
+        1,
+        "A",
+        0.218
+      ],
+      [
+        1,
+        "B",
+        4.392
+      ],
+      [
+        4,
+        "A",
+        0.212
+      ],
+      [
+        4,
+        "B",
+        4.766
+      ]
+    ]
+  },
+  "inventory": [
+    {
+      "id": "J1",
+      "cases": [
+        "market",
+        "trader"
+      ],
+      "name": "Discover",
+      "role": "Trader",
+      "methods": 4,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "metadata",
+        "getInitArgs",
+        "getPool",
+        "getPools"
+      ]
+    },
+    {
+      "id": "J2",
+      "cases": [
+        "consent",
+        "handoff",
+        "identity"
+      ],
+      "name": "Authorize",
+      "role": "Trader",
+      "methods": 15,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getAvailabilityState",
+        "getMode",
+        "getBlacklist",
+        "setIcrc28TrustedOrigins",
+        "icrc28_trusted_origins",
+        "icrc10_supported_standards",
+        "icrc21_canister_call_consent_message",
+        "setIcrc28TrustedOrigins",
+        "icrc28_trusted_origins",
+        "icrc10_supported_standards",
+        "icrc21_canister_call_consent_message",
+        "setIcrc28TrustedOrigins",
+        "icrc28_trusted_origins",
+        "icrc10_supported_standards",
+        "icrc21_canister_call_consent_message"
+      ]
+    },
+    {
+      "id": "J3",
+      "cases": [
+        "trader",
+        "funding",
+        "route"
+      ],
+      "name": "Fund",
+      "role": "Trader",
+      "methods": 5,
+      "pair": "Funded fixture",
+      "scope": "setup",
+      "original": [
+        "deposit",
+        "depositFrom",
+        "updateTokenFee",
+        "getCachedTokenFee",
+        "getUserUnusedBalance"
+      ]
+    },
+    {
+      "id": "J4",
+      "cases": [
+        "trader",
+        "official"
+      ],
+      "name": "Withdraw",
+      "role": "Trader",
+      "methods": 2,
+      "pair": "Fee refusal and withdrawal",
+      "scope": "slice",
+      "original": [
+        "withdraw",
+        "withdrawToSubaccount"
+      ]
+    },
+    {
+      "id": "J5",
+      "cases": [
+        "returns"
+      ],
+      "name": "Recover a wrong token",
+      "role": "Trader",
+      "methods": 2,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getMistransferBalance",
+        "withdrawMistransferBalance"
+      ]
+    },
+    {
+      "id": "J6",
+      "cases": [
+        "trader",
+        "positions"
+      ],
+      "name": "Preview",
+      "role": "Trader",
+      "methods": 6,
+      "pair": "Range quote",
+      "scope": "slice",
+      "original": [
+        "quote",
+        "quoteForAll",
+        "getTickInfos",
+        "sumTick",
+        "getTicks",
+        "getTickBitmaps"
+      ]
+    },
+    {
+      "id": "J7",
+      "cases": [
+        "trader",
+        "delivery"
+      ],
+      "name": "Spend unused funds",
+      "role": "Trader",
+      "methods": 1,
+      "pair": "Minimum, partial and credit swap",
+      "scope": "slice",
+      "original": [
+        "swap"
+      ]
+    },
+    {
+      "id": "J8",
+      "cases": [
+        "official",
+        "below",
+        "equal",
+        "above"
+      ],
+      "name": "Pay from the wallet",
+      "role": "Trader",
+      "methods": 2,
+      "pair": "Wallet swap",
+      "scope": "slice",
+      "original": [
+        "depositFromAndSwap",
+        "depositAndSwap"
+      ]
+    },
+    {
+      "id": "J9",
+      "cases": [
+        "handoff",
+        "funding",
+        "positions"
+      ],
+      "name": "Open or add to a position",
+      "role": "LP",
+      "methods": 5,
+      "pair": "Mint fixture",
+      "scope": "setup",
+      "original": [
+        "depositAllAndMint",
+        "mint",
+        "increaseLiquidity",
+        "getPositions",
+        "getPosition"
+      ]
+    },
+    {
+      "id": "J10",
+      "cases": [
+        "positions",
+        "market"
+      ],
+      "name": "Check income and claim",
+      "role": "LP",
+      "methods": 5,
+      "pair": "Income claim",
+      "scope": "slice",
+      "original": [
+        "claim",
+        "claimToSubaccount",
+        "refreshIncome",
+        "batchRefreshIncome",
+        "getFeeGrowthGlobal"
+      ]
+    },
+    {
+      "id": "J11",
+      "cases": [
+        "positions",
+        "replacement"
+      ],
+      "name": "Reduce or close",
+      "role": "LP",
+      "methods": 1,
+      "pair": "Close position",
+      "scope": "slice",
+      "original": [
+        "decreaseLiquidity"
+      ]
+    },
+    {
+      "id": "J12",
+      "cases": [
+        "positions",
+        "market"
+      ],
+      "name": "Find or transfer a position",
+      "role": "LP",
+      "methods": 19,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "approvePosition",
+        "transferPosition",
+        "getUserPositionWithTokenAmount",
+        "getUserByPositionId",
+        "getUserPositionIdsByPrincipal",
+        "getUserPositionsByPrincipal",
+        "getUserPositions",
+        "getUserPositionIds",
+        "getUserPosition",
+        "checkOwnerOfUserPosition",
+        "addPoolId",
+        "removePoolId",
+        "removePoolIdWithoutCheck",
+        "updateUserPool",
+        "addPoolToUser",
+        "removePoolFromUser",
+        "updatePoolIds",
+        "getUserPools",
+        "getPools"
+      ]
+    },
+    {
+      "id": "J13",
+      "cases": [
+        "positions",
+        "replacement"
+      ],
+      "name": "Place and monitor",
+      "role": "LP",
+      "methods": 6,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getLimitOrderAvailabilityState",
+        "getLimitOrderStack",
+        "getLimitOrders",
+        "getUserLimitOrders",
+        "getSortedUserLimitOrders",
+        "addLimitOrder"
+      ]
+    },
+    {
+      "id": "J14",
+      "cases": [
+        "positions",
+        "replacement"
+      ],
+      "name": "Cancel and close",
+      "role": "LP",
+      "methods": 2,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getFailedLimitOrders",
+        "removeLimitOrder"
+      ]
+    },
+    {
+      "id": "J15",
+      "cases": [
+        "creator",
+        "handoff",
+        "overlap",
+        "trader"
+      ],
+      "name": "Create",
+      "role": "Creator",
+      "methods": 17,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "init",
+        "createPool",
+        "addPasscode",
+        "getPrincipalPasscodes",
+        "getPasscodesByPrincipal",
+        "getCreatePoolRecords",
+        "getCreatePoolRecordsByCaller",
+        "getWasmActiveStatus",
+        "getPoolInstallers",
+        "getCreatePoolEnabled",
+        "deposit",
+        "depositFrom",
+        "requestPasscode",
+        "balanceOf",
+        "balances",
+        "metadata",
+        "install"
+      ]
+    },
+    {
+      "id": "J16",
+      "cases": [
+        "identity",
+        "overlap",
+        "creator"
+      ],
+      "name": "Return an unused passcode",
+      "role": "Creator",
+      "methods": 5,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "deletePasscode",
+        "withdraw",
+        "destoryPasscode",
+        "transferValidate",
+        "transfer"
+      ]
+    },
+    {
+      "id": "J17",
+      "cases": [
+        "trader",
+        "owner",
+        "mixed",
+        "route"
+      ],
+      "name": "Resume from activity",
+      "role": "Owner",
+      "methods": 2,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getUserWithdrawQueue",
+        "getTransactions"
+      ]
+    },
+    {
+      "id": "J18",
+      "cases": [
+        "manager",
+        "receipts",
+        "owner"
+      ],
+      "name": "Investigate",
+      "role": "Operator",
+      "methods": 9,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getDebugLog",
+        "getWithdrawQueueInfo",
+        "restartWithdrawQueueProcessing",
+        "deleteFailedTransaction",
+        "getTokenBalance",
+        "allTokenBalance",
+        "getFailedTransactions",
+        "getHeldWithdraws",
+        "getLogs"
+      ]
+    },
+    {
+      "id": "J19",
+      "cases": [
+        "market",
+        "delivery"
+      ],
+      "name": "Collect protocol revenue",
+      "role": "Operator",
+      "methods": 37,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getTokenAmountState",
+        "getClaimLog",
+        "getDebugLog",
+        "claim",
+        "transfer",
+        "transferAll",
+        "setFees",
+        "setCanisterId",
+        "startAutoSyncPools",
+        "forceAutoClaim",
+        "swapToICP",
+        "swapICPToICS",
+        "forceSwapToICP",
+        "forceSwapICPToICS",
+        "forceSwapSkippedTokens",
+        "getForceSwapStatus",
+        "burnICS",
+        "swapWithoutDeposit",
+        "getBaseBalances",
+        "getCanisterId",
+        "getSyncingStatus",
+        "getFees",
+        "getTokens",
+        "getPools",
+        "getTokenClaimLog",
+        "getTokenSwapLog",
+        "getTokenBurnLog",
+        "getInitArgs",
+        "setIcpPoolClaimInterval",
+        "setNoIcpPoolClaimInterval",
+        "setAutoSwapToIcsEnabled",
+        "setAutoBurnIcsEnabled",
+        "setSwapProtectionConfig",
+        "getSwapProtectionConfig",
+        "resetSyncingFlag",
+        "forceReleaseLock",
+        "getConfig"
+      ]
+    },
+    {
+      "id": "J20",
+      "cases": [
+        "market",
+        "delivery",
+        "history",
+        "owner"
+      ],
+      "name": "Export activity",
+      "role": "Operator",
+      "methods": 3,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getSwapRecordState",
+        "getPendingSyncData",
+        "deleteSyncedData"
+      ]
+    },
+    {
+      "id": "J21",
+      "cases": [
+        "manager",
+        "trader"
+      ],
+      "name": "Govern and upgrade",
+      "role": "Operator",
+      "methods": 101,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "setLimitOrderAvailable",
+        "upgradeTokenStandard",
+        "getCycleInfo",
+        "setAdmins",
+        "getAdmins",
+        "setAvailable",
+        "setWhiteList",
+        "setMode",
+        "setBlacklist",
+        "getVersion",
+        "stopJobs",
+        "restartJobs",
+        "getJobs",
+        "activeJobs",
+        "forceRestartJobs",
+        "getGovernanceCid",
+        "getInitArgs",
+        "getPendingUpgradePoolList",
+        "getCurrentUpgradeTask",
+        "getPoolUpgradeTaskHisList",
+        "getPoolUpgradeTaskHis",
+        "getUpgradeFailedPoolList",
+        "getNextPoolVersion",
+        "getCycleInfo",
+        "upgradePoolTokenStandard",
+        "retryAllFailedUpgrades",
+        "setNextPoolVersion",
+        "clearPoolUpgradeTaskHis",
+        "clearUpgradeFailedPoolList",
+        "batchSetPoolIcrc28TrustedOrigins",
+        "setUpgradePoolList",
+        "batchSetPoolAdmins",
+        "batchSetPoolAvailable",
+        "batchSetPoolLimitOrderAvailable",
+        "batchAddPoolControllers",
+        "batchRemovePoolControllers",
+        "batchAddInstallerControllers",
+        "batchSetInstallerAdmins",
+        "setInstallerModuleHash",
+        "getInstallerModuleHash",
+        "addPoolInstallersValidate",
+        "removePoolInstallerValidate",
+        "setInstallerModuleHashValidate",
+        "addPoolInstallers",
+        "removePoolInstaller",
+        "uploadWasmChunk",
+        "combineWasmChunks",
+        "activateWasm",
+        "setWasmActive",
+        "setCreatePoolEnabled",
+        "clearChunks",
+        "getStagingWasm",
+        "getActiveWasm",
+        "setAdmins",
+        "getAdmins",
+        "getVersion",
+        "getCycleInfo",
+        "getVersion",
+        "getCycleInfo",
+        "setAdmins",
+        "setAdminsValidate",
+        "getAdmins",
+        "getVersion",
+        "getCycleInfo",
+        "getVersion",
+        "getStatus",
+        "getInitArgs",
+        "getCycleInfo",
+        "setAdmins",
+        "getAdmins",
+        "uploadWasmChunk",
+        "combineWasmChunks",
+        "activateWasm",
+        "clearChunks",
+        "getStagingWasm",
+        "getActiveWasm",
+        "getVersion",
+        "batchSetPoolAvailableValidate",
+        "batchSetPoolLimitOrderAvailableValidate",
+        "setAdminsValidate",
+        "batchAddPoolControllersValidate",
+        "batchAddInstallerControllersValidate",
+        "batchRemovePoolControllersValidate",
+        "batchSetPoolAdminsValidate",
+        "batchSetInstallerAdminsValidate",
+        "setUpgradePoolListValidate",
+        "getInitArgs",
+        "getCycleInfo",
+        "getPoolBackup",
+        "getAllPoolBackups",
+        "backup",
+        "isBackupDone",
+        "removeBackupData",
+        "clearAllBackupData",
+        "getCycleInfo",
+        "getVersion",
+        "addCanister",
+        "deleteCanister",
+        "isCanisterTrusted",
+        "getCanisters",
+        "getCycleInfo"
+      ]
+    },
+    {
+      "id": "J22",
+      "cases": [
+        "returns",
+        "manager",
+        "positions"
+      ],
+      "name": "Retire",
+      "role": "Operator",
+      "methods": 14,
+      "pair": null,
+      "scope": "unpaired",
+      "original": [
+        "getRemovedPools",
+        "batchRemovePools",
+        "batchClearRemovedPool",
+        "batchClearRemovedPoolValidate",
+        "batchRemovePoolsValidate",
+        "refundAll",
+        "retryFailedRefunds",
+        "getFailedRefunds",
+        "transferAll",
+        "recycle",
+        "getRefundStatus",
+        "getRemainingBalances",
+        "getRefundLog",
+        "getCycleInfo"
+      ]
+    }
+  ],
+  "lanes": [
+    [
+      "Interfaces",
+      "Candid declarations and client calls",
+      "106 existing pool methods checked, two new reads"
+    ],
+    [
+      "Persistent memory",
+      "Stable state and upgrade hooks",
+      "EOP KEEP converted version 3 to 4 with a seven-atom hold"
+    ],
+    [
+      "Workflows",
+      "Withdrawal queue and job restart",
+      "Takt definitions retained. Callback fencing was rehearsed earlier"
+    ],
+    [
+      "History",
+      "Transaction records and claim log",
+      "Rechain projection rebuild through 256 records, older prefix marked at 257"
+    ],
+    [
+      "Tables",
+      "No paired database migration",
+      "Ashroot outside this pool’s scope"
+    ],
+    [
+      "Collections",
+      "Map entries serialized across upgrades",
+      "Position handles and ordered claim cursors"
+    ],
+    [
+      "Toolchain",
+      "Motoko 0.14.14 relative source build",
+      "RSX 0.1.5, C14 baseline with C15 overlay"
+    ]
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Matched transaction outcomes",
+      "criterion": "C02",
+      "owners": "Traders and LPs",
+      "a": "Matched fixture passed",
+      "b": "Matched fixture passed",
+      "close": "Retain observed balances and reproduce both routes at every build change.",
+      "depends": "Pinned pools and ledgers",
+      "state": "pass",
+      "critical": true
+    },
+    {
+      "id": "G2",
+      "name": "Receipt-based settlement under uncertainty",
+      "criterion": "C03",
+      "owners": "Payout recipients",
+      "a": "Unpaired",
+      "b": "C15 recovery receipt only",
+      "close": "Delay the same ledger reply on both pools. Reconcile one transfer and check the owner can still exit.",
+      "depends": "Matched ledger evidence and fault schedule",
+      "state": "open",
+      "critical": true
+    },
+    {
+      "id": "G3",
+      "name": "Authorization and surplus preservation",
+      "criterion": "C07",
+      "owners": "Creators and treasury",
+      "a": "Source review",
+      "b": "Source and local receipts",
+      "close": "Match a populated treasury across both peers. Show that only earned surplus moves and all owner liabilities remain covered.",
+      "depends": "Governance identities and accounting snapshots",
+      "state": "open",
+      "critical": true
+    },
+    {
+      "id": "G4",
+      "name": "Populated migration and recovery",
+      "criterion": "C05",
+      "owners": "Existing owners",
+      "a": "Export and hooks in source",
+      "b": "KEEP within RSX only",
+      "close": "Reconcile all owners, positions, queued transfers and history after a populated import or an explicit exit and restart. Rehearse restore.",
+      "depends": "Pinned old client, state inventory and recovery budget",
+      "state": "open",
+      "critical": true
+    },
+    {
+      "id": "G5",
+      "name": "Independent candidate review",
+      "criterion": "C04",
+      "owners": "All participants",
+      "a": "Outside this run",
+      "b": "Outstanding",
+      "close": "Review the exact images and accounting independently. Resolve findings and recheck the same release hashes.",
+      "depends": "Reproducible candidate, complete scope and evidence",
+      "state": "open",
+      "critical": true
+    }
+  ],
+  "reviews": [
+    {
+      "reviewer": "Astra",
+      "verification": "I checked the frozen plan, adapter and journey evidence hashes, A's revision, both recorded pool hashes and all three passing reports. I sorted each wallet array and used observation 31 of 32. A gave 70.157, 71.540 and 80.094 ms, with a median of 71.540. B gave 38.161, 37.915 and 44.922 ms, with a median of 38.161. Every pool balance difference equaled the recorded cycles. Dividing by 32 gave 343999459.46875 for A and 116741290.4375 for B in each run. I independently calculated gross outputs of 3122 and 3119 across the credit and wallet routes, rounding separately at tick zero. Both final Q96 prices matched all three runs. In outcomes/local-8f1fbwir/results.json I checked both sides against the interval formulas and outcomes/plan.md. Each started with 1001550 liquidity, preserved state on both refusals, used 3010 plus 10, credited 2999, paid 998 to the subaccount, paid 6 on an 8 claim and paid 6007 on a 6009 close with no position left. I inspected source and existing local receipts only. I did not compile, install, run repository scripts, replay the canisters or contact any network. C15 and V7 source locators below are relative to services/protocol-claims/target/exact/source/src and services/protocol-claims/registry/target/exact/service/src respectively.",
+      "verdict": "I would prioritize RangeSwap for further recovery testing. It gives the owner a way to resolve a missing reply and keeps queued LP proceeds separate from spendable funds. The paired trades support the arithmetic in this range. Neither side has enough evidence here for a release decision.",
+      "sha": "8c5fa0ee07351f426e964b98bc137590eafa1fc5c88060ff9532cdd4dc25773d"
+    },
+    {
+      "reviewer": "Fable",
+      "verification": "Checked plan.json SHA-256 equals the frozen digest. From raw/pair1-3 PAIRED_COMPARISON lines I recomputed nearest-rank wallet p95 over 32 samples per run: original 70.157, 71.540, 80.094 ms (median 71.540); C15 38.161, 37.915, 44.922 ms (median 38.161); all equal the reported p95 values. Wallet cycles equal beforeCycles minus afterCycles: original 11007982703 / 32 = 343.999 M, C15 3735721294 / 32 = 116.741 M, identical across runs. Closing market, credit and ledger values are identical between sides for both routes in every pair, with hashes c61e9f04 and 6d362011. Against outcomes/plan.md I independently derived liquidity 1001550, lower-edge gross 2999, input 3010 plus fee 10 = 3020, Q128 income 9 and principal 6009, and confirmed results.json shows the same deltas on both sides (credit -3020/+2999, subaccount +998 for 1000 gross, claim 8 gross 6 net, close 6009 gross 6007 net, positions 1 to 0). Not run: any benchmark, scenario, model, proof, test suite, recheck or repository script; no network or mainnet. Design rows rest on source reading and stored receipts; other reviews, discovery notes, the prior report and the audit PDFs were not read.",
+      "verdict": "On the matched fixture both pools produce the same money outcomes, and C15 was faster and cheaper per wallet trade locally. By design C15 is clearly stronger on recovery, upgrade evidence, owner visibility and treasury limits; the original matches it on custody checks and functionality. I name no winner: scale is unknown, C15 proofs are not qualified against the Wasm, original-to-C15 migration is untested, and nothing here amounts to comprehensive production assurance.",
+      "sha": "e0fa835204678e60ee261f8ad215f0cc879c660ccd76c0cef33bf98b425e1438"
+    },
+    {
+      "reviewer": "Neon",
+      "verification": "Independently verified plan.json SHA-256 (f4d8ba46fa365a0deacc71f856aa538a21bc7314ab55d2c3a2f94a1a3d3c029d), A HEAD (5975bb2b3467c08d3e6efff057cc0582ca0342f8), and pinned build hashes in raw/pair{1,2,3} and outcomes/local-8f1fbwir (A c61e9f04..., B 6d362011...). Recomputed nearest-rank (31st of 32) wallet p95 from raw/pair{1,2,3}/result.log observed arrays: A [70.157, 71.54, 80.094] ms -> median 71.54 ms (direct p95 median 47.279 ms); B [38.161, 37.915, 44.922] ms -> median 38.161 ms (direct p95 median 8.04 ms). Recomputed wallet pool cycles (beforeCycles - afterCycles) / 32: A 11007982703 / 32 = 343.999459M across all 3 repeats (direct 227.782259M); B 3735721294 / 32 = 116.741290M across all 3 repeats (direct 27.601278M). Independently reproduced from first-principles Uniswap V3 integer formulas (TickMath/SqrtPriceMath/SwapMath/Q128 fee growth) both outcomes/local-8f1fbwir/results.json (L=1001550, partial swap used=3020, fee=10, gross=2999, earned=9, proto=1, claim=8, principal=6009, net payouts 998/6/6007) and the full 32-direct + 32-wallet alternating benchmark sequence (direct closing sqrt=79230536056744494776958460354, tick=0, credit 5984/5938, gross=3122; wallet closing sqrt=79232592571037019239137989769, tick=1, gross=3119, values=[49913,12019,48368,49878,12054,48368]). Did not run PocketIC, repository build/test/benchmark scripts, TLC/Z3 solvers, network calls, mainnet queries, or supplementary scale/idle/instruction scripts; did not read other reviewers' files, previous verdicts, or info/index.html.",
+      "verdict": "In this local source and matched-benchmark scope, RangeSwap C15 improves substantially over ICPSwap 5975bb2 on upfront LP payout reservations, owner-triggered ICRC-3 recovery, treasury surplus caps, governance auditability, owner request-ID history, documented KEEP upgrades, and active wallet latency/cycle cost, while trading off larger idle memory footprint and omitting legacy DIP20/EXT token standards. Because model-to-build qualification (qualified:false, implementation:unresolved), sustained scale/rollover, original-to-rewrite migration, and independent review of C15/V7 remain unresolved, no production release is authorized.",
+      "sha": "e9bb2ebad0313f64a409ed24902d929af26076b9f473a9230376173d2d2070e0"
+    }
+  ],
+  "evidence": {
+    "plan.json": "f4d8ba46fa365a0deacc71f856aa538a21bc7314ab55d2c3a2f94a1a3d3c029d",
+    "runs.jsonl": "ce8953c9e32d89f277bf901c029c6028da4d3f9cda7bc6ae22f9908f02eb65e9",
+    "metrics.json": "ba6716c1af27e30acd15f82b299f67702ec7a18e5540982b80638d4b0c7d91ff",
+    "inventory.jsonl": "1f06c5784ae6cb7a6044a7fcc2c3bf01ab25cba527c4d45a4f8327c055a7c23c",
+    "methods.jsonl": "6d9a8473ee551822ab6e0437a9257b5b21aa26e03d05fbf0ae000c9921965759",
+    "bench/active.mjs": "c5596bc3492e960a4c75bbb055b11bd074e47c04afd0cbb5375abefaa2379ac5",
+    "bench/idle.mjs": "cdab0491c92991232d10ea8a770e3856e6b91d234ed9410d9477d9e46bd81e14",
+    "qa/accounting.json": "910e94e72731c60a1c057449f80899f2cbd797238e57569a5e46a18497bb8d44",
+    "inputs.sha256": "16d0050b2b8c4f213372732340daa9b705528faf1acb88fe3e32e8a72d2279d4",
+    "outcomes/evidence.json": "41bcc2ef4892749bc0ec6ae0233eaca78fd2756034ef72a86575a94a159cbb68",
+    "profiles/results.json": "4ce4309c3c43d91d889b083702eb5e3cfac4bd2f3e2194bc164e60ae07b9f19f",
+    "scale/summary.json": "f3df3c516fe36cb873728ba9d13e43d9447771ef3a5383ea6f9a200cc3903aa4",
+    "scale/growth.json": "e30ad708f6f0065c271081ee90fc41fd5f6ea17388e17a8d9c5bad0870e6027c",
+    "../../PARITY.md": "046e6036b6a8f2ace31d09d291ed53d0e0263fd5c6cf09fb8d4fb1e2fee20822",
+    "../../SPEC.md": "250f75d1549e8fd86200a75d7f1fb4931b2672a18bce4a3c713f27f4db2a0202",
+    "../../rangeswap/services/protocol-claims/evidence.json": "833de764b09ffbde2a42058673214e8108169fa3bf59bef4adc24596a34f00e5",
+    "../../rangeswap/services/journeys15/evidence.json": "9ad0c5fe30992d618a5eb15bb2263f0982c68acfba7140786880a0759701c896",
+    "../../rangeswap/services/collector15/evidence.json": "adc435fb9e73c9f76d7b442e6af1a38db12b88a7345fc58a3b7a67d6c6b36317",
+    "source.sha256": "ef0e39befcd191696b3af9893b14b2a8374a9c262abda1574edf383d92617cea",
+    "manifest.json": "b5638a800cc385c2185f303337f222eee2cbd9016bff6d203438f49334008968",
+    "../../rangeswap/services/journeys15/model.json": "6488beceb85524c0fb55b373ad0c90f8e9906767eaf28ae8d9cafe6b577f76dc",
+    "../../rangeswap/services/protocol-claims/target/batch-w2554njy/checks/keep/claims.json": "dfc970bb6882a7979b459c50060ca07d6db214f49ad3e28cbfc4cbc9cb2c5093",
+    "../../rangeswap/services/protocol-claims/target/batch-w2554njy/checks/rollback/claims.json": "5886078a7e819d0a1cd769fb71c40b2343707d2f1fffd2f2a5f8db3eb8045f5c"
+  },
+  "images": [
+    "c61e9f04a352c0fe355ed6a0c0892733acb10c0fe0bbe0400fc1c98276f09440",
+    "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069"
+  ],
+  "original": "5975bb2b3467c08d3e6efff057cc0582ca0342f8",
+  "peers": {
+    "catalog": {
+      "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+      "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+    },
+    "fees": {
+      "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+      "wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+    },
+    "pool": {
+      "manifest": "cd2d682dc9b8b460cdf2507dfe88cee02b3bad608d4d8ea1b095ad81cb2b9864",
+      "wasm": "6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069"
+    },
+    "registry": {
+      "manifest": "6a3d636309bafb538a70922d5994deeb341d0ca42157abc840dc444f85311032",
+      "wasm": "041fd14590c9383e3ccdc028a36c639c4cfb2bf54daff1d12e5e925d4ae8e02c"
+    }
+  },
+  "runtime": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+}

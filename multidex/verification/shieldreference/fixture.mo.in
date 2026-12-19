@@ -1,0 +1,197 @@
+// Inputs are fixture-local. replay.py substitutes the actor clauses directly
+// from the committed blob before invoking moc on the resulting program.
+import Debug "mo:core/Debug";
+import Nat "mo:core/Nat";
+import Int "mo:core/Int";
+import Text "mo:core/Text";
+import Map "mo:core/Map";
+import Principal "mo:core/Principal";
+import Option "mo:core/Option";
+import Accounts "Accounts";
+import AMM "AMM";
+import Fixed "Fixed";
+import MatchingEngine "MatchingEngine";
+import OrderBook "OrderBook";
+import Types "Types";
+
+let a = Principal.fromBlob("\01");
+let b = Principal.fromBlob("\02");
+let c = Principal.fromBlob("\03");
+let p1 = Principal.fromBlob("\04");
+let p2 = Principal.fromBlob("\05");
+func ammPrincipal() : Principal { Principal.fromBlob("\06") };
+func insurancePrincipal() : Principal { Principal.fromBlob("\07") };
+func treasuryPrincipal() : Principal { Principal.fromBlob("\08") };
+let x = "X";
+let y = "Y";
+let u = 100_000_000;
+let t : Int = 100_000_000_000;
+module MarginPools { public type Pool = { owner : Principal } };
+var orderStore = OrderBook.emptyStore();
+let pools : AMM.PoolMap = Map.empty<Types.MarketId, AMM.Pool>();
+// @actor
+
+Map.add(poolByPrincipal, Text.compare, Principal.toText(p1), 1);
+Map.add(poolByPrincipal, Text.compare, Principal.toText(p2), 2);
+for (id in [1,2].vals()) { Map.add(marginPools, Nat.compare, id, {owner = a}) };
+func level(n : Nat) { Map.add(feeLevels, Text.compare, Principal.toText(a), n) };
+func put(m : Text, mark : Nat) { AMM.putPool(pools, AMM.withRefPrice(AMM.emptyPool(m, "base"), mark, t)) };
+func reset() {
+  orderStore := OrderBook.emptyStore();
+  Map.clear(pools);
+  Map.clear(mmQuoteStamp);
+  Map.clear(mmOwnerStamp);
+  level(4);
+};
+func flag(value : Bool) : Text { if (value) "1" else "0" };
+func stamp(caller : Principal, marketId : Text, price : Nat, quantity : Nat, timestamp : Int) {
+  // Only the wallet-limit success arm invokes this block in the source.
+  assert Map.get(poolByPrincipal, Text.compare, Principal.toText(caller)) == null;
+  // @arm
+};
+func rest(owner : Principal, market : Text, side : Types.Side, price : Nat, qty : Nat) : Nat {
+  OrderBook.createOrder(orderStore, market, owner, side, #limit, price, qty, t-1).id
+};
+
+func probe(name : Text, mark : ?Nat, bids : [(Nat,Nat)], asks : [Nat], price : Nat, qty : Nat, lvl : Nat) {
+  reset();
+  level(lvl);
+  switch mark { case (?value) put(x,value); case null {} };
+  // The aggregate must follow remaining quantity after partial fills.
+  for ((remaining,p) in bids.vals()) {
+    let id = rest(a,x,#buy,p,remaining+1);
+    ignore OrderBook.fillOrder(orderStore,id,1);
+  };
+  for (remaining in asks.vals()) {
+    let id = rest(a,x,#sell,2*u,remaining+1);
+    ignore OrderBook.fillOrder(orderStore,id,1);
+  };
+  // Same user, different market. Different user, same market. Terminal
+  // rows on the target market. None should change the denominator.
+  ignore rest(a,y,#buy,u,50*u);
+  ignore rest(b,x,#sell,2*u,50*u);
+  ignore OrderBook.cancelOrder(orderStore,rest(a,x,#buy,u,50*u));
+  ignore OrderBook.fillOrder(orderStore,rest(a,x,#sell,2*u,50*u),50*u);
+  let buys = OrderBook.getUserMarketBuyTotal(orderStore,a,x);
+  let sells = OrderBook.getUserMarketSellTotal(orderStore,a,x);
+  let value = Fixed.mul(sells,Option.get(mark,0),false);
+  let offered = Fixed.mul(qty,price,false);
+  let ok = isRepricingIntent(a,x,price,qty);
+  stamp(a,x,price,qty,t);
+  Debug.print("Q " # name # " " # Nat.toText(buys) # " " # Nat.toText(sells) # " " #
+    Nat.toText(value) # " " # Nat.toText(offered) # " " # flag(ok) # " " #
+    flag(isMMShieldedFresh(a,x,t-1,t)) # " " # flag(isMMShieldedStale(a,t)));
+};
+// @probes
+
+func state(name : Text, refNs : Int, now : Int) {
+  let k = Principal.toText(a);
+  func ts(m : Map.Map<Text,Int>, key : Text) : Text { Int.toText(Option.get(Map.get(m,Text.compare,key),0)) };
+  assert levelOf(p1) == levelOf(a) and levelOf(p2) == levelOf(a);
+  assert not isMMShieldedFresh(p1,x,refNs,now) and not isMMShieldedStale(p2,now);
+  assert not isMMShieldedFresh(b,x,refNs,now) and not isMMShieldedStale(b,now);
+  Debug.print("S " # name # " " # ts(mmQuoteStamp,k # "#" # x) # " " # ts(mmQuoteStamp,k # "#" # y) #
+    " " # ts(mmOwnerStamp,k) # " " # flag(isMMShieldedFresh(a,x,refNs,now)) # " " #
+    flag(isMMShieldedFresh(a,y,refNs,now)) # " " # flag(isMMShieldedStale(a,now)));
+};
+reset();
+for (market in [x,y].vals()) { put(market,u); ignore rest(a,market,#sell,2*u,5*u) };
+let expiry = t + 30_000_000_000;
+stamp(a,x,u,u,t);
+state("after-dispatch",t-1,t);
+state("equal-dispatch",t,t+1);
+state("before-dispatch",t+1,t+2);
+level(3);
+state("loss-of-level",t-1,t+3);
+level(4);
+stamp(a,x,u,10,t+4);
+state("dust-does-not-renew",t-1,t+4);
+state("exact-ttl",t-1,expiry);
+state("past-ttl",t-1,expiry+1);
+let later = t + 60_000_000_000;
+stamp(a,x,u,u,later);
+stamp(a,x,u,u,later+1);
+landMmShield(a,x,later);
+state("older-landing",later,later+1);
+landMmShield(a,x,later+1);
+state("equal-landing",later,later+1);
+stamp(a,x,u,u,later+2);
+stamp(a,y,u,u,later+3);
+state("two-markets",later+2,later+3);
+landMmShield(a,x,later+2);
+state("other-market-newer",later,later+4);
+stamp(a,x,u,u,later+5);
+clearMmShield(a,y);
+state("kill-older-market",later,later+6);
+stamp(a,x,u,u,later+7);
+clearMmShield(a,x);
+state("cancel-older-same-market",later,later+8);
+stamp(a,x,u,u,later+9);
+stamp(a,y,u,u,later+10);
+landMmShield(a,y,later+10);
+state("no-revival",later,later+11);
+clearMmShield(p1,x);
+state("pool-clear",later,later+11);
+stamp(a,x,u,u,later+12);
+stamp(a,x,u,u,later+12);
+landMmShield(a,x,later+12);
+state("same-time-landing",later,later+13);
+
+// A buy crosses a one-token offer at 1.00 and then another at 1.01.
+// An unrelated, non-crossing wallet order funds the repricing test.
+// The matching engine runs unchanged against cash-only test accounts.
+func walk(name : Text, owner : Principal, first : Principal, market : Text, slow : Bool,
+          releaseRef : Int, now : Int, expired : Bool) {
+  reset();
+  let marketId = x;
+  let accounts = Accounts.emptyState();
+  let q = Types.QUOTE_TOKEN;
+  let base = "base";
+  let treasury = treasuryPrincipal();
+  let offer = rest(first,x,#sell,u,u);
+  let other = rest(c,x,#sell,u+1_000_000,u);
+  ignore rest(a,market,#sell,2*u,2*u);
+  put(market,u);
+  stamp(a,market,u,u,t);
+  assert isMMShieldedStale(a,t);
+  Accounts.setBalance(accounts,owner,q,3*u);
+  for (p in [first,c,a].vals()) { Accounts.setBalance(accounts,p,base,3*u) };
+  var self = 0;
+  let cash = MatchingEngine.unprotected(accounts);
+  let fresh : MatchingEngine.ProtectionCtx = { cash with
+    // @fresh
+  };
+  let stale : MatchingEngine.ProtectionCtx = { cash with
+    // @stale
+  };
+  let path = if (slow) stale else fresh;
+  let ctx : MatchingEngine.ProtectionCtx = { path with
+    beneficialOwner = archiveOwnerOf;
+    isExpired = func(id) { expired and id == offer };
+    quoteFee = quoteFeeFor;
+    creditTreasury = func(fee) { Accounts.addBalance(accounts,treasury,q,fee) };
+    onSelfTrade = func(id,party) {
+      assert id == offer and Principal.equal(party,first);
+      ignore OrderBook.cancelOrder(orderStore,id);
+      self += 1;
+    };
+  };
+  let (taker,trades,_,spent,_) = MatchingEngine.executeLimitOrderProtected(
+    orderStore,accounts,marketId,base,owner,#buy,#limit,102_000_000,u,t,now,ctx,null);
+  assert taker.filled == u and trades.size() == 1;
+  let print = trades[0];
+  let selected = print.sellOrderId;
+  assert (selected == offer or selected == other) and print.quantity == u;
+  assert not Principal.equal(archiveOwnerOf(print.seller),archiveOwnerOf(print.buyer));
+  let credit = Accounts.getBalance(accounts,print.seller,q);
+  let treasuryQuote = Accounts.getBalance(accounts,treasury,q);
+  let after = Accounts.getBalance(accounts,owner,q);
+  assert after + spent == 3*u and spent == credit + treasuryQuote;
+  let row = switch (OrderBook.getOrder(orderStore,offer)) { case null { assert false; loop {} }; case (?o) o };
+  assert (row.status == #filled) == (selected == offer);
+  assert (row.status == #cancelled) == (self == 1);
+  assert (row.status == #open) == (self == 0 and selected == other);
+  Debug.print("M " # name # " " # Nat.toText(selected) # " " # Nat.toText(self) # " " #
+    Nat.toText(spent) # " " # Nat.toText(credit) # " " # Nat.toText(treasuryQuote));
+};
+// @walks

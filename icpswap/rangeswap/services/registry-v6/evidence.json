@@ -1,0 +1,347 @@
+{
+  "checks": {
+    "checks": 37,
+    "faults": 20,
+    "implementation": "unresolved",
+    "native": 58,
+    "reader": 73,
+    "reports": {
+      "checked": "d9f5f61b8fa0ad9a031144bc6a987aae87b78c39fd625c3c99990fbeb1f3b742",
+      "design": "c6b0c47d99221484d8b59cddab26dc68f5af2ae24e047bc5a03bc8e9d2fb3ab2",
+      "initial": "6c9f4c5172bdee0a44c1f9935a41fcea909dafffdd85918fdac92e94d7e66b62"
+    },
+    "states": {
+      "Events": 88,
+      "Pages": 138
+    },
+    "witnesses": 16
+  },
+  "images": {
+    "addedQuery": "manager_log",
+    "bytes": [
+      2792982,
+      2887013
+    ],
+    "new": {
+      "bytes": 302564,
+      "path": "/srv/shared/exptemp_icpswap/rangeswap/services/registry-v6/target/exact/build/registry.manifest.json",
+      "sha256": "151dc0c0f2473a528e18443b6a0cb8db073e620a0f0520ea87c174b3e943861a"
+    },
+    "old": {
+      "bytes": 319472,
+      "path": "/srv/shared/exptemp_icpswap/rangeswap/target/reg14-strict/final/build/registry.manifest.json",
+      "sha256": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1"
+    },
+    "outputs": 19,
+    "preserved": 59,
+    "priorSources": 788,
+    "publicMethods": 60,
+    "sources": 709
+  },
+  "installed": {
+    "checkpoints": {
+      "controls": {
+        "batches": 30,
+        "results": [
+          true,
+          false,
+          true
+        ],
+        "revision": "79"
+      },
+      "exits": {
+        "blocks": [
+          "7",
+          "8"
+        ],
+        "maxRequest": "18446744073709551615",
+        "ordinary": 19,
+        "pending": [
+          "withdraw",
+          "exit"
+        ],
+        "revision": [
+          "40",
+          "42"
+        ],
+        "stale": true,
+        "tickets": [
+          "13",
+          "19"
+        ],
+        "unchangedHeight": "9"
+      },
+      "prices": {
+        "block": "6",
+        "credited": "8",
+        "fee": [
+          "2",
+          "3"
+        ],
+        "issuedTickets": [
+          "2",
+          "7"
+        ],
+        "price": [
+          "3",
+          "5"
+        ],
+        "returnedLink": "7",
+        "revision": [
+          "20",
+          "22"
+        ],
+        "stale": true,
+        "unchangedHeight": "7"
+      },
+      "review": {
+        "blocks": [
+          "7",
+          "8"
+        ],
+        "interrupted": "stale",
+        "owner": "unauthorized",
+        "paid": [
+          "withdraw",
+          "exit"
+        ],
+        "partial": false,
+        "pending": [
+          "withdraw",
+          "exit"
+        ],
+        "queries": {
+          "after": 6,
+          "before": 5,
+          "interrupted": 2,
+          "owner": 1,
+          "switch": 1,
+          "tail": 2
+        },
+        "refused": "refused",
+        "revision": [
+          "40",
+          "42"
+        ],
+        "signer": "changed",
+        "tailComplete": false,
+        "unchangedHeight": "9"
+      },
+      "spend": {
+        "after": [
+          [
+            "admission",
+            "done",
+            null
+          ],
+          [
+            "confirmed",
+            "done",
+            "7"
+          ]
+        ],
+        "balance": "13",
+        "before": [
+          [
+            "admission",
+            "pending",
+            null
+          ]
+        ],
+        "calls": 17
+      },
+      "treasury": {
+        "after": "33",
+        "before": "32",
+        "block": "7",
+        "created": 3,
+        "credit": "13",
+        "current": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+        "denied": 7,
+        "existing": 1,
+        "gross": "3",
+        "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+        "market": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+        "net": "1",
+        "prior": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf"
+      },
+      "window": {
+        "calls": 625,
+        "end": "5016",
+        "first": "16",
+        "free": "8",
+        "maxBytes": 1412,
+        "recent": 5000,
+        "retained": 5016,
+        "unchanged": "8",
+        "wasm": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2"
+      }
+    },
+    "reports": {
+      "continuity": {
+        "log": "a53147f2834a3f632fa59d8c9abf6f6b9ebda8cad997504f27b1b63539cc85fd",
+        "report": "a3a03912df1c674dea8f10f09ddf0aa35d30d81c49904ee4eccc5da3fa272bfe"
+      },
+      "controller-race": {
+        "log": "7b859875a45d492778d11e2730b0d66fa8cb221770fc9f0813f18d656eee6621",
+        "report": "0025de8101cb0244c79a305c0ede8de8eb5449928dd1ab9dcadc6687fb2dece8"
+      },
+      "controls": {
+        "log": "1bf4631f5e55f8ed77a7c4c52d3bde59bb775d70c12da99a7b89c32a3f920845",
+        "report": "7660ea4d136645fa5f9afc2c7da76c2db491ebb3db3eb4a8b74d86737bf19972"
+      },
+      "exit-race": {
+        "log": "4db5a7404cbd417c2daadd88b993cf4b2eb38d4da18d64cf94a02480d41a5ed8",
+        "report": "db40e9ecf7dafe6482e51b8553d67c7d9734ba8c2cdb1e490bb7f84d3c16e9c9"
+      },
+      "exits": {
+        "log": "adeda0f39e05385d1a56d8fd16d0477bc15aa9593c0cc36392b79788751d6fb6",
+        "report": "1a179df34e147101029a6831207674e457e230e85db3832d46eddbfa659f6959"
+      },
+      "keep": {
+        "log": "edff313990a55d8efb029a21cd65e2457a79395f716d4d01182f4b14db351ac7",
+        "report": "f1fa00214bf9b993bb892cbfb5825a5114fc8a08635d951ecbcfcf61fcb11cb5"
+      },
+      "prices": {
+        "log": "a5d05d4398bdd5ae1928cb26fc7dcfc624389207897a8e944e18b53cca200943",
+        "report": "bda5027d616fee05b158d36762c5be93b7e2298668206d8b2367f21962bae2c8"
+      },
+      "review": {
+        "log": "7e13b57a5dafa7bd7e9aa966e8e3f5a0194edb49fea88758b23b6e09a4893bb5",
+        "report": "543aa1167290fe7302e75ad4f26cdc4639790dffb2c18f0451f8e865739b5097"
+      },
+      "spend": {
+        "log": "26456db8bea51b05a28258cab3d2adfd9157af5e49c640bbb5cee98872a2b42e",
+        "report": "984d388fbbea6a9d736b6ed0746c9f981f4bdfc6565657f34a4535e5142c6fe9"
+      },
+      "treasury": {
+        "log": "7372078e359b0d0422bf888aa64c4e5f7eaa91e4134b12c70e49bd8674cb2695",
+        "report": "673eb935df89c223b9a04a499bca87f97a7ec0fd991417c31a0b93aa367f9fcc"
+      },
+      "window": {
+        "log": "3da73e102b517975bb474533e5530fc8050462a0247a58e0586a90ac19c8e72f",
+        "report": "7ee16890a0872d7b846c5fe0aed18788ed7b7e27fdd21594f7c64bf167b121ad"
+      }
+    }
+  },
+  "manager": {
+    "observed": {
+      "backing": "13",
+      "blocks": [
+        "1",
+        "2",
+        "4",
+        "6",
+        "7"
+      ],
+      "confirms": {
+        "pull": 2,
+        "stage": 1,
+        "treasury": 1,
+        "withdraw": 1
+      },
+      "earned": "3",
+      "free": "13",
+      "net": "1",
+      "owners": 2,
+      "paid": "3",
+      "refunds": "9",
+      "refusals": 1,
+      "revision": "34",
+      "tip": "8"
+    },
+    "paths": {
+      "balanceOf": "wallet",
+      "balances": "balances",
+      "deposit": "move_funds",
+      "depositFrom": "move_funds",
+      "destoryPasscode": "return_code",
+      "getCycleInfo": "service_info",
+      "getLogs": "manager_log",
+      "getVersion": "service_info",
+      "metadata": "metadata",
+      "requestPasscode": "issue",
+      "transfer": "transfer_surplus",
+      "transferValidate": "transfer_validate",
+      "withdraw": "move_funds"
+    },
+    "reports": {
+      "manager": {
+        "log": "5b2e7e86b8e3cef4b0eafdf875ae80243587bfec30622d7c926a3967237e0860",
+        "report": "8f3fbe645badd6573302c0d3d9e0b5798590f99518dff834ae89ad53ebe5e392"
+      },
+      "manager-repeat": {
+        "log": "9412ebb3e3b0c78e0351627671f36d69bccdc30b6c4d726525afaf7c78dcf7ca",
+        "report": "8f3fbe645badd6573302c0d3d9e0b5798590f99518dff834ae89ad53ebe5e392"
+      }
+    },
+    "upstream": {
+      "bytes": 15259,
+      "path": "/tmp/icpswap-research.gI7CAjfA/icpswap-v3-service/src/PasscodeManager.mo",
+      "sha256": "176bd5f21643a259e3ac099f6a36170eaa69d6077f2773e5314433d4f7cd3147"
+    }
+  },
+  "regression": {
+    "fresh": 29,
+    "integrated": {
+      "images": {
+        "catalog": {
+          "file": "target/index/catalog-growth-v2/build/catalog.manifest.json",
+          "manifest": "86a3a5f4b16750d444f487b5a2d6487b511a6d6d9348423a82bf0d6b478d535a",
+          "wasm": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161"
+        },
+        "feesV5": {
+          "file": "services/fees-v5/target/exact/build/fees.manifest.json",
+          "manifest": "0ab904946c9eebd5572338aa977e5936b0e19d6a4061b40cfda9a1b708acec45",
+          "wasm": "c82cf9022495bfb5d4c91c1ed8046f11a5442331020695ae845e65a2f970db5f"
+        },
+        "pool": {
+          "file": "target/candidate14/rangeswap.manifest.json",
+          "manifest": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+          "wasm": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369"
+        },
+        "registry": {
+          "file": "services/registry-v6/target/exact/build/registry.manifest.json",
+          "manifest": "151dc0c0f2473a528e18443b6a0cb8db073e620a0f0520ea87c174b3e943861a",
+          "wasm": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2"
+        }
+      },
+      "logs": {
+        "market": "279822e1a628b2206c81a0768236a00b6b8aeadacc82a8d239df0814ebf1c5e7",
+        "market_repeat": "17e7ae49ad6ec8e4600cbad487a4505ecd28305f1582b93ac30e80bec29cc2eb"
+      },
+      "report": "d8b76ae22d3f8b629f4db74de6619f5c8112f430c3fea1cb36d1d93df62c5de6"
+    },
+    "matrix": "4910994065d4545c1497c7d455422d660a942c4d94ec0bf0bd5217a7925bc1db",
+    "registered": "06c73c6ddc3a7d55bb93cb221781e52ab43ebc0c3699fb1dca6c876e08d0ff56",
+    "registeredCases": 5,
+    "repeats": 5,
+    "selfKeep": 3
+  },
+  "rejected": [
+    "window/installedWasmSha256",
+    "window/assertionsPassed",
+    "controls/completed",
+    "exits/sha256",
+    "exits/bytes",
+    "prices/sha256",
+    "keep/verified",
+    "treasury/wasm_sha256",
+    "window/recent",
+    "window/retained",
+    "controls/results",
+    "exits/unchangedHeight",
+    "prices/credited",
+    "treasury/denied",
+    "review/partial",
+    "spend/after"
+  ],
+  "review": {
+    "manager.mjs": "f41f58b5215d984f0a8802a6dc78114e0cde9748d04e734be3101c391a7b7cff",
+    "reader.mjs": "28d16f9734c7554ab43295b040a2352bd441ea8b7187143f4aabac4dcf49bae6",
+    "reader.test.mjs": "389ac81f2c6d059e0f1b84be8daebad97849f530599e7a9b970d5440e4a402df",
+    "scenario.mjs": "0451754f753f876a05cb2fa9212c5ba7d47703769195492be4b5b2b588698a66",
+    "treasury.mjs": "5fbe98e670959a71f25f51597b0eb192cf53fbc0bfa984428024dc305caf66ae"
+  },
+  "scope": "Local registry V6. No deployment clearance."
+}

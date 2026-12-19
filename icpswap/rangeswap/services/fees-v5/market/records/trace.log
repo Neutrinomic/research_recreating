@@ -1,0 +1,5 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+FEE_RECEIVER_PEERS {"pool":"ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369","registry":"be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf","ledger":"cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b","localFixtures":false}
+Protected swaps, sweep recovery, retry and governance receipt verified 175n
+J19_METHODS ["advance","balances","base_balances","bind_registry","configure","confirm_pool","confirm_transfer","cycle_info","debug_log","events","info","init_args","logs","recover_worker","register","request","retry_skipped","route","route_capacity","route_cursor","routes","set_dispatch_paused","set_policy","start","status","tokens","transfer_all","version"]
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/fees-v5/target/market-uxs0ylwp/trace.json

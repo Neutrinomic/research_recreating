@@ -1,0 +1,286 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "CreatorSafe"
+property = "Persist a single original request before submission. A missing reply never reopens its ID or releases pending funds. Return the original price at most once. Recover only the unique fully checked registry movement after fresh owner approval and matching registry evidence."
+assumptions = ["One owner, two prompts contending for one request number and at most one replacement. One pending stage, pull or withdrawal, or one issued right with a repricing and a return or consumption. Two candidate blocks and one later append. One scenario variation at a time. Authentic clients, private durable local storage, honest registry, correct ledger certificate and history checks abstracted as predicates, no guarantee of progress or universal correspondence."]
+
+[[check]]
+name = "creator"
+kind = "model"
+claims = ["CreatorSafe"]
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverStage","--witness","NeverPull","--witness","NeverWithdraw","--witness","NeverZero","--witness","NeverLegacy","--witness","NeverLate","--witness","NeverRaced","--witness","NeverOverlap","--witness","NeverRefusal","--witness","NeverReused","--witness","NeverStale","--witness","NeverMalformed","--witness","NeverUnknown","--witness","NeverInterrupted","--witness","NeverRefused","--witness","NeverConsumed","--witness","NeverReturned","--witness","NeverRepriced","--witness","NeverTicket","--witness","NeverLane","--witness","NeverScope","--witness","NeverTerms","--witness","NeverGap","--witness","NeverUncertified","--witness","NeverAbsent","--witness","NeverMany","--witness","NeverRetained","--witness","NeverDecline","--witness","NeverSigner","--witness","NeverChanged","--witness","NeverConflict","--witness","NeverHint","--witness","NeverDisagree","--witness","NeverUncertain","--witness","NeverLost","--witness","NeverWrongBlock","--witness","NeverUnreadable","--witness","NeverReplay"]
+
+[[check]]
+name = "creator-LateStart"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-LateStart.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-RaceStart"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-RaceStart.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-LegacyTip"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-LegacyTip.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-LateInsert"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-LateInsert.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Overlap"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Overlap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Stale"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Discard"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Discard.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Malformed"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Malformed.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Unadmitted"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Unadmitted.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Retry"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Retry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Forget"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Forget.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Release"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Release.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Price"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Price.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-RepeatReturn"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-RepeatReturn.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Owner"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Owner.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Network"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Network.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Manager"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Manager.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Registry"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Registry.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Request"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Request.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Ticket"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Ticket.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Lane"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Lane.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Terms"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Terms.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Gap"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Gap.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Uncertified"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Uncertified.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Missing"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Missing.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Ambiguous"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Ambiguous.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-PriorMatch"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-PriorMatch.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Signer"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Signer.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Changed"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Changed.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Decline"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Decline.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-NewMatch"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-NewMatch.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Hint"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Hint.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Disagree"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Disagree.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Gross"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Gross.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-DoubleFee"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-DoubleFee.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Replay"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Replay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-ReconcileAgain"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-ReconcileAgain.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-Assume"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-Assume.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "creator-TrustReply"
+kind = "control"
+claims = ["CreatorSafe"]
+violation = "CreatorSafe"
+command = ["{cli}","model","check","--target","ic","--model","proof/CreatorRecovery.tla","--config","proof/CreatorRecovery-TrustReply.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

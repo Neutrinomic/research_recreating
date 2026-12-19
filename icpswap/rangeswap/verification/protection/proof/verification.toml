@@ -1,0 +1,47 @@
+version = 1
+inputs = ["proof"]
+[[claim]]
+id="Guarded"
+property="Default inventory has no seed, a changed generation discards fee reads, reservations retain signed fees, and the final two transitions protect exits."
+assumptions=["One pinned pair with two possible fees and one funded owner. Four mode changes and three repricings model finite storage. A failed read has no effect. This checks safety, not progress."]
+
+[[check]]
+name="Good"
+claims=["Guarded"]
+kind="model"
+command=["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverRefresh", "--witness", "NeverRecover", "--witness", "NeverRace"]
+
+[[check]]
+name="Reopen"
+claims=["Guarded"]
+kind="control"
+violation="Guarded"
+command=["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/Reopen.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name="Stuck"
+claims=["Guarded"]
+kind="control"
+violation="Guarded"
+command=["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/Stuck.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name="Race"
+claims=["Guarded"]
+kind="control"
+violation="Guarded"
+command=["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/Race.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name="Rewrite"
+claims=["Guarded"]
+kind="control"
+violation="Guarded"
+command=["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/Rewrite.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name="Seed"
+claims=["Guarded"]
+kind="control"
+violation="Guarded"
+command=["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/Protection.tla", "--config", "proof/Seed.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

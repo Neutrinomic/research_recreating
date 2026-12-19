@@ -1,0 +1,258 @@
+{
+  "scope": "Local candidate8 J1, J9 through J14 and J22 wallet creation, exits and ledger evidence. Three finite models and five fresh installations.",
+  "tools": {
+    "node": "24.22.3",
+    "cdk-rsx-cli": "0.1.5",
+    "tlcJarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "design": {
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "checks": [
+      {
+        "name": "mint",
+        "status": "bounded",
+        "witnesses": [
+          "NeverPaidOnce",
+          "NeverRetained",
+          "NeverHeld",
+          "NeverMissingEvidence",
+          "NeverRetried",
+          "NeverExhausted"
+        ],
+        "operator": "SafeMint",
+        "distinctStates": 162
+      },
+      {
+        "name": "repeat",
+        "status": "fault-detected",
+        "operator": "SafeMint"
+      },
+      {
+        "name": "changed",
+        "status": "fault-detected",
+        "operator": "SafeMint"
+      },
+      {
+        "name": "positionexit",
+        "status": "bounded",
+        "witnesses": [
+          "NeverTolerated",
+          "NeverReturned",
+          "NeverBlocked"
+        ],
+        "operator": "SafeExit",
+        "distinctStates": 42
+      },
+      {
+        "name": "breakbound",
+        "status": "fault-detected",
+        "operator": "SafeExit"
+      },
+      {
+        "name": "releaseunknown",
+        "status": "fault-detected",
+        "operator": "SafeExit"
+      },
+      {
+        "name": "repeatcommit",
+        "status": "fault-detected",
+        "operator": "SafeExit"
+      },
+      {
+        "name": "journal",
+        "status": "app-command-passed"
+      },
+      {
+        "name": "pinnedexit",
+        "status": "bounded",
+        "witnesses": [
+          "NeverExited",
+          "NeverRetiring",
+          "NeverCollision",
+          "NeverRefusedHint"
+        ],
+        "operator": "Pinned",
+        "distinctStates": 68
+      },
+      {
+        "name": "redirect",
+        "status": "fault-detected",
+        "operator": "Pinned"
+      },
+      {
+        "name": "acceptcollision",
+        "status": "fault-detected",
+        "operator": "Pinned"
+      },
+      {
+        "name": "trusthint",
+        "status": "fault-detected",
+        "operator": "Pinned"
+      },
+      {
+        "name": "lateentry",
+        "status": "fault-detected",
+        "operator": "Pinned"
+      }
+    ]
+  },
+  "unit": {
+    "passed": 14,
+    "failed": 0
+  },
+  "candidate8": {
+    "registryWasmSha256": "4ec430e8d6c8e2e1707836be1cddde4a3d0abd4e042d56dfaebbafa79d91a826",
+    "registryManifestSha256": "93e2445e1935aeb712283bd4e3830966512858c110ccee57605d7e954655c101",
+    "poolWasmSha256": "0fc2f50b10f9c48eb95a6cff455ff9c3757e4869046077b1df93739899bdab4b",
+    "poolManifestSha256": "b8fe213c43e466f603d19b3b67a7f4d9b714ad8667ab67ba80a52f6fbde39e12",
+    "ledgerFixtureWasmSha256": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "scenarios": {
+      "scenario.mjs": {
+        "status": "PASS",
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 159,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "report": "target/scenario-pin2.json",
+        "reportSha256": "8cb6b01310aa6a5f02ed655915e30fb42d66acf7a5edfa09b7c6f21716d93834",
+        "observations": {
+          "pool": "xgyck-y3777-77777-aaabq-cai",
+          "creation": "10",
+          "owner": "6k4m3-id2wn-n6fr2-oz5br-pabq2-y7ceo-r3mph-pbudf-wsca3-4lxtv-xae",
+          "position": "1",
+          "liquidity": "1001550"
+        }
+      },
+      "positions-scenario.mjs": {
+        "status": "PASS",
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 179,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "report": "target/positions-scenario-pin2.json",
+        "reportSha256": "ae1d485631c7aa0937bff3072d7c402d6634660b432f8a222c418759120a8862",
+        "observations": {
+          "quote": "667700",
+          "floor": "661023",
+          "actual": "666201",
+          "feeReturned": "3451",
+          "partialBurn": "767630",
+          "order": "1",
+          "rejectedMinimum": "1183",
+          "freshMinimum": "1149"
+        }
+      },
+      "replacement-scenario.mjs": {
+        "status": "PASS",
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 203,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "report": "target/replacement-scenario-pin2.json",
+        "reportSha256": "4de8fd309d39986d1ec102d614b205aa4367ea433824ed4e3eebe0fb53e42422",
+        "observations": {
+          "old": "xgyck-y3777-77777-aaabq-cai",
+          "fresh": "xt7th-zt777-77777-aaaca-cai",
+          "creation": "10",
+          "replacement": "15",
+          "automaticId": "4",
+          "fundingBlock": "11",
+          "payoutBlock": "12",
+          "exit": "9"
+        }
+      }
+    }
+  },
+  "expanded6": {
+    "registryWasmSha256": "20a7c37be58b20e4d0207a5bfa162b782edd8c93ff15c590d763d5b9b8562bee",
+    "registryManifestSha256": "d8d618425968a12b1ceefdf54057ce16af64a7622b807ea55fa621e9b8a81ad9",
+    "poolWasmSha256": "c8ffbfe1c1e76eb1522f1272456a74e618250374d4a820ad648fc74230736015",
+    "poolManifestSha256": "be84d6ce2ae57d938a99254f6858e770844faf88ed53b724dd1eca52f0729a72",
+    "ledgerFixtureWasmSha256": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "scenarios": {
+      "scenario.mjs": {
+        "status": "PASS",
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 159,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "report": "target/scenario-compat1.json",
+        "reportSha256": "843123d9dcf5269fff3e7d55c0f1e8fc54b299f9857cced17b910beae334ccec",
+        "observations": {
+          "pool": "xgyck-y3777-77777-aaabq-cai",
+          "creation": "10",
+          "owner": "6k4m3-id2wn-n6fr2-oz5br-pabq2-y7ceo-r3mph-pbudf-wsca3-4lxtv-xae",
+          "position": "1",
+          "liquidity": "1001550"
+        }
+      },
+      "positions-scenario.mjs": {
+        "status": "PASS",
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 179,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "report": "target/positions-scenario-compat1.json",
+        "reportSha256": "db9ce08927b184a0214584e2bc94dd6b023ee6580ca0190117f37987fd982f31",
+        "observations": {
+          "quote": "667700",
+          "floor": "661023",
+          "actual": "666201",
+          "feeReturned": "3451",
+          "partialBurn": "767630",
+          "order": "1",
+          "rejectedMinimum": "1183",
+          "freshMinimum": "1149"
+        }
+      }
+    }
+  },
+  "sourceSha256": {
+    "../../peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "../../test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "../../test/rehearse.mjs": "2bdbb575d731d80f6e4617b93c089bfaed2862e6bdd4d9ac27859b856ed7cf3a",
+    "../../test/wallet/accounting.mjs": "fa37ed3ff1767daff79824fb5721c2e733710247944b502427bca01841d80e3f",
+    "../../test/wallet/prices.mjs": "920b7301930cbf20d4135da500cf792969af2a9997e65e7fe2345a011dc02211",
+    "../../test/wallet/wallet.mjs": "a62376135556742d448c9b50b8d278b77050e7597a4eaf068cb5e903f70eec74",
+    "../registry/test/rehearse.mjs": "10bcabadca22016dca5ee9a48acf36d1bb03f49fda7d8ccb0d06ff9c4e1bad61",
+    "../registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+    "client.mjs": "be0ce7654f97b8e483e6428aca019c30280ccede284ba2e45743a26e5a9b8092",
+    "client.test.mjs": "28bda83546eb8c95171d58394e7ecc1de2305d93b8bad456d65d70a610130367",
+    "funding.mjs": "42a6cf2e88a1557a04450ed3562f09d86c5c5c73bb2e26dbfb475a7480f6eeb2",
+    "package-lock.json": "1725c40dd31be1dfb6c67dc6ede8c4c2a89ee32c8ed3487d8d6f3b57bbdeef53",
+    "package.json": "975af4839b5a09d97c7f5c997c80a86a7a8ed6715796e46ee94c92f05c5f7d11",
+    "positions-scenario.mjs": "806322092c949e2f145221dab4d33e7d25a959dbdc8fe1d7621dd8633f3d3fe6",
+    "positions.mjs": "443d94851ccc3ed12e63c12f84048ca46e4ce3bd6aeece72874027817e03fac6",
+    "proof/AcceptCollision.cfg": "8c2dd8d307aa9bda6275bb3b186684cc36ce62cecba16030983bb67432c76740",
+    "proof/BreakBound.cfg": "3f401536011923c9484e7c54a551f2fbf42e867d2b82a4d9f1e268a8abdd848d",
+    "proof/Changed.cfg": "c7dc73916b897e4db173a65f030b23f070c0db13c9f7e0e9b17b3ce4f3c52a5a",
+    "proof/LateEntry.cfg": "c7d016b16c9cdde6048f9bfbbfeec4e4ca831af77c93d238b7de936561ea1bbf",
+    "proof/PinnedExit.cfg": "1149235d341bfc6054e293c13469d8dae9575ca21cac619c3b2525f9a8c07af2",
+    "proof/PinnedExit.tla": "a66326f8aa055ae6933ca9c6c5f1b80d3e36e5314beed1aec4f48bbffa4069bf",
+    "proof/PositionExit.cfg": "188ab5d083ca2e73d561ed3e0a2aad4cbaf6f808b5a3d77890326513a1102fb5",
+    "proof/PositionExit.tla": "412eaac01d76af173bef76e3745de7ab14868f88943d402fea729a856f9baf10",
+    "proof/Redirect.cfg": "36bba32efb57ddf49011743f671012e7f690cf8b52d2403dab23820cd22140af",
+    "proof/ReleaseUnknown.cfg": "b8e93d7d98f00b6816ffb4626bc1749fc30ac4cd395fae25ae0819cb7bfd877c",
+    "proof/Repeat.cfg": "fdef7adb77c794b505597e9beac9cdd2a36bd87ecd8e28af7d88afa0f01fc786",
+    "proof/RepeatCommit.cfg": "33e2f68e2dd38ae88b3d66d042c416ddaa3f21787b2bf729bc3498bf9bcfcc8b",
+    "proof/TrustHint.cfg": "05d4c501dc649cbae4c71e44623e541e260b3eb140a5c27b39a9e05108eeabb1",
+    "proof/WalletMint.cfg": "04439cd1acc98dee0f5695c6303c01b77ce1f84677fd102fd3a5c4fa3519c2d3",
+    "proof/WalletMint.tla": "27225afcc7a247f50f4c7b5a4f7f5ae5a0a246d3074ffa1462699e98b3ed2f66",
+    "proof/verification.toml": "111431306fedae420fe64013c50977dc121731bdb3b48872c4824bf7a5bd79b1",
+    "replacement-scenario.mjs": "c6c5fdd80bc36b4972c5ec7872b805b0d326f8459f20c380d8924d1f8f3db8fb",
+    "routing.mjs": "5e8f3db4346d0e300e2e12a3c118dd17dddcd50a7b482c1c021c1ccb119d8dfc",
+    "scenario.mjs": "a9a063a64d52179a6dbb9cea1aac782e73548a2c1b6062192609f932b2bec528"
+  }
+}

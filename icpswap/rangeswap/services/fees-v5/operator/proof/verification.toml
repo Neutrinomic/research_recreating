@@ -1,0 +1,126 @@
+version = 1
+inputs = ["proof", "inputs.sha256", "inspect.mjs", "inspect.test.mjs", "scenario.mjs"]
+
+[[claim]]
+id = "SafeFeeView"
+property = "The operator never authorizes a debit. Only consistent conversion reads can report an exact historical payment. A submitted operation stays unresolved, and historical deposits remain distinct from current credit."
+assumptions = ["One pinned V5 receiver, pool, route 0, token pair, side 0 and command 3. Two immutable observations of info, status, route and logs bracket a single controller balances call. Matching reads cannot establish an atomic snapshot, rule out intervening changes that revert or authenticate an untrusted adapter.", "Manual and automatic ICRC-1 conversions, gross 100 with fees 2 and 3. Abstractions cover representative malformed and missing replies, current balances, retained receipts and active stages 1 through 5. No progress guarantee."]
+[[check]]
+name = "feeView"
+kind = "model"
+claims = ["SafeFeeView"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--tlc-jar", "{tlc}", "--witness", "NeverSent", "--witness", "NeverPaid", "--witness", "NeverOlder", "--witness", "NeverAutomatic", "--witness", "NeverPending", "--witness", "NeverAwait", "--witness", "NeverSubmitted", "--witness", "NeverBefore", "--witness", "NeverAfter", "--witness", "NeverClaimed", "--witness", "NeverDrift", "--witness", "NeverMissing", "--witness", "NeverEvicted", "--witness", "NeverWrongKind", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewDrift"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewDrift.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewRead"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewRead.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewIdentity"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewIdentity.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewKind"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewKind.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewController"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewController.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewEvicted"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewEvicted.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewPending"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewPending.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewCreditPaid"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewCreditPaid.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewNet"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewNet.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewPrice"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewPrice.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewStale"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewStale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "feeViewWrite"
+kind = "control"
+claims = ["SafeFeeView"]
+violation = "SafeFeeView"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/FeeView.tla", "--config", "proof/FeeViewWrite.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "inputs"
+kind = "custom"
+claims = ["SafeFeeView"]
+command = ["sha256sum", "--check", "--strict", "inputs.sha256"]
+
+[[check]]
+name = "unit"
+kind = "custom"
+claims = ["SafeFeeView"]
+command = ["node", "--test", "inspect.test.mjs"]
+
+[[check]]
+name = "fresh"
+kind = "custom"
+claims = ["SafeFeeView"]
+command = ["env", "RANGESWAP_LAG_MODE=fresh", "{cli}", "test", "--pocket-ic", "{pocketic}", "--artifact", "../target/exact/build/fees.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "expired"
+kind = "custom"
+claims = ["SafeFeeView"]
+command = ["env", "RANGESWAP_LAG_MODE=expired", "{cli}", "test", "--pocket-ic", "{pocketic}", "--artifact", "../target/exact/build/fees.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "deposited"
+kind = "custom"
+claims = ["SafeFeeView"]
+command = ["env", "RANGESWAP_LAG_MODE=deposited", "{cli}", "test", "--pocket-ic", "{pocketic}", "--artifact", "../target/exact/build/fees.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

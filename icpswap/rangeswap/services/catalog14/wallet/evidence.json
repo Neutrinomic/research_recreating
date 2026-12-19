@@ -1,0 +1,107 @@
+{
+  "scope": "Local JS and populated PocketIC KEEP. Listed pools are display hints. Matching reads cannot prove an atomic snapshot, ownership or production readiness.",
+  "proof": {
+    "file": "target/checked2/report.json",
+    "sha256": "3baa21ae3ab2021b0c78eec081592d664851a35b302138e23641d7559a301571",
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "qualified": false,
+    "checks": {
+      "good": "bounded",
+      "stop": "fault-detected",
+      "owner": "fault-detected",
+      "skip": "fault-detected",
+      "stale": "fault-detected",
+      "switch": "fault-detected",
+      "listing-good": "bounded",
+      "listing-repeat": "fault-detected",
+      "listing-malformed": "fault-detected",
+      "listing-scope": "fault-detected",
+      "listing-counts": "fault-detected",
+      "listing-authority": "fault-detected",
+      "dependencies": "app-command-passed",
+      "native": "app-command-passed",
+      "managed": "app-command-passed"
+    },
+    "designStates": 108,
+    "witnesses": 10,
+    "model": {
+      "file": "target/checked2/good.log",
+      "sha256": "66610bf9bc447eb7a9b40d41e6cb5ffc58b2c5d76c72d7180f8a834d870e0905"
+    },
+    "listingModel": {
+      "file": "target/checked2/listing-good.log",
+      "sha256": "dfa62e4144ae26c0dbac82ab1b4ac9420f1f43bd4bd46089f6ede83650fc4e19"
+    },
+    "unit": {
+      "file": "target/checked2/native.log",
+      "sha256": "c63e1c9e1793e34d31ad68841cb77e367a0537d14bd8a241293f6bae1a149246"
+    },
+    "nativePassed": 17
+  },
+  "sources": {
+    "order/Cargo.lock": "974e1c2f92f07ce4015f30ad4e1f0fea0df1402000c93f7bf9f6eca3bcdda5d6",
+    "order/Cargo.toml": "ac8df04080f051616a99be04806bbd2745483da2da177a9ba6a4f11aa0a7512b",
+    "order/src/main.rs": "94b585ceef5fe5c32250ddf9d3f6c14b7c37cf0af69a0e7cb4a95c103cc9593b",
+    "package-lock.json": "b49bb52c30a217cbc52aaa7686965f0e8b56e348ee3ae5d014caa8f7608ae810",
+    "package.json": "ad5e3ee559da209996980f8c4f21b7b8da4f9ca74a3f2989d1cc87a467413a4b",
+    "proof/Good.cfg": "157278e7672b2de13c99a67baac44cabbef4253e9c0c3debaae7381d6a634f17",
+    "proof/Listing.tla": "946dfef6637a0f25650b22d30aa808dd88f77b3bd8c21eb9ee1291dc7ef36346",
+    "proof/ListingAuthority.cfg": "be3ad14ee8e69d15038ba4c1042659f958e73a0b86cbf04dfa91d977ce54873c",
+    "proof/ListingCounts.cfg": "56358f2129639c2e48c9b2973af5c9e7bc39a5cd7687d3c8a349da8edac0ab7b",
+    "proof/ListingGood.cfg": "5510749c3770d1eb165214d50a6033e0702124167b4d3008e1bd308c10a10610",
+    "proof/ListingMalformed.cfg": "a63721154d1c95f67512b12f5fd7ceb6f5ddecbdb1a4db4ec5628c14373b5852",
+    "proof/ListingRepeat.cfg": "118fdd4a61ddb259601eb7af1b6f24aa9097c2d3d722db8e66ad564aa8fd869b",
+    "proof/ListingScope.cfg": "f6b66c6b57959a11c2d83dfa18c2a9ebd61baf80c40534b1b3ac37d08acf0056",
+    "proof/Owner.cfg": "b4d079c8136bedba6e6599bad4cf0942670c22303620d91c4ebda146fe1363d3",
+    "proof/Reader.tla": "2aae64bed4d6dd76077ec49a60e821b7a98fe58cabfc75eb761e9d384b1e25c9",
+    "proof/Skip.cfg": "38ff4067823d9c93dc2fe59e117ddf8b22f476e9c03ff10ee82a99bd943e0494",
+    "proof/Stale.cfg": "792557d1e62cace6c43921433854ce78302b099aa25348e791cfcd6cd3d09caf",
+    "proof/Stop.cfg": "c8b306dc749a5d2392650700baf8e504f73694c99f2239ed5280b56229235e24",
+    "proof/Switch.cfg": "cbb9163ad6b298ba017d14a2cf167e6a736e1b4bb54094fd225bd2beed30143c",
+    "proof/dependencies.sha256": "f83e18a5f0e9cd33d0ce5917fbd5a26e7fbcf6b55a2ae8d790053b28c6e7be87",
+    "proof/verification.toml": "951f93672fd74a318f5b47bbd37e80c81f8e94daf389e9b7430535fa937b28ff",
+    "reader.mjs": "ca0c9c12e2f4886e68e4349072e30b3e7074d266e4e3a05dbf0b71539b17d825",
+    "reader.test.mjs": "dcc5487af863f4c93e5d17169e7418f0a35bc10e7d05fddb2b708ed3e588b941",
+    "scenario.mjs": "5cb452aab973dae7c2848d16e1cc70b410d58718623b5cbe22460a91c268db3e",
+    "wire.test.mjs": "219d812d6151ef50847bc9eeaa94eb12864f22abe3d81f8280deef2a0e9c6041"
+  },
+  "installed": {
+    "file": "target/checked2/managed.json",
+    "sha256": "29055306bea19ae7feca4b85e8bb4e28c20fa253ae31fe94884fd5009f602171",
+    "log": {
+      "file": "target/checked2/managed.log",
+      "sha256": "cfde3a4b03baba180517dffb0fe4a576af5ef8b0e14268342d592a14558e29c2"
+    },
+    "status": "PASS",
+    "scenario": "5cb452aab973dae7c2848d16e1cc70b410d58718623b5cbe22460a91c268db3e",
+    "baseline": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2",
+    "candidate": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+    "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "result": "Six single-query listings matched the checked reader, including all 128 follows and two LP accounts. Checked paging crossed 127 empty pages and discarded a concurrently changed list.",
+    "observed": {
+      "keys": 128,
+      "onlyQueries": 326,
+      "quickListings": 6,
+      "checkedQueries": 320,
+      "physicalCountsOnQuick": false,
+      "staleDiscarded": true,
+      "hiddenPrefix": 127,
+      "fullyListed": 128,
+      "owners": 4
+    }
+  },
+  "archived": {
+    "file": "target/archived-checked1/evidence.json",
+    "sha256": "9078469c32aae042c9fac035d26141552d3efeb20242c9dccd69176d47d0ab94"
+  },
+  "coverage": {
+    "queryAllowlist": [
+      "owner_pools_page",
+      "get_user_pools"
+    ],
+    "comparator": "Rust ic_principal 0.1.5, mixed lengths 1 through 29. Generated V2 Wire crosses a length boundary.",
+    "listing": "Single owner-bound get_user_pools query, no physical counters and no fallback. Six installed listings matched their checked counterparts.",
+    "reader": "Physical keyset pages, owner binding, exact final listing, no partial results. A fixture preference update before the last read caused the stale list to be rejected."
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "scope": "Local J9\u2013J14 owner wallet composition. Two finite designs and two fresh PocketIC installations.",
+  "reference": "ICPSwap-Labs/icpswap-v3-service@5975bb2b3467c08d3e6efff057cc0582ca0342f8/src/SwapPool.mo#L1823-L1951",
+  "tools": {
+    "node": "24.22.3",
+    "cdk-rsx-cli": "0.1.5",
+    "tlcJarSha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "pocketIcSha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "design": {
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "checks": [
+      {
+        "name": "mint",
+        "status": "bounded",
+        "witnesses": [
+          "NeverPaidOnce",
+          "NeverRetained",
+          "NeverHeld",
+          "NeverMissingEvidence",
+          "NeverRetried",
+          "NeverExhausted"
+        ],
+        "operator": "SafeMint",
+        "distinctStates": 162
+      },
+      {
+        "name": "repeat",
+        "status": "fault-detected",
+        "operator": "SafeMint"
+      },
+      {
+        "name": "changed",
+        "status": "fault-detected",
+        "operator": "SafeMint"
+      },
+      {
+        "name": "positionexit",
+        "status": "bounded",
+        "witnesses": [
+          "NeverTolerated",
+          "NeverReturned",
+          "NeverBlocked"
+        ],
+        "operator": "SafeExit",
+        "distinctStates": 42
+      },
+      {
+        "name": "breakbound",
+        "status": "fault-detected",
+        "operator": "SafeExit"
+      },
+      {
+        "name": "releaseunknown",
+        "status": "fault-detected",
+        "operator": "SafeExit"
+      },
+      {
+        "name": "repeatcommit",
+        "status": "fault-detected",
+        "operator": "SafeExit"
+      },
+      {
+        "name": "journal",
+        "status": "app-command-passed"
+      }
+    ]
+  },
+  "freshInstall": {
+    "status": "PASS",
+    "assertionsPassed": true,
+    "registryWasmSha256": "20a7c37be58b20e4d0207a5bfa162b782edd8c93ff15c590d763d5b9b8562bee",
+    "registryManifestSha256": "d8d618425968a12b1ceefdf54057ce16af64a7622b807ea55fa621e9b8a81ad9",
+    "poolWasmSha256": "c8ffbfe1c1e76eb1522f1272456a74e618250374d4a820ad648fc74230736015",
+    "poolManifestSha256": "be84d6ce2ae57d938a99254f6858e770844faf88ed53b724dd1eca52f0729a72",
+    "ledgerFixtureWasmSha256": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+    "recoveredPosition": {
+      "id": 1,
+      "liquidity": "1001550",
+      "poolDebits": [
+        "3000",
+        "3000"
+      ],
+      "reservedExcess": "1000"
+    },
+    "explicitSweeps": {
+      "positionId": 2,
+      "netCredits": [
+        "2500",
+        "2500"
+      ],
+      "desired": [
+        "2000",
+        "2000"
+      ],
+      "untouched": [
+        "500",
+        "500"
+      ]
+    },
+    "scenarios": {
+      "scenario.mjs": {
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 159,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "status": "PASS"
+      },
+      "positions-scenario.mjs": {
+        "assertionsPassed": true,
+        "ticks": {
+          "submitted": 179,
+          "asynchronous": 0,
+          "completed": 0
+        },
+        "status": "PASS"
+      }
+    },
+    "positions": {
+      "quote": "667700",
+      "floor": "661023",
+      "actual": "666201",
+      "feeReturned": "3451",
+      "partialBurn": "767630",
+      "order": "1",
+      "rejectedMinimum": "1183",
+      "freshMinimum": "1149"
+    }
+  },
+  "sourceSha256": {
+    "../../peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+    "../../test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+    "../../test/rehearse.mjs": "2bdbb575d731d80f6e4617b93c089bfaed2862e6bdd4d9ac27859b856ed7cf3a",
+    "../../test/wallet/accounting.mjs": "87b8646784023b57e5c255ae6540db11d2fca170c7f61d77aea03d990dc3aae9",
+    "../../test/wallet/prices.mjs": "920b7301930cbf20d4135da500cf792969af2a9997e65e7fe2345a011dc02211",
+    "../../test/wallet/wallet.mjs": "d3ae0cd9c627ff1a163f5ee954e37fa428da8f2feb2b2126d065660fea9d0bc5",
+    "../registry/test/rehearse.mjs": "10bcabadca22016dca5ee9a48acf36d1bb03f49fda7d8ccb0d06ff9c4e1bad61",
+    "../registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+    "client.mjs": "865dbc61425fa60e3d80fd82711de8caf8585f5d0fa1123a8620a1796805a823",
+    "client.test.mjs": "03ad5edc50a18b9c5866deccf29749ac6f5d478ddfcb20760e367ce473ef822d",
+    "funding.mjs": "42a6cf2e88a1557a04450ed3562f09d86c5c5c73bb2e26dbfb475a7480f6eeb2",
+    "package-lock.json": "1725c40dd31be1dfb6c67dc6ede8c4c2a89ee32c8ed3487d8d6f3b57bbdeef53",
+    "package.json": "975af4839b5a09d97c7f5c997c80a86a7a8ed6715796e46ee94c92f05c5f7d11",
+    "positions-scenario.mjs": "ff8ec442eb5941bf5253fc6adefdff322fb9f98657c4f22153f03eebe069a766",
+    "positions.mjs": "443d94851ccc3ed12e63c12f84048ca46e4ce3bd6aeece72874027817e03fac6",
+    "proof/BreakBound.cfg": "3f401536011923c9484e7c54a551f2fbf42e867d2b82a4d9f1e268a8abdd848d",
+    "proof/Changed.cfg": "c7dc73916b897e4db173a65f030b23f070c0db13c9f7e0e9b17b3ce4f3c52a5a",
+    "proof/PositionExit.cfg": "188ab5d083ca2e73d561ed3e0a2aad4cbaf6f808b5a3d77890326513a1102fb5",
+    "proof/PositionExit.tla": "412eaac01d76af173bef76e3745de7ab14868f88943d402fea729a856f9baf10",
+    "proof/ReleaseUnknown.cfg": "b8e93d7d98f00b6816ffb4626bc1749fc30ac4cd395fae25ae0819cb7bfd877c",
+    "proof/Repeat.cfg": "fdef7adb77c794b505597e9beac9cdd2a36bd87ecd8e28af7d88afa0f01fc786",
+    "proof/RepeatCommit.cfg": "33e2f68e2dd38ae88b3d66d042c416ddaa3f21787b2bf729bc3498bf9bcfcc8b",
+    "proof/WalletMint.cfg": "04439cd1acc98dee0f5695c6303c01b77ce1f84677fd102fd3a5c4fa3519c2d3",
+    "proof/WalletMint.tla": "27225afcc7a247f50f4c7b5a4f7f5ae5a0a246d3074ffa1462699e98b3ed2f66",
+    "proof/verification.toml": "d9c1eabf7cfed3a70fe3e028a72cac9aa5b9f26c592588866bd0d0d6f091ab3e",
+    "scenario.mjs": "3271174f5e6343ae57de81ed8d9677be206daf45de458e8299eb4822bfe5b54d"
+  },
+  "unit": {
+    "passed": 10,
+    "failed": 0
+  }
+}

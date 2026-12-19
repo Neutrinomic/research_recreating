@@ -1,0 +1,358 @@
+{
+  "report": "745f61ec852556ccf5e1627390848e9a384d87808f3b9326d9909728487a6b32",
+  "inputs": 26,
+  "checks": 21,
+  "design": {
+    "states": 77,
+    "witnesses": 10,
+    "controls": 14
+  },
+  "native": 40,
+  "installed": {
+    "mixed": {
+      "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+      "stages": [
+        "funding",
+        "manual",
+        "unknown",
+        "feeHold",
+        "sparse",
+        "reconnect",
+        "paused",
+        "frozen",
+        "released",
+        "retry",
+        "recovered",
+        "retired",
+        "closed"
+      ],
+      "pages": 22,
+      "held": [
+        "500",
+        "1000"
+      ],
+      "callerIsolation": true,
+      "stale": true,
+      "disconnect": true,
+      "pageBudget": true,
+      "retired": true,
+      "finalExamined": 46
+    },
+    "minus": {
+      "delta": -1,
+      "checks": [
+        {
+          "stage": "funding",
+          "examined": 1,
+          "items": 0,
+          "pendingFunding": 1,
+          "available": 0,
+          "reserved": [
+            0,
+            0
+          ]
+        },
+        {
+          "stage": "held",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 2,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "unrestored",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 2,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "unknown",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 2,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "wrongBlock",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 2,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "combined",
+          "examined": 2,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 12,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "withdrawn",
+          "examined": 3,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "recovered",
+          "examined": 3,
+          "items": 0,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            0
+          ]
+        }
+      ],
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+      "fee": 3,
+      "residual": 2,
+      "available": 2,
+      "reserved": 0,
+      "refund": 0,
+      "outputReserved": 2995,
+      "outputNet": 2993,
+      "inputNet": 9,
+      "block": "7"
+    },
+    "equal": {
+      "delta": 0,
+      "checks": [
+        {
+          "stage": "funding",
+          "examined": 1,
+          "items": 0,
+          "pendingFunding": 1,
+          "available": 0,
+          "reserved": [
+            0,
+            0
+          ]
+        },
+        {
+          "stage": "held",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 3,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "unrestored",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 3,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "unknown",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 3,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "wrongBlock",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 3,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "combined",
+          "examined": 2,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 13,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "withdrawn",
+          "examined": 3,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "recovered",
+          "examined": 3,
+          "items": 0,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            0
+          ]
+        }
+      ],
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+      "fee": 3,
+      "residual": 3,
+      "available": 3,
+      "reserved": 0,
+      "refund": 0,
+      "outputReserved": 2995,
+      "outputNet": 2993,
+      "inputNet": 10,
+      "block": "7"
+    },
+    "plus": {
+      "delta": 1,
+      "checks": [
+        {
+          "stage": "funding",
+          "examined": 1,
+          "items": 0,
+          "pendingFunding": 1,
+          "available": 0,
+          "reserved": [
+            0,
+            0
+          ]
+        },
+        {
+          "stage": "held",
+          "examined": 1,
+          "items": 2,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            4,
+            2995
+          ]
+        },
+        {
+          "stage": "unrestored",
+          "examined": 1,
+          "items": 2,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            4,
+            2995
+          ]
+        },
+        {
+          "stage": "unknown",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "wrongBlock",
+          "examined": 1,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "combined",
+          "examined": 2,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 10,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "withdrawn",
+          "examined": 3,
+          "items": 1,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            2995
+          ]
+        },
+        {
+          "stage": "recovered",
+          "examined": 3,
+          "items": 0,
+          "pendingFunding": 0,
+          "available": 0,
+          "reserved": [
+            0,
+            0
+          ]
+        }
+      ],
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "registry": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+      "fee": 3,
+      "residual": 4,
+      "available": 0,
+      "reserved": 4,
+      "refund": 1,
+      "outputReserved": 2995,
+      "outputNet": 2993,
+      "inputNet": 8,
+      "block": "7"
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

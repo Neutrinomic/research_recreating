@@ -1,0 +1,37 @@
+{
+  "reports": 2,
+  "report": "01260e2ccb4b24175e75903a4b9bfaecc60a0e0b337beec04b516c74988b59ba",
+  "logs": {
+    "primary": "244b8f673b08af162a923948f5bbc25d6f573e52d800c5e825cd4ef424102a71",
+    "repeat": "744cfccd8ef9e23e522d57804becb746a65cbecebb7db74d7e2204ce4b6554b6"
+  },
+  "events": {
+    "ICRC_OWNER": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "queries": 30,
+      "requests": 7,
+      "recovered": 8,
+      "archivedBlock": 5,
+      "credit": 100,
+      "reserved": 198,
+      "unresolved": 7,
+      "privateAcks": 8
+    },
+    "ICRC_EXPORT": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "sequence": 8,
+      "transaction": 9,
+      "certifiedLegs": 9,
+      "acknowledged": 8,
+      "held": 198
+    },
+    "Certified recovery": {
+      "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "index": 5,
+      "credit": 100,
+      "replay": false,
+      "controls": 22,
+      "archivedA": 10
+    }
+  }
+}

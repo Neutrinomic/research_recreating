@@ -1,0 +1,40 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SafeDebugLog"
+property = "Bounded chronological pages must not duplicate events or silently cross a history change. Every continuation requires current controller authority."
+assumptions = ["Three latest events from four, a two-event first page, one possible append, one possible revocation and an honest local Rechain reader. Cryptographic binding and DTO redaction are implementation checks."]
+
+[[check]]
+name = "diagnostics"
+kind = "model"
+claims = ["SafeDebugLog"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/DebugLog.tla", "--tlc-jar","{tlc}", "--witness","NeverComplete", "--witness","NeverRevoked", "--witness","NeverStale", "--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipAuth"
+kind = "control"
+claims = ["SafeDebugLog"]
+violation = "SafeDebugLog"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/DebugLog.tla", "--config","proof/SkipAuth.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-SkipPin"
+kind = "control"
+claims = ["SafeDebugLog"]
+violation = "SafeDebugLog"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/DebugLog.tla", "--config","proof/SkipPin.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bad-Repeat"
+kind = "control"
+claims = ["SafeDebugLog"]
+violation = "SafeDebugLog"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/DebugLog.tla", "--config","proof/Repeat.cfg", "--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "bounded-windows"
+kind = "custom"
+claims = ["SafeDebugLog"]
+command = ["cargo", "test", "--offline", "--locked", "--manifest-path", "../../Cargo.toml", "--lib", "book::diagnostics::tests::bounded_windows", "--", "--exact"]

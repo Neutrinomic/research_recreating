@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scope": "Local PocketIC only",
+  "native": 29,
+  "verifier": "b8d0db57dba60872c09d2a47fa1ae170f8fefd22669bcc9aa259bcab86a1e5cf",
+  "inputs": {
+    "pocket-ic": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "cdk-rsx": "aa17958b6a4cd709d574991ebc657fb3887a9439c7ed10293d90913a358be727",
+    "node": "8fbe20c42631c5b0ede5b0ac540101da38751e60e5dbe35b975e69c17ed1fd7c",
+    "rangeswap.manifest.json": "98658e48c42eea56ec5c16d0f29e88320a20ec5e4d7cca8b115f80f918ed311a",
+    "registry.manifest.json": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+    "report.json": "ead5f21427cebf8a89fd9f1b986fee06b1b24c104ff97b7c74fea188dc293773",
+    "client.log": "1a4fab1d7f65a1245626f0cc1e481ac40b27b1fc997427b390b91591ca66dcdd",
+    "identity.mjs": "3425106aac34ac1671344f75d65531363d05a5280a328d13897a124810771254"
+  },
+  "images": {
+    "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+    "pool": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+    "ledger": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b"
+  },
+  "modules": {
+    "services/creator": "6a786c2395913306f491898500f38ce4ed21e46ea6e2308c0f19008b8bb5d1db",
+    "services/registry/test": "8a01d84fe2cf6e7d6c6fbd40cc4eed9fd2e17eeae30dc0b6ce17649751b0d512",
+    "test": "6df784ec4bcf5d8de588beda5e7c08704915f1d8d3fb234a336abddce8efc460"
+  },
+  "pricing": {
+    "client.mjs": "6babe13cb241f3e9bbcac1e6c27bdfabaca3b87a824e11be6c8afd624a70f172",
+    "client.test.mjs": "47754f5867464df94e13d002f6a96723d97dca50490b3109dfff278474eec428",
+    "overlap.mjs": "ed2196f5b01f527f5c96e8f6f12f0665eecb210346706cb6b257e37b514e8e94",
+    "scenario.mjs": "6887dc6f98eff011fe06149fb7bff7690789a10fdebf5fc97315f42fce3512ed"
+  },
+  "adapted": {
+    "scenario.mjs": "b5850afe80e08e07c5d27bb9befd405c33a139e312775291c0c434cc67b2a2d6",
+    "overlap.mjs": "150466fca62db7937cec670531936ee6bf8163578491a7bed0a799848e0f089c"
+  },
+  "reports": {
+    "activation": "8a6fcebcaf64db6f28d7aa7e51ea8d12fac2a7ae5b325863d0d66c1b0a4d75e0",
+    "replay": "8a6fcebcaf64db6f28d7aa7e51ea8d12fac2a7ae5b325863d0d66c1b0a4d75e0",
+    "overlap": "f985b6fa6c82276eafd14227f15d54a3cb41e55b71f8ccfc5d5aacda919e572c",
+    "identity": "8980052042b152d6da0a1ed77d84372651f52e914ebae539777679616758572b"
+  },
+  "observed": {
+    "activation": "Verified stale 8/6 refusal, post-insert guard, return and reconciled exit offline, then 8/8 at 0.25 through V5 activation.",
+    "overlap": {
+      "poolHash": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "staleDeclineReleased": 2,
+      "acceptedResumed": 2,
+      "returned": 3,
+      "net": 6
+    },
+    "identity": {
+      "staleOwnerRejected": true,
+      "repriced": 5,
+      "credit": 3,
+      "recovered": 3,
+      "restored": 8,
+      "net": 6,
+      "paidBlock": "5"
+    }
+  }
+}

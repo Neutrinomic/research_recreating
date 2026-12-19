@@ -1,0 +1,140 @@
+{
+  "scope": "Bounded cases on the pinned local installation, with valueless test assets.",
+  "evidence": "results/guard-cases.json",
+  "sha256": "9258ffeb1c665688971b200cd940f5a51dd3ec4b2e8a91a35f98cb8e8fd46392",
+  "cases": {
+    "J-01": {
+      "scenario": "desk",
+      "test": "exchange/client/session-check.mjs#verifyGuest",
+      "decision": "At 320 CSS pixels the historical SOL link selected local ckSOL. Switching to ckBTC and returning cleared both buy inputs. Keyboard users reached the sign-in prompt and returned to the opener. All four public snapshots used zero wallet reads."
+    },
+    "J-07": {
+      "scenario": "desk",
+      "test": "exchange/client/session-check.mjs#verifySession",
+      "decision": "The initial outage disabled the account selector and hid trading. Refresh restored anonymous depth. After one committed order lost its reply, the owner recovered the same receipt without another send. A missing receipt stayed blocked."
+    },
+    "T-02": {
+      "scenario": "execution",
+      "test": "verification/execution.mjs#seed",
+      "decision": "Expired entry, crossing post-only and both short FOK cases left makers and fees intact. The final atom at 0.51 could not execute. FOK preserved both asks while an ordinary order later filled 20 at 0.50. Repeated cancellation returned nothing extra."
+    },
+    "D-02": {
+      "scenario": "desk",
+      "test": "exchange/client/guide-check.mjs#verifyGuide",
+      "decision": "All twenty reference slugs and menu positions were checked. Search, fallback, contextual links, accordion, pager, keyboard focus and every 320-pixel mobile topic worked without an API call. The text describes current local behavior and discloses unsupported products."
+    },
+    "J-09": {
+      "scenario": "cancel-reply",
+      "test": "verification/cancel-reply.mjs#seed",
+      "decision": "Cancellation and a competing fill each won once. A lost response left a warning on the exact order. After reload the correct owner saw the filled quantity, prices, fees and cancelled remainder without another send. Before dispatch, a lost cancel required a status read and new review while the separate paid deposit stayed recoverable. In two additional runs six delayed responses from before cancellation could not reopen either order."
+    },
+    "C-05": {
+      "scenario": "treasury",
+      "test": "verification/treasury.mjs#seed",
+      "decision": "The two isolated test ICP ledgers both assigned block 4. Lost responses and delayed duplicates yielded two simulated mints from two payments. Unrelated receipts could not clear the uncertain transfer. No spend was allowed until the exact paid receipt was observed. The customer reserve stayed at 100000000 atoms."
+    },
+    "R-02": {
+      "scenario": "deadline-race",
+      "test": "verification/deadline-race.mjs#seed",
+      "decision": "Independent five-ledger accounting and eight admission schedules retained every order hold and payment lock, including expired holds awaiting release. Seven releases were spent and replayed without a second credit. A mixed restart preserved the live bid and payment lock. Both withdrawal and cancellation orderings balanced to the atom. At simultaneous seat, transfer and book capacity, each of 16 owners received two confirmed payouts including the exact released hold less its ledger fee. Across six schedules for a full book, the bid and payout could never spend the same 10.01 ckUSDC. One bid needed cancellation and a fresh payout request. All six final payments delivered 10.009 ckUSDC each, even after replay."
+    },
+    "P-05": {
+      "scenario": "market-view",
+      "test": "verification/market-view.mjs#seed",
+      "decision": "After a failed read the desk discarded the book. A real cancellation changed the restored asks to three. Identical IDs appeared once, conflicting IDs stopped display and 11 equal-time fills stayed distinct. Three delayed results could not replace the chosen view. Quiet minutes produced no additional fills. Ledger histories stayed fixed."
+    },
+    "R-03": {
+      "scenario": "keep-fills",
+      "test": "verification/keep-fills.mjs#verify",
+      "decision": "Funded spot only. The paired receipts, quantities, order limits, fees and reserves reconciled across the four books and twelve cross routes. Both owners recovered fills 1 through 320 after KEEP. A retry, a conflicting key and a late cancellation left balances unchanged. The final fill exhausted the maker and appeared only beyond the previously pinned history. Payment callbacks are separate from synchronous spot settlement and have native replay tests."
+    },
+    "D-03": {
+      "scenario": "profile-view",
+      "test": "verification/profile-view.mjs#seed",
+      "decision": "The local desk copied the principal, retained the join date and ID through five changes, refreshed the avatar and recovered a lost reply. Stored recent markets took precedence, guest defaults worked, and switching accounts hid private data. The API, two KEEP steps and full draft capacity checks covered promotion, limits, expiry and unchanged custody. Later edits needed zero sends."
+    },
+    "D-21": {
+      "scenario": "direct-view",
+      "test": "verification/direct-view.mjs#seed",
+      "decision": "C4 direct swaps under the ledger-backed contract. All four books exercised partial and exact buys and sales, native fee floors, price limits, positive output minima, self-cross, lost replies and replay. Preview and review used the same projected wallet after a competing hold. An explicitly reauthorized partial sale sold 0.25 ICP and kept 0.75 free. Profiles and obligations survived v4 conversion. Paid and killed receipts survived compaction and v5 KEEP. Paired partial swaps, oracle staging and legacy order collars are separate requirements."
+    },
+    "J-04": {
+      "scenario": "paired-view",
+      "test": "verification/paired-view.mjs#seed",
+      "decision": "The local desk recovered lost replies for a partial settlement and a stale-depth refusal across reloads. Two tabs issued two intended pairs in total. Restored liquidity could not revive the refusal. Verified both original keys, all limits and owner isolation. A separate direct sale needed new consent. Exact paired orders kept their previous recovery path."
+    },
+    "T-08": {
+      "scenario": "paired-edges",
+      "test": "verification/paired-edges.mjs#seed",
+      "decision": "The funded exchange preserved 25 ckUSDC including a 20.02 hold. Exact settlement refused 199.9998 net against 200.20 debit. A partial pair minimized the source. Missing asks left both legs unchanged. A new review authorized a separate cash sale. Six independent trap points in a disposable build rolled back the full decision. Clean paid and killed controls ran on the reviewed Wasm."
+    },
+    "T-09": {
+      "scenario": "paired-swaps",
+      "test": "verification/paired-swaps.mjs#seed",
+      "decision": "Under C4 all twelve base-to-base directions exercised absolute and exact proportional minima, including missed boundaries on both sides of fee plateaus. A 0.2 ckSOL request at 95 and 10.50 missed the 9.5 ICP per ckSOL floor. A smaller feasible trade could not silently replace it. Wide-product cases were checked independently in native tests. Oracle-based staging and slippage anchors remain separate in D-07."
+    },
+    "P-01": {
+      "scenario": "price-quorum",
+      "test": "verification/price-quorum.mjs#seed",
+      "decision": "Twelve scripted local rounds on four markets included both original fanout vectors. Verified five qualifying survivors, all replies, three usable readings at timeout, two with no anchor, abandonment, and a late reply changing diagnostics only. A 320 and 1280 pixel view showed a 204 bps currency gap and missing-group fallback. The confirmed bid, withdrawal hold and five test ledger histories were unchanged."
+    },
+    "P-02": {
+      "scenario": "price-breaker",
+      "test": "verification/price-breaker.mjs#seed",
+      "decision": "The same installed exchange held the jump at 29 seconds, confirmed at 30 and 300 and restarted at 301. Older observations, an older dispatch and replayed anchor evidence did not advance a standing mark. The browser displayed the pending value apart from the standing mark. Epoch rotation and KEEP were exercised."
+    },
+    "P-04": {
+      "scenario": "price-breaker",
+      "test": "verification/price-breaker.mjs#seed",
+      "decision": "A scripted XRC publisher supplied scaled rates and pricing minutes. Failed, malformed, old and repeated reports could not refresh the retained anchor. A weak round accepted a 180 second anchor and rejected one at 181. Repeating the same future-dated pricing minute under a new sequence could not confirm a jump. Independent evidence did. A 301 bps warning did not veto a quality primary."
+    },
+    "J-08": {
+      "scenario": "stage-overlap",
+      "test": "verification/stage-overlap.mjs#seed",
+      "decision": "Chromium preserved the selection, caret, quantity and limit across a live depth change. Repeated Enter before confirmation sent nothing. Repeated confirmation staged one order. A second key was accepted before release. Both orders held their own funds and filled once. The existing limit-order case also checked queue priority."
+    },
+    "J-13": {
+      "scenario": "stage-races",
+      "test": "verification/stage-races.mjs#seed",
+      "decision": "Six five-second orders with primary and fallback prices encountered an active dispatch at second three. The venue refused cancellation. A turn at four seconds filled and a turn at the hard deadline could only refund. Cleanup at second nine preserved the original cutoff and never sold the held funds. The logout scenario separately preserved partial fills, did not extend the deadline and showed the held amount pending cleanup."
+    },
+    "T-06": {
+      "scenario": "stage-exits",
+      "test": "verification/stage-exits.mjs#seed",
+      "decision": "An owner cancellation one nanosecond before age three was refused and the request at equality succeeded. A later active dispatch stopped both cancellation methods. Both methods were tested one nanosecond before and at the 15 second deadline. Both commit orders between cancellation and eligible matching gave one terminal receipt and one release of the original hold. All five ledger histories were unchanged."
+    },
+    "P-03": {
+      "scenario": "stage-clock",
+      "test": "verification/stage-clock.mjs#seed",
+      "decision": "An order during an outstanding dispatch stayed held. A dispatch equal to acceptance also failed to qualify. A later dispatch qualified even when its fallback observation was older than placement. Rechecked 180-second freshness and strict expiry at settlement. Epoch rotation refunded the hold. The v7 to v8 upgrade added staging while retaining the price state. A second KEEP restored three private holds. One expired and the other two resolved once on a fresh publication. Five injected failures left all balances, receipts, maker depth and journal unchanged until retry."
+    },
+    "T-01": {
+      "scenario": "limit-trade",
+      "test": "verification/limit-trade.mjs#seed",
+      "decision": "Across eleven schedules a prior and an equal dispatch left the reserve intact. A later one bought a unit at the maker price 100 and kept 101.101 ckUSDC held. Both key-based cancellations, the public watermark, hard expiry and disconnect returned the remainder once. A later sale charged the maker rate. Eight directions checked priority and both policies. Two browser replies were lost. An upgrade and six trap controls preserved funds, archive links and replay. The new single-ID exit was checked in a separate set of 83 schedules, including both existing key methods. It returned only the current hold, preserved a colliding key, and recovered after a lost reply. A separate opt-in order with a prior mark of 10 filled one unit at 10.15 and held 10.2102 of a 24.024 reservation. The unchanged order ID and original key authorized one cancellation. On two full books the same pricing rule settled 127 and 124 eligible makers, preserving all 251 executions through compaction. T-03 remains partial for other maker and pool identities."
+    },
+    "R-10": {
+      "scenario": "keep-replacements",
+      "test": "verification/keep-replacements.mjs#verify",
+      "decision": "Busy admission left the key reusable. Changed and repeated KEEP retained each committed replacement decision. Legacy cancellations stayed unlinked. Chromium recovered a success and a refusal after reply loss. A matched local build pair changed the tick and both clients replayed original results. Direct cross-build KEEP was rejected before migration and left the original balances intact."
+    },
+    "J-10": {
+      "scenario": "desk",
+      "test": "verification/accessibility/events.mjs#seed",
+      "decision": "At 320 CSS pixels the keyboard reached market, side, price, quantity, fee review, submit and cancel. Chromium with forced colors retained visible receipts. Across three installations a private AT-SPI client rendered Resting and Cancelled once each via eSpeak NG. Warning expiry generated no live notification."
+    }
+  },
+  "stagesRollback": "404159b7b687c94fe6426757a3333996dddad55273ccea5a5ebcce37ccae8230",
+  "stageDecisionRollback": "5e35ff015b81445ae4fe6362a20505aca2f06202259f8b189e3a8fed5e640a0f",
+  "priceRollback": "cd7d6c3c76fdbf67a5d2ff358a34579c95142f9164aaff6a444c18443db27e7c",
+  "limitDecisionRollback": "1fd371b2d9a797b2713bee12068e3801976216733003037514cf2ed84f70463b",
+  "handleRollback": "3dac98383cd8635122ddda219b17da7b3da44837a577e353894e629d90149131",
+  "timeoutRollback": "cf87892b5fa6310fe25aecfbfdc7104248ea975c584d96c71177ba7bf7bede2e",
+  "sealRollback": "88711ecb2579bfc12cc21a1a3a72e779997c2a4cd9295bfeaa4604746665002b",
+  "poolRollback": "101fa1812ee502fcf818e52e06a86fe9bb38f7385dd3c49ce46550d90002d597",
+  "replacementRollback": "7350dd194dbbc21f2b1f12fcfa425eb6355963e91e273d72ead77e0be663673c",
+  "replacementRule": "23257c86af67d855625f2d030c40d14f257e17631ee5a2dc50c61a7b6b6a0d34",
+  "stagedReplacementRollback": "023818f6b3e3d96476425c2eafb5ec462571a53b0fc983478b52604b44777775",
+  "accessibility": "cd9eb278a3c30c9ad12492822b8c4465e1eb7c775c1e287755cf5db5f903e7d9",
+  "guardedReplacementRollback": "93dac61d3ae4514190e09f9f90dfc08ff2520d2e924d9c684583531792fc438a"
+}

@@ -1,0 +1,61 @@
+version = 1
+inputs = ["proof", "src", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "build.rs", "design", "test/retirement.mjs", "test/chunked.mjs", "test/rehearse.mjs", "test/package.json", "test/package-lock.json", "peers/ledger/idl.mjs", "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm"]
+
+[[claim]]
+id = "SafeRetirement"
+property = "Each retired-pool payment stays independent. The inventory rejects changed revisions and late staging is attributed to the original pool. A local page never authorizes clearance."
+assumptions = ["Two assets, one owner, one request per asset, one replacement pool, authoritative receipts. The controller reads two consecutive pages. Local history advances on every relevant book commit. Staging receipts are independent of local history."]
+
+[[check]]
+name = "retirement"
+kind = "model"
+claims = ["SafeRetirement"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Retirement.tla", "--tlc-jar", "{tlc}",
+           "--witness", "NeverInterrupted", "--witness", "NeverBoth", "--witness", "NeverReleased",
+           "--witness", "NeverStale", "--witness", "NeverLate", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-IgnoreVersion"
+kind = "control"
+claims = ["SafeRetirement"]
+violation = "SafeRetirement"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Retirement.tla", "--config", "proof/IgnoreVersion.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-ClearOnEmpty"
+kind = "control"
+claims = ["SafeRetirement"]
+violation = "SafeRetirement"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Retirement.tla", "--config", "proof/ClearOnEmpty.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "bad-UseCurrentPool"
+kind = "control"
+claims = ["SafeRetirement"]
+violation = "SafeRetirement"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/Retirement.tla", "--config", "proof/UseCurrentPool.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "native"
+kind = "custom"
+claims = ["SafeRetirement"]
+command = ["cargo", "test", "--locked", "--offline", "--lib", "book::retirement"]
+
+[[check]]
+name = "build"
+kind = "build"
+claims = ["SafeRetirement"]
+command = ["{cli}", "build", "--name", "rangeswap", "--locked", "--source-file", "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm", "--out-dir", "{out}"]
+
+[[check]]
+name = "installed"
+kind = "installed"
+claims = ["SafeRetirement"]
+command = ["{cli}", "test", "--artifact", "{run}/build/rangeswap.manifest.json", "--scenario", "test/retirement.mjs", "--pocket-ic", "{pocketic}", "--output", "{out}.json"]

@@ -1,0 +1,451 @@
+{
+  "captures": {
+    "run-c14-ordinary-e1JEleF7": {
+      "report.json": "2c87dd5f83675ca0796d48cc55d9b49b7e8ec1c80fc624fa50830cca38575aad",
+      "observations.json": "4c8c864f3a3d18ed25ea3dc2a7d97b88246310b6bea2dc7a5ca911687b56004d",
+      "run.log": "a88d8c59a269727eb3bcb73138d197bb95d443d2b1e7dffea5d881257c2727bd"
+    },
+    "run-c15-ordinary-vFU2mtfc": {
+      "report.json": "2c87dd5f83675ca0796d48cc55d9b49b7e8ec1c80fc624fa50830cca38575aad",
+      "observations.json": "f800bd68df8bc1fd181bd4cb5a0b6a2bcbf3a9833d825aee0f6e484c1d7136a3",
+      "run.log": "ebff8a2f58176dcc276f15bff16b54462c5c833e129edc0fc04c886d691d3388"
+    },
+    "run-c14-ordinary-6nol79q5": {
+      "report.json": "2c87dd5f83675ca0796d48cc55d9b49b7e8ec1c80fc624fa50830cca38575aad",
+      "observations.json": "caeb60556fc16c900847dc555093e6e29dffd4c7bfdbdae5a2fd3466ae117222",
+      "run.log": "54689ec33f55334dc2490aee7e86bf04a89c79c343003f98aa9d92cad36255bd"
+    },
+    "run-c15-ordinary-oas5nqua": {
+      "report.json": "2c87dd5f83675ca0796d48cc55d9b49b7e8ec1c80fc624fa50830cca38575aad",
+      "observations.json": "7e2578450169020369d0d7ea69881e151860bcddd229f1fe1b99394140eec63d",
+      "run.log": "ba29d5319da0369ceea63e39854a6d8380991a30d1e224686a84ffa583a9bd60"
+    },
+    "run-c14-trace-yy6lt3xx": {
+      "report.json": "2c87dd5f83675ca0796d48cc55d9b49b7e8ec1c80fc624fa50830cca38575aad",
+      "observations.json": "e7f148937fc93fa1bc35a5fe9b7cac720ea8039eae93429694bf0b6ddbf60622",
+      "run.log": "b128e965b87bb98ac4e48f9fb51e7ee50a2677bda549577c0fc2462c35d04f8c",
+      "summary.json": "2c806c4d327278be2bfb8d170f165e7347a49d01d7d8148708fcbb8ecada2506",
+      "trace.json.gz": "d06ca010a719184ce3fd899bcce5f3f9423897716e5587e41de42ba20cccb1b2"
+    },
+    "run-c15-trace-_xsawgdh": {
+      "report.json": "2c87dd5f83675ca0796d48cc55d9b49b7e8ec1c80fc624fa50830cca38575aad",
+      "observations.json": "65b1fefcca302db6a0101e8376f3ee224df989075ea94ec9e26c4e0fb8b89409",
+      "run.log": "1916a62ae9b31d260c32a55f191ceecd951785ccd607dff1a279e3735d516867",
+      "summary.json": "2517d37698959bd5ba4eb7e3751713e7a84e01bd0a181a4f23c5520bae30033a",
+      "trace.json.gz": "e3759c5ed5547f04779f303bc1873a75422dd4dc0c236fbf22e1d82aa862b6b9"
+    }
+  },
+  "view": "b2dbde88e61048e5e7227e58a74167f3a02525805809084078222cb2f84816c6",
+  "results": {
+    "c14": {
+      "collections": {
+        "calls": [
+          {
+            "kind": "accepted",
+            "first": 11479252,
+            "last": 12310242,
+            "meanCycles": 12283548.1,
+            "minCycles": 11479252,
+            "maxCycles": 12630184,
+            "n": 40,
+            "p50ms": 5.107,
+            "p95ms": 6.423,
+            "perSecond": 190.21
+          },
+          {
+            "kind": "early",
+            "first": 8312960,
+            "last": 8312960,
+            "meanCycles": 8312960,
+            "minCycles": 8312960,
+            "maxCycles": 8312960,
+            "n": 38,
+            "p50ms": 4.223,
+            "p95ms": 5.481,
+            "perSecond": 229.11
+          },
+          {
+            "kind": "empty",
+            "first": 8312960,
+            "last": 8312960,
+            "meanCycles": 8312960,
+            "minCycles": 8312960,
+            "maxCycles": 8312960,
+            "n": 40,
+            "p50ms": 3.994,
+            "p95ms": 5.001,
+            "perSecond": 208.77
+          }
+        ],
+        "priorDebits": [
+          12387402517,
+          12387422999,
+          12387422999,
+          12387422999,
+          12387443480,
+          12387402517,
+          12387422999,
+          12387422999,
+          12387422999,
+          12387422999,
+          12387422999,
+          12387422999,
+          12387443480,
+          12387402517,
+          12387422999,
+          12387422999,
+          12387422999,
+          12387422999
+        ]
+      },
+      "queries": [
+        {
+          "depth": 1,
+          "limit": 0,
+          "width": 1,
+          "pages": 2,
+          "requestBytes": 2,
+          "responseBytes": 183,
+          "maxReply": 94,
+          "n": 40,
+          "p50ms": 1.119,
+          "p95ms": 1.92,
+          "perSecond": 801.0
+        },
+        {
+          "depth": 1,
+          "limit": 0,
+          "width": 4,
+          "pages": 2,
+          "requestBytes": 2,
+          "responseBytes": 183,
+          "maxReply": 94,
+          "n": 40,
+          "p50ms": 3.095,
+          "p95ms": 12.906,
+          "perSecond": 482.9
+        },
+        {
+          "depth": 19,
+          "limit": 0,
+          "width": 1,
+          "pages": 2,
+          "requestBytes": 2,
+          "responseBytes": 183,
+          "maxReply": 94,
+          "n": 40,
+          "p50ms": 0.838,
+          "p95ms": 1.025,
+          "perSecond": 1166.87
+        },
+        {
+          "depth": 19,
+          "limit": 0,
+          "width": 4,
+          "pages": 2,
+          "requestBytes": 2,
+          "responseBytes": 183,
+          "maxReply": 94,
+          "n": 40,
+          "p50ms": 1.976,
+          "p95ms": 22.789,
+          "perSecond": 254.77
+        }
+      ],
+      "profile": {
+        "events": [
+          {
+            "method": "metadata",
+            "instructions": 594333,
+            "pageInstructions": 560000,
+            "limitedStacks": false,
+            "limitedOrigins": true
+          },
+          {
+            "method": "pool_terms",
+            "instructions": 596313,
+            "pageInstructions": 560000,
+            "limitedStacks": false,
+            "limitedOrigins": true
+          },
+          {
+            "method": "collect_protocol",
+            "instructions": 2888121,
+            "pageInstructions": 2320000,
+            "limitedStacks": true,
+            "limitedOrigins": true
+          }
+        ],
+        "cycles": 12310242,
+        "heapPages": 481,
+        "pageSizes": null
+      }
+    },
+    "c15": {
+      "collections": {
+        "calls": [
+          {
+            "kind": "accepted",
+            "first": 11480218,
+            "last": 12311138,
+            "meanCycles": 12284699.9,
+            "minCycles": 11480218,
+            "maxCycles": 12633708,
+            "n": 40,
+            "p50ms": 5.575,
+            "p95ms": 7.341,
+            "perSecond": 155.5
+          },
+          {
+            "kind": "early",
+            "first": 8312982,
+            "last": 8312982,
+            "meanCycles": 8312982,
+            "minCycles": 8312982,
+            "maxCycles": 8312982,
+            "n": 38,
+            "p50ms": 4.508,
+            "p95ms": 5.504,
+            "perSecond": 218.91
+          },
+          {
+            "kind": "empty",
+            "first": 8312982,
+            "last": 8312982,
+            "meanCycles": 8312982,
+            "minCycles": 8312982,
+            "maxCycles": 8312982,
+            "n": 40,
+            "p50ms": 4.2,
+            "p95ms": 5.137,
+            "perSecond": 202.04
+          }
+        ],
+        "priorDebits": [
+          12395809776,
+          12395830272,
+          12395830272,
+          12395830272,
+          12395850767,
+          12395809776,
+          12395830272,
+          12395830272,
+          12395830272,
+          12395830272,
+          12395830272,
+          12395830272,
+          12395850767,
+          12395809776,
+          12395830272,
+          12395830272,
+          12395830272,
+          12395830272
+        ]
+      },
+      "queries": [
+        {
+          "depth": 1,
+          "limit": 0,
+          "width": 1,
+          "pages": 1,
+          "requestBytes": 1,
+          "responseBytes": 85,
+          "maxReply": 85,
+          "n": 40,
+          "p50ms": 0.622,
+          "p95ms": 0.705,
+          "perSecond": 1581.01
+        },
+        {
+          "depth": 1,
+          "limit": 0,
+          "width": 4,
+          "pages": 1,
+          "requestBytes": 1,
+          "responseBytes": 85,
+          "maxReply": 85,
+          "n": 40,
+          "p50ms": 1.354,
+          "p95ms": 23.144,
+          "perSecond": 255.04
+        },
+        {
+          "depth": 1,
+          "limit": 1,
+          "width": 1,
+          "pages": 1,
+          "requestBytes": 3,
+          "responseBytes": 83,
+          "maxReply": 83,
+          "n": 40,
+          "p50ms": 0.62,
+          "p95ms": 0.73,
+          "perSecond": 1563.18
+        },
+        {
+          "depth": 1,
+          "limit": 1,
+          "width": 4,
+          "pages": 1,
+          "requestBytes": 3,
+          "responseBytes": 83,
+          "maxReply": 83,
+          "n": 40,
+          "p50ms": 1.596,
+          "p95ms": 23.28,
+          "perSecond": 232.78
+        },
+        {
+          "depth": 1,
+          "limit": 16,
+          "width": 1,
+          "pages": 1,
+          "requestBytes": 3,
+          "responseBytes": 83,
+          "maxReply": 83,
+          "n": 40,
+          "p50ms": 0.62,
+          "p95ms": 0.969,
+          "perSecond": 1457.59
+        },
+        {
+          "depth": 1,
+          "limit": 16,
+          "width": 4,
+          "pages": 1,
+          "requestBytes": 3,
+          "responseBytes": 83,
+          "maxReply": 83,
+          "n": 40,
+          "p50ms": 1.503,
+          "p95ms": 20.798,
+          "perSecond": 273.42
+        },
+        {
+          "depth": 19,
+          "limit": 0,
+          "width": 1,
+          "pages": 1,
+          "requestBytes": 1,
+          "responseBytes": 85,
+          "maxReply": 85,
+          "n": 40,
+          "p50ms": 0.47,
+          "p95ms": 0.747,
+          "perSecond": 1939.71
+        },
+        {
+          "depth": 19,
+          "limit": 0,
+          "width": 4,
+          "pages": 1,
+          "requestBytes": 1,
+          "responseBytes": 85,
+          "maxReply": 85,
+          "n": 40,
+          "p50ms": 1.005,
+          "p95ms": 22.815,
+          "perSecond": 228.66
+        },
+        {
+          "depth": 19,
+          "limit": 1,
+          "width": 1,
+          "pages": 19,
+          "requestBytes": 327,
+          "responseBytes": 1847,
+          "maxReply": 98,
+          "n": 40,
+          "p50ms": 9.434,
+          "p95ms": 13.107,
+          "perSecond": 102.4
+        },
+        {
+          "depth": 19,
+          "limit": 1,
+          "width": 4,
+          "pages": 19,
+          "requestBytes": 327,
+          "responseBytes": 1847,
+          "maxReply": 98,
+          "n": 40,
+          "p50ms": 24.542,
+          "p95ms": 35.424,
+          "perSecond": 122.75
+        },
+        {
+          "depth": 19,
+          "limit": 16,
+          "width": 1,
+          "pages": 2,
+          "requestBytes": 21,
+          "responseBytes": 385,
+          "maxReply": 278,
+          "n": 40,
+          "p50ms": 0.962,
+          "p95ms": 1.596,
+          "perSecond": 934.97
+        },
+        {
+          "depth": 19,
+          "limit": 16,
+          "width": 4,
+          "pages": 2,
+          "requestBytes": 21,
+          "responseBytes": 385,
+          "maxReply": 278,
+          "n": 40,
+          "p50ms": 12.021,
+          "p95ms": 23.454,
+          "perSecond": 198.54
+        }
+      ],
+      "profile": {
+        "events": [
+          {
+            "method": "token_amount_state",
+            "instructions": 415232,
+            "pageInstructions": 400000,
+            "limitedStacks": false,
+            "limitedOrigins": true
+          },
+          {
+            "method": "collect_protocol",
+            "instructions": 2888569,
+            "pageInstructions": 2320000,
+            "limitedStacks": true,
+            "limitedOrigins": true
+          },
+          {
+            "method": "claim_log",
+            "instructions": 632060,
+            "pageInstructions": 560000,
+            "limitedStacks": false,
+            "limitedOrigins": true
+          },
+          {
+            "method": "claim_log",
+            "instructions": 504489,
+            "pageInstructions": 480000,
+            "limitedStacks": false,
+            "limitedOrigins": true
+          }
+        ],
+        "cycles": 12311138,
+        "heapPages": 481,
+        "pageSizes": [
+          [
+            "claim_log",
+            3,
+            278
+          ],
+          [
+            "claim_log",
+            18,
+            119
+          ]
+        ]
+      }
+    }
+  }
+}

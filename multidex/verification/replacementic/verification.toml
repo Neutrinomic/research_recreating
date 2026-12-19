@@ -1,0 +1,34 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "ReplacementSafety"
+property = "After IC admission record the cancellation and placement outcomes together. A lost reply, KEEP, better funds or changed tick cannot repeat either decision. Both owners retain their pool return rights."
+assumptions = [
+  "Two seats and one instrument. One live uncrossed bid, one successor key per owner, one pool per owner and two payout locks. No fills, oracle, callback, market sweep or external calls.",
+  "Fixed installation, generation and authenticated identities. A complete legacy checkpoint plus a private Rechain suffix. KEEP is a successful upgrade or a rejected post hook, never a reset.",
+  "A vault return or bid cancellation has separate consent. Each explicit replay is a fresh IC envelope. The first owner sees trusted reads which may arrive late.",
+  "Bounded conditional safety. No eventual service, real memory layout, public deployment or implementation correspondence is claimed."
+]
+
+[[check]]
+name = "replacement"
+kind = "model"
+claims = ["ReplacementSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Replacement.tla",
+           "--witness", "NeverFunds", "--witness", "NeverTick", "--witness", "NeverExpired",
+           "--witness", "NeverPaused", "--witness", "NeverDeclined", "--witness", "NeverNewRule", "--witness", "NeverBusy",
+           "--witness", "NeverMaker", "--witness", "NeverStore", "--witness", "NeverTrap",
+           "--witness", "NeverBudget", "--witness", "NeverRollback", "--witness", "NeverStale",
+           "--witness", "NeverConflict", "--witness", "NeverCancel", "--witness", "NeverTail",
+           "--witness", "NeverLast", "--witness", "NeverOrphan", "--witness", "NeverLinked",
+           "--witness", "NeverOccupied", "--witness", "NeverRaceFailed", "--witness", "NeverRaceWon",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "replacement-trap"
+kind = "control"
+claims = ["ReplacementSafety"]
+violation = "ReplacementSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Replacement.tla",
+           "--config", "proof/Trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

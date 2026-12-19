@@ -1,0 +1,5 @@
+2021-05-06 19:17:10.000000031 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] create_canister(cycles_for_canister_creation=5000000000000)
+2021-05-06 19:17:10.000000033 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] create_canister() = Ok(CanisterIdRecord { canister_id: xgyck-y3777-77777-aaabq-cai })
+2021-05-06 19:17:10.000000033 UTC: [Canister xi2pc-dl777-77777-aaaaq-cai] [spawn] install_code()
+Official ICRC ledgers {"pool":"090aac036a70ccc0d0cf61ea27f2483a71b918f205bd9c2571302476d355451d","releases":[{"tag":"2026-03-09","sums":"4d0d9b3648e30672a3157ad47085f8c2ea2004a8087c89caae8f0137d1168104","ledger":"354dd6ecfdc72b5409805b31dea22c9db11df6e14095a5a68924eb63535e6d8a"},{"tag":"2026-02-02","sums":"4fd36cc254279fd3a24ce81bcefb3cf7781a0950ca071eb1ed727b7738797d01","ledger":"e2d266d3834cecda2a8be8e87ecc435ebffe1a3ae490cd4a807889967e35927f"}],"ledgerBlocks":[14,3],"heldAfterForeignReceipt":198}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/receipts/build11/seeded-official.json

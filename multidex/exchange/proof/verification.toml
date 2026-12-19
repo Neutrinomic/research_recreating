@@ -1,0 +1,711 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SchedulerSafety"
+property = "Independent live-call and unresolved-work budgets protect local payment completion. An active key cannot send again. A retry after explicit uncertainty preserves the dated request. A trap or delayed callback cannot duplicate a debit. Admitted exits and ready work take precedence over new trading and payments. Spot fills issue no ledger calls."
+assumptions = [
+  "Three prepared withdrawals, each for a distinct owner and ledger with the same numeric key, two physical send lanes, two unresolved slots, and nine remaining log records. Six records are reserved for recovery including three for confirmations.",
+  "One payment may return unknown, arrive late, trap during a callback or be reconciled by independently authenticated evidence. One explicit retry is possible within the original dated ledger window. Peer deduplication and evidence validity are assumed. Evidence reads are outside the payment call budget.",
+  "One independent spot fill and one resting-order cancellation. Strict local priority concerns already admitted work. The finite IC design is a proposed policy, not implementation or throughput evidence."
+]
+
+[[check]]
+name = "scheduler"
+kind = "model"
+claims = ["SchedulerSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--witness", "NeverBackpressure", "--witness", "NeverPendingCap", "--witness", "NeverPhysicalCap",
+           "--witness", "NeverBusy", "--witness", "NeverRetry", "--witness", "NeverTooLate", "--witness", "NeverLimit",
+           "--witness", "NeverExit", "--witness", "NeverSpot", "--witness", "NeverSendRollback",
+           "--witness", "NeverReplyRollback", "--witness", "NeverLate", "--witness", "NeverRecovery",
+           "--witness", "NeverTail", "--witness", "NeverFullReady",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-overload"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Over.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-logical-only"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Logical.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-active-retry"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-expired-retry"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Expired.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-redate"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Redate.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-release-unknown"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Release.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-late-write"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Late.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-trap-write"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-jump-queue"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Jump.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-peer-on-fill"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/External.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-spend-tail"
+kind = "control"
+claims = ["SchedulerSafety"]
+violation = "SchedulerSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Tail.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+
+[[claim]]
+id = "DrainsReady"
+property = "A finite backlog of admitted exits, delivered callbacks and enqueued confirmation work eventually drains, even when both payment slots are occupied."
+assumptions = [
+  "Weak fairness for the local Serve action. Each key has at most two attempts. One exit may be admitted. Every committed service turn removes an exit, consumes a callback or posts a queued confirmation.",
+  "A trapped callback may consume that callback yet leave the payment pending. No fairness is assumed for peer execution, evidence lookup, new admissions or the arrival of replies. There is no deadline or eventual payment guarantee."
+]
+
+[[check]]
+name = "scheduler-progress"
+kind = "model"
+claims = ["DrainsReady"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Progress.cfg", "--witness", "NeverAll",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scheduler-stall"
+kind = "control"
+claims = ["DrainsReady"]
+violation = "DrainsReady"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/scheduler/ExchangeScheduler.tla",
+           "--config", "proof/scheduler/Stall.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "PushSafety"
+property = "A reserved direct deposit can be credited exactly once from matching replicated payment evidence even after expiry, pause and exhaustion of ordinary rows. Credit and ledger-block consumption commit together. Historical fallback needs spare capacity. Each owner and asset retains a final exit row."
+assumptions = [
+  "Two owners use the same key on two separate ledgers. Alice prepares an ICRC-1 transfer before paying. Bob already transferred on a separate ledger without preparation. Each first block is zero. The wallet respects the send deadline. The ledger recognizes an exact duplicate.",
+  "An authenticated replicated ledger response binds the configured ledger, exact transaction fields and block index. Single-field mismatch probes and a pre-consumed block test the acceptance predicate independently of the current receipt cache.",
+  "Two ordinary rows, four final exit rows and seven remaining log positions. One exit row per owner and asset. No archival availability, live token, receipt reclamation, actual wallet implementation or completion guarantee."
+]
+
+[[check]]
+name = "prepared-push"
+kind = "model"
+claims = ["PushSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla",
+           "--witness", "NeverAfter", "--witness", "NeverBoth", "--witness", "NeverLateResponse",
+           "--witness", "NeverTooLate", "--witness", "NeverPrepareRetry", "--witness", "NeverConflict",
+           "--witness", "NeverZeroKey", "--witness", "NeverRetry", "--witness", "NeverUnsent",
+           "--witness", "NeverNoCancel", "--witness", "NeverDenied", "--witness", "NeverForeign",
+           "--witness", "NeverStale", "--witness", "NeverRepeated", "--witness", "NeverFallbackFull",
+           "--witness", "NeverExit", "--witness", "NeverRollback",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-permission"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/permission.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-cancel"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/cancel.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-send-at-expiry"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/latePay.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-stale"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/stale.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-fee"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/fee.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-spender"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/spender.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-date"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/date.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-block-reuse"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/reuse.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-claim-deadline"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/gate.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-claim-cap"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/full.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-fallback-cap"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/fallback.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-double-credit"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/double.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-delayed-reply"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/late.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-write-on-trap"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/trap.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "push-duplicate-exit"
+kind = "control"
+claims = ["PushSafety"]
+violation = "PushSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/push/PreparedPush.tla", "--config", "proof/push/repeatExit.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ExitRecoverySafety"
+property = "A transfer with an uncertain result stays unavailable until an exact block is queued and posted once or a complete absence proof ends at status 7. A queued confirmation bars retries. Absent payouts unlock principal plus fee once. Absent pulls never credit."
+assumptions = [
+  "One uncertain ICRC-1 payout or ICRC-2 pull of 100 raw units with fee 1 and at most one identical retry. The exchange closes further sends and starts scanning only strictly after creation plus 24 hours and five minutes.",
+  "A replicated icrc3_get_blocks request uses the same ordered exchange-to-ledger queue as payment calls. The pinned ledger commits payment and appends its block in the first message before any await. The ledger may still accept old requests regardless of exchange time.",
+  "Authenticated immutable blocks, a fixed exclusive high-water length, an archived two-block prefix, one block per scan step, one unrelated later append and one local Takt posting. No assumptions of delivery, ledger clock progress, ongoing traffic or eventual recovery."
+]
+
+[[check]]
+name = "exit-recovery"
+kind = "model"
+claims = ["ExitRecoverySafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--witness", "NeverPremature", "--witness", "NeverArchive", "--witness", "NeverGap",
+           "--witness", "NeverPartial", "--witness", "NeverPayout", "--witness", "NeverPull",
+           "--witness", "NeverReturn", "--witness", "NeverNoCredit", "--witness", "NeverLate",
+           "--witness", "NeverQueued", "--witness", "NeverTrap", "--witness", "NeverStale",
+           "--witness", "NeverDuplicate", "--witness", "NeverWrongPeer",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovery-early"
+kind = "control"
+claims = ["ExitRecoverySafety"]
+violation = "ExitRecoverySafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--config", "proof/recovery/early.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovery-unordered"
+kind = "control"
+claims = ["ExitRecoverySafety"]
+violation = "ExitRecoverySafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--config", "proof/recovery/noFence.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovery-gap"
+kind = "control"
+claims = ["ExitRecoverySafety"]
+violation = "ExitRecoverySafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--config", "proof/recovery/gap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovery-archive"
+kind = "control"
+claims = ["ExitRecoverySafety"]
+violation = "ExitRecoverySafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--config", "proof/recovery/archive.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovery-retry-queued"
+kind = "control"
+claims = ["ExitRecoverySafety"]
+violation = "ExitRecoverySafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--config", "proof/recovery/retry.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovery-double-post"
+kind = "control"
+claims = ["ExitRecoverySafety"]
+violation = "ExitRecoverySafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--config", "proof/recovery/double.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "recovery-repeat-release"
+kind = "control"
+claims = ["ExitRecoverySafety"]
+violation = "ExitRecoverySafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/recovery/ExitRecovery.tla",
+           "--config", "proof/recovery/repeat.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ExitRolloverSafety"
+property = "After ordinary slots fill, a dedicated withdrawal row can be reused only after a final result. Retirement preserves owner keys and confirmed ledger blocks, rejects delayed callbacks and keeps each owner's balance exact including fees."
+assumptions = [
+  "Two owners use the same numeric key on a fee-burning ledger. A second asset has two independent reserved holds. Alice can rotate once, Bob can settle independently. Their balances cover the complete principal and fee of each allowed payout.",
+  "One send per request. A negative result is either a definitive rejection of that single send or a complete authenticated absence proof with an ordering fence after the full acceptance window. ExitRecovery models the fence and retry separately.",
+  "Fresh history space is required for rotation. Missing space or an IC rollback preserves the old row. The model tests two consecutive withdrawals, retained keys, block zero and delayed replies. It assumes no pruning, no general availability and no live funds."
+]
+
+[[check]]
+name = "exit-rollover"
+kind = "model"
+claims = ["ExitRolloverSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla",
+           "--witness", "NeverTwice", "--witness", "NeverBoth", "--witness", "NeverRefused",
+           "--witness", "NeverCancelled", "--witness", "NeverAbsent", "--witness", "NeverBusy",
+           "--witness", "NeverReplay", "--witness", "NeverLate", "--witness", "NeverForeign",
+           "--witness", "NeverUnfenced", "--witness", "NeverFull", "--witness", "NeverRollback",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-missing-fee"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/fee.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-early-absence"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/early.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-unfenced-absence"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/unfenced.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-lost-key"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/forget.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-lost-block"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/block.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-foreign-slot"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/isolation.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-replace-unresolved"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/pending.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-trap"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/trap.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-full-history"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/capacity.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-old-key"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/replay.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-stale-callback"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/late.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "rollover-foreign-callback"
+kind = "control"
+claims = ["ExitRolloverSafety"]
+violation = "ExitRolloverSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/rollover/ExitRollover.tla", "--config", "proof/rollover/owner.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "ReserveSafety"
+property = "A current reserve audit pauses new risk only below liabilities less gross dispatched and unresolved payouts. A received exchange payout InsufficientFunds pauses immediately. Only the first definitive refusal unlocks a payout. Reconciliation and cancellation remain available."
+assumptions = [
+  "One fee-burning ICRC ledger and 100 atoms of local liability. One prepared payout of 20 plus 1 fee, a resting order holding 9 and one optional new spot hold of 1. One payout retry and one independent customer pull probe.",
+  "An authenticated operator reads one balance asynchronously. Exchange revisions advance on each relevant local change. One uncredited incoming transfer can offset a shortfall. Balance comparison alone establishes neither ownership nor payment attribution.",
+  "No controller resume in this slice. Unknown responses do not prove failure. A paid payout can reconcile by authenticated evidence. This finite design does not establish monitoring frequency, detection of all deficits or runtime correspondence."
+]
+
+[[check]]
+name = "reserve-audit"
+kind = "model"
+claims = ["ReserveSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla",
+           "--witness", "NeverPrepared", "--witness", "NeverPaidWaiting",
+           "--witness", "NeverPaidUnknown", "--witness", "NeverStale",
+           "--witness", "NeverFirst", "--witness", "NeverRetry", "--witness", "NeverCustomer",
+           "--witness", "NeverOffset", "--witness", "NeverStillPaused",
+           "--witness", "NeverCancel", "--witness", "NeverReconcile",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-deduct-prepared"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Prepared.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-omit-fee"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Net.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-omit-unknown"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Unknown.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-stale"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Stale.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-resume"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Resume.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-unlock"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Unlock.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-retry"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Retry.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-customer"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Customer.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reserve-new-risk"
+kind = "control"
+claims = ["ReserveSafety"]
+violation = "ReserveSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc",
+           "--model", "proof/deficit/ReserveAudit.tla", "--config", "proof/deficit/Risk.cfg",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[claim]]
+id = "DeskSafety"
+property = "Only a confirmed, fresh request for the active account and asset sends. A failed ledger balance read displays unavailable and blocks payment without inventing a zero. Status checks and spot cancellation preserve the unresolved withdrawal lock and never resend."
+assumptions = [
+  "One desk, two principals and two ledgers. Alice can leave for Bo or asset B and return under a later epoch. One delayed wallet read. The exchange snapshot can separately go stale.",
+  "One approval or payout of 20 plus 1 payout fee and a separate resting hold of 9. Review age classes 0, 40 and 90 seconds, with a candidate deadline at 40 or 100. A fresh review on the available second asset can follow a failed balance read.",
+  "The exchange remains reachable in the wallet outage. A submitted call may become unknown. One unresolved key blocks fresh payments across assets for that caller. No delivery, eventual recovery, multi-tab, browser storage or implementation claim."
+]
+
+[[check]]
+name = "desk-session"
+kind = "model"
+claims = ["DeskSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--witness", "NeverBack", "--witness", "NeverPrincipal", "--witness", "NeverAsset",
+           "--witness", "NeverEpoch", "--witness", "NeverStale", "--witness", "NeverExpiry",
+           "--witness", "NeverEarlier", "--witness", "NeverLocal", "--witness", "NeverSwitch",
+           "--witness", "NeverApproval", "--witness", "NeverPayment", "--witness", "NeverCancel",
+           "--witness", "NeverIndependent", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-invent-zero"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Zero.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-reuse-cache"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Cache.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-late-balance"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Late.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-scope"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Scope.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-expired"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Expired.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-stale"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-outage"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Outage.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-no-consent"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Automatic.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-unlock"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Unlock.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-resend"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Resend.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "desk-per-asset"
+kind = "control"
+claims = ["DeskSafety"]
+violation = "DeskSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/desk/Desk.tla",
+           "--config", "proof/desk/Token.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

@@ -1,0 +1,34 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id="SafeMonitor"
+property="Pending payments remain visible across holds and unknown replies. A queue sweep can schedule only unsent work."
+assumptions=["Three output legs across two ledgers. No fee retries. A genuine terminal ledger verdict is definitive."]
+
+[[check]]
+name="Good"
+kind="model"
+claims=["SafeMonitor"]
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Monitor.tla","--config","proof/Good.cfg","--tlc-jar","{tlc}","--witness","NeverMixed","--witness","NeverZero","--witness","NeverPaused","--out-dir","{out}"]
+
+[[check]]
+name="Drop"
+kind="control"
+claims=["SafeMonitor"]
+violation="SafeMonitor"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Monitor.tla","--config","proof/Drop.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Replay"
+kind="control"
+claims=["SafeMonitor"]
+violation="SafeMonitor"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Monitor.tla","--config","proof/Replay.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Pause"
+kind="control"
+claims=["SafeMonitor"]
+violation="SafeMonitor"
+command=["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Monitor.tla","--config","proof/Pause.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

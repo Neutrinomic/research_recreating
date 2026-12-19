@@ -1,0 +1,46 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "StageReplaceSafety"
+property = "Replacing a waiting limit preserves cancellation commitment, reserve and recovery capacity. A fresh successor waits behind the peer for a later same-epoch publication. Replays and KEEP preserve either decision."
+assumptions = [
+  "Two modeled wallet buys in one market with no opposing offers. Integer seconds through one ordinary deadline. All supplied price events are otherwise authenticated and admissible. No extended waits or fallback.",
+  "Trusted scheduler order and a separate pending-parent selector. No callbacks or competing wallet work except two fully funded pool returns. Unrelated slots are budgeted conservatively.",
+  "Single-page KEEP or post-hook rejection. This finite design does not establish fairness, eventual service or correspondence to a deployed program."
+]
+
+[[check]]
+name = "stage-replace"
+kind = "model"
+claims = ["StageReplaceSafety"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/StageReplace.tla",
+           "--witness", "NeverDeadline",
+           "--witness", "NeverParentDue",
+           "--witness", "NeverQueue",
+           "--witness", "NeverReleased",
+           "--witness", "NeverCancel",
+           "--witness", "NeverWon",
+           "--witness", "NeverBarrier",
+           "--witness", "NeverFlight",
+           "--witness", "NeverEarly",
+           "--witness", "NeverFresh",
+           "--witness", "NeverExpiry",
+           "--witness", "NeverFunds",
+           "--witness", "NeverConflict",
+           "--witness", "NeverOwner",
+           "--witness", "NeverTail",
+           "--witness", "NeverStore",
+           "--witness", "NeverTrap",
+           "--witness", "NeverBudget",
+           "--witness", "NeverMaker",
+           "--witness", "NeverRollback",
+           "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stage-replace-trap"
+kind = "control"
+claims = ["StageReplaceSafety"]
+violation = "StageReplaceSafety"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/StageReplace.tla",
+           "--config", "proof/Trap.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

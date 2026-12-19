@@ -1,0 +1,21 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at Module.seed (file:///srv/shared/exptemp_icpswap/rangeswap/services/receipts/build11/activated-official.mjs:131:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///srv/shared/exptemp_icpswap/rangeswap/services/receipts/build11/[eval1]:287:17 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+cdk-rsx: local fresh-install test exited with exit status: 1

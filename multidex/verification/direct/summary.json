@@ -1,0 +1,180 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "DirectSafety",
+  "runner": "d7c9f3e00abe3a8b6417e41587c76090dac84030271f0cbcbb23c2c0061e76db",
+  "model": {
+    "config": "7c110dfc109c7a68feb42ecd147193cc7798aa617ef4a84e4402821f28ea0794",
+    "distinctStates": 139,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverWalk",
+      "NeverFull",
+      "NeverDepth",
+      "NeverShort",
+      "NeverSell",
+      "NeverSellThin",
+      "NeverFloor",
+      "NeverCap",
+      "NeverDust",
+      "NeverEmpty",
+      "NeverMinimum",
+      "NeverNet",
+      "NeverFunds",
+      "NeverZero",
+      "NeverLost",
+      "NeverRetry",
+      "NeverConflict",
+      "NeverRollback",
+      "NeverRecovery",
+      "NeverPartial",
+      "NeverPartialFloor",
+      "NeverPartialMin",
+      "NeverPartialFunds",
+      "NeverCapAt",
+      "NeverFloorAt",
+      "NeverSelfBuy",
+      "NeverSelfSale",
+      "NeverExpiry",
+      "NeverCutoffReplay",
+      "NeverCutoffTrap",
+      "NeverMode",
+      "NeverSpent",
+      "NeverOneLeft"
+    ],
+    "modules": {
+      "Direct": "a3a86e5d2a8b70ff461a6a22884413a54e5172424a0a3591a9ce4d34ad5da4e8",
+      "ICClock": "1400ec8010e91107c1378329c50d90fc2f5e7ac74e982685009eeb856a52c2e6",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "ceil": {
+      "config": "ce476b3d154a1a533a5664d077cc97c233d8e6c735e172547fec4b5aea17cb5d",
+      "refuted": "DirectSafety"
+    },
+    "gross": {
+      "config": "fb2f783554573b189becd8a798cabe62fd6158cb3118197f5d6714e146f22c10",
+      "refuted": "DirectSafety"
+    },
+    "fifo": {
+      "config": "47f69fc2b2a6c1517469946b450ccd519c28e9ec85c95b39224dbf1bf021902e",
+      "refuted": "DirectSafety"
+    },
+    "priority": {
+      "config": "6ee2291a2352e66448b12fdd527561f9228e495952a030773f1bece45530cc48",
+      "refuted": "DirectSafety"
+    },
+    "atLimit": {
+      "config": "bd160e9fbe9341bc41d51dd155b19373b1bf619869eef04e2e2da7016ed311a6",
+      "refuted": "DirectSafety"
+    },
+    "strict": {
+      "config": "a33ca6d0198b18b02cd1a52f4e8f5a3587714e7b507ad3e3d7f9d7429bbea87d",
+      "refuted": "DirectSafety"
+    },
+    "reset": {
+      "config": "1d2590532c69f3984b2b815de65c66dfd753dc22cfeccd4175efacd34c52c6c7",
+      "refuted": "DirectSafety"
+    },
+    "aggregate": {
+      "config": "41f5da78b59d13b87facdea8be0b9bd6369be47ef3097f26b2f1b96f9e3c50b8",
+      "refuted": "DirectSafety"
+    },
+    "limit": {
+      "config": "1989dd8902c22da3c4ce5ad3585935e597c80610fe93c99a62cb48167b5921e1",
+      "refuted": "DirectSafety"
+    },
+    "self": {
+      "config": "2bc9973e0f33b17209366324b6bb5aed2d247061fe823ee858829b2b018f255c",
+      "refuted": "DirectSafety"
+    },
+    "dust": {
+      "config": "43584dd36654bdaabc4afba2fe246dc77dd3e38d39867f80f1e43e2ab8eea1c5",
+      "refuted": "DirectSafety"
+    },
+    "reuse": {
+      "config": "7b924c8f65e1a9fcc1f52797145a666a8e282565e3ae1b2e4c7c219f33748198",
+      "refuted": "DirectSafety"
+    },
+    "capSize": {
+      "config": "7ffc791fc8286f67c83faa0ccc2a4e4c430cd7a34a7fef66da43a276475d7c7e",
+      "refuted": "DirectSafety"
+    },
+    "grossMin": {
+      "config": "9b97cc89d229c10b9aeccc48c62329b76be4772b3ac99fafb84e37f85ee5ca22",
+      "refuted": "DirectSafety"
+    },
+    "minimum": {
+      "config": "1ec7462b8899fbc5d16b817d30c28c4c420d533d1f2f6e7e65bd5281550345b1",
+      "refuted": "DirectSafety"
+    },
+    "forceFull": {
+      "config": "43e8333ad05fd84bc3becb002a76c449a1cd1d2cada2f1d3cf088859048a43fd",
+      "refuted": "DirectSafety"
+    },
+    "partial": {
+      "config": "4154e805a78259fe483fa35e0157ad558850e8e596d0db53c1bdf47349071c7a",
+      "refuted": "DirectSafety"
+    },
+    "debitAll": {
+      "config": "4cb13109c31cfba9cf65ecd10853c7bb9d03f85b166dcef55c651f6ab67b4c41",
+      "refuted": "DirectSafety"
+    },
+    "leak": {
+      "config": "2352b1b64d660aecf18a0fcfa33b48361d0bb86c0f95749b61f4b6f812d1f209",
+      "refuted": "DirectSafety"
+    },
+    "call": {
+      "config": "35cbd9913b8de91c91cf7a0ede47cfb21dd970971bd7759e5548b7268fed81fb",
+      "refuted": "DirectSafety"
+    },
+    "expiryFirst": {
+      "config": "bef567a906d029c93039111091d5aaa079e64136377b1d5740ab697142631ab2",
+      "refuted": "DirectSafety"
+    },
+    "repeat": {
+      "config": "3248aa45a79377c109930e303938d231a6f8a02cea84fe9ef0d961b250da44fc",
+      "refuted": "DirectSafety"
+    },
+    "terms": {
+      "config": "ab8052024ffe48cf171acc542f3ebdb216ecfa076a394943202ce60e34bba839",
+      "refuted": "DirectSafety"
+    },
+    "deadline": {
+      "config": "51914babb25d5b2cbf282bb6e685fac804362c8669943d6e61b06f59fb0871d5",
+      "refuted": "DirectSafety"
+    },
+    "zero": {
+      "config": "a2065577a4426532cf5fdb2a103f786181de1f893a8cc80f3ec64859c164c39e",
+      "refuted": "DirectSafety"
+    },
+    "reserve": {
+      "config": "e810dc88eca88f1e05db4031d5e832db4dbdbf611f12a810983d5475c8528f86",
+      "refuted": "DirectSafety"
+    },
+    "useHold": {
+      "config": "4d2511431683ee73a27567223568eba702b7b9dcfb25350f2be27c1925b38bb6",
+      "refuted": "DirectSafety"
+    },
+    "trap": {
+      "config": "ba40dc3a5d5bc52e995b584fca496cd966bbca49877733f2bfab7b98f090e786",
+      "refuted": "DirectSafety"
+    },
+    "stale": {
+      "config": "5a9e4bfba7e5a389ce954679dff398e5d1c5a0680700b66cd8f6bfd10b0743ba",
+      "refuted": "DirectSafety"
+    },
+    "pastBudget": {
+      "config": "3e239c917a4fc602d8298c3803fd594943a565d717024a70dbaed7c70f921b8f",
+      "refuted": "DirectSafety"
+    },
+    "earlyDust": {
+      "config": "d8487e6e3d490fcdca6594c1b8e3e1c1c71cae262744152691307d13d651a1c8",
+      "refuted": "DirectSafety"
+    }
+  }
+}

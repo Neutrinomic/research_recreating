@@ -1,0 +1,41 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id="Bounded"
+property="Keep the old fee for an unavailable ledger, preserve signed payments, reject stale samples and collect only when an exit remains."
+assumptions=["One successful collection per accrual, independent ledger reads, two revisions, one reserved payment. Limit marks a full general admission table. Cap marks exhausted receiver exit capacity."]
+
+[[check]]
+name="ServiceLimits"
+claims=["Bounded"]
+kind="model"
+command=["{cli}","model","check","--target","ic","--model","proof/ServiceLimits.tla","--config","proof/ServiceLimits.cfg","--tlc-jar","{tlc}","--out-dir","{out}","--witness","NeverLeft","--witness","NeverRight","--witness","NeverFull"]
+
+[[check]]
+name="Stale"
+claims=["Bounded"]
+kind="control"
+violation="Bounded"
+command=["{cli}","model","check","--target","ic","--model","proof/ServiceLimits.tla","--config","proof/Stale.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Fallback"
+claims=["Bounded"]
+kind="control"
+violation="Bounded"
+command=["{cli}","model","check","--target","ic","--model","proof/ServiceLimits.tla","--config","proof/Fallback.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="Reprice"
+claims=["Bounded"]
+kind="control"
+violation="Bounded"
+command=["{cli}","model","check","--target","ic","--model","proof/ServiceLimits.tla","--config","proof/Reprice.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name="NoExit"
+claims=["Bounded"]
+kind="control"
+violation="Bounded"
+command=["{cli}","model","check","--target","ic","--model","proof/ServiceLimits.tla","--config","proof/NoExit.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

@@ -1,0 +1,21 @@
+[package]
+name = "fees"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cdk-rsx = "=0.1.5"
+cdk-rsx-engine-nyxus = "=0.1.5"
+cdk-rsx-memory-abi = "=0.1.5"
+cdk-rsx-store = "=0.1.5"
+cdk-rsx-timers = "=0.1.5"
+serde = { version = "1", features = ["derive"] }
+candid = { version = "=0.10.42", default-features = false, features = ["bignum"] }
+num-bigint = "=0.4.8"
+num-traits = "0.2"

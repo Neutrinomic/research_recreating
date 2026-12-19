@@ -1,0 +1,34 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "SameDecision"
+property = "Each detailed endpoint preserves the legacy result, the number of admitted requests and the caller watermark. Refusal details distinguish stale fees, expired requests and amounts at or below the fee."
+assumptions = ["One caller and one atomic local admission. Four request histories. At most one invalid field. Pool policy, funds and capacity permit new requests. The installed scenario also checks malformed input and competing invalid fields."]
+
+[[check]]
+name = "Good"
+kind = "model"
+claims = ["SameDecision"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Explain.tla", "--config", "proof/Good.cfg", "--tlc-jar", "{tlc}", "--witness","NeverReplay", "--witness", "NeverAccepted", "--witness", "NeverExpired", "--witness", "NeverStale", "--witness", "NeverFeeBound", "--out-dir", "{out}"]
+
+[[check]]
+name = "Early"
+kind = "control"
+claims = ["SameDecision"]
+violation = "SameDecision"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Explain.tla", "--config", "proof/Early.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Replay"
+kind = "control"
+claims = ["SameDecision"]
+violation = "SameDecision"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Explain.tla", "--config", "proof/Replay.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "Conflate"
+kind = "control"
+claims = ["SameDecision"]
+violation = "SameDecision"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Explain.tla", "--config", "proof/Conflate.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]

@@ -1,0 +1,91 @@
+version = 1
+inputs = ["proof", "client.mjs", "client.test.mjs", "scenario.mjs"]
+
+[[claim]]
+id = "SafeCreatorCapacity"
+property = "V2 review uses no receipt scan, requires both extensions, matching snapshot heights and fresh approval. A final ID can fund only a protected full exit or a return. Reconciliation may proceed without a fresh ID."
+assumptions = ["Finite abstraction of the capacity checks with one owner, one matching right, up to three ordinary admissions, two protected attempts and six IDs. Legacy success represents an already validated V1 command. The bound descriptor and registry are trusted. A stale snapshot represents a relevant change observed before final dispatch. Does not guarantee progress, authenticity of remote queries or prevent new concurrent changes after checks."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["SafeCreatorCapacity"]
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorCapacity.tla", "--config", "proof/good.cfg", "--tlc-jar", "{tlc}", "--witness", "NeverLegacy", "--witness", "NeverIssue", "--witness", "NeverExit", "--witness", "NeverRecover", "--witness", "NeverReject", "--out-dir", "{out}"]
+
+[[check]]
+name = "downgrade"
+kind = "control"
+claims = ["SafeCreatorCapacity"]
+violation = "SafeCreatorCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorCapacity.tla", "--config", "proof/downgrade.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "stale"
+kind = "control"
+claims = ["SafeCreatorCapacity"]
+violation = "SafeCreatorCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorCapacity.tla", "--config", "proof/stale.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "tail"
+kind = "control"
+claims = ["SafeCreatorCapacity"]
+violation = "SafeCreatorCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorCapacity.tla", "--config", "proof/tail.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "epochs"
+kind = "control"
+claims = ["SafeCreatorCapacity"]
+violation = "SafeCreatorCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorCapacity.tla", "--config", "proof/epochs.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "scan"
+kind = "control"
+claims = ["SafeCreatorCapacity"]
+violation = "SafeCreatorCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorCapacity.tla", "--config", "proof/scan.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "reuse"
+kind = "control"
+claims = ["SafeCreatorCapacity"]
+violation = "SafeCreatorCapacity"
+command = ["{cli}", "model", "check", "--target", "ic", "--standard", "icrc", "--model", "proof/CreatorCapacity.tla", "--config", "proof/reuse.cfg", "--tlc-jar", "{tlc}", "--out-dir", "{out}"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["SafeCreatorCapacity"]
+command = ["node", "proof/pins.mjs"]
+
+[[check]]
+name = "client"
+kind = "custom"
+claims = ["SafeCreatorCapacity"]
+command = ["node", "--test", "client.test.mjs", "../client.test.mjs"]
+
+[[check]]
+name = "legacy"
+kind = "custom"
+claims = ["SafeCreatorCapacity"]
+command = ["{cli}", "test", "--artifact", "../../../target/registry-growth/integrated/legacy/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "candidate"
+kind = "custom"
+claims = ["SafeCreatorCapacity"]
+command = ["{cli}", "test", "--artifact", "../../../target/registry-growth/integrated/candidate/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "oldimage"
+kind = "custom"
+claims = ["SafeCreatorCapacity"]
+command = ["{cli}", "test", "--artifact", "../../../target/reg11/qualified1/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]
+
+[[check]]
+name = "newimage"
+kind = "custom"
+claims = ["SafeCreatorCapacity"]
+command = ["{cli}", "test", "--artifact", "../../../target/registry-growth/integrated/qualified1/build/registry.manifest.json", "--scenario", "scenario.mjs", "--output", "{out}.json"]

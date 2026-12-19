@@ -1,0 +1,112 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "TabsSafety",
+  "standard": "icrc",
+  "runner": "6ba77f68a915981f5253fb01891fdc5d592264838b3a17b91991203706fcffa0",
+  "model": {
+    "config": "c2ba995a29392975b2fb0e62c0c9034dd4456a1c8dcdd20e3ce92ab42c3a1956",
+    "distinctStates": 1090,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverPullFirst",
+      "NeverOrderFirst",
+      "NeverCompete",
+      "NeverSaved",
+      "NeverFailed",
+      "NeverSender",
+      "NeverPeer",
+      "NeverBob",
+      "NeverLostApproval",
+      "NeverPaid",
+      "NeverReceipt",
+      "NeverRecover",
+      "NeverOldReply",
+      "NeverOldStatus",
+      "NeverDelayedReceipt",
+      "NeverDirect"
+    ],
+    "modules": {
+      "Tabs": "361211f16daa94300d180133e4fd9d4c3ec74e9f959c7a4a8994e97b963cbabd",
+      "ICRCLedger": "d49bc9dcaf26b6b8de81e19e82ab838f450bc1fbe44d44abf9ebae5a2a0c8195",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "cached": {
+      "config": "4506b9b70210584fdb613942fe45de93a710b3119e55cae27aca3f504b38db21",
+      "refuted": "TabsSafety"
+    },
+    "marketLock": {
+      "config": "f133df1f65780ce9edcc4c738de8ac799e155fd985bf6335bece3a0fd2fd387f",
+      "refuted": "TabsSafety"
+    },
+    "storage": {
+      "config": "486cc8739053f81ba67c64d1c4d773460a30943018064e9c88441dd01b9967b1",
+      "refuted": "TabsSafety"
+    },
+    "terms": {
+      "config": "e8b31f4bcf6e50c99a04cd6be5da5f673b872489f9a624429781ee8b8190daf0",
+      "refuted": "TabsSafety"
+    },
+    "discard": {
+      "config": "bc6ed2e043496940a0732aa01bc46eb2a3e9c9580e9f6e2e18c79be43b32c0b3",
+      "refuted": "TabsSafety"
+    },
+    "redirect": {
+      "config": "6af5e7a15cfaeacbf78bef5a9d9bcd08ab9d4a842afbe4e2ebd765de2054f6b9",
+      "refuted": "TabsSafety"
+    },
+    "spender": {
+      "config": "d3d3a53f7912c52092decd29d3c53b432ba29bf0d96fc9c18dc474a3c492f3e5",
+      "refuted": "TabsSafety"
+    },
+    "blind": {
+      "config": "f285b321be24a565e4fe77e138706f2ff9d295d7d7459456d29d350c80870352",
+      "refuted": "TabsSafety"
+    },
+    "unpaid": {
+      "config": "01db56e065a4e329d8463edcf06e6d9748013275d7d4111fc3beeca4b16f1550",
+      "refuted": "TabsSafety"
+    },
+    "loss": {
+      "config": "0fb3238928e9b076e9d9106d1594ac01b106957b3853ec08aa5510553e6af2cf",
+      "refuted": "TabsSafety"
+    },
+    "aba": {
+      "config": "ac7d87b5cbdc851d48e9225bdfb65b22abc718c5e4a5e3c32c7041e5c36d221b",
+      "refuted": "TabsSafety"
+    },
+    "stale": {
+      "config": "c6d6f11a4cc66910bd235101b2e15ee54c10412251f9468c2b5fb4adb6bc0bd2",
+      "refuted": "TabsSafety"
+    },
+    "foreign": {
+      "config": "8168a9f8f2e7e4eb24ddb6ec1b8dc51d1b69922cd266d98a9c17af5e9539a9a3",
+      "refuted": "TabsSafety"
+    },
+    "early": {
+      "config": "26b060a27db45b3a258542f59116fc4239497090dd0ef99589aac7d10786d92e",
+      "refuted": "TabsSafety"
+    },
+    "other": {
+      "config": "226861455db3d5cb9b34f922a98e96ccfacf5c8fe1c431f825e29dab9731c967",
+      "refuted": "TabsSafety"
+    },
+    "market": {
+      "config": "8226fbbbe5d86b170393f13a48f5f7546f9da95cc7c010bd81612378f54706e9",
+      "refuted": "TabsSafety"
+    },
+    "repeat": {
+      "config": "89c39dbca3335f257e166d383c6e3702a09f7bae5810fca9bb16e6b6886510d3",
+      "refuted": "TabsSafety"
+    },
+    "readOther": {
+      "config": "347577f97a0bf36fd22ab03484640522af014a1d15761debd9a31b9c30a77021",
+      "refuted": "TabsSafety"
+    }
+  }
+}

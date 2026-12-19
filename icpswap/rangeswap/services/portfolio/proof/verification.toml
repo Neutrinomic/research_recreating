@@ -1,0 +1,59 @@
+version = 1
+inputs = ["proof","reader.mjs","reader.test.mjs","test/portfolio.mjs","test/holdings.mjs"]
+
+[[claim]]
+id = "CompletePortfolio"
+property = "Only publish a complete owner scan of active, retiring and retired phases across matching registry revisions. A failed page, cancelled caller or changed membership invalidates the combined result."
+assumptions = ["One change of registry version, four abstract page slots including an empty page with a continuation, one caller, fixed ownership, trusted responses and monotonic registry updates. Separate pool observations are not synchronized. Cancellation is terminal."]
+
+[[check]]
+name = "good"
+kind = "model"
+claims = ["CompletePortfolio"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Portfolio.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--witness", "NeverFull", "--witness", "NeverNew", "--witness", "NeverMoved", "--witness", "NeverFailed", "--witness", "NeverRevoked"]
+
+[[check]]
+name = "empty"
+kind = "control"
+claims = ["CompletePortfolio"]
+violation = "CompletePortfolio"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Portfolio.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/empty.cfg"]
+
+[[check]]
+name = "drift"
+kind = "control"
+claims = ["CompletePortfolio"]
+violation = "CompletePortfolio"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Portfolio.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/drift.cfg"]
+
+[[check]]
+name = "failure"
+kind = "control"
+claims = ["CompletePortfolio"]
+violation = "CompletePortfolio"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Portfolio.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/failure.cfg"]
+
+[[check]]
+name = "owner"
+kind = "control"
+claims = ["CompletePortfolio"]
+violation = "CompletePortfolio"
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Portfolio.tla", "--tlc-jar", "{tlc}", "--out-dir", "{out}", "--config", "proof/owner.cfg"]
+
+[[check]]
+name = "pins"
+kind = "custom"
+claims = ["CompletePortfolio"]
+command = ["sha256sum","-c","proof/pins.sha256"]
+
+[[check]]
+name = "reader"
+kind = "custom"
+claims = ["CompletePortfolio"]
+command = ["node","--test","reader.test.mjs"]
+
+[[check]]
+name = "portfolio"
+kind = "custom"
+claims = ["CompletePortfolio"]
+command = ["{cli}","test","--artifact","../../target/index/catalog-growth-v1/build/catalog.manifest.json","--scenario","test/portfolio.mjs","--output","{out}.json"]

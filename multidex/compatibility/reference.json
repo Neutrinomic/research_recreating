@@ -1,0 +1,44 @@
+{
+  "upstream": "087d668bfece20ccdc0646e284c55848b8d407ec",
+  "environments": {
+    "play": [
+      "Market discovery, profile regeneration and caller-specific preferences",
+      "Unverified deposit refusal preserves every balance and allowance"
+    ],
+    "dev": [
+      "Market discovery, profile regeneration and caller-specific preferences",
+      "Unverified deposit refusal preserves every balance and allowance",
+      "Binding, staged Bridge credits, lifetime cap, registration and repeat claim",
+      "Private staging and no release on a pre-placement price",
+      "Partial fill, exact split fees and cancellation through the original receipt",
+      "Leaderboard net performance and simulated withdrawal without allowance reset",
+      "Expiry, post-only bulk limits, replacement and market-wide cancellation",
+      "Cross swap waits for both markets and reports partial size on thin depth",
+      "Funded pool remains withdrawable after a refused entry",
+      "Direct swap quote, hold, release and history reconciliation",
+      "Sealed LP mint and half redemption with the 40 bp exit fee",
+      "Financed long, market close, automatic debt repayment and pool withdrawal",
+      "Insurance initial floor, cooldown and full redemption",
+      "Archive shipping, caller history, head consistency and archive-reported chain check",
+      "Same-Wasm upgrades preserve profile, funds, claim watermark and archive index",
+      "Armed dead-man timer removes a resting wallet order",
+      "Passive holders score zero after a mark move and retain rank outside the top 50"
+    ]
+  },
+  "partialFillE8": {
+    "held": "20220200000",
+    "buyerCash": "14990000000",
+    "buyerSol": "100000000",
+    "sellerCash": "9995000000",
+    "sellerSol": "0",
+    "vault": "7500000",
+    "treasury": "7500000"
+  },
+  "upstreamCrossSwapE8": {
+    "fromEth": "20000000",
+    "toIcp": "199800199",
+    "priorCash": "2500000000",
+    "finalCash": "2498000009"
+  },
+  "archiveEvents": 26
+}

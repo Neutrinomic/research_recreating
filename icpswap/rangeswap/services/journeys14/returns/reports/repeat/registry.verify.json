@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "identity": "3719e18494b6967cd5c64ea6a668e63c9f2ebeadb3afe8c0235fb6f5df7b2932",
+    "raw": "3719e18494b6967cd5c64ea6a668e63c9f2ebeadb3afe8c0235fb6f5df7b2932",
+    "scope": "compiler/wasm64-unknown-unknown"
+  },
+  "manifest": "/srv/shared/exptemp_icpswap/rangeswap/target/reg14-strict/final/build/registry.manifest.json",
+  "wasm_sha256": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf"
+}

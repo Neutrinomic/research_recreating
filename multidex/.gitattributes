@@ -1,0 +1,19 @@
+# The published build and verification records pin source bytes.
+* text=auto eol=lf
+*.gz binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.pdf binary
+
+# Historical verification inputs are compared byte for byte with recorded
+# digests. Preserve their existing final blank lines and the space in the v14
+# plan. Retire each exception when the corresponding evidence is regenerated.
+SAFETY_AND_FAIRNESS.md -text whitespace=-blank-at-eof
+info/RSX-COMPARISON.md -text whitespace=-blank-at-eof
+verification/accessibility/check.py -text whitespace=-blank-at-eof
+verification/accessibility/events.mjs -text whitespace=-blank-at-eof
+verification/closure-trap.mjs -text whitespace=-blank-at-eof
+verification/priceadmission/model/native_units.py -text whitespace=-blank-at-eof
+verification/timeoutpolicy/TimeoutPolicy.tla -text whitespace=-blank-at-eof
+verification/guard/PLAN.md -text whitespace=-blank-at-eol

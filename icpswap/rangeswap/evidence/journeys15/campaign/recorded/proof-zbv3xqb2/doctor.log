@@ -1,0 +1,6 @@
+ok Python
+ok Java
+ok TLC /tmp/tlc.jar
+observations: review the custom command's dependencies separately.
+installed: review the custom command's dependencies separately.
+Checked SDK prerequisites only. No application commands were run.

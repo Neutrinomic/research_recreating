@@ -1,0 +1,55 @@
+version = 1
+inputs = ["proof", "inputs.json", "retention.mjs", "retention.test.mjs", "rehearse.mjs", "audit.mjs"]
+
+
+[[claim]]
+id = "SafeViews"
+property = "Only a current authorized review may hide the exact terminal selection. Held and active work stay visible and locked. Each hidden item retains its audit receipt."
+assumptions = ["One task with one failure and retry, two independent views, a revocation and one concurrent journal revision. Local trusted identity and policy, a serialized writer, and atomic receipt publication."]
+
+[[check]]
+name = "views"
+kind = "model"
+claims = ["SafeViews"]
+command = ["{cli}", "model", "check", "--target", "ic", "--model", "proof/Views.tla", "--tlc-jar", "{tlc}", "--witness","NeverHistory", "--witness","NeverSettled", "--witness","NeverCleared", "--witness","NeverHeld", "--witness","NeverRevoked", "--witness","NeverStale","--out-dir","{out}"]
+
+[[check]]
+name = "HideHeld"
+kind = "control"
+claims = ["SafeViews"]
+violation = "SafeViews"
+command = ["{cli}", "model", "check", "--target", "ic", "--model","proof/Views.tla", "--config","proof/HideHeld.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "SwapSelection"
+kind = "control"
+claims = ["SafeViews"]
+violation = "SafeViews"
+command = ["{cli}", "model", "check", "--target", "ic", "--model","proof/Views.tla", "--config","proof/SwapSelection.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "IgnoreChange"
+kind = "control"
+claims = ["SafeViews"]
+violation = "SafeViews"
+command = ["{cli}", "model", "check", "--target", "ic", "--model","proof/Views.tla", "--config","proof/IgnoreChange.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "IgnoreRevocation"
+kind = "control"
+claims = ["SafeViews"]
+violation = "SafeViews"
+command = ["{cli}", "model", "check", "--target", "ic", "--model","proof/Views.tla", "--config","proof/IgnoreRevocation.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "ForgetAudit"
+kind = "control"
+claims = ["SafeViews"]
+violation = "SafeViews"
+command = ["{cli}", "model", "check", "--target", "ic", "--model","proof/Views.tla", "--config","proof/ForgetAudit.cfg", "--tlc-jar","{tlc}", "--out-dir","{out}"]
+
+[[check]]
+name = "journal"
+kind = "custom"
+claims = ["SafeViews"]
+command = ["node", "--test", "retention.test.mjs"]

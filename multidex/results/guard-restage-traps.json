@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "manifest": "addf458c17b19165dd8b62e2b3b44b88fa46e24619f9870855292ebbe63891cf",
+    "wasm": "99c7e34ba4502a371b78e5cc40a6b80bae8ef02ffba8c07bab512bdf52b9df93",
+    "wire": "70f3b5c4cee1f9980afff46293b5279c195a54ced6bd68156644ce94a3595723",
+    "localSources": 349,
+    "inputs": {
+      "verification/stages/decision_rollback.py": "1e86344cccee5fe0ea370d9b945c2951b90029bc0ca8a96edd6c3768b53e84c5",
+      "verification/paired/rollback.py": "8115651c824895ebeb1a943c7a7d3425abbd6ffc0cd4e50fb830e785fa3e3ee0",
+      "verification/route/probe.py": "6cd0625e71360c16720327aacab6f81f48ceb96b297c29afa56329e6e56201bc",
+      "verification/staging/API.md": "2c1b90ea13014612900b0e0098349a4623a08d4f99c896ecae2031c35df4c046",
+      "verification/staging/CONTRACT.md": "02d0f1f80c98ee1b58cdbd71806c5cd528406ca10c6018e02df9428aa4baf3a4",
+      "ledger-fixtures/release.json": "f3bc3cceb5f761cd426081f84d3b2720657d34d7157d4a7f7e3dbaee42564263",
+      "ledger-fixtures/pin.mjs": "42c1a45e30fa96745610554234cc779506c17523b46404d610054e7e8fce1512",
+      "verification/restage-trap.mjs": "6426861b24af60b035fbcd6801e8b3960f31cc4bd746ebca8678ceb27ba787ce",
+      "verification/closure/rollback.py": "1bfbec2bc10c559ad3a394f2d17bd59072c71845fe037afc685793658bbe8ef6",
+      "verification/guard/PLAN.md": "b81419d4aecb7eb35a34d207db093e962e100d14bbfb5c5db1c7966d9b262ac3",
+      "verification/pools/rollback.py": "dd776f6a022d07a51c699ffdb2925e212f9fcf58930021202f2315dc8ce9d945",
+      "verification/replacements/rollback.py": "91c83c8de6156d4e6d48ccdffe794ec0be37529ba5acf1aa0710622ab277951b",
+      "verification/stagedreplace/rollback.py": "75d2273fbd559b368a072d5313d6bf8a4387035bdaef841122dfee86b8d1aeba",
+      "verification/priceadmission/model/PriceAdmission.tla": "777f6b85f613d702a0757a8edb35428406ecbe8a1462eb2af481d52aaa6bf264",
+      "verification/priceadmission/model/summary.json": "5dc984ec1fec2fcc7d73659c1191c662c83381b269f72877aa0fa1132c9674a1",
+      "verification/stagedreplace/restage_rollback.py": "bd86fe0077a10300131a9a17e502a930a2367572b86adc9b3f56bac2a0e2ffbe",
+      "verification/stagedreplace/REFERENCE.md": "b3ad85b5e1b71299e22085fb20f1fada7ff392a8381a9d47fec7b8b2f077240c",
+      "verification/stagedreplace/model/StageReplace.tla": "9493d0d15fb0a2d86ac1a3b0b01be4c59579f777dc9ea6caa459a9cba5fe64c0",
+      "verification/stagedreplace/model/summary.json": "78d76c79724f6f6481cde72ce2835d37285c0132503aa70a89fcf7fcb8ef503a",
+      "verification/stagedreplace/model/slots.py": "824974d52d2618a3d65f46dfe8941550b7bee7b470d1a2828e0048da9d1160e8",
+      "verification/handles/rollback.py": "347f57ccbadcae39f1f17e8078b5dd48f4529ec0c2834aec4448256219cb6ce9",
+      "verification/guard/rollback.py": "8e276e441ed3ae36c187385778241262773b2e1a7764637efb4d816be8eaad12",
+      "verification/guard/restage_rollback.py": "59d8b3159b506ca96cd6217d3a555372c02c630bbce54d8523b2f248d885b9cc"
+    },
+    "patches": {
+      "src/venue/staging/replace.rs": "50de14b840c4677f069ef61e99555b80d56e2e4bc6133f33f4682c9d2c368a56",
+      "src/venue/staging.rs": "2417bd5cec9c2a825311a7ff58b2a5b16beeeb76f830d782919b1f8c498b6f11",
+      "src/venue/stage_replace.rs": "63b77099609df0005e463edd9ca14368717fcea87f4deaf8f41ace09b58e9d5f",
+      "src/venue/mod.rs": "f6ec727ef5886dc3f6d7c0df8f9b8e72044bf473bddcce5e8904b6efd2904258",
+      "src/venue/stage_api.rs": "11ab1b04282a56aadf310ad15351854276dbc3c7b1dcfba84469dc40ae71525a",
+      "src/venue/stage_replace_api.rs": "1664f1ca2fa6387aeec899d0efefb4e793da48808f365abe2b30f68e5653f57a"
+    },
+    "wrapper": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+  },
+  "runner": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+  "diagnostics": [
+    "LOCAL_RESTAGE_PLAN",
+    "LOCAL_RESTAGE_COMPACT",
+    "LOCAL_RESTAGE_PARKED",
+    "LOCAL_RESTAGE_RECORDED",
+    "LOCAL_RESTAGE_REFUSED",
+    "LOCAL_RESTAGE_REJECTED",
+    "LOCAL_RESTAGE_REPLY"
+  ],
+  "builds": {
+    "baseline": {
+      "manifest": "88dc86c51c337bb08fa3649e7d8c88155b919f7d953900aee5c3e7d75148af20",
+      "wasm": "7d41fb5c63c70be34bcb357db0411922f40ba7ff8ffcf4fb78c800c7b147ce97",
+      "wire": "70f3b5c4cee1f9980afff46293b5279c195a54ced6bd68156644ce94a3595723"
+    },
+    "candidate": {
+      "manifest": "5a491c2f036a02f819f5593400be5b64b02276ed63ec3015b9141845a0c5fb67",
+      "wasm": "3784e1092df196a89a887f469518c083ae048c48d8a1deca30ca823e2b7d4aad",
+      "wire": "70f3b5c4cee1f9980afff46293b5279c195a54ced6bd68156644ce94a3595723"
+    }
+  },
+  "reports": {
+    "trap": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 12675,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.sgif0npb/staged-decision-run.bt58lswd/verification/stage-trap.mjs",
+        "sha256": "6426861b24af60b035fbcd6801e8b3960f31cc4bd746ebca8678ceb27ba787ce"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "baseline": {
+        "bytes": 472613,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.sgif0npb/probe/artifacts/trap/exchange.manifest.json",
+        "sha256": "88dc86c51c337bb08fa3649e7d8c88155b919f7d953900aee5c3e7d75148af20"
+      },
+      "stages": [
+        {
+          "step": 1,
+          "candidate": {
+            "bytes": 477912,
+            "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.sgif0npb/probe/artifacts/clean/exchange.manifest.json",
+            "sha256": "5a491c2f036a02f819f5593400be5b64b02276ed63ec3015b9141845a0c5fb67"
+          },
+          "preflight": {
+            "baseline": {
+              "compiler": {
+                "identity": "5f87ec4a06267f0b7aa13738a94341ef5c9951d2eb0ce28472242d44fc04d5d5",
+                "raw": "5f87ec4a06267f0b7aa13738a94341ef5c9951d2eb0ce28472242d44fc04d5d5",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.sgif0npb/probe/artifacts/trap/exchange.manifest.json",
+              "wasm_sha256": "7d41fb5c63c70be34bcb357db0411922f40ba7ff8ffcf4fb78c800c7b147ce97"
+            },
+            "candidate": {
+              "compiler": {
+                "identity": "5f87ec4a06267f0b7aa13738a94341ef5c9951d2eb0ce28472242d44fc04d5d5",
+                "raw": "5f87ec4a06267f0b7aa13738a94341ef5c9951d2eb0ce28472242d44fc04d5d5",
+                "scope": "compiler/wasm64-unknown-unknown"
+              },
+              "manifest": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.sgif0npb/probe/artifacts/clean/exchange.manifest.json",
+              "wasm_sha256": "3784e1092df196a89a887f469518c083ae048c48d8a1deca30ca823e2b7d4aad"
+            },
+            "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+            "status": "compiler-policy-match"
+          },
+          "check": "Seven traps preserved both wallets, the locked payout, funded pool, full queue, replacement receipts and Rechain tip. After KEEP one placement and one refusal left 127 staged limits and successor 129. All five ledger histories matched.",
+          "verified": true
+        }
+      ],
+      "ticks": {
+        "submitted": 199,
+        "asynchronous": 0,
+        "completed": 0
+      }
+    },
+    "control": {
+      "status": "PASS",
+      "scenario": {
+        "bytes": 56,
+        "path": "/srv/shared/exptemp_multidex/exchange/target/paired-rollback.sgif0npb/staged-decision-run.bt58lswd/verification/stage-control.mjs",
+        "sha256": "b6db98615bd6a2aaa79decff5b546f04f7a4880832d4c76ceaecf6acef3156e4"
+      },
+      "pocketIc": {
+        "bytes": 147501120,
+        "path": "/home/devbox/.local/bin/pocket-ic",
+        "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+      },
+      "artifact": {
+        "bytes": 599864,
+        "path": "/srv/shared/exptemp_multidex/exchange/artifacts/guard/exchange.manifest.json",
+        "sha256": "addf458c17b19165dd8b62e2b3b44b88fa46e24619f9870855292ebbe63891cf"
+      },
+      "assertionsPassed": true,
+      "ticks": {
+        "submitted": 183,
+        "asynchronous": 0,
+        "completed": 0
+      },
+      "installedWasmSha256": "99c7e34ba4502a371b78e5cc40a6b80bae8ef02ffba8c07bab512bdf52b9df93"
+    }
+  },
+  "observations": {
+    "trap": {
+      "refused": 6,
+      "successor": 129,
+      "waiting": 127,
+      "receipts": 2,
+      "held": 5005000,
+      "locked": 501000,
+      "pooled": 25000000,
+      "free": 9995000,
+      "otherHeld": 126126000,
+      "commits": 2,
+      "ledgers": 5
+    },
+    "control": {
+      "refused": 6,
+      "successor": 129,
+      "waiting": 127,
+      "receipts": 2,
+      "held": 5005000,
+      "locked": 501000,
+      "pooled": 25000000,
+      "free": 9995000,
+      "otherHeld": 126126000,
+      "commits": 2,
+      "ledgers": 5
+    }
+  },
+  "receiptSha256": "1af852bbc1cd16e3884d59084605b7784bc6cef76d2d694b20d146c51d059c6e"
+}

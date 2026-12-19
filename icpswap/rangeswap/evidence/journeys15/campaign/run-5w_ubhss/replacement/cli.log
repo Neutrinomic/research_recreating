@@ -1,0 +1,3 @@
+Wallet, approvals, independent receipts, staging and original-price return verified. cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b
+Wallet creation continuity verified {"poolWasm":"6d3620112ed531fc989da15485dfb9a84f9c99f88033e274dd0659f5c011e069","old":"xgyck-y3777-77777-aaabq-cai","fresh":"xt7th-zt777-77777-aaaca-cai","creation":"10","replacement":"15","automaticId":"4","fundingBlock":"11","payoutBlock":"12","exit":"9"}
+Local fresh-install test passed. Report: /srv/shared/exptemp_icpswap/rangeswap/services/journeys15/run-5w_ubhss/replacement/report.json

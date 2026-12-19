@@ -1,0 +1,751 @@
+{
+  "report": "dbfa06c6bfd6c278fa44bba7302422d14bebfe0dbfe3abae6c90c6c2cc35d8ba",
+  "inputs": 170,
+  "checks": 130,
+  "design": {
+    "states": 15159,
+    "models": 9,
+    "witnesses": 91,
+    "controls": 96
+  },
+  "native": 91,
+  "installed": {
+    "direct": {
+      "start": 10,
+      "end": 12,
+      "registered": 2,
+      "skipped": 2,
+      "withdrawal": {
+        "gross": "100",
+        "fee": "2",
+        "net": "98",
+        "block": "13"
+      }
+    },
+    "single": {
+      "start": 15,
+      "end": 16,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    },
+    "linked": {
+      "start": 17,
+      "end": 18,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    },
+    "series": {
+      "start": 19,
+      "end": 20,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    },
+    "chain": {
+      "start": 21,
+      "end": 22,
+      "registered": 1,
+      "skipped": 1,
+      "withdrawal": null
+    },
+    "edit": {
+      "start": 9,
+      "end": 10,
+      "confirmed": 0,
+      "actions": [
+        [
+          "Admitted"
+        ],
+        [
+          "Admitted"
+        ]
+      ],
+      "possibleOpen": false
+    },
+    "stopped": {
+      "start": 9,
+      "end": 9,
+      "confirmed": 0,
+      "actions": [
+        [
+          "Ready"
+        ],
+        [
+          "Ready"
+        ]
+      ],
+      "possibleOpen": false
+    },
+    "lost": {
+      "start": 10,
+      "end": 12,
+      "confirmed": 2,
+      "actions": [
+        [
+          "Confirming",
+          "Admitted"
+        ],
+        [
+          "Restoring",
+          "Admitted"
+        ],
+        [
+          "Restoring",
+          "Installing"
+        ],
+        [
+          "Removing",
+          "Done"
+        ],
+        [
+          "Done",
+          "Done"
+        ]
+      ],
+      "possibleOpen": false
+    },
+    "custody": {
+      "start": 9,
+      "end": 10,
+      "confirmed": 1,
+      "actions": [
+        [
+          "Restoring"
+        ],
+        [
+          "Restoring"
+        ]
+      ],
+      "possibleOpen": true
+    },
+    "empty-inventory": {
+      "controls": 14
+    },
+    "orders-before": {
+      "start": 9,
+      "end": 10,
+      "tickAtKeep": 0,
+      "ticks": [
+        120,
+        180
+      ],
+      "canceled": [
+        1497,
+        1519
+      ],
+      "filled": [
+        0,
+        3044
+      ],
+      "lpWallet": [
+        1494,
+        4559
+      ],
+      "dust": 0,
+      "withdrawalNet": 98,
+      "withdrawalBlock": 13
+    },
+    "orders-interior": {
+      "start": 9,
+      "end": 10,
+      "tickAtKeep": 120,
+      "ticks": [
+        120,
+        179,
+        180
+      ],
+      "canceled": [
+        1,
+        3042
+      ],
+      "filled": [
+        0,
+        3044
+      ],
+      "lpWallet": [
+        0,
+        6082
+      ],
+      "dust": 1,
+      "withdrawalNet": 98,
+      "withdrawalBlock": 15
+    },
+    "orders-bounce": {
+      "start": 9,
+      "end": 10,
+      "ticks": [
+        -181,
+        -180,
+        -181
+      ],
+      "refused": [
+        2,
+        5
+      ],
+      "gross": 3044,
+      "fee": 3,
+      "net": 3041,
+      "block": 4
+    },
+    "orders-dust": {
+      "start": 9,
+      "end": 10,
+      "gross": [
+        1,
+        2,
+        3
+      ],
+      "credit": 3,
+      "fee": 2,
+      "net": 1,
+      "block": 11
+    },
+    "orders-controls": {
+      "controls": 26
+    },
+    "orders-capacity": {
+      "start": 9,
+      "end": 10,
+      "cancelOrders": 64,
+      "gross": [
+        95968,
+        95968
+      ],
+      "fees": [
+        96,
+        64
+      ],
+      "net": [
+        95872,
+        95904
+      ],
+      "dust": [
+        0,
+        2
+      ],
+      "uniqueBlocks": [
+        32,
+        32
+      ],
+      "cycles": {
+        "setup": 3147048049,
+        "upgrade": 22384391568,
+        "cancel": 4939130651,
+        "audit": 2684502324
+      }
+    },
+    "connected": {
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "from": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+      "to": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "catalogImage": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+      "registryId": "xp3jw-ot777-77777-aaaaa-cai",
+      "pool": "xgyck-y3777-77777-aaabq-cai",
+      "creation": "8",
+      "consumer": "xu6vt-ul777-77777-aaacq-cai",
+      "catalog": "xt7th-zt777-77777-aaaca-cai",
+      "ledgers": [
+        "xbze6-vd777-77777-aaaba-cai",
+        "xi2pc-dl777-77777-aaaaq-cai"
+      ],
+      "start": 9,
+      "registerCalls": 1,
+      "stages": [
+        "Confirming",
+        "Confirming",
+        "Done"
+      ],
+      "refused": [
+        "pending",
+        "unavailable",
+        "stale",
+        "approval"
+      ],
+      "reactor": [
+        {
+          "count": "9",
+          "confirmed": "0",
+          "received": "0",
+          "incoming": "1",
+          "outgoing": "0",
+          "pending": true
+        },
+        {
+          "count": "9",
+          "confirmed": "2",
+          "received": "2",
+          "incoming": "0",
+          "outgoing": "0",
+          "pending": false
+        },
+        {
+          "count": "9",
+          "confirmed": "5",
+          "received": "5",
+          "incoming": "0",
+          "outgoing": "0",
+          "pending": false
+        },
+        {
+          "count": "9",
+          "confirmed": "5",
+          "received": "5",
+          "incoming": "0",
+          "outgoing": "0",
+          "pending": false
+        },
+        {
+          "count": "10",
+          "confirmed": "5",
+          "received": "5",
+          "incoming": "0",
+          "outgoing": "0",
+          "pending": false
+        },
+        {
+          "count": "10",
+          "confirmed": "9",
+          "received": "9",
+          "incoming": "0",
+          "outgoing": "0",
+          "pending": false
+        },
+        {
+          "count": "10",
+          "confirmed": "10",
+          "received": "10",
+          "incoming": "0",
+          "outgoing": "0",
+          "pending": false
+        }
+      ],
+      "cursors": [
+        {
+          "observed": "9",
+          "imported": "3",
+          "saved": "1"
+        },
+        {
+          "observed": "9",
+          "imported": "3",
+          "saved": "1"
+        },
+        {
+          "observed": "10",
+          "imported": "10",
+          "saved": "1"
+        },
+        {
+          "observed": "10",
+          "imported": "10",
+          "saved": "10"
+        },
+        {
+          "observed": "10",
+          "imported": "10",
+          "saved": "10"
+        }
+      ],
+      "end": 10,
+      "fills": {
+        "input": [
+          "400",
+          "600"
+        ],
+        "output": [
+          "588",
+          "396"
+        ],
+        "fees": [
+          "4",
+          "6"
+        ]
+      },
+      "orders": "2",
+      "inventory": [
+        [
+          "8910",
+          "3104"
+        ],
+        [
+          "8812",
+          "3204"
+        ],
+        [
+          "8812",
+          "3204"
+        ]
+      ],
+      "available": [
+        [
+          "90",
+          "7884"
+        ],
+        [
+          "188",
+          "7784"
+        ],
+        [
+          "188",
+          "7784"
+        ]
+      ],
+      "held": [
+        "100",
+        "100",
+        "0"
+      ],
+      "vault": [
+        [
+          "9000",
+          "11088"
+        ],
+        [
+          "9000",
+          "11088"
+        ],
+        [
+          "9000",
+          "10988"
+        ]
+      ],
+      "heights": [
+        [
+          "4",
+          "11"
+        ],
+        [
+          "4",
+          "11"
+        ],
+        [
+          "4",
+          "12"
+        ]
+      ],
+      "wallet": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "98"
+        ]
+      ],
+      "privateAck": [
+        0,
+        0,
+        0
+      ],
+      "withdrawal": {
+        "gross": "100",
+        "fee": "2",
+        "net": "98",
+        "block": "11"
+      }
+    },
+    "funded": {
+      "result": {
+        "batch": "funded",
+        "revision": 9,
+        "confirmed": 1,
+        "waitingFor": null,
+        "tasks": [
+          {
+            "id": "funded/xgyck-y3777-77777-aaabq-cai",
+            "pool": "xgyck-y3777-77777-aaabq-cai",
+            "creation": "8",
+            "stage": "Done",
+            "attempts": 1,
+            "action": "none",
+            "error": null,
+            "possibleOpen": false,
+            "revision": 10,
+            "snapshot": "00000000000000007fffffffffe000030101"
+          }
+        ]
+      },
+      "stale": "17",
+      "revision": "35",
+      "after": "37",
+      "confirmed": "1",
+      "observed": "2",
+      "saved": "1",
+      "completed": 7,
+      "acknowledged": 2,
+      "pending": [
+        2,
+        3,
+        4,
+        6,
+        8
+      ],
+      "held": "100",
+      "requests": [
+        {
+          "route": 2,
+          "decision": 2,
+          "used": "1000",
+          "gross": "996",
+          "refund": "0",
+          "funding": "3",
+          "payment": "9"
+        },
+        {
+          "route": 2,
+          "decision": 3,
+          "used": "0",
+          "gross": "0",
+          "refund": "100",
+          "funding": "5",
+          "payment": "6"
+        },
+        {
+          "route": 1,
+          "decision": 2,
+          "used": "1000",
+          "gross": "997",
+          "refund": "0",
+          "funding": "11",
+          "payment": "7"
+        }
+      ]
+    },
+    "drift": {
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "from": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+      "catalogImage": "4b2b5ff705fa0ba3660ceb956c756e5a93deb5f836646b4f228883d6b2bd7161",
+      "pool": "xgyck-y3777-77777-aaabq-cai",
+      "creation": "8",
+      "start": 9,
+      "end": 9,
+      "refused": [
+        "receiverLength",
+        "receiverFill",
+        "creation",
+        "registry",
+        "position",
+        "dirty",
+        "revision",
+        "gap",
+        "changed",
+        "fees",
+        "truncated",
+        "overAck",
+        "capacity",
+        "catalogCopy",
+        "missingPeer",
+        "copiedPeer"
+      ],
+      "attempts": [
+        [
+          1,
+          "Ready",
+          0
+        ],
+        [
+          2,
+          "Ready",
+          0
+        ]
+      ],
+      "installs": 0,
+      "snapshots": 1,
+      "saved": [
+        1,
+        2
+      ],
+      "confirmed": 2,
+      "imported": 3,
+      "observed": 9
+    },
+    "returns": {
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "from": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+      "to": "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369",
+      "pool": "xgyck-y3777-77777-aaabq-cai",
+      "creation": "8",
+      "ledgers": [
+        "xbze6-vd777-77777-aaaba-cai",
+        "xi2pc-dl777-77777-aaaaq-cai",
+        "xt7th-zt777-77777-aaaca-cai"
+      ],
+      "start": 9,
+      "end": 10,
+      "mode": 1,
+      "trust": "1",
+      "slots": [
+        128,
+        129,
+        130,
+        131,
+        0,
+        1
+      ],
+      "fees": [
+        "3",
+        "2",
+        "4"
+      ],
+      "states": [
+        [
+          2,
+          4,
+          2,
+          4,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          2,
+          4,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          3,
+          4,
+          3,
+          3
+        ]
+      ],
+      "blocks": [
+        "4",
+        null,
+        "11",
+        null,
+        "2",
+        "3"
+      ],
+      "heights": [
+        [
+          "2",
+          "9",
+          "0"
+        ],
+        [
+          "6",
+          "12",
+          "4"
+        ],
+        [
+          "6",
+          "12",
+          "4"
+        ],
+        [
+          "6",
+          "12",
+          "4"
+        ],
+        [
+          "6",
+          "13",
+          "4"
+        ]
+      ],
+      "vault": [
+        [
+          "3000",
+          "3500",
+          "2996"
+        ],
+        [
+          "3000",
+          "3400",
+          "2996"
+        ]
+      ],
+      "staged": [
+        "3",
+        "21",
+        "0",
+        "21",
+        "0",
+        "0"
+      ],
+      "returned": [
+        "97",
+        "0",
+        "98",
+        "0",
+        "96",
+        "17"
+      ],
+      "held": [
+        "100",
+        "100",
+        "100",
+        "0"
+      ],
+      "pages": [
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "open": [
+        3,
+        3,
+        2,
+        1,
+        0
+      ],
+      "withdrawal": {
+        "gross": "100",
+        "fee": "2",
+        "net": "98",
+        "block": "12"
+      }
+    },
+    "return-drift": {
+      "registry": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "from": "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+      "pool": "xgyck-y3777-77777-aaabq-cai",
+      "ledger": "xt7th-zt777-77777-aaaca-cai",
+      "creation": "8",
+      "start": 9,
+      "end": 9,
+      "attempts": [
+        [
+          1,
+          "Ready",
+          0
+        ],
+        [
+          2,
+          "Ready",
+          0
+        ]
+      ],
+      "installs": 0,
+      "snapshots": 1,
+      "fees": [
+        4,
+        5,
+        4
+      ],
+      "heights": [
+        "6",
+        "12",
+        "4"
+      ],
+      "changes": 2,
+      "unknown": 3
+    }
+  },
+  "qualified": false,
+  "implementation": "unresolved"
+}

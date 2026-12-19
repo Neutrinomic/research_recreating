@@ -1,0 +1,18 @@
+{
+  "manager.mjs": "52a8efbb6f72e8b6f48befd7c377a004b0cb0d855bf818039d74839b7e8885e6",
+  "../review/reader.mjs": "28d16f9734c7554ab43295b040a2352bd441ea8b7187143f4aabac4dcf49bae6",
+  "../../registry/test/wallet.mjs": "b38e4593eba1a382688c7927f4a14c87dc547fd5da1f6a2f202988720f8217d3",
+  "../../registry/test/package.json": "af7bca6a2f1f4359f1cbbab0ab4b3b6309f0ef70a1391c3034e69be611523da4",
+  "../../registry/test/package-lock.json": "c6579f8510927962bc36beb9c397212ecdab52f87e9150098c002eb8bd3380f1",
+  "../../registry/test/node_modules/.package-lock.json": "5518d9fef0d3712a4464cdcc922442a1126b8f17773aa6e0cedc3f3eb847eafb",
+  "../../registry/test/node_modules/@dfinity/pic/dist/http2-client.js": "3f3fb4954d88cd74930ed77244a1952265b234d218a62f014670ce094d663e3e",
+  "../../../test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22",
+  "../../../peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+  "../../../target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+  "../target/exact/build/registry.wasm": "d90e2bcbb9c16f2ffca3b0e804c12c5b4afe6afeb6794cf965751296f1832cf2",
+  "../target/exact/build/registry.manifest.json": "151dc0c0f2473a528e18443b6a0cb8db073e620a0f0520ea87c174b3e943861a",
+  "../target/exact/build/registry.wire.json": "cd877795fdaa5729f02871202bcd74720e298163dab1858b7987cfd0b19ee61e",
+  "../target/exact/build/registry.wire.ts": "ad8043289b78790cfc439b96b555748b1118c2af6f9e0de89ceb4f18a7611a00",
+  "../target/exact/build/registry.wire.runtime.mjs": "449dc8938b8426ec53f9328ca4036082c391f1cadfe86fea2baba164f649053d",
+  "../target/exact/build/registry.wire.codec.mjs": "d117747ff6eebe864e7e14cbd02391b803451bbaf760d90081000afbecff33b7"
+}

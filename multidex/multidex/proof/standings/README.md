@@ -1,0 +1,9 @@
+# A common cut for official results
+
+[Standings.tla](Standings.tla) checks a proposed opt-in contest. The [reference](https://github.com/dfinity/public-multidex/blob/087d668bfece20ccdc0646e284c55848b8d407ec/src/backend/main.mo#L16068-L16118) marks the net deposited basket on each page and sorts equal profits into sequential positions. The proposed round ranks by terminal wealth less an equal cash grant, with retired cash credited once. It assumes the full cutoff record is available and the validity verdict is trustworthy.
+
+Three people start with 250 simulated ICPUSD each. Alice and Bo each buy 1 SOL at 100 plus 0.10 in fees. Cy keeps cash. A seeded operator holds 750 and is excluded. Alice may retire 100 cash at par before the cut or between pages. It cannot be reused. At 110, both buyers score +9.90 and rank first, Cy ranks third. At 100, both score −0.10 and tie behind Cy. The invariant uses these explicit outcomes, independently of the score and rank functions.
+
+TLC visits every one-row page order, allows a changed live mark and a cash exit during paging, and permits one restart using durable progress. An IC publication turn can roll back. The four witnesses require ties after an intervening price change and restart, a cash leader after a pre-cut retirement, a live exit while scoring, and withheld results on a bad cut. The seven controls mix marks, split ties, omit retired cash, rank the operator, publish a partial page, score an invalid cut or change the snapshot on restart.
+
+This checks scoring and publication safety under the stated inputs. There is no proof of a real snapshot implementation, ownership verification, extra grants, multiple withdrawals, interest, external data quality, liquidation, insurance, or eventual publication. See the [product specification](../../../MULTIDEX.md) for the larger policy.

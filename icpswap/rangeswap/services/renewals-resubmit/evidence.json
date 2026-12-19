@@ -1,0 +1,114 @@
+{
+  "scope": "Local Node and populated PocketIC KEEP only. No live operations, universal implementation correspondence, progress or production certification.",
+  "proof": {
+    "file": "target/checked/report.json",
+    "sha256": "fb2ed0b89253e16ad80ead29de91d9e63a82ec760752fc951b705cfb17309d34",
+    "status": "checks-passed",
+    "implementation": "unresolved",
+    "qualified": false,
+    "checks": {
+      "normal": "bounded",
+      "early": "fault-detected",
+      "blind": "fault-detected",
+      "renumber": "fault-detected",
+      "forget": "fault-detected",
+      "dropold": "fault-detected",
+      "wrongowner": "fault-detected",
+      "falseevidence": "fault-detected",
+      "dependencies": "app-command-passed",
+      "snapshots": "app-command-passed",
+      "wallet": "app-command-passed"
+    },
+    "designStates": 23,
+    "witnesses": 5,
+    "model": {
+      "file": "target/checked/normal.log",
+      "sha256": "f4867e026525c8ec665acd37228afd141703d9239b8a693287cffed56ba84bbd"
+    },
+    "unit": {
+      "file": "target/checked/wallet.log",
+      "sha256": "30f76f500f53647712334ae8df0e94c3e2d9f53a2e4c3be8a4ae94c58d8ed86f"
+    },
+    "nativePassed": 8,
+    "verifiedInputs": [
+      1194,
+      1245
+    ]
+  },
+  "sources": {
+    "package-lock.json": "2823a32fa0b299490a0b79ba27034a6b22d5b4062d5ee3822b2ce5dd03449db3",
+    "package.json": "322169ae1922db1ea12edbc0ba1bc68350dcb779243021913254ba12e3bab64a",
+    "proof/Blind.cfg": "8175e8e6bb4f423088bcb91f9765409efc2785f044358975f78ad046fe80663f",
+    "proof/DropOld.cfg": "fae1bbc56fa10cf94e27fd7685592413669b3da0141d2a86861034e16662e587",
+    "proof/Early.cfg": "ae1f1da4e2ba3b277942ed61705b4242da9346b52881643fa8bda7fd7b53a640",
+    "proof/FalseEvidence.cfg": "87c81f41f92d076eff3798c62d837a7bf9f23b113eebbe0eb375d616d45b651a",
+    "proof/Forget.cfg": "3d1315df451bad518527e1157d72d8778e3ff9ab0deaf22c64c3cb47f3f39a8e",
+    "proof/Normal.cfg": "3d7a5ba6ba160e27d52e96f17c7450b723842b9d488dd27ac057e16cc99dd90c",
+    "proof/Renumber.cfg": "8632c1da9e8e18927c19b35bda280edb91634828d40bd78639c0fcea8aedecb1",
+    "proof/SameNumber.tla": "14aa62b321f56d64367f33c3662d1187f34dd791fc07b38b009e8c7be022794f",
+    "proof/WrongOwner.cfg": "52c68528628a02703270d779491a422adc23fc2f41a991b040cfcda40ed9f3e7",
+    "proof/dependencies.sha256": "56d2df5c5e7e3ebd61478b0ecf8e27111b663aace74bf3fdfb46f10fe064b337",
+    "proof/verification.toml": "6ed14da5554db92ca39152d1e8606aa81e881039603cc5eccaabb712bc389e1b",
+    "same-number.mjs": "30c5e981f56ca03c5c0f038c0608d7a3b0daae1da6e0f375dee7bb6ba6a4b32f",
+    "same-number.test.mjs": "0fb022db955f3dac87608d6ff5c10ece23b448bf4f65b0a5f08112077e86817c",
+    "scenario.mjs": "6f6ef72f1f0effe248cd910d64912995881f09137405b5a0501b1e402e2fc064"
+  },
+  "installed": {
+    "file": "target/keep-final3.json",
+    "sha256": "f93bc0220cc5623437f909b61ea9f75cf37a2b9c7ef791772afd8552e4b65816",
+    "scenario": "6f6ef72f1f0effe248cd910d64912995881f09137405b5a0501b1e402e2fc064",
+    "baseline": "688ab8d9628f03c4c090cf2cbbdfa8c2559dd5c3367b925dad6e57e0c9dc22c0",
+    "candidate": "e8152a649ca122a5501923fff552b51d773d3de4432feface2b7ac38c0775f25",
+    "pocketIc": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4",
+    "result": "Two lost submissions. Same-number fresh approval won on asset 0. Delayed original won on asset 1 despite a fast local clock. Each ledger paid once, both numbers stayed 1, ordinary MAX and the prior sixteen rows stayed intact."
+  },
+  "originalWalletEvidence": {
+    "file": "../renewals/evidence.json",
+    "sha256": "fa3b56da802bb2e8a6528ba1d0c126d1c962578c928856e8ee2b39a945019d4a"
+  },
+  "originalClient": {
+    "file": "../renewals/client.mjs",
+    "sha256": "a42a1356410868f29f73bfde9bef337dd0a076ae9499af91939edcd1e970540d"
+  },
+  "coverage": {
+    "installed": [
+      "fresh same-number consent after pre-dispatch loss",
+      "delayed original admission wins during replacement signature",
+      "ICRC-21 consent",
+      "journal reopen",
+      "ordinary request and balance preservation"
+    ],
+    "nativeOnly": [
+      "declined variants",
+      "repeated uncertain losses",
+      "competing clients",
+      "fee refresh and block reconciliation for a replacement",
+      "reject changes after a confirmed version"
+    ],
+    "assumptions": "One trusted durable owner journal. Network transport loss and a 31-second fast clock were injected by the local adapter. Canister, generated Wire and ICRC peers are installed locally. The original owner plus asset and ID is never renumbered."
+  },
+  "journal": {
+    "localEvidence": {
+      "file": "target/install-f4N1ex/owner.sqlite",
+      "sha256": "d79d83478560f482ec9c83cf5e1583ed3688c6fa61dceaa8af6b75236fc95468"
+    },
+    "outcomes": [
+      {
+        "asset": 0,
+        "renewalId": 1,
+        "replacementAdmission": "admitted",
+        "winner": "replacement",
+        "state": "paid",
+        "block": 2
+      },
+      {
+        "asset": 1,
+        "renewalId": 1,
+        "replacementAdmission": "conflict",
+        "winner": "original",
+        "state": "paid",
+        "block": 2
+      }
+    ]
+  }
+}

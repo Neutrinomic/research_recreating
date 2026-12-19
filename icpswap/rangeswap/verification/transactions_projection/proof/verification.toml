@@ -1,0 +1,90 @@
+version = 1
+inputs = ["proof"]
+
+[[claim]]
+id = "Faithful"
+property = "Exported rows keep immutable decision snapshots, absent historical fields, full requested amounts, paid block zero and the exact net, retained and fee split."
+assumptions = ["One of sixteen operation classes, one compact symbolic market observation, a delegated transfer or bounded principal and fee amounts, two outputs with one-unit fees and only block zero. The owner reducer decides the truthful result. Legacy is a decision before cutover. No throughput, queue authorization or ledger authenticity claims."]
+
+[[check]]
+name = "ok"
+kind = "model"
+claims = ["Faithful"]
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/ok.cfg","--tlc-jar","{tlc}","--witness","NeverDeferred","--witness","NeverBlockZero","--witness","NeverLegacy","--witness","NeverSpender","--witness","NeverRecovered","--witness","NeverDust","--witness","NeverRefunded","--witness","NeverDenied","--witness","NeverResized","--out-dir","{out}"]
+
+[[check]]
+name = "resize"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/resize.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "pre"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/pre.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "spender"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/spender.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "late"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/late.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "clear"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/clear.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "legacy"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/legacy.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "principal"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/principal.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "effective"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/effective.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "zero"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/zero.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "dust"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/dust.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]
+
+[[check]]
+name = "unknown"
+kind = "control"
+claims = ["Faithful"]
+violation = "Faithful"
+command = ["{cli}","model","check","--target","ic","--standard","icrc","--model","proof/Projection.tla","--config","proof/unknown.cfg","--tlc-jar","{tlc}","--out-dir","{out}"]

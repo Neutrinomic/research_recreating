@@ -1,0 +1,107 @@
+// replay.py fills the marked clauses from Git blobs. One isolated wallet per group.
+import Debug "mo:core/Debug";
+import Nat "mo:core/Nat";
+import Int "mo:core/Int";
+import Text "mo:core/Text";
+import Map "mo:core/Map";
+import Principal "mo:core/Principal";
+import Option "mo:core/Option";
+import List "mo:core/List";
+import Accounts "Accounts";
+import AMM "AMM";
+import Fixed "Fixed";
+import SafeMath "SafeMath";
+import Types "Types";
+
+module Time { public func now() : Int { 1_000_000_000_000 } };
+type Outcome = { #ok; #err : Text };
+let a = Principal.fromBlob("\01");
+let msg = { caller = a };
+let unit = 100_000_000;
+
+func suite(groupName : Text, token : Text, isProduction : Bool) {
+  let accounts = Accounts.emptyState();
+  let DEPLOY_MODE : { #play; #production } = if (isProduction) #production else #play;
+  let principalEmail = Map.empty<Text, Text>();
+  let playDepositUsedByEmail = Map.empty<Text, Nat>();
+  Map.add(principalEmail, Text.compare, Principal.toText(a), "test-user");
+  let pendingPriceJumps = Map.empty<Text, Bool>();
+  let events = List.empty<Types.DepositRecord>();
+  func appendDeposit(who : Principal, entry : Types.DepositRecord) {
+    assert who == a;
+    List.add(events, entry)
+  };
+  func recordWithdrawal(who : Principal, start : Nat, entry : Types.DepositRecord, _free : Nat) {
+    assert List.size(accounts.journal) == start + 1;
+    appendDeposit(who, entry)
+  };
+  // @actor
+  // @reserve
+  // @credit
+  // @withdraw
+
+  let l = { var confirmed = 0; var claimed = 0; var pending = 0 };
+  func claim(asset : Text, drop : Bool) : { #ok : Nat; #err : Text } {
+    // @claim
+    // A reply lost after commit leaves the Bridge's acknowledged amount alone.
+    if (drop) { return #err("Lost") };
+    // @ack
+  };
+  func settle(drop : Bool) : Outcome {
+    switch (claim(token, drop)) {
+      case (#ok(_)) { #ok };
+      case (#err(e)) { #err(e) }
+    }
+  };
+  func price(mark : Nat, age : Int) {
+    let market = token # "-" # Types.QUOTE_TOKEN;
+    let pool = AMM.emptyPool(market, token);
+    Map.add(pools, Text.compare, market, {
+      pool with refPrice = mark; refPriceUpdatedNs = Time.now() - age
+    })
+  };
+  func classify(result : Outcome) : Text {
+    switch (result) {
+      case (#ok) { "ok" };
+      case (#err(e)) {
+        for ((prefix, name) in [
+          ("Lost","lost"),("Nothing to claim","nothing"),("Deposit ledger divergence","diverged"),
+          ("Amount or sequence exceeds","ceiling"),("Amount must be positive","zero"),
+          ("Play-mode deposit allowance exceeded","cap"),("Deposit can't be valued","mark"),
+          ("Deposits require","binding"),("Insufficient withdrawable","held"),
+          ("Withdrawals are disabled","disabled")
+        ].vals()) {
+          if (Text.startsWith(e, #text prefix)) { return name }
+        };
+        Debug.print(e); Debug.todo()
+      }
+    }
+  };
+  func show(name : Text, result : Outcome) {
+    let sk = Accounts.balKey(a, token);
+    let balances = [
+      Accounts.getBalance(accounts, a, token), getReserved(a, token), getAvailable(a, token),
+      Option.get(Map.get(playAdmitSeq, Text.compare, sk), 0),
+      Option.get(Map.get(creditedSeq, Text.compare, sk), 0),
+      Option.get(Map.get(playReservedUnits, Text.compare, sk), 0),
+      Option.get(Map.get(playDepositUsedByEmail, Text.compare, "test-user"), 0),
+      if (Map.get(registeredUsers, Text.compare, Principal.toText(a)) == ?true) 1 else 0,
+      l.confirmed, l.claimed, l.pending
+    ];
+    var row = groupName # "." # name # " " # classify(result);
+    for (n in balances.vals()) { row #= " " # Nat.toText(n) };
+    row #= " J";
+    for ((who, coin, delta) in List.values(accounts.journal)) {
+      assert who == a and coin == token;
+      row #= " " # Int.toText(delta)
+    };
+    row #= " E";
+    for (entry in List.values(events)) {
+      assert entry.token == token;
+      row #= " " # (if (entry.kind == #deposit) "+" else "-") # Nat.toText(entry.amount)
+    };
+    Debug.print(row)
+  };
+  // @cases
+};
+// @calls

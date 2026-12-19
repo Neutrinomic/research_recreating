@@ -1,0 +1,599 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSX Profiler</title><style>/* Keep the host canvas transparent. Each chart surface has its own contrast. */
+:root {
+  color-scheme: dark;
+  --ink: #ebeff5;
+  --dim: #a2b1c1;
+  --paper: #141c25;
+  --canvas: #0e141b;
+  --line: #2c3946;
+  --tone: #6faef9;
+  --green: #56d7a2;
+  --amber: #efb461;
+  --purple: #b8a2fb;
+  --rose: #fb858f;
+  --curve: var(--radius, 10px);
+  --wash: color-mix(in srgb, var(--tone) 12%, var(--paper));
+  --soft: color-mix(in srgb, var(--dim) 8%, var(--paper));
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --ink: #172534;
+  --dim: #4d6271;
+  --paper: #f9fbfd;
+  --canvas: #fff;
+  --line: #cdd8e1;
+  --tone: #125aa8;
+  --green: #106e52;
+  --amber: #935305;
+  --purple: #694ca3;
+  --rose: #b3354b;
+}
+* { box-sizing: border-box }
+body { margin: 0; color: var(--ink); font: 14px/1.45 var(--font-sans, system-ui, sans-serif); }
+main { max-width: 1280px; margin: auto; font-variant-numeric: tabular-nums; overflow-wrap: anywhere }
+main > * + * { margin-top: 8px }
+main > :empty { display: none }
+main::after {
+  content: "RSX";
+  display: block;
+  padding: 5px 12px 0;
+  text-align: right;
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+h2, p, dl, dd { margin: 0 }
+h2 { font-size: 17px; line-height: 1.24; letter-spacing: -.025em }
+small, .muted, dt { color: var(--dim); font-size: 12px }
+.label { color: var(--dim); font-weight: 600; font-size: 12px }
+.num { font: 600 13px/1.4 var(--font-mono, monospace) }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px }
+.between { justify-content: space-between }
+.stack { display: grid; align-content: start; gap: 10px; min-width: 0 }
+.panel { padding: 16px; border-radius: var(--curve); background: var(--soft); min-width: 0 }
+button, select, input {
+  max-width: 100%; color: var(--ink); background: var(--paper); cursor: pointer;
+  border: 1px solid var(--line); padding: 6px 10px; border-radius: 8px; font: inherit;
+  font-size: 13px; overflow-wrap: anywhere; min-height: 34px;
+}
+select { font-weight: 550; text-overflow: ellipsis }
+button:hover, select:hover { border-color: var(--tone) }
+button:disabled { opacity: .48; cursor: default }
+button[aria-pressed=true] { border-color: var(--tone); color: var(--tone); background: var(--wash) }
+:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px }
+.pill { color: var(--tone); background: var(--wash); padding: 2px 7px; font-size: 12px; border-radius: 5px }
+dl { display: grid; grid-template-columns: minmax(75px, auto) minmax(0, 1fr); gap: 6px 12px; align-items: baseline }
+dd { font-size: 13px }
+.columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; align-items: start }
+.warn { border-left: 3px solid var(--amber); padding-left: 10px; font-size: 13px }
+button.theme-toggle { flex: none; width: 30px; min-height: 30px; height: 30px; padding: 0; font-size: 19px; line-height: 1 }
+@media (max-width: 580px) {
+  .columns { grid-template-columns: minmax(0,1fr) }
+  .panel { padding: 12px }
+}
+:root { --cyan: #45d0e6 }
+:root[data-theme=light] { --cyan: #077c8f }
+.prof-panel, .prof-nav, .prof-stats {
+  background: var(--paper); color: var(--ink); border-radius: var(--curve); padding: 14px;
+}
+.prof-panel { grid-template-columns: minmax(0, 1fr) }
+.prof-nav, .prof-tabs { display: flex; align-items: center; gap: 5px }
+.prof-nav { justify-content: space-between; padding: 4px 9px; gap: 6px }
+.prof-tabs { flex-wrap: wrap }
+.prof-tabs button {
+  background: transparent; color: var(--dim); border-color: transparent; border-radius: 0;
+  border-bottom-width: 2px; padding: 8px 10px; font-size: 13px; font-weight: 600;
+}
+.prof-tabs button:hover { color: var(--ink); background: var(--soft) }
+.prof-tabs button[aria-pressed=true] {
+  background: transparent; color: var(--green); border-color: transparent; border-bottom-color: var(--green);
+}
+.prof-stats, .prof-counts { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column }
+.prof-stat, .prof-page { display: grid; gap: 3px; align-content: start; min-width: 0 }
+.prof-stats > * + *, .prof-page + * { padding-left: 14px; border-left: 1px solid var(--line) }
+.prof-stat strong { font-size: clamp(18px, 3.4vw, 29px); line-height: 1.15; letter-spacing: -.035em; font-weight: 650 }
+.prof-stat small { font-size: 12px }
+.prof-stat > :last-child, .prof-readout {
+  font: 11px/1.5 var(--font-mono, monospace); color: var(--dim);
+}
+.prof-status { display: inline-flex; gap: 6px; align-items: center; color: var(--series); font-size: 12px }
+.prof-status::before, .prof-key { display: inline-block; content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--series) }
+.prof-status::before { border-radius: 100% }
+.prof-label { color: var(--series) }
+.prof-charge .row { flex-wrap: nowrap; gap: 5px }
+.prof-charge .prof-key { flex: none }
+.prof-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.prof-pair .total { text-align: left; padding: 12px 14px; border-radius: var(--curve) }
+.prof-track, .prof-missing { height: 6px; background: var(--line); overflow: hidden; border-radius: 2px }
+.prof-fill { height: 100%; background: var(--series) }
+.prof-missing { background: repeating-linear-gradient(-45deg, transparent 0 3px, var(--line) 3px 6px) }
+.prof-counts { gap: 14px }
+.prof-page .num { font-size: 15px }
+.prof-page .prof-track, .prof-page .prof-missing { margin-top: 5px }
+
+.prof-breakdown { display: grid; grid-template-columns: 30% minmax(0,1fr); gap: 14px; align-items: center }
+.prof-ring { place-self: center; display: grid; place-items: center; width: min(100%, 210px) }
+.prof-ring > * { grid-area: 1 / 1 }
+.prof-ring svg { width: 100%; transform: rotate(-90deg); overflow: visible }
+.prof-ring circle { fill: none; stroke: var(--series); stroke-width: 12; cursor: pointer }
+.prof-ring circle.active, .prof-ring circle:hover { stroke-width: 17 }
+.prof-dial { pointer-events: none; display: grid; text-align: center; z-index: 1 }
+.prof-dial strong { font-size: clamp(19px, 3.3vw, 28px); letter-spacing: -.04em; color: var(--series) }
+.prof-ledger { display: grid; gap: 2px }
+.prof-charge, .prof-rank {
+  display: grid; grid-template-columns: 120px minmax(14px, 1fr) minmax(80px, auto) 54px;
+  align-items: center; gap: 8px; border-color: transparent;
+  background: transparent; text-align: left; padding: 5px 7px; width: 100%; border-radius: 5px;
+}
+.prof-charge .num, .prof-charge small, .prof-rank > :nth-child(n+3) { text-align: right }
+.prof-charge .num { max-width: 10em; justify-self: end }
+.prof-charge:hover, .prof-rank:hover { background: var(--soft); border-color: var(--line) }
+.prof-charge[aria-pressed=true] {
+  color: var(--ink); border-color: color-mix(in srgb, var(--series) 48%, var(--paper));
+  background: color-mix(in srgb, var(--series) 9%, var(--paper));
+}
+.prof-detail {
+  font-size: 13px; background: var(--canvas); padding: 11px 13px; border-radius: 6px;
+  color: var(--dim); line-height: 1.55;
+}
+.prof-detail strong { color: var(--ink) }
+.prof-detail:empty { display: none }
+.prof-detail + .row { padding-top: 10px; border-top: 1px solid var(--line) }
+
+.prof-plot {
+  display: flex; align-items: stretch; height: 86px; border-block: 1px solid var(--line);
+  background: repeating-linear-gradient(0deg, var(--canvas) 0 20px, var(--line) 20px 21px);
+}
+.prof-bar, .prof-bar[aria-pressed=true] {
+  background: transparent; flex: 1; border-radius: 2px; border: 0; padding: 0;
+  display: flex; justify-content: center; align-items: end; min-width: 0;
+  font-size: 10px; font-weight: bold; color: var(--dim);
+}
+.prof-bar:hover { background: var(--soft) }
+.prof-bar .prof-missing { width: 100%; height: 20% }
+.prof-bar[aria-pressed=true] { outline: 1px solid var(--ink); background: var(--wash) }
+.prof-column { display: flex; flex-direction: column-reverse; width: min(79%, 46px); background: var(--series) }
+.prof-column .prof-fill { height: auto }
+.prof-readout { max-width: 72%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+
+.prof-search { background: var(--canvas); cursor: text; width: min(100%, 225px) }
+.prof-search::placeholder { color: var(--dim) }
+.prof-list { display: grid; gap: 3px; overflow: auto; max-height: 340px; padding: 4px; scrollbar-width: thin }
+.prof-rank { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(80px, .7fr) 64px }
+.prof-rank .prof-status { justify-self: end }
+.prof-symbol { display: flex; gap: 5px; font: 12px/1.5 var(--font-mono, monospace); white-space: nowrap }
+.prof-symbol > span { direction: rtl; text-align: left; overflow: hidden; text-overflow: ellipsis }
+.prof-compare { display: grid; grid-template-columns: minmax(0, 1fr) 21% 21%; gap: 10px; align-items: center; font-size: 13px }
+.prof-compare > :nth-child(n+2) { text-align: right }
+.prof-caption { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px; align-items: center }
+.prof-dual { display: grid; gap: 3px }
+.prof-dual .prof-track, .prof-dual .prof-missing { height: 5px }
+
+@media (max-width: 660px) {
+  .prof-nav { padding-inline: 5px }
+  .prof-tabs { gap: 1px }
+  .prof-tabs button { font-size: 12px; padding-inline: 6px }
+  .prof-panel, .prof-stats { padding: 12px }
+  .prof-stats, .prof-counts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px }
+  .prof-stats > :nth-child(odd), .prof-page:nth-child(odd) { padding-left: 0; border: 0 }
+  .prof-pair .total { padding: 10px }
+  .prof-breakdown { grid-template-columns: minmax(0, 1fr); gap: 6px }
+  .prof-ring { max-width: 148px }
+  .prof-charge { padding-inline: 4px; gap: 4px; grid-template-columns: 110px minmax(0, 1fr) minmax(65px, 26%) 46px }
+  .prof-charge .num, .prof-rank .num, .prof-compare .num { font-size: 12px }
+  .prof-rank { grid-template-columns: minmax(0,1fr) 26% 57px; gap: 4px }
+  .prof-rank .prof-track { grid-row: 2; grid-column: 1/-1 }
+  .prof-compare { grid-template-columns: minmax(0,1fr) 26% 26%; gap: 5px }
+  .prof-caption { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 430px) {
+  .prof-nav:has(.prof-tabs > :nth-child(5)) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px }
+  .prof-tabs:has(> :nth-child(5)) { display: contents }
+  .prof-nav .theme-toggle { justify-self: center }
+  .prof-charge { font-size: 12px }
+}
+</style></head>
+<body><main id="root"></main><noscript>Enable JavaScript to inspect this local snapshot.</noscript>
+<script type="application/json" id="snapshot">{"baseline":null,"current":{"captures":[{"accessed":"5","charges":[{"instructions":"7195","name":"Static Wasm"},{"instructions":"776","name":"Dynamic Wasm"},{"instructions":"7261","name":"System API"},{"instructions":"400000","name":"Heap pages"}],"dirty":null,"instructions":"415232","name":"canister_query token_amount_state","outcome":"reply","stableAccessed":"0","stableDirty":"0"},{"accessed":"17","charges":[{"instructions":"409927","name":"Static Wasm"},{"instructions":"155009","name":"Dynamic Wasm"},{"instructions":"3633","name":"System API"},{"instructions":"2320000","name":"Heap pages"}],"dirty":"12","instructions":"2888569","name":"canister_update collect_protocol","outcome":"reply","stableAccessed":"0","stableDirty":"0"},{"accessed":"7","charges":[{"instructions":"54047","name":"Static Wasm"},{"instructions":"1100","name":"Dynamic Wasm"},{"instructions":"16913","name":"System API"},{"instructions":"560000","name":"Heap pages"}],"dirty":null,"instructions":"632060","name":"canister_query claim_log","outcome":"reply","stableAccessed":"0","stableDirty":"0"},{"accessed":"6","charges":[{"instructions":"14623","name":"Static Wasm"},{"instructions":"888","name":"Dynamic Wasm"},{"instructions":"8978","name":"System API"},{"instructions":"480000","name":"Heap pages"}],"dirty":null,"instructions":"504489","name":"canister_query claim_log","outcome":"reply","stableAccessed":"0","stableDirty":"0"}],"executions":"4","functions":[],"instructions":"4440350","kind":"trace","label":"RSX Profiler trace","warnings":["Some execution, page, stack or charge details were truncated."]},"focus":1,"initialTab":"executions"}</script>
+<script>"use strict";const data = JSON.parse(document.getElementById("snapshot").textContent);
+const root = document.getElementById("root");
+
+// Treat labels and symbols from the export as text, including in tooltips.
+function el(tag, cls, ...children) {
+  const item = document.createElement(tag);
+  item.className = cls;
+  item.append(...children);
+  return item;
+}
+
+function box(cls, ...children) {
+  return el("div", cls, ...children);
+}
+
+function button(name, handler, active, cls = "") {
+  const item = el("button", cls, name);
+  if (active !== undefined) item.setAttribute("aria-pressed", active);
+  item.onclick = handler;
+  return item;
+}
+
+function picker(title, labels, selected, change) {
+  const select = el("select", "");
+  select.setAttribute("aria-label", title);
+  labels.forEach(label => select.add(new Option(label)));
+  select.selectedIndex = selected;
+  select.onchange = () => change(select.selectedIndex);
+  return select;
+}
+
+// A snapshot starts in dark mode even inside a light conversation.
+// Keep changes local to this file, without storage or browser permissions.
+function themeToggle() {
+  const page = document.documentElement;
+  function refresh() {
+    const light = page.dataset.theme === "light";
+    toggle.textContent = light ? "◐" : "☼";
+    toggle.title = light ? "Use dark theme" : "Use light theme";
+    toggle.setAttribute("aria-label",toggle.title);
+  }
+  const toggle = button("", () => {
+    page.dataset.theme = page.dataset.theme === "light" ? "dark" : "light";
+    refresh();
+  }, undefined, "theme-toggle");
+  refresh();
+  return toggle;
+}
+
+const count = n => n == null ? "Unknown" : BigInt(n).toLocaleString("en-US");
+const maxOf = values => values.reduce((m, n) => n != null && BigInt(n) > m ? BigInt(n) : m, 0n);
+const ratio = (value, total) => value != null && Number(total) > 0 ? Number(value) / Number(total) : 0;
+const note = text => el("small", "", text);
+const num = value => el("span", "num", count(value));
+const heading = text => el("h2", "", text);
+const panel = (...items) => box("prof-panel stack", ...items);
+const stat = (title, value, caption) => box("prof-stat", note(title), el("strong", "", count(value)), note(caption));
+
+function share(value, total) {
+  if (value == null || !total || !BigInt(total) || BigInt(value) > BigInt(total)) return "—";
+  const tenths = (BigInt(value) * 1000n + BigInt(total) / 2n) / BigInt(total);
+  return !tenths && BigInt(value) ? "<0.1%" : (Number(tenths) / 10).toFixed(1) + "%";
+}
+
+const {current, baseline} = data;
+const sources = baseline ? [baseline, current] : [current];
+const selected = new Map([[current, data.focus], [baseline, 0]]);
+const entry = source => source.captures[selected.get(source)];
+const title = source => source === current ? "Candidate" : "Baseline";
+const summary = current.kind === "summary";
+const order = summary ? "Cost rank" : "Execution";
+const tabs = ["Compute", "Executions", "Memory"];
+if (sources.some(s => s.functions.length)) tabs.push("Functions");
+if (baseline) tabs.push("Compare");
+let source = current;
+let tab = tabs.find(t => t.toLowerCase() === data.initialTab) || tabs[0];
+let metric = "instructions";
+const nav = box("prof-tabs");
+const totals = box(baseline ? "prof-pair" : "prof-stats");
+const content = box("stack");
+
+const pages = [
+  ["accessed", "Heap accessed", "green"], ["dirty", "Heap dirty", "amber"],
+  ["stableAccessed", "Stable accessed", "tone"], ["stableDirty", "Stable dirty", "purple"]
+];
+
+// An instruction charge cannot identify the application statement that incurred it.
+const charges = new Map([
+  ["Heap pages", ["green", "Which records touch these heap pages? Try a narrower read and check the same result and write costs."]],
+  ["Stable pages", ["tone", "Which stable regions were touched? Compare page ranges for the same operation as stored data grows."]],
+  ["System API", ["rose", "Which calls dominate the charge? Compare the recorded rules and invocation counts in this execution."]],
+  ["Stable API", ["cyan", "How many stable reads and writes ran, and how many bytes did they move? Include index maintenance."]],
+  ["Static Wasm", ["purple", "Inspect hot blocks in the symbolized profile. Check repeated work in the loop before changing it."]],
+  ["Dynamic Wasm", ["amber", "Inspect dynamic sites in the symbolized profile. Repeat with different payload sizes."]],
+  ["Other known", ["dim", "Inspect the recorded charge rules before attributing this cost to application code."]]
+]);
+
+function tinted(node, color) {
+  node.style.setProperty("--series", "var(--" + color + ")");
+  return node;
+}
+
+function track(value, total, color) {
+  const fill = box("prof-fill");
+  fill.style.width = ratio(value, total) * 100 + "%";
+  return tinted(box("prof-track", fill), color);
+}
+
+function changeTab(next) {
+  tab = next;
+  render();
+}
+
+function selectExecution(s, i, selector) {
+  selected.set(s, i);
+  render();
+  if (selector) content.querySelector(selector)?.focus({preventScroll: true});
+}
+
+function choose(s) {
+  const name = baseline ? title(s) + " " + order : order;
+  const control = picker(name, s.captures.map((row, i) =>
+    order + " " + (i + 1) + " · " + row.name + " · " + count(row.instructions)),
+    selected.get(s), i => selectExecution(s, i, "." + title(s)));
+  control.className = title(s);
+  return control;
+}
+
+function outcome(row) {
+  const color = row.outcome === "reply" ? "green" : row.outcome === "unknown" ? "dim" : "rose";
+  return tinted(el("span", "prof-status", row.outcome), color);
+}
+
+function captureTotals() {
+  const row = entry(source);
+  if (!baseline) {
+    totals.replaceChildren(stat("Retained instructions", source.instructions, source.label),
+      stat("Retained executions", source.executions, count(source.captures.length) + " shown"));
+    if (source.executions === "1" && row.charges.length) {
+      const sum = suffix => row.charges.filter(c => c.name.endsWith(suffix))
+        .reduce((n,c) => n + BigInt(c.instructions), 0n);
+      totals.append(stat("Wasm instructions", sum("Wasm"), "Static + dynamic"),
+        stat("Page charges", sum("pages"), "Heap + stable"));
+    } else if (source.executions !== "1") {
+      totals.append(stat("Selected cost", row.instructions, order + " " + (selected.get(source) + 1)),
+        box("prof-stat", note("Share of total"), el("strong", "", share(row.instructions, source.instructions)), outcome(row)));
+    }
+    return;
+  }
+  for (const [i, s] of sources.entries()) {
+    totals.children[i].setAttribute("aria-pressed", tab !== "Compare" && source === s);
+  }
+}
+
+// Export order and cost rank are both ordinal. No elapsed time is implied.
+function distribution() {
+  const metrics = [["instructions", "Instructions", "tone"], ...pages];
+  const rows = source.captures;
+  const [, label, color] = metrics.find(([key]) => key === metric);
+  const max = maxOf(rows.map(r => r[metric]));
+  const bars = box("prof-plot");
+  const readout = el("span", "prof-readout");
+  const describe = i => "#" + (i + 1) + " · " + rows[i].name + " · " + count(rows[i][metric]);
+  readout.textContent = describe(selected.get(source));
+  bars.onpointerleave = () => readout.textContent = describe(selected.get(source));
+  rows.forEach((row, i) => {
+    const bar = button("", () => selectExecution(source, i, ".prof-plot [aria-pressed=true]"),
+      i === selected.get(source), "prof-bar");
+    bar.title = describe(i);
+    bar.setAttribute("aria-label", label + " · " + bar.title);
+    bar.tabIndex = i === selected.get(source) ? 0 : -1;
+    bar.onpointerenter = () => readout.textContent = bar.title;
+    bar.onkeydown = event => {
+      const next = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:rows.length-1}[event.key];
+      if (next != null && rows[next]) {
+        event.preventDefault();
+        selectExecution(source, next, ".prof-plot [aria-pressed=true]");
+      }
+    };
+    if (row[metric] == null) bar.append(box("prof-missing"));
+    else {
+      const fill = tinted(box("prof-column"), color);
+      fill.style.height = ratio(row[metric], max) * 100 + "%";
+      if (metric === "instructions") {
+        for (const part of row.charges) {
+          const block = tinted(box("prof-fill"), charges.get(part.name)[0]);
+          block.style.flexGrow = ratio(part.instructions, row.instructions);
+          fill.append(block);
+        }
+      }
+      bar.append(fill);
+    }
+    bars.append(bar);
+  });
+  const control = picker("Chart metric", metrics.map(m => m[1]), metrics.findIndex(m => m[0] === metric), i => {
+    metric = metrics[i][0];
+    render();
+    content.querySelector(".prof-metric").focus();
+  });
+  control.className = "prof-metric";
+  const head = box("row between", heading((summary ? "Cost ranks " : "Executions ") + "1–" + rows.length), control);
+  if (rows.every(r => r[metric] == null)) return panel(head, note(label + " is unavailable for all shown executions."));
+  return panel(head, bars, box("row between", readout, note("Peak shown · " + count(max))));
+}
+
+function ledger(row) {
+  const chart = box("prof-ring");
+  const dial = box("prof-dial");
+  const list = box("prof-ledger");
+  const detail = box("prof-detail");
+  detail.setAttribute("aria-live", "polite");
+  const sorted = row.charges.slice().sort((a,b) => Number(BigInt(b.instructions) - BigInt(a.instructions)));
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "-55 -55 110 110");
+  svg.setAttribute("aria-hidden", "true");
+  chart.append(svg, dial);
+
+  function highlight(i) {
+    const part = sorted[i];
+    for (const [j, b] of Array.from(list.children).entries()) {
+      b.setAttribute("aria-pressed", i === j);
+      svg.children[j].classList.toggle("active", i === j);
+    }
+    tinted(dial, charges.get(part.name)[0]);
+    dial.replaceChildren(el("strong", "", share(part.instructions, row.instructions)), note(part.name));
+    detail.replaceChildren(el("strong", "", part.name + " · "), charges.get(part.name)[1]);
+  }
+
+  let start = 0;
+  sorted.forEach(({name, instructions}, i) => {
+    const [color] = charges.get(name);
+    const line = button(el("span", "row", el("i", "prof-key"), name), () => highlight(i), false, "prof-charge");
+    line.append(track(instructions, row.instructions, color), num(instructions), note(share(instructions, row.instructions)));
+    list.append(tinted(line, color));
+
+    const arc = document.createElementNS(svg.namespaceURI, "circle");
+    const length = ratio(instructions, row.instructions) * 100;
+    arc.setAttribute("r", "41");
+    arc.setAttribute("pathLength", "100");
+    arc.setAttribute("stroke-dasharray", Math.max(length * .94, length - .35) + " 100");
+    arc.setAttribute("stroke-dashoffset", -start);
+    arc.onclick = () => highlight(i);
+    svg.append(tinted(arc, color));
+    start += length;
+  });
+  highlight(0);
+  return [box("prof-breakdown", chart, list), detail];
+}
+
+function pageCounts(row) {
+  const max = maxOf(pages.map(([key]) => row[key]));
+  return box("prof-counts", ...pages.map(([key, name, color]) =>
+    box("prof-page", note(name), num(row[key]), row[key] == null ? box("prof-missing") : track(row[key], max, color))));
+}
+
+function selectedDetails() {
+  const row = entry(source);
+  const details = panel(box("row between", heading(row.name), outcome(row)));
+  if (source.captures.length > 1) details.prepend(choose(source));
+  if (tab === "Compute" && row.charges.length) {
+    details.append(box("row between", note("Instruction charges"), num(row.instructions)), ...ledger(row));
+  } else if (tab === "Compute") {
+    details.append(note("No reconciled charge breakdown in this export."));
+  }
+  if (tab === "Memory" || pages.some(([key]) => row[key] != null)) {
+    details.append(box("row between", note("Memory · pages"), note("Unknown means unmeasured or incomplete.")), pageCounts(row));
+  } else details.append(note("Page counts are unknown for this execution."));
+  if (tab === "Memory") {
+    const fees = row.charges.filter(c => c.name.endsWith("pages"));
+    const costs = panel(heading("Page charges"), note("Accessed and dirty counts can overlap. The ledger reports instruction charges separately."));
+    for (const fee of fees) {
+      costs.append(box("row between", fee.name, num(fee.instructions), note(share(fee.instructions, row.instructions) + " of execution")),
+        track(fee.instructions, row.instructions, charges.get(fee.name)[0]));
+    }
+    if (!fees.length) costs.append(note(row.charges.length ? "No page charges recorded." : "No reconciled charge breakdown in this export."));
+    content.append(details, costs);
+  } else content.append(details);
+}
+
+// Never join symbol indexes between builds. Function costs belong to the capture.
+function ranking(functions) {
+  const entries = functions ? source.functions : source.captures;
+  const title = functions ? (summary ? "Entrypoint costs" : "Wasm hotspots") : "Execution costs";
+  if (!entries.length) return panel(heading(title), note("No functions in this capture."));
+  const search = el("input", "prof-search");
+  search.type = "search";
+  search.placeholder = functions ? "Filter functions" : "Filter executions";
+  search.setAttribute("aria-label", search.placeholder);
+  const description = functions
+    ? (summary ? "Reported instructions by entrypoint." : "Attributed instructions overlap the charge ledger and can omit costs.")
+    : "Select an execution to inspect its charges.";
+  const list = box("bars prof-list");
+  const detail = box("prof-detail");
+  detail.setAttribute("aria-live", "polite");
+  const max = maxOf(entries.map(e => e.instructions));
+  function filter() {
+    list.replaceChildren();
+    detail.replaceChildren();
+    const query = search.value.toLowerCase();
+    const sorted = entries.map((row,i) => ({...row,i})).filter(row => row.name.toLowerCase().includes(query))
+      .sort((a,b) => Number(BigInt(b.instructions ?? -1) - BigInt(a.instructions ?? -1)));
+    for (const row of sorted) {
+      const name = functions ? row.name : "#" + (row.i + 1) + " " + row.name;
+      // Keep the Wasm index and the method suffix in view on narrow screens.
+      const index = name.match(/^#\d+ /)?.[0] || "";
+      const label = el("span", "prof-symbol", index, el("span", "", el("bdi", "", name.slice(index.length))));
+      const line = button(label, () => {
+        if (!functions) {
+          selected.set(source, row.i);
+          changeTab("Compute");
+          nav.firstChild.focus();
+          return;
+        }
+        for (const other of list.children) other.setAttribute("aria-pressed", other === line);
+        detail.replaceChildren(el("strong", "", row.name), box("row between",
+          num(row.instructions), note(share(row.instructions, source.instructions) + " of retained instructions")));
+      }, !functions && row.i === selected.get(source), "legend prof-rank");
+      line.title = name;
+      line.append(track(row.instructions, max, functions ? "purple" : "tone"), num(row.instructions),
+        functions ? note(share(row.instructions, source.instructions)) : outcome(row));
+      list.append(line);
+    }
+    if (!sorted.length) list.append(note("No matches."));
+    else if (functions) list.firstChild.click();
+    list.scrollTop = 0;
+  }
+  search.oninput = filter;
+  filter();
+  return panel(box("row between", heading(title), search), note(description), detail, list);
+}
+
+function comparison() {
+  const options = box("prof-pair");
+  for (const s of sources) {
+    const row = entry(s);
+    options.append(panel(box("row between", el("strong", "", title(s)), outcome(row)),
+      ...(s.captures.length > 1 ? [choose(s)] : []), row.name));
+  }
+  const [a, b] = sources.map(entry);
+  const grid = panel(box("prof-compare", heading("Selected costs"),
+    tinted(el("small", "prof-label", "Baseline"), "purple"), tinted(el("small", "prof-label", "Candidate"), "green")));
+  function pair(label, x, y, max) {
+    const dual = box("prof-dual");
+    for (const [i, n] of [x,y].entries()) dual.append(n == null ? box("prof-missing") : track(n, max, i ? "green" : "purple"));
+    grid.append(box("prof-compare", box("prof-caption", label, dual), num(x), num(y)));
+  }
+  const max = maxOf([a.instructions, b.instructions]);
+  pair("Instructions", a.instructions, b.instructions, max);
+  for (const name of charges.keys()) {
+    const values = [a,b].map(row => row.charges.length ? (row.charges.find(c => c.name === name)?.instructions ?? "0") : null);
+    if (values.some(v => v != null && v !== "0")) pair(name, ...values, max);
+  }
+  const readings = pages.flatMap(([key]) => [a[key], b[key]]);
+  if (readings.every(n => n == null)) grid.append(note("Page counts are unknown for both executions."));
+  else {
+    grid.append(note("Memory · pages"));
+    const maxPages = maxOf(readings);
+    for (const [key, name] of pages) pair(name, a[key], b[key], maxPages);
+  }
+  content.append(options, grid);
+}
+
+function render() {
+  for (const [i, label] of tabs.entries()) nav.children[i].setAttribute("aria-pressed", label === tab);
+  captureTotals();
+  content.replaceChildren();
+  if (tab === "Compare") return comparison();
+  if (tab === "Functions" || tab === "Executions") content.append(ranking(tab === "Functions"));
+  else {
+    if (source.captures.length > 1) content.append(distribution());
+    selectedDetails();
+  }
+}
+
+for (const label of tabs) nav.append(button(label, () => {
+  if (label === "Memory" && metric === "instructions") metric = "accessed";
+  if (label === "Compute") metric = "instructions";
+  changeTab(label);
+}, false));
+if (tab === "Memory") metric = "accessed";
+const notes = box("prof-panel stack");
+if (baseline) notes.append(note("Independent captures. Check the same workload, completed operations and coverage before comparing costs. Execution counts alone do not measure throughput."));
+for (const s of sources) {
+  if (baseline) totals.append(button(stat(title(s) + " · retained instructions", s.instructions, count(s.executions) +
+    " execution" + (s.executions === "1" ? "" : "s")), () => {
+    source = s;
+    if (tab === "Compare") tab = "Compute";
+    render();
+  }, source === s, "total"));
+  for (const warning of s.warnings) {
+    const shared = baseline && current.warnings.includes(warning) && baseline.warnings.includes(warning);
+    if (shared && s === current) continue;
+    const prefix = shared ? "Both captures · " : baseline ? title(s) + " · " : "";
+    notes.append(box("warn", prefix + warning));
+  }
+}
+root.append(box("prof-nav", nav, themeToggle()), totals, content, notes);
+render();
+</script></body></html>

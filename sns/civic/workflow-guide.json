@@ -1,0 +1,191 @@
+{
+  "workflows": {
+    "civic.payment": {
+      "graphSha256": "629061bf950a8ff9e3d580d72e0b94206f49dcbc0e16ba170f41cbca9b1e3d48",
+      "steps": {
+        "Account": {
+          "title": "Settle the hold",
+          "what": "A verified block settles the original stake or payment once. A verified absence restores held maturity or releases the withdrawal without sending funds. A missed fee debit leaves the fee due.",
+          "next": "Show the resulting payment state.",
+          "risk": "A receipt for the wrong account, subaccount or operation cannot release the hold."
+        },
+        "Authorize": {
+          "title": "Check who gets paid",
+          "what": "Only the owner can merge free maturity. Civic holds the exact amount and checks the existing staking account. Queued payouts keep their recipients and dates. Splits, withdrawals and grants use their own authorizations.",
+          "next": "Send the saved instruction when it is due.",
+          "risk": "A motion signer cannot move funds. Merging and withdrawing are separate decisions. An expired grant cannot start a payment."
+        },
+        "Done": {
+          "title": "Show the outcome",
+          "what": "Check the original payment and member balance. After a confirmed fee debit request the payout separately. A released withdrawal needs a new owner decision."
+        },
+        "Transfer": {
+          "title": "Send the payment",
+          "what": "The ledger transfers funds or issues earned CIV. A merge goes directly to the existing staking account without a transfer fee. A delayed maturity payout keeps its seven-day wait.",
+          "next": "A matching receipt lets the service settle. A conclusive first refusal can release the hold.",
+          "risk": "If a reply is lost, the amount stays reserved. After 23 hours the owner can check an expired withdrawal or merge. Each check searches up to 128 ledger blocks. Repeat after Scanning. When history is full, an interruption may require reading some pages again. Incomplete evidence keeps the hold."
+        }
+      },
+      "version": 1
+    },
+    "civic.return_app": {
+      "graphSha256": "9f0ecb3aab05d06156f6dc0ed8bf217e95737ce00c2d2b9a023a4b6e0cab7de0",
+      "steps": {
+        "Done": {
+          "title": "Show the return",
+          "what": "The recorded status for this app is Returned. Its original controllers can now manage it. Buyer refunds proceed independently."
+        },
+        "Finish": {
+          "title": "Record the verified return",
+          "what": "Civic checks the receipt against this app’s pending operation and records the return in the upgrade history.",
+          "next": "Release the reservation and show the final status.",
+          "risk": "A late reply cannot close another app’s operation or record a second return."
+        },
+        "Inspect": {
+          "title": "Check who controls the app",
+          "what": "After the sale aborts or expires without opening, Civic’s root checks the installed code, controller list and latest change against the owner’s approved handover.",
+          "next": "Return control only if root still holds the app alone. If the record proves a previous return, skip the settings call.",
+          "risk": "Missing or conflicting evidence leaves this app blocked. A successful sale never enters this workflow."
+        },
+        "Restore": {
+          "title": "Give control back",
+          "what": "Civic’s root asks the Internet Computer to restore the complete original controller list for this app. A helper cannot change that list.",
+          "next": "Read the controller record again, even if the request was refused or its reply was lost.",
+          "risk": "Without proof of return the operation stays blocked. A new attempt requires a fresh check of the unchanged handover."
+        },
+        "Route": {
+          "title": "Choose the next step from the evidence",
+          "what": "The controller record determines whether Civic should restore the app or record a completed return.",
+          "next": "A helper can resume a blocked return. If the original handover is unchanged, Civic inspects it again before sending another request.",
+          "risk": "If restored owners change the app again before Civic can confirm the return, its status may remain blocked."
+        }
+      },
+      "version": 1
+    },
+    "civic.settlement": {
+      "graphSha256": "ab1b415a0fd0a8f2054935972f869fdcc2becbc17966a880b9ff8e0bd432e5a2",
+      "steps": {
+        "Allocate": {
+          "title": "Fix the buyer’s share",
+          "what": "At admission, swap sets aside the buyer’s CIV share and space for both transfer receipts. This step checks the hold against the final sale result and accepted ICP.",
+          "next": "Send the saved transfer to this buyer’s staking account.",
+          "risk": "A failed sale can only refund the buyer. It cannot reach this payment."
+        },
+        "AuthorizeSweep": {
+          "title": "Protect the buyer’s ICP",
+          "what": "Swap checks that this buyer now has the expected funded neuron.",
+          "next": "Authorize only the accepted ICP for collection.",
+          "risk": "Excess deposits stay in the buyer’s account for a separate refund."
+        },
+        "Collect": {
+          "title": "Collect accepted ICP",
+          "what": "The ICP ledger transfers the accepted amount, less its fee, into governance’s treasury.",
+          "next": "Wait for proof of that exact transfer.",
+          "risk": "If the reply is lost, check for the original receipt. After expiry, Swap must rule out the old collection in ledger history before renewing the same payment."
+        },
+        "Done": {
+          "title": "Show the neuron",
+          "what": "The buyer can inspect their funded neuron and payment receipts. The sale status shows whether every other buyer has settled."
+        },
+        "Finish": {
+          "title": "Count settlement once",
+          "what": "Swap records the ICP receipt and counts this buyer only once.",
+          "next": "Any authenticated participant can request activation after every buyer settles.",
+          "risk": "The vote stays closed until governance verifies the totals."
+        },
+        "Fund": {
+          "title": "Fund the stake",
+          "what": "The CIV ledger receives an instruction to move the allocation into the buyer’s governance staking account.",
+          "next": "Wait for the matching ledger receipt.",
+          "risk": "A lost reply leaves the stake reserved. Retry only the same request within 23 hours. After that, Swap checks for the receipt and can renew only after verifying the original transfer never posted."
+        },
+        "RecordFunding": {
+          "title": "Check the CIV receipt",
+          "what": "Swap matches the receipt to this buyer and allocation before changing any balances.",
+          "next": "Governance can now verify the deposited tokens.",
+          "risk": "A different amount or destination cannot establish payment."
+        },
+        "Register": {
+          "title": "Create one neuron",
+          "what": "Governance verifies the funded account and registers the buyer’s one-year neuron.",
+          "next": "Keep the returned neuron ID for this buyer.",
+          "risk": "If the reply is lost, the same request must return the original neuron ID."
+        }
+      },
+      "version": 1
+    },
+    "civic.upgrade": {
+      "graphSha256": "97f9157c26699882944dfb98de7b9c2d54d706deb4c8cbcd8483ba978502cdb6",
+      "steps": {
+        "Authorize": {
+          "title": "Check the final deadline",
+          "what": "Root rechecks the proposal, lock, time, callback count and exact bytes.",
+          "next": "Save a decision before contacting the IC.",
+          "risk": "If any condition fails, resume the old code safely."
+        },
+        "Check": {
+          "title": "Confirm the mandate",
+          "what": "Root checks the registered target, the approved hashes, sole control and the voting delay.",
+          "next": "Ask the app to pause new calls.",
+          "risk": "A different predecessor or expired authority prevents installation."
+        },
+        "Confirm": {
+          "title": "Record the new version",
+          "what": "Root records the successful upgrade and releases the target lock.",
+          "next": "Governance can record execution from the receipt."
+        },
+        "Done": {
+          "title": "Publish the result",
+          "what": "Members can inspect the proposal, approved hashes and the outcome. A failed upgrade leaves the old code in place."
+        },
+        "Inspect": {
+          "title": "Read the current app",
+          "what": "Root asks the IC which code is installed and who controls it.",
+          "next": "Compare the reply with the approved proposal.",
+          "risk": "The target stays locked while this check is pending."
+        },
+        "Install": {
+          "title": "Upgrade once with KEEP",
+          "what": "Root requests the approved code and arguments while preserving compatible state.",
+          "next": "A definitive IC reply determines the next step.",
+          "risk": "A missing reply keeps the lock. Only the approved new hash under sole control can establish success. Never repeat the install blindly."
+        },
+        "Outcome": {
+          "title": "Check the result",
+          "what": "Root distinguishes confirmed installation from a definite rollback.",
+          "next": "Record confirmed success or resume the old version.",
+          "risk": "An uncertain outcome stays pending."
+        },
+        "PauseApp": {
+          "title": "Pause new app calls",
+          "what": "The app stops admitting new outgoing work and reports pending callbacks.",
+          "next": "Root reads the current state again.",
+          "risk": "An app with outstanding work must drain before an upgrade."
+        },
+        "Recheck": {
+          "title": "Inspect the paused app",
+          "what": "Root checks the installed code and controller again after the pause.",
+          "next": "The decision uses the latest result.",
+          "risk": "A changed app must not receive the approved upgrade."
+        },
+        "Release": {
+          "title": "Close the failed attempt",
+          "what": "Root records the failed attempt and releases the target after dispatch resumes.",
+          "next": "Show the final status to members."
+        },
+        "Resume": {
+          "title": "Restore service",
+          "what": "After a failed check or confirmed rollback, root asks the previous app to resume dispatch.",
+          "next": "Keep the lock until the app acknowledges.",
+          "risk": "If the reply is lost, call resume_upgrade on governance. Root checks that dispatch resumed. The target stays locked until this can be verified."
+        },
+        "Route": {
+          "title": "Choose whether to proceed",
+          "what": "A complete approval permits one KEEP attempt.",
+          "next": "Otherwise resume the old app."
+        }
+      },
+      "version": 1
+    }
+  }
+}

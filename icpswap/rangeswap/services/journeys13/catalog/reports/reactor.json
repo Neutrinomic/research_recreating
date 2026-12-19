@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "scenario": {
+    "bytes": 14552,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/services/journeys13/catalog/reactor.mjs",
+    "sha256": "4941ca15d7cf7fb265b92367c4f63b98f6ed50df54773458bb5d3e27167fa294"
+  },
+  "pocketIc": {
+    "bytes": 147501120,
+    "path": "/home/devbox/.local/bin/pocket-ic",
+    "sha256": "9930ca48c613a019fb8d9bda9ffb39c204907e9244ca960508a84eee9e9af1f4"
+  },
+  "baseline": {
+    "bytes": 212702,
+    "path": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v1/build/catalog.manifest.json",
+    "sha256": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62"
+  },
+  "stages": [
+    {
+      "step": 1,
+      "candidate": {
+        "bytes": 212702,
+        "path": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v1/build/catalog.manifest.json",
+        "sha256": "841df0c89a2ebd07b935490b6404dd526c264f68f57ac47d98d39ac44397ea62"
+      },
+      "preflight": {
+        "baseline": {
+          "compiler": {
+            "identity": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "raw": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v1/build/catalog.manifest.json",
+          "wasm_sha256": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+        },
+        "candidate": {
+          "compiler": {
+            "identity": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "raw": "e57367fc252c0d78bb708e01d667e1817faca583e3d4e19c84a7ca0fd3402de2",
+            "scope": "compiler/wasm64-unknown-unknown"
+          },
+          "manifest": "/srv/shared/exptemp_icpswap/rangeswap/target/index/catalog-growth-v1/build/catalog.manifest.json",
+          "wasm_sha256": "ec2c14637c8b07d9984d0f1ba55dfb75d60651982da553da84aee34ddc11d8f2"
+        },
+        "next_check": "If the root changed, check that the candidate declares the installed root as a predecessor. Rehearse KEEP with populated state.",
+        "status": "compiler-policy-match"
+      },
+      "check": "Catalog KEEP preserved a staged ownership scan and unacknowledged fills while Reactor was paused.",
+      "verified": true
+    }
+  ],
+  "ticks": {
+    "submitted": 192,
+    "asynchronous": 0,
+    "completed": 0
+  }
+}

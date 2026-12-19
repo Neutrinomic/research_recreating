@@ -1,0 +1,177 @@
+{
+  "scope": "Local test principals only. The deployed-system correspondence is unresolved.",
+  "wasm": "c79849ad68e23f2011acf8b873aad4ed839252dbfdb70386a9b7d62807e34784",
+  "manifest": "21ec51e19b76a31845ed4d494b277c49723ec84c6efd120746e821a3a2cf975e",
+  "localSources": 127,
+  "ledger": "a273d741019b4324b22e2e64cfb0239de148ae9693e8801102a04118dfd383c0",
+  "coreDesign": {
+    "sha256": "56a96a2ca9af6144db6bb05e6d237917d650781eed11ddc7cc3fda3d511e61dd",
+    "checks": 23,
+    "witnesses": 206,
+    "controls": 104
+  },
+  "exchangeDesign": {
+    "sha256": "3a92ea87dfb9f9096c51dd423dac8b6853c607c2d8a1dd0d91a758a28a06f221",
+    "checks": 3,
+    "witnesses": 33,
+    "controls": 27
+  },
+  "sdkExamples": {
+    "tlaModules": 92,
+    "smtFiles": 14
+  },
+  "native": 48,
+  "decimalTests": 3,
+  "settlement": {
+    "sha256": "502377f1dbf4582fe73574cec7e5be282329fdd9c2a89b6b027b1516164df6fc",
+    "target": "ic",
+    "assumptionIds": [
+      "ic",
+      "rust",
+      "sdk",
+      "binding:/Types/Memory",
+      "binding:/Types/Data",
+      "binding:/Types/Error",
+      "binding:/Types/Operations",
+      "handler:/States/Post/Handler",
+      "operation-model",
+      "composed-scope",
+      "local-resolution"
+    ],
+    "implementation": "unresolved",
+    "status": "conditional",
+    "states": 31552,
+    "witnesses": [
+      "NeverBlocked",
+      "NeverBoth",
+      "NeverCollision",
+      "NeverRecovered",
+      "NeverReplay",
+      "NeverRolledBack"
+    ]
+  },
+  "installed": {
+    "rehearse": {
+      "sha256": "4f695d26a20fd22c77d3773ad23daef96168ff926ee444e50fb7b43d21f819f0",
+      "submissions": 195
+    },
+    "allowance": {
+      "sha256": "b6966834adff8851e2c145f10db11c605dfb82ee81b06f222e1453adbdb149bf",
+      "submissions": 48
+    },
+    "push": {
+      "sha256": "910679cff105a2380702fc1ce02540c38749c3e87323fb93aa77c46ee2924975",
+      "submissions": 117
+    },
+    "recovery": {
+      "sha256": "760104e9a024a60eb026b98d2deab84206cfaf7ce5d89fc26231a94a9f0de38e",
+      "submissions": 50
+    },
+    "spot": {
+      "sha256": "1b69f49d48a2565f1e43475d4155e50cb2fca065b95701ba4560dc221d1ad347",
+      "submissions": 162
+    },
+    "route": {
+      "sha256": "c5a56cc5e0739b11e004b0adc9707f5a28a71b67fd22d26bd6a478e428e63577",
+      "submissions": 57
+    },
+    "market": {
+      "sha256": "53db8602970d089ef1625efce2482b4d464ad06a1ce8c40d320250b30bec9107",
+      "submissions": 47
+    },
+    "desk": {
+      "sha256": "80409928d00ef5861231117d8945c6472d69d8a639dae1e12da99956be09fd08",
+      "submissions": 116
+    },
+    "paths": {
+      "sha256": "d5fb1580df19678f7722519b91c6d4c5068ed3168a1b941fedb061d4de5fcb05",
+      "submissions": 204
+    },
+    "pressure": {
+      "sha256": "18c93585c16c4556dd0bd381c62b5b2268e0143a25ab68825f07ee6e65bd75b0",
+      "submissions": 87
+    },
+    "keep-rehearse": {
+      "sha256": "1f68bc72b1b83f8d02ad8c4f0616791b62cde2a90736cf78262a65c5cba61624",
+      "submissions": 217,
+      "check": "Five reserves, caller receipts and payout deduplication survive KEEP."
+    },
+    "keep-upgrade": {
+      "sha256": "e40e3b211d012f7984f2299a458b119222673ba58b3d2c308dd6118bb4dd35e5",
+      "submissions": 134,
+      "check": "Paused KEEP retained a live order, a prepared payout and an uncertain debit. Both payouts settled once, the archived push was credited once and a fresh ckETH pull reconciled."
+    },
+    "keep-rejected": {
+      "sha256": "8c84abd4d54e159a73e06dc9ab802b09adb4dae213fb09df530940bb9df596a7",
+      "submissions": 100,
+      "check": "Rejected KEEP retained the paid but unposted withdrawal. Manual SDK resume posted that block once, leaving the other locks and trading pause intact."
+    }
+  },
+  "knownExitLimits": {
+    "publicRelease": "blocked",
+    "observed": {
+      "sha256": "909f2365714e8f7000c474bc6a54b5147da8a1ab6a4be20fee62053b3ef26e0b",
+      "submissions": 127
+    },
+    "meaning": "The expired lock and loss of the final payout slot were reproduced."
+  },
+  "loadTests": {
+    "12-1-1": {
+      "sha256": "70de5d38f24416bfd539cf6a19906c293e2715adc1ba2f449184923dd55a76aa",
+      "submissions": 217
+    },
+    "12-1-2": {
+      "sha256": "70de5d38f24416bfd539cf6a19906c293e2715adc1ba2f449184923dd55a76aa",
+      "submissions": 217
+    },
+    "12-1-3": {
+      "sha256": "70de5d38f24416bfd539cf6a19906c293e2715adc1ba2f449184923dd55a76aa",
+      "submissions": 217
+    },
+    "12-1-profile": {
+      "sha256": "70de5d38f24416bfd539cf6a19906c293e2715adc1ba2f449184923dd55a76aa",
+      "submissions": 217
+    },
+    "12-6-1": {
+      "sha256": "95e68080ba6240417564f48089735597ad657de4f97abe6a51ad2608249bfe96",
+      "submissions": 112
+    },
+    "12-6-2": {
+      "sha256": "95e68080ba6240417564f48089735597ad657de4f97abe6a51ad2608249bfe96",
+      "submissions": 112
+    },
+    "12-6-3": {
+      "sha256": "95e68080ba6240417564f48089735597ad657de4f97abe6a51ad2608249bfe96",
+      "submissions": 112
+    },
+    "2-1-1": {
+      "sha256": "621992c714adc6c8e53a9be8cf7d3cf173afcfb702835af4965f247eb3193ef1",
+      "submissions": 177
+    },
+    "2-1-2": {
+      "sha256": "621992c714adc6c8e53a9be8cf7d3cf173afcfb702835af4965f247eb3193ef1",
+      "submissions": 177
+    },
+    "2-1-3": {
+      "sha256": "621992c714adc6c8e53a9be8cf7d3cf173afcfb702835af4965f247eb3193ef1",
+      "submissions": 177
+    },
+    "2-1-profile": {
+      "sha256": "621992c714adc6c8e53a9be8cf7d3cf173afcfb702835af4965f247eb3193ef1",
+      "submissions": 177
+    },
+    "2-6-1": {
+      "sha256": "d9fe0c8a58a83a475fb6ac809087212b6b1ba64d13373956f993fa3c275ac5a1",
+      "submissions": 72
+    },
+    "2-6-2": {
+      "sha256": "d9fe0c8a58a83a475fb6ac809087212b6b1ba64d13373956f993fa3c275ac5a1",
+      "submissions": 72
+    },
+    "2-6-3": {
+      "sha256": "d9fe0c8a58a83a475fb6ac809087212b6b1ba64d13373956f993fa3c275ac5a1",
+      "submissions": 72
+    }
+  },
+  "profileSummary": "b0c138406545158a119ab98d3c4b52917fe2333ef05721e5cccbd88edf2cf340"
+}

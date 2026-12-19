@@ -1,0 +1,174 @@
+{
+  "altered": 48,
+  "checked": "afccfd2a9e4712188838457f1f9e2edbabb3e5268f063b337dc0b5045ed13b1a",
+  "design": "5d6107bd22aef1770a40cfaef2a0643b180aa856f37abc0b1fbe2f07ac52c6df",
+  "inputs": {
+    "inputs.sha256": "dd27bf8e99c6024a273822f59132de4d30c51c76ab7591dd2a94edb796666c16",
+    "inspect.mjs": "df6b0483d131a79073bd5def1024ee2202147210023ae351d1878e0b9a3eee30",
+    "inspect.test.mjs": "89404977cb45a549d0586532ab6613ea2d5396662f4244ba628edcbba97dbe4b",
+    "proof/FeeView.cfg": "33b46ecd6a286ecf074d2016207f4c67d766f7e990af7d36f18f03998da59a7f",
+    "proof/FeeView.tla": "4321a9701f981bf088664ac88d29d8cf0276ded0c3967fa706f79a510eb0eda0",
+    "proof/FeeViewController.cfg": "fb17ce394495948b1b9164070fd752d449e29ac14309009c991edb228ceaabe8",
+    "proof/FeeViewCreditPaid.cfg": "fef44423392e661023f9c7ef684262ad39011b1bbfa1fa5589cc5c205a49380e",
+    "proof/FeeViewDrift.cfg": "53f6c93c814eb1d8c83db3adfc4ae832bc4d8eb970f16f21fea90f2a21bdcfc3",
+    "proof/FeeViewEvicted.cfg": "4567dfac534717a8962b49127bf0bb5f50506d4afe975e56d1192d6e1521f3af",
+    "proof/FeeViewIdentity.cfg": "a47f83bc8b79a7d43e7c37fec3f4a039e5c14e7f459fd9a43c0310071918fea8",
+    "proof/FeeViewKind.cfg": "4a939e550016a14c088b8f4b0f8f437aefac7645a480e6ad011c8dc696c06ea4",
+    "proof/FeeViewNet.cfg": "152006d6e2911a0b17af6a451e276c9da34a45ee540d2284ab864a59c2eeae26",
+    "proof/FeeViewPending.cfg": "34e7f9f538aaee0e997905b89c42d29434377c65dbef318baefc9ec387ab9526",
+    "proof/FeeViewPrice.cfg": "130e022f66b9585a76745803cd547f63fff678168910717e0846499dd5451a14",
+    "proof/FeeViewRead.cfg": "2f974c4e8d35f90c5aa417f9a661d4c9b995d99f036e3ce2090f3013392d5968",
+    "proof/FeeViewStale.cfg": "8047a09b6dbb8292f19284a8f533e4c0c71f2122d35e2739eb011206e1493e29",
+    "proof/FeeViewWrite.cfg": "613322d818ef4626a1773f572ae7c269f8ac725f40a456c175f5d425a5293d13",
+    "proof/verification.toml": "725e0d3676f921b3429805032c351c9f14415947c43651ae03ced92412be1c67",
+    "scenario.mjs": "def0f0be9b4cb53e6bc7178873cfce62c38f8b70af9efe86c4e8faa9ff79dc22"
+  },
+  "records": {
+    "deposited.json": "476c493e3b6a5d652745349b5ff75892ac012b72efd189c66ece248cf8d6256b",
+    "deposited.log": "b95a55e5e5782471dc0262b692304eda10356a01d36368997ef0ae8099ed5f1e",
+    "expired.json": "2be3bc2161f473cd86c71386d261498195fe6eabf7a96b5f66692b1159a4cefe",
+    "expired.log": "81d1275f71548c109ed3f14ea009fef81cb8250dc80caee93639a29b83ac64cb",
+    "fresh.json": "48dc9fdeed9d1dc01c82962b47308f611198b3e8fb6148778ecca0ac2004c06a",
+    "fresh.log": "340256664443972d150bc129f8773e972cdd2856327105861ed836d44f197a90"
+  },
+  "tests": {
+    "deposited": [
+      {
+        "at": "staged",
+        "credit": "0",
+        "deposited": "0",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "98",
+        "state": "pending",
+        "wallet": "0"
+      },
+      {
+        "at": "submitted",
+        "credit": "94",
+        "deposited": "0",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "unknown",
+        "wallet": "0"
+      },
+      {
+        "at": "credited",
+        "credit": "94",
+        "deposited": "94",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "pending",
+        "wallet": "0"
+      },
+      {
+        "at": "deposited",
+        "credit": "94",
+        "deposited": "94",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "deposited",
+        "wallet": "0"
+      },
+      {
+        "at": "claimed",
+        "credit": "0",
+        "deposited": "94",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "deposited",
+        "wallet": "92"
+      }
+    ],
+    "expired": [
+      {
+        "at": "unfunded",
+        "credit": "0",
+        "deposited": "0",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "0",
+        "state": "unfunded",
+        "wallet": "100"
+      }
+    ],
+    "fresh": [
+      {
+        "at": "staged",
+        "credit": "0",
+        "deposited": "0",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "98",
+        "state": "pending",
+        "wallet": "0"
+      },
+      {
+        "at": "submitted",
+        "credit": "94",
+        "deposited": "0",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "unknown",
+        "wallet": "0"
+      },
+      {
+        "at": "credited",
+        "credit": "94",
+        "deposited": "94",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "pending",
+        "wallet": "0"
+      },
+      {
+        "at": "swapping",
+        "credit": "0",
+        "deposited": "94",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "unknown",
+        "wallet": "0"
+      },
+      {
+        "at": "paying",
+        "credit": "0",
+        "deposited": "94",
+        "fee": "2",
+        "id": "3",
+        "paid": "0",
+        "staged": "2",
+        "state": "unknown",
+        "wallet": "0"
+      },
+      {
+        "at": "paid",
+        "credit": "0",
+        "deposited": "94",
+        "fee": "2",
+        "id": "3",
+        "paid": "89",
+        "staged": "2",
+        "state": "paid",
+        "wallet": "0"
+      }
+    ]
+  }
+}

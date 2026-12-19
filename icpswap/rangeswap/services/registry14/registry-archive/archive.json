@@ -1,0 +1,185 @@
+{
+  "baseline": {
+    "sha256": {
+      "manifest.json": "3bdeadc650cc946ce6d86cad596cff18c1eef99aedfa316deb20df5bf9ff1915",
+      "wasm": "c4037ffaa03d4f8f2c2b98463b8111dac4ea6b116e7665dbed2163a6cc3e07d4",
+      "source-archive.json.gz": "d14bd7c6d2dc735cf9af9a14a381e834c603cd1fe0555fbd6fab5d0f84bb6004",
+      "wire.json": "1baed589c7880f5d7dbbeb108229a088a7326ad943de20c58a09b8008390c55e",
+      "policies.json": "a1c7b78ad42e00a6025b3fe611745dca0d082a387371dfeade3e1052cf7baf2e"
+    },
+    "outputs": 19,
+    "sources": 771,
+    "wasmBytes": 2784553,
+    "memory": {
+      "data_end": 1331233,
+      "heap_base": 1331248,
+      "startup_reset_bytes": 249889
+    }
+  },
+  "candidate": {
+    "sha256": {
+      "manifest.json": "4ee6ae6f3489ed7d532a1c770793e7f019ad2774dfc541b6c992f72a0f6e3df1",
+      "wasm": "be4306c828c30fd7aeef59d6646357be0408ce09dd78074e139d04ffc4abe6bf",
+      "source-archive.json.gz": "a63d105d1bf83e5e5f6bef2003448ddc62827a9e80e277ff257d9b4941383948",
+      "wire.json": "1baed589c7880f5d7dbbeb108229a088a7326ad943de20c58a09b8008390c55e",
+      "policies.json": "a1c7b78ad42e00a6025b3fe611745dca0d082a387371dfeade3e1052cf7baf2e"
+    },
+    "outputs": 19,
+    "sources": 788,
+    "wasmBytes": 2792982,
+    "memory": {
+      "data_end": 1331361,
+      "heap_base": 1331376,
+      "startup_reset_bytes": 250017
+    }
+  },
+  "compiler": "3719e18494b6967cd5c64ea6a668e63c9f2ebeadb3afe8c0235fb6f5df7b2932",
+  "wire": {
+    "constructor": {
+      "extensions": [],
+      "items": [
+        {
+          "k": "unit"
+        }
+      ],
+      "k": "extension-tuple",
+      "projected": true
+    },
+    "methods": 59,
+    "queries": 26
+  },
+  "sourcePins": {
+    "unchangedV4Inputs": 743,
+    "priorArtifacts": 21,
+    "unchangedRegistryFiles": 219,
+    "changed": {
+      "services/registry/src/book/governance.rs": "31a6a18c910cf6e25facf54bc6e2d9518377cd3a45b07d9b4357086a02e05cf3",
+      "services/registry/src/book/mod.rs": "c6ed6a3f9ab2b806dd30a481b7a38b61b0a54f464e02cbeff50704c5c226ed04",
+      "services/registry/src/book/rotation.rs": "f19d2c3a132930f43191d8905fa4a1b79ebf9303887aa2dcc91634a6378fa3b0",
+      "services/registry/src/book/tests.rs": "23524f01a7485802b64eb8096b1e0b4692f34a5d40f629f524c59197aae80b8a",
+      "services/registry/src/lib.rs": "bfcd854629fbf94d5fff6367a389b1ef44fd425c99176124d2f34981a79e54d9",
+      "services/registry/src/observation.rs": "e1dac84054a50c549a0f616323a4d3459775f16b3466c5a59305500eb8a29912",
+      "services/registry/src/rotation.rs": "8306a0bbe69095d18ee8fce85fbf0d05e5fa70331013db577202201ce884b821"
+    },
+    "added": {
+      "services/registry/src/book/guarded13.trace": "3a2fa00d4cdb4fc0bfbe745fb07280b5a55be75cab0349e0728187c745b4fd49",
+      "services/registry/src/book/rotation14_tests.rs": "a2a07964a7a6f94a4cae11754d9f10238e89fb2a32069967204cce246c3f87bc",
+      "services/registry14/test/continuity14.mjs": "ec023dbeac5adc91951171069e0fa319d5c0ebda822c058289b7c1b9a40b0dd4",
+      "services/registry14/test/rotation14-chain.mjs": "c0bbb32097b26476c09336f98f81ac2712bc45ef8733f0d25d5a63a08c378409",
+      "services/registry14/test/rotation14-direct.mjs": "547e372555bb4e563fcfeb4e818dfd9f9e0fb8f0640b04cbdd126adf6b3a3b3f",
+      "services/registry14/test/rotation14-drift.mjs": "f5e1569236af88ac89d84a625eaa9e5e8f8bafc52cb973baaf3c51ab2390dcd6",
+      "services/registry14/test/rotation14-fresh.mjs": "80c558f443c20706548333180954b3d4dd56449fe5f8f1b3bbcf789e2bfe532e",
+      "services/registry14/test/rotation14-linked.mjs": "8ac98f5914b988d3e52cd4199268f7cf8ce74c4e5cf76af2ae9374c65ae16353",
+      "services/registry14/test/rotation14-local-chain.mjs": "7fa0eecb8a08d6b6c713e426862419a70c972adbeb621fc8e2fe053b546219d0",
+      "services/registry14/test/rotation14-local-direct.mjs": "e1fce1c40d0e6ed79d5861e3ee2b16d7cff62abf1fd4c5a85d884696f6c59867",
+      "services/registry14/test/rotation14-local-linked.mjs": "390100e2fbbfe2b3de5cb1bec4b9c7a8cf477036d22fafe181b5b9ca52f1119d",
+      "services/registry14/test/rotation14-local-series.mjs": "4190b52431dde1a7f6a4234871e4fca9ce19a318ee6bb455876c05bac48b0971",
+      "services/registry14/test/rotation14-local-single.mjs": "073df107cada8e7d2bd141d5a090ea5403bdf6ebe393bd29f4099dea4dd1ab8e",
+      "services/registry14/test/rotation14-series.mjs": "18e918bcb6b742c6062e31167bc1947bbb1281f1b45ea465136641a3609aea96",
+      "services/registry14/test/rotation14-single.mjs": "da2d8118852d88ed1b89c9da2090c1bf2a8b06a9e29b9572ea55b2c54c6b3eb5",
+      "services/registry14/test/rotation14-skipped.mjs": "e6dad929bef89ef231aed1039409f996ecccd09216ba69c3e6314e605b0b7c05",
+      "services/registry14/test/rotation14.mjs": "d5f517b4190eced08b2e2d15d83b48059fa5cb4ab6885bf0c6d6b38226d9ef69"
+    },
+    "shared": {
+      "peers/ledger/idl.mjs": "19f8779c2114820a6f4f0d5d43956115895314bd1272f1c2cccde46216f87d35",
+      "src/ledger.rs": "65de6972dd26dd6c1698e0d9815e8e27e829ecdac4a7e8521ae10f6d73d8a9cd",
+      "target/ledger/wasm32-unknown-unknown/release/rangeswap_ledger.wasm": "cfbd117cbf8df4f5df9920288ba699c1c5e4a548bb8318a3c59e03270f0eb49b",
+      "test/chunked.mjs": "f4c4499e7e2b43d51071c29705c47de2a662ff6f357d59ed1b9e4d0b64bcdb22"
+    },
+    "retained": {
+      "services/registry/src/book/memory/mod.rs": "e969b2ec5da0d02906998fcadff72c2d1329c5fe6a866c6dcb1f2982a1f44a21",
+      "services/registry/src/book/memory/v1.rs": "24a908bf5f3329882ed2f0a6cbfa04fb595af1b072f4216dc2f0531d8d171945",
+      "services/registry/src/book/memory/v2.rs": "8935837a94700ad4ae4b6e46d592d737cdaeb84a995838839e73f04ba60c9f72",
+      "services/registry/src/book/memory/v3.rs": "a4a76f5e7dfb5e860a1b38bd3f057407b7b7fbe851906f5d460c269f9372c02a",
+      "services/registry/src/book/upgrade.rs": "2b289ba3455355f16b2f944830ab2153155961e426943513f14ab13bc8178798",
+      "services/registry/src/history.rs": "9590b3f34347abe52553ff62e3c463e0bd2ee51aaf93c1c23ee431c75e312de0",
+      "services/registry/src/root/memory/mod.rs": "e969b2ec5da0d02906998fcadff72c2d1329c5fe6a866c6dcb1f2982a1f44a21",
+      "services/registry/src/root/memory/v1.rs": "494ddc393387ace7413dbe6041b04437a500e2b5791226aaed0542c70c48f41b",
+      "services/registry/src/root/memory/v2.rs": "e099492f303b6349068b7bc3050fbddb0a8a3fc05436f95042b6e29ff1483501",
+      "services/registry/src/root/memory/v3.rs": "c0977f1b599968a9d251efe6b03b67e9d13a8690608d9c1c0002b5f83ea59b15",
+      "services/registry/src/root/mod.rs": "33af25f1179fd4c981a231e5c63cabf4575a8eb274d49447d3efdf6b4f9c680e",
+      "services/registry/src/runtime.rs": "620b7c3fa6d666a49048405b610f06d2af21a36f09f8cec67ab0c68351074941"
+    }
+  },
+  "journal": {
+    "actionTags": {
+      "0": "BatchStart",
+      "1": "BatchSend",
+      "2": "BatchObserved",
+      "3": "BatchSkip",
+      "4": "BatchReply",
+      "5": "Treasury",
+      "6": "TreasuryReply",
+      "7": "Provision",
+      "8": "Provisioned",
+      "9": "Govern",
+      "10": "Submit",
+      "11": "Finish",
+      "12": "Retired",
+      "13": "RecordUpgrade",
+      "14": "RecordLinkedUpgrade",
+      "15": "Expanded",
+      "16": "RecordTrailUpgrade",
+      "17": "Exit",
+      "18": "ExitReply",
+      "19": "RecordSeriesUpgrade",
+      "20": "RecordChainUpgrade"
+    },
+    "traceRecords": 42,
+    "normalizedPrefixSha256": "7221a462f87f2e3fce19662c65b7b814764fc51743b7d2ab494cd5e50ae3575b",
+    "rotationTypesSha256": "7248cfe4fb4166a850d4529f8ca0236ef98bc4c28f8e1ae8a0074d8379910fe1",
+    "v4ReplayTraceSha256": "3a2fa00d4cdb4fc0bfbe745fb07280b5a55be75cab0349e0728187c745b4fd49"
+  },
+  "poolAdmission": {
+    "v4Edges": 13,
+    "v5Edges": 18,
+    "supportedImages": 23,
+    "v4LinkedAnchors": 6,
+    "v5LinkedAnchors": 10,
+    "addedEdges": {
+      "candidate13": [
+        "b0138e9289f0ba4ea06ed9fb5535a6a2ab43e989a9c665e6336006fa34150711",
+        "ab4d593bed33302774386b249e35f2175e1c48edf7acfa6cee01a4c9c1b81369"
+      ],
+      "upgrade1213": [
+        "f54b247e3f65cc3bc397fde618210c7deca53dd3026a3373a2fe6cdd970cfc8b",
+        "c14d693ccbe87c0797d2c3ad088abbe9eb74c98bfe2cffa672931895c2f92057"
+      ],
+      "upgrade111213": [
+        "4a1779503cf03930857eee7c171128f6e5e49939ab38a7a0a1c342fb1f02c365",
+        "b1c560111f42e7dc969fef937640bdb7aba945a088d5d293cf158a44c468c6c3"
+      ],
+      "upgrade10111213": [
+        "7894728e3c8208e535dec74aad1c47c222a78cb550297ce1b199c86aaf6c4393",
+        "021d5b73938fcc65ddd3ceb9eeda343c688b5c37231ca521e7fe88835998bb80"
+      ],
+      "upgrade9111213": [
+        "cf9114e39707ad1cce04fc8f1f45169adb13d2a8e9085e6bc02309fbab036414",
+        "04e93e79e5a9cca701a4c437ef952bad31bed44671625dc69d5ff4e106a4ffdf"
+      ]
+    }
+  },
+  "logPins": {
+    "target/reg13-strict/final/candidate.verify": "05d10baecbc524fd70fadbb09efe2db3518501332d7ad3a53c788638004a93cc",
+    "target/reg14-strict/final/prior.verify": "05d10baecbc524fd70fadbb09efe2db3518501332d7ad3a53c788638004a93cc",
+    "target/reg14-strict/final/candidate.verify": "3669590bc1f6223c40d1be7ebb1c5b4d66e4cf457be2a104a508467fac2851a9",
+    "target/reg14-strict/final/preflight.log": "114b489bc74f3fbf3305e6601a772a2189696d16ca8e4edd3328b5a80c74dd56",
+    "target/reg14-strict/final/build.log": "a4cf7d292672bc8160981f44050965acc5b97e4709a2b741ae3041ee863ef4fd"
+  },
+  "rejectedControls": [
+    "precise V5 input set",
+    "precise V5 edits",
+    "V4 predecessor",
+    "V4 embedded registry.wasm",
+    "constructor",
+    "Wire methods or DTOs",
+    "policies.json",
+    "retained memory and runtime",
+    "KEEP memory",
+    "src/book/memory/v3.rs",
+    "append-only Action::RecordChainUpgrade",
+    "RequestPin, Evidence, Link and Hop payloads",
+    "exact pool admission pairs",
+    "linked pool anchors"
+  ]
+}

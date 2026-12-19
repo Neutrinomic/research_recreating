@@ -1,0 +1,121 @@
+{
+  "cli": "cdk-rsx-cli 0.1.5",
+  "jar": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "target": "ic",
+  "property": "PoolClosureSafety",
+  "runner": "c255e5a12fe15d1f62ca53096b007465ae33ceafee2a61b1db977548f53c3cf8",
+  "model": {
+    "config": "087c0dc9857dd5311d1924869e7ee659340f150a081d85411607213a1e1fcacc",
+    "distinctStates": 620,
+    "outcome": "bounded",
+    "witnesses": [
+      "NeverUndelivered",
+      "NeverLate",
+      "NeverOriginal",
+      "NeverTrap",
+      "NeverDelayedRecovery",
+      "NeverSecondRead",
+      "NeverQuota",
+      "NeverReserved",
+      "NeverFundTrap"
+    ],
+    "modules": {
+      "PoolClosure": "f303273ced0122a8530e4dcd49778621f54a690963411918fb492fe80b92a17f",
+      "ICIngress": "694fb34607ca74bc32fbe53599d5cee541c554ff80bd89b529f9ebf95aa12e70",
+      "ICRules": "2b8090213f117bb221b7a38b77ba0121ed3b21c6553f09376052a94f74664fd5",
+      "Rechain": "d49c8efcb0de4b99d12b321a35366c25c93500c54eb03997aba505e4c78f7b1f"
+    }
+  },
+  "controls": {
+    "owner": {
+      "config": "0070875db9966759be2ad28c0f3f417d3a0a168ce040ed519d7f69245a795308",
+      "refuted": "PoolClosureSafety",
+      "at": "Lookup"
+    },
+    "late": {
+      "config": "c35ce40e9dffe07e9d5a4b8a9374852c7a38a240b694b224a51decf8427b9ebd",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "report": {
+      "config": "dbc4b20f715326c0f7c07f887a505d1aadd83ffccc4c22aa46e91900f734b2cf",
+      "refuted": "PoolClosureSafety",
+      "at": "Deliver"
+    },
+    "terms": {
+      "config": "d1bae81e373c77a0b92bac1082f603aa17370d9a8c61354d2f5d5c2acab42a86",
+      "refuted": "PoolClosureSafety",
+      "at": "Deliver"
+    },
+    "quota": {
+      "config": "d1c4dab42094f87a8caaca003b3162eca970071749a9bf83f609c86932d035b9",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "holds": {
+      "config": "e801a199b0283afc46ef8cc3be74017addc29bc8a5fe3a3b39041dc13bc3d8ca",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "lock": {
+      "config": "f90fdd66d6dccd77bc636bf74da148ffdcfeb1e7eabdacca0118453f0a799a19",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "fee": {
+      "config": "861a34d99a42d2f015b4eb87229cc63e011cc04d794b8b0a1505feb85f6e21b1",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "repeat": {
+      "config": "bb8ff469571352fa2436be1fc271fcc84aada7dbad457935ad7c98809cd61277",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "maker": {
+      "config": "64a6d7b11efc04093f6d83b48ff064c4e48c8b038d3d47507c09450e8e1a658b",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "freeze": {
+      "config": "9c0414a5c39d19e76fc0b79d56ab55e8695677577b41feda852641a4b7a2ed68",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "spend": {
+      "config": "7790144983a83607e15f3b49cfac6b2d3ea3564f14e36a6b1a43777ca3b5ee88",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "trap": {
+      "config": "2155196724b28bcd216ca741254a254fce4ec3bf637a5eeeaf6bb57976830342",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "retry": {
+      "config": "5a0c0e31e2821b5c2560ac6b0613258784cc355ae8d04bc466542713cd12bdc7",
+      "refuted": "PoolClosureSafety",
+      "at": "Lookup"
+    },
+    "automatic": {
+      "config": "d6fd5509b6a536c489be05697dbdbd9ac06feaff0fe0b2c9147d36d35b1c6192",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "forget": {
+      "config": "08217e6a9cd54cfd4e23cdced4369e08b421c7763a67095f467bf4dd2b6aa8f0",
+      "refuted": "PoolClosureSafety",
+      "at": "Seal"
+    },
+    "guess": {
+      "config": "e540e8a8da3b5399adc1141e6ed7edc7c7ab374673ac32c8bad926784f02b2e2",
+      "refuted": "PoolClosureSafety",
+      "at": "Resolve"
+    },
+    "stale": {
+      "config": "3140dceb3357102b29e12baa962bf34b689aef5b6b48ed6cf055196bb848481d",
+      "refuted": "PoolClosureSafety",
+      "at": "LateRead"
+    }
+  }
+}
