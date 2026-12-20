@@ -6,17 +6,17 @@ We wanted to see how closely an AI coding agent could recreate three Internet Co
 
 We let Astra work overnight without supervision. We don’t recommend that approach, especially for software that handles funds or controls upgrades.
 
-Afterward, we asked Astra, Fable and Neon to compare and score each recreation against the original. The reports below show what they tested, where the implementations differ and which questions remain open.
+Afterward, we asked Astra, Fable and Neon to compare and score each recreation against the original.
 
-## Projects and reports
+Start with [What AI agents proved with RSX](https://rsx-sdk.com/articles/rebuilding-ic-apps-with-rsx/) for an overview of the experiments, how the reviewers scored them and what remains unproven.
 
-| Original source at the revision studied | RSX recreation | HTML report |
+## Projects and articles
+
+| Original source at the revision studied | RSX recreation | Article |
 | --- | --- | --- |
-| [DFINITY Internet Computer · Service Nervous System (SNS)](https://github.com/dfinity/ic/tree/49a94778d9aff90139cadc4f9c14b98b2aae42a4/rs/sns) | [Civic](sns/README.md) · DAO governance, staking and treasury operations | [Civic report](sns/info/index.html) |
-| [ICPSwap Labs · ICPSwap V3 Service](https://github.com/ICPSwap-Labs/icpswap-v3-service/tree/5975bb2b3467c08d3e6efff057cc0582ca0342f8) | [RangeSwap](icpswap/README.md) · token swaps and concentrated liquidity pools | [RangeSwap report](icpswap/info/index.html) |
-| [DFINITY · public-multidex](https://github.com/dfinity/public-multidex/tree/087d668bfece20ccdc0646e284c55848b8d407ec) | [MULTI/DEX](multidex/README.md) · spot trading, order books and settlement | [MULTI/DEX report](multidex/info/index.html) |
-
-Open the HTML files in a browser. If you’re reading this on GitHub, download the raw HTML first. Each report works offline.
+| [DFINITY Internet Computer · Service Nervous System (SNS)](https://github.com/dfinity/ic/tree/49a94778d9aff90139cadc4f9c14b98b2aae42a4/rs/sns) | [Civic](sns/README.md) · DAO governance, staking and treasury operations | [SNS vs Civic on voting safety](https://rsx-sdk.com/articles/sns-civic-governance/) |
+| [ICPSwap Labs · ICPSwap V3 Service](https://github.com/ICPSwap-Labs/icpswap-v3-service/tree/5975bb2b3467c08d3e6efff057cc0582ca0342f8) | [RangeSwap](icpswap/README.md) · token swaps and concentrated liquidity pools | [ICPSwap vs RangeSwap on custody](https://rsx-sdk.com/articles/icpswap-rangeswap/) |
+| [DFINITY · public-multidex](https://github.com/dfinity/public-multidex/tree/087d668bfece20ccdc0646e284c55848b8d407ec) | [MULTI/DEX](multidex/README.md) · spot trading, order books and settlement | [MULTI/DEX verification with RSX](https://rsx-sdk.com/articles/multidex-order-book/) |
 
 ## Reading the results
 
@@ -24,6 +24,6 @@ Each comparison covers a different set of user journeys and workloads. Check the
 
 > **A note on memory efficiency**
 >
-> We expect RSX to use memory efficiently, and we suspect the agents left room for optimization during the overnight builds. The RSX recreations keep application state in a persistent Wasm heap. A heap-only figure can miss state that another implementation stores in stable memory. All three reports include stable-memory measurements for the originals. For a fair comparison, look at total memory and how it grows under the same workload.
+> We expect RSX to use memory efficiently, and we suspect the agents left room for optimization during the overnight builds. The RSX recreations keep application state in a persistent Wasm heap. A heap-only figure can miss state that another implementation stores in stable memory. The archived comparison reports include stable-memory measurements for all three originals. For a fair comparison, look at total memory and how it grows under the same workload.
 
 Each project folder contains its own setup instructions, source, tests and selected evidence. Run project commands from that folder. Some historical checks refer to build artifacts or private run records kept outside this repository.

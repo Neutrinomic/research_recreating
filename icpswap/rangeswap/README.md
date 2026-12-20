@@ -1,6 +1,6 @@
 # RangeSwap
 
-RangeSwap is a Rust implementation of the ICPSwap V3 backend using CDK RSX. The current local tests used **pool C15, registry V7, fee receiver V5 and catalog V2**. [Open the ICPSwap comparison](../info/index.html#comparison) in a browser to explore the results offline.
+RangeSwap is a Rust implementation of the ICPSwap V3 backend using CDK RSX. The current local tests used **pool C15, registry V7, fee receiver V5 and catalog V2**. Read [ICPSwap vs RangeSwap on custody](https://rsx-sdk.com/articles/icpswap-rangeswap/) for the comparison.
 
 **Use disposable PocketIC installations and test assets only.** [Release blockers](IMPLEMENTATION.md#release-blockers) include recovery from unresolved payments, finite histories, migration, operations and independent review.
 
@@ -8,7 +8,7 @@ RangeSwap is a Rust implementation of the ICPSwap V3 backend using CDK RSX. The 
 
 | Question | Evidence | Scope |
 |---|---|---|
-| What is formally verified? | [Seven claims](../info/index.html#cmp-formal) and [proof replay](../comparison/icpswap-c15-r2/README.md) | Z3 checks two inductive models. TLC explores bounded designs. The link to the current Wasm remains open. |
+| What is formally verified? | [Seven claims and proof replay](../comparison/icpswap-c15-r2/README.md) | Z3 checks two inductive models. TLC explores bounded designs. The link to the current Wasm remains open. |
 | Which user journeys ran on the current builds? | [C15 acceptance matrix](services/journeys15/README.md) and [results](services/journeys15/evidence.json) | Three 22-scenario runs and two extra delivery checks. Each of the [22 specified journeys](../SPEC.md) has at least one local exercise. Scenarios overlap. |
 | What was compared with ICPSwap? | [Comparison records](../comparison/icpswap-c15-r1/README.md) and [method](../info/RSX-COMPARISON.md) | Six journeys have matched outcome samples on both pools. Two more appear during setup. The other 14 have no paired sample. |
 | Did the upgrade preserve a payment? | [C14 → C15 maintenance](services/collector15/README.md) and [offline replay](services/collector15/replay.html) | Follow the pool reserve, ledger receipt and receiver confirmation after a lost reply. The result applies to the tested predecessor. |
@@ -23,7 +23,7 @@ C15 adds the public `token_amount_state` and `claim_log` queries. The [protocol 
 
 ## Start from a checkout
 
-Open [the report](../info/index.html) or the [payment replay](services/collector15/replay.html) directly from disk. Both work without a server. The following commands run from `rangeswap/` with Python 3.11 or later. Review the [integer oracle](tools/check_vectors.py), [comparison checker](../comparison/icpswap-c15-r2/build.py) and [source assembly tool](../tools/current.py) first.
+The [payment replay](services/collector15/replay.html) works offline without a server. The following commands run from `rangeswap/` with Python 3.11 or later. Review the [integer oracle](tools/check_vectors.py), [comparison checker](../comparison/icpswap-c15-r2/build.py) and [source assembly tool](../tools/current.py) first.
 
 ```sh
 python3 -I -B tools/check_vectors.py

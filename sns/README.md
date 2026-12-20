@@ -4,7 +4,9 @@ Civic is a local Internet Computer DAO built with CDK RSX 0.1.5. Members can par
 
 **Use local test assets only.** The V12 evidence covers individual runs. The full V12 qualification is incomplete, and a legacy V5 withdrawal stayed held through a refused upgrade. Civic supports a subset of SNS proposal actions.
 
-Open [the standalone report](info/index.html) in a browser to explore the member journeys, upgrade checks and comparison with the original SNS implementation. It works offline. The [comparison method](info/RSX-COMPARISON.md) describes the scoring rules. The comparison separates formal evidence for two voting rules from the original three-reviewer grades. Run `python3 scripts/check-comparison.py` to recheck the published scores offline. Verifying the raw measurements also requires the local archive.
+Read [SNS vs Civic on voting safety](https://rsx-sdk.com/articles/sns-civic-governance/) to see how both systems handled a second vote and which voting rules Civic checked against a mathematical model.
+
+The [comparison method](info/RSX-COMPARISON.md) describes the scoring rules. The comparison separates formal evidence for two voting rules from the original three-reviewer grades. Run `python3 scripts/check-comparison.py` to recheck the published scores offline. Verifying the raw measurements also requires the local archive.
 
 ## Try it locally
 

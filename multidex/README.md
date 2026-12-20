@@ -2,7 +2,7 @@
 
 [The RSX exchange](exchange/src/) runs locally in PocketIC with five test ICRC ledgers. **Use test principals and valueless assets only. Public release is on hold.**
 
-- Open [the standalone HTML report](info/index.html) in a browser to explore verification, the comparison with the original Motoko implementation and the release roadmap.
+- Read [MULTI/DEX verification with RSX](https://rsx-sdk.com/articles/multidex-order-book/) for a comparison of trade accounting and recovery after a missing ledger reply.
 - Start with [the local desk](exchange/client/README.md) for trading or [the design guide](exchange/DESIGN.md) for the versioned memory and Rechain reducers.
 - See [the specification](MULTIDEX.md), [coverage register](PARITY.md) and [evidence index](results/README.md) for the remaining work.
 - The [historical simulator](legacy/README.md) uses `multidex/` and the top-level `client/`. The funded desk lives in `exchange/client/`.

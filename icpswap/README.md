@@ -1,6 +1,6 @@
 # RangeSwap
 
-A local reconstruction of the ICPSwap V3 backend in Rust with CDK RSX. Start with the **[interactive report](info/index.html)**. Download the HTML or open it directly from disk to explore the verification map and side-by-side comparison.
+A local reconstruction of the ICPSwap V3 backend in Rust with CDK RSX. Read [ICPSwap vs RangeSwap on custody](https://rsx-sdk.com/articles/icpswap-rangeswap/) to see when the pool must keep funds reserved while it waits for a ledger reply.
 
 **Local test assets only.** Release remains blocked. [Known limits](rangeswap/IMPLEMENTATION.md#release-blockers) include recovery from ambiguous ledger outcomes, history capacity, upgrades, operational controls and independent review. The models have no established correspondence to the installed Wasm.
 
@@ -11,7 +11,7 @@ A local reconstruction of the ICPSwap V3 backend in Rust with CDK RSX. Start wit
 | Product behavior and original service | [Journeys and business rules](SPEC.md) · [API inventory through build 13](PARITY.md) |
 | Current implementation | [Service guide](rangeswap/README.md) · [Custody and operations](rangeswap/IMPLEMENTATION.md) · [Arithmetic](rangeswap/ARITHMETIC.md) |
 | Local acceptance | [22 scenarios](rangeswap/services/journeys15/README.md) · [Recorded results](rangeswap/services/journeys15/evidence.json) · [Payment replay](rangeswap/services/collector15/replay.html) |
-| Formal assurance | [Claim explorer](info/index.html#cmp-formal) · [Proof replay](comparison/icpswap-c15-r2/README.md) · [Score audit](info/index.html#cmp-audit) |
+| Formal assurance | [Seven claims, proof replay and score audit](comparison/icpswap-c15-r2/README.md) |
 | Comparing a rewrite | [Reusable method](info/RSX-COMPARISON.md) · [Scoring supplement](info/RSX-SCORING.md) · [ICPSwap comparison](comparison/icpswap-c15-r1/README.md) |
 
 ## Check a source checkout
